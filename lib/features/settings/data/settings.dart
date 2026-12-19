@@ -166,6 +166,8 @@ class AppSettings {
     this.disabledTools = const {},
     this.enabledDangerTools = const {},
     this.readOnlyMode = false,
+    this.memoryReview = false,
+    this.memorySaving = 'selective',
     this.remoteMcpAllTools = false,
     this.remoteMcpApproval = 'app',
     this.remoteMcpToken = '',
@@ -614,6 +616,12 @@ class AppSettings {
   /// deletes, whatever the per-tool switches say.
   final bool readOnlyMode;
 
+  /// Memories the assistant saves wait in Memory → Suggested until the user keeps them.
+  final bool memoryReview;
+
+  /// What the assistant may save to memory: 'explicit' only when asked, 'selective' lasting facts and preferences (checked for duplicates, secrets and passing details), 'off' nothing.
+  final String memorySaving;
+
   /// Lists every tool to remote agents at once instead of loading groups as needed.
   final bool remoteMcpAllTools;
 
@@ -731,6 +739,8 @@ class AppSettings {
     Set<String>? disabledTools,
     Set<String>? enabledDangerTools,
     bool? readOnlyMode,
+    bool? memoryReview,
+    String? memorySaving,
     bool? remoteMcpAllTools,
     String? remoteMcpApproval,
     String? remoteMcpToken,
@@ -867,6 +877,8 @@ class AppSettings {
     disabledTools: disabledTools ?? this.disabledTools,
     enabledDangerTools: enabledDangerTools ?? this.enabledDangerTools,
     readOnlyMode: readOnlyMode ?? this.readOnlyMode,
+    memoryReview: memoryReview ?? this.memoryReview,
+    memorySaving: memorySaving ?? this.memorySaving,
     remoteMcpAllTools: remoteMcpAllTools ?? this.remoteMcpAllTools,
     remoteMcpApproval: remoteMcpApproval ?? this.remoteMcpApproval,
     remoteMcpToken: remoteMcpToken ?? this.remoteMcpToken,
@@ -1108,6 +1120,8 @@ class SettingsController extends Notifier<AppSettings> {
       disabledTools: (p.getStringList('disabled_tools') ?? const []).toSet(),
       enabledDangerTools: (p.getStringList('danger_tools') ?? const []).toSet(),
       readOnlyMode: p.getBool('read_only_mode') ?? d.readOnlyMode,
+      memoryReview: p.getBool('memory_review') ?? d.memoryReview,
+      memorySaving: p.getString('memory_saving') ?? d.memorySaving,
       remoteMcpAllTools: p.getBool('remote_mcp_all_tools') ?? d.remoteMcpAllTools,
       remoteMcpApproval: p.getString('remote_mcp_approval') ?? d.remoteMcpApproval,
       remoteMcpToken: await _secret('remote_mcp_token') ?? '',
@@ -1574,6 +1588,16 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setRemoteMcpAllTools(bool v) async {
     state = state.copyWith(remoteMcpAllTools: v);
     await _write('remote_mcp_all_tools', v);
+  }
+
+  Future<void> setMemorySaving(String v) async {
+    state = state.copyWith(memorySaving: v);
+    await _write('memory_saving', v);
+  }
+
+  Future<void> setMemoryReview(bool v) async {
+    state = state.copyWith(memoryReview: v);
+    await _write('memory_review', v);
   }
 
   Future<void> _writeSecret(String name, String value) async {

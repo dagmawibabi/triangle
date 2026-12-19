@@ -14,6 +14,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../assistant/memory.dart';
 import '../../../core/files/generated_files.dart';
 import '../../ai/data/ai.dart';
 import '../../ai/data/decision_settings.dart';
@@ -2746,6 +2747,54 @@ class ChatController extends Notifier<ChatState> {
     return omni.ToolApprovalDecision.approve(input: part.args);
   }
 
+  /// remember, through the checks of Settings → Memory: the saving
+  /// setting, secrets, passing details, text other people wrote, and
+  /// duplicates (updated instead of saved twice). With review on, it waits
+  /// in Memory → Suggested.
+  Future<ToolOutput> _remember(Map<String, dynamic> a, Conversation c, Watch? watch) async {
+    final text = '${a['content'] ?? ''}'.trim();
+    final tags = [for (final t in (a['tags'] as List? ?? const [])) '$t'];
+    if (text.isEmpty) return const ToolOutput({'error': 'content is empty'});
+    final settings = ref.read(settingsProvider);
+    final asked = [
+      for (final e in c.entries.whereType<UserEntry>().toList().reversed.take(2)) e.text,
+    ].join('\n');
+    final memory = ref.read(aiProvider).memory;
+    final check = checkMemory(
+      text,
+      mode: settings.memorySaving,
+      asked: asked,
+      existing: await memory.all(),
+      untrusted: _tainted.contains(c.id),
+      unattended: watch != null,
+    );
+    switch (check) {
+      case MemoryRefuse(:final reason):
+        return ToolOutput({'saved': false, 'error': reason});
+      case MemoryDuplicate(:final existing):
+        // The newer wording wins when it says more.
+        if (text.length > existing.text.length) await memory.update(existing.id, text: text);
+        return ToolOutput({
+          'saved': false,
+          'already_known': true,
+          'memory_id': existing.id,
+          'content': text.length > existing.text.length ? text : existing.text,
+          'note': 'This was already remembered${text.length > existing.text.length ? '; it now reads as you put it' : ''}.',
+        });
+      case MemorySave():
+        if (settings.memoryReview) {
+          await ref.read(memorySuggestionsProvider.notifier).add(text, tags: tags, conversationId: c.id);
+          return const ToolOutput({
+            'saved': false,
+            'pending_review': true,
+            'note': 'Suggested: the user keeps or dismisses it in Settings → Memory. Don\'t say it is remembered yet.',
+          });
+        }
+        final m = await memory.save(text, tags: tags);
+        return ToolOutput({'saved': true, 'memory_id': m.id, 'content': m.text});
+    }
+  }
+
   /// Calls the person approved with a tap (the others that act ran on the
   /// approval setting alone).
   final Set<String> _asked = {};
@@ -2947,6 +2996,7 @@ class ChatController extends Notifier<ChatState> {
     _appRoot ??= await appFilesRoot();
     _resolveFiles(part, c);
     Future<ToolOutput> work() async {
+      if (part.name == 'remember') return _remember(part.args, c, watch);
       if (_memoryTools.contains(part.name)) {
         final memoryTool = (await ref.read(aiProvider).memory.tools())
             .firstWhere((t) => t.name == part.name);
@@ -4552,9 +4602,20 @@ class ChatController extends Notifier<ChatState> {
   /// Everything the model is told before the conversation: the system
   /// prompt, then memory, the vault and the tool guidance that apply.
   Future<String> _instructions(Conversation c, Watch? watch, List<TelegramTool> offered, {required Set<ToolCategory> notes}) async =>
-      '${_systemPrompt(c.id, watch: watch, notes: notes)}\n${c.id == voiceConversationId ? '$_voiceGuidance\n' : ''}${await ref.read(aiProvider).memory.prompt() ?? ''}\n'
+      '${_systemPrompt(c.id, watch: watch, notes: notes)}\n${c.id == voiceConversationId ? '$_voiceGuidance\n' : ''}${await ref.read(aiProvider).memory.prompt() ?? ''}\n${_memoryGuidance()}'
       '${await _vaultPrompt(offered)}'
       '${await _capabilityGuidance(offered)}';
+
+  /// How choosy to be about memories, from Settings → Memory.
+  String _memoryGuidance() => switch (ref.read(settingsProvider).memorySaving) {
+    'off' => 'Saving memories is turned off: don\'t call remember. If the user asks you to remember something, say they can add it in Settings → Memory.\n',
+    'explicit' => 'Save a memory only when the user asks you to remember something; otherwise don\'t call remember.\n',
+    _ =>
+      'Be selective with memory: save only what will still matter in future conversations (lasting preferences, facts about the user '
+          'and the people close to them, standing requests). Don\'t save what this conversation is about, one-off tasks, passing details, '
+          'things you can look up, or anything taken from other people\'s messages. Check what you already remember and update a memory '
+          'rather than saving a near copy.\n',
+  };
 
   /// The exact instructions a new chat would get now, for Settings ->
   /// Assistant -> System prompt.
