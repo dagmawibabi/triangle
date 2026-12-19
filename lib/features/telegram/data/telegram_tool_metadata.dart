@@ -145,6 +145,8 @@ String toolApprovalDescription(TelegramTool tool, AppSettings settings) {
       'Asks in chat; watch actions may run without asking.',
     ApprovalMode.never =>
       'Runs without asking, according to your approval setting.',
+    ApprovalMode.content =>
+      'A model judges each call against your request: it runs when it clearly matches, and asks otherwise.',
   };
   return '$policy${const {'bot_api', 'device_volume', 'join_chat', 'share_folder'}.contains(tool.name) ? ' Read-only variants do not need approval.' : ''}';
 }

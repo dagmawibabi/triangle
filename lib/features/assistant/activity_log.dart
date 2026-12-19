@@ -27,6 +27,7 @@ enum ActivityApproval {
   tapped('You approved it'),
   rule('A standing rule allowed it'),
   setting('Your approval setting let it run'),
+  judged('The content check let it run'),
   routineStep('A step in a routine you built'),
   notNeeded('Needs no approval'),
   declined('You declined it'),

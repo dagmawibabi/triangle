@@ -14,6 +14,7 @@ class ToolPart {
     DateTime? startedAt,
     this.durationMs,
     this.autoApproved = false,
+    this.judgeNote,
     this.extra,
     this.full,
   }) : startedAt = startedAt ?? DateTime.now();
@@ -28,6 +29,10 @@ class ToolPart {
 
   /// Ran without asking, because of the approval setting.
   bool autoApproved;
+
+  /// With approvals set to Judge by content: why the reviewing model let
+  /// this call go ahead, or why it asked the user.
+  String? judgeNote;
 
   final String callId;
   final String name;
@@ -59,6 +64,7 @@ class ToolPart {
     'at': startedAt.toIso8601String(),
     'ms': durationMs,
     if (autoApproved) 'auto': true,
+    'judge': ?judgeNote,
     if (extra != null) 'x': extra,
     if (full != null) 'full': full,
   };
@@ -77,6 +83,7 @@ class ToolPart {
     startedAt: DateTime.tryParse(j['at'] ?? ''),
     durationMs: j['ms'],
     autoApproved: j['auto'] ?? false,
+    judgeNote: j['judge'] as String?,
     extra: j['x'] is Map ? Map<String, dynamic>.from(j['x'] as Map) : null,
     full: j['full'] as String?,
   );

@@ -51,6 +51,11 @@ class ApprovalsScreen extends ConsumerWidget {
               'A watch or routine (answering DMs, filing emails, posting a daily update) acts straight away; asking in chat still shows an approval card.',
             ),
             (ApprovalMode.never, Icons.bolt_rounded, 'The assistant acts the moment it decides to, including deleting, calling and spending. Good for power users.'),
+            (
+              ApprovalMode.content,
+              Icons.psychology_outlined,
+              'A reply you asked for goes out; a message to someone you never mentioned, or one that doesn\'t match what you asked, waits for you. Deleting and spending still always ask.',
+            ),
           ])
             Padding(
               padding: const EdgeInsets.only(bottom: Space.s),
@@ -62,6 +67,10 @@ class ApprovalsScreen extends ConsumerWidget {
                 onTap: () => ctl.setApprovalMode(mode),
               ),
             ),
+          if (s.approvalMode == ApprovalMode.content) ...[
+            const SizedBox(height: Space.s),
+            _PolicyField(value: s.contentPolicy, onSave: ctl.setContentPolicy),
+          ],
           const SizedBox(height: Space.s),
           Container(
             decoration: BoxDecoration(color: AppColors.surface2, borderRadius: BorderRadius.circular(Radii.l)),
@@ -147,6 +156,7 @@ class ApprovalsScreen extends ConsumerWidget {
                 ApprovalMode.ask => 'These ask first.',
                 ApprovalMode.watches => 'These ask in chat; watches run them directly.',
                 ApprovalMode.never => 'These run without asking.',
+                ApprovalMode.content => 'A model judges each one: what matches your request goes ahead, the rest asks.',
               },
               color: s.approvalMode == ApprovalMode.ask ? AppColors.accent : AppColors.warning,
               tools: e.value,
@@ -390,4 +400,66 @@ class _HoldSection extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Judge by content: the user's own words on what may go ahead.
+class _PolicyField extends StatefulWidget {
+  const _PolicyField({required this.value, required this.onSave});
+  final String value;
+  final Future<void> Function(String) onSave;
+
+  @override
+  State<_PolicyField> createState() => _PolicyFieldState();
+}
+
+class _PolicyFieldState extends State<_PolicyField> {
+  late final _ctrl = TextEditingController(text: widget.value);
+  bool _dirty = false;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(Space.l),
+    decoration: BoxDecoration(color: AppColors.surface2, borderRadius: BorderRadius.circular(Radii.l)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Your policy', style: context.text.titleSmall),
+        const SizedBox(height: 2),
+        Text(
+          'Optional. In your own words, what may go ahead and what should always ask. The reviewing model follows it '
+          'on top of its defaults (only what you asked, nothing private, nothing public or hard to undo).',
+          style: context.text.bodySmall,
+        ),
+        const SizedBox(height: Space.m),
+        TextField(
+          controller: _ctrl,
+          minLines: 3,
+          maxLines: 8,
+          onChanged: (_) => setState(() => _dirty = _ctrl.text.trim() != widget.value),
+          decoration: const InputDecoration(
+            hintText: 'e.g. Replies and reactions in my DMs are fine. Ask before posting in groups or channels, '
+                'and before anything that mentions money or my address.',
+          ),
+        ),
+        if (_dirty)
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () async {
+                await widget.onSave(_ctrl.text);
+                if (mounted) setState(() => _dirty = false);
+              },
+              child: const Text('Save'),
+            ),
+          ),
+      ],
+    ),
+  );
 }

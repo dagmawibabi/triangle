@@ -618,6 +618,7 @@ class SystemChecker {
       ApprovalMode.ask => CheckResult(CheckStatus.ok, 'Every action asks first', '', approvals),
       ApprovalMode.watches => CheckResult(CheckStatus.info, 'Watches and routines act on their own', 'The chat still asks before it sends or changes anything.', approvals),
       ApprovalMode.never => CheckResult(CheckStatus.warn, 'Nothing asks first', 'The assistant sends, replies and changes things right away, everywhere.', approvals),
+      ApprovalMode.content => CheckResult(CheckStatus.info, 'A model judges each action', 'Clear, low-risk actions that match your request go ahead; the rest ask.', approvals),
     });
     if (!s.holdAfterUntrusted && s.approvalMode != ApprovalMode.ask) {
       g.results.add(CheckResult(

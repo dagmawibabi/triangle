@@ -660,7 +660,9 @@ class ToolCallCard extends ConsumerWidget {
                     if (part.autoApproved) ...[
                       const SizedBox(width: Space.s),
                       Tooltip(
-                        message: 'Ran without asking (Settings → Approvals)',
+                        message: part.judgeNote == null
+                            ? 'Ran without asking (Settings → Approvals)'
+                            : 'The content check let it run: ${part.judgeNote}',
                         child: Icon(
                           Icons.bolt_rounded,
                           size: 14,
@@ -995,6 +997,33 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
                 Text('You can edit this', style: context.text.labelSmall),
             ],
           ),
+          if (part.judgeNote case final note?) ...[
+            const SizedBox(height: Space.s),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(Space.m),
+              decoration: BoxDecoration(
+                color: AppColors.accent.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(Radii.m),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (note == judgeChecking)
+                    const SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 1.8))
+                  else
+                    Icon(Icons.psychology_outlined, size: 16, color: AppColors.accent),
+                  const SizedBox(width: Space.s),
+                  Expanded(
+                    child: Text(
+                      note == judgeChecking ? note : 'Content check: $note',
+                      style: context.text.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           if (controller.heldForSafety(part.callId)) ...[
             const SizedBox(height: Space.s),
             Container(
@@ -1217,7 +1246,7 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
                       borderRadius: BorderRadius.circular(Radii.m),
                     ),
                   ),
-                  onPressed: () => controller.deny(part.callId),
+                  onPressed: part.judgeNote == judgeChecking ? null : () => controller.deny(part.callId),
                   child: const Text('Decline'),
                 ),
               ),
@@ -1229,7 +1258,7 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
                     backgroundColor: danger ? AppColors.danger : null,
                     foregroundColor: danger ? Colors.white : null,
                   ),
-                  onPressed: !canSend || _adding ? null : approveNow,
+                  onPressed: !canSend || _adding || part.judgeNote == judgeChecking ? null : approveNow,
                   child: Text(
                     _simple ? 'Approve' : (_forward ? 'Forward' : 'Send'),
                   ),
@@ -1735,7 +1764,7 @@ class _ToolDetailsState extends ConsumerState<_ToolDetails> {
           _InfoRow(
             'Approval',
             part.autoApproved
-                ? 'Ran without asking (approval setting)'
+                ? (part.judgeNote == null ? 'Ran without asking (approval setting)' : 'The content check let it run: ${part.judgeNote}')
                 : (tool?.requiresApproval ?? false)
                 ? (part.status == ToolStatus.denied
                       ? 'You declined it'

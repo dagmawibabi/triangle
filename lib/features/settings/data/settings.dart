@@ -128,6 +128,10 @@ enum ApprovalMode {
   never(
     'Never ask',
     'The assistant acts right away everywhere, deleting, calling and spending included. Use with care.',
+  ),
+  content(
+    'Judge by content',
+    'A model reads each action and what you asked for: clear, low-risk actions that match your request go ahead; anything else waits for you.',
   );
 
   const ApprovalMode(this.label, this.explanation);
@@ -162,6 +166,7 @@ class AppSettings {
     this.disabledTools = const {},
     this.enabledDangerTools = const {},
     this.readOnlyMode = false,
+    this.contentPolicy = '',
     this.freshBrowserPerChat = true,
     this.providerEndpoints = const {},
     this.providerKeys = const {},
@@ -603,6 +608,9 @@ class AppSettings {
   /// deletes, whatever the per-tool switches say.
   final bool readOnlyMode;
 
+  /// With approvals set to Judge by content: the user's own words on what may go ahead and what must ask ("replies to my family are fine; ask before posting in channels").
+  final String contentPolicy;
+
   /// Whether the assistant's browser starts clean (no pages, cookies or sign-ins from another chat) when a chat uses it for the first time.
   final bool freshBrowserPerChat;
 
@@ -699,6 +707,7 @@ class AppSettings {
     Set<String>? disabledTools,
     Set<String>? enabledDangerTools,
     bool? readOnlyMode,
+    String? contentPolicy,
     bool? freshBrowserPerChat,
     Map<String, String>? providerEndpoints,
     Map<String, String>? providerKeys,
@@ -828,6 +837,7 @@ class AppSettings {
     disabledTools: disabledTools ?? this.disabledTools,
     enabledDangerTools: enabledDangerTools ?? this.enabledDangerTools,
     readOnlyMode: readOnlyMode ?? this.readOnlyMode,
+    contentPolicy: contentPolicy ?? this.contentPolicy,
     freshBrowserPerChat: freshBrowserPerChat ?? this.freshBrowserPerChat,
     providerEndpoints: providerEndpoints ?? this.providerEndpoints,
     providerKeys: providerKeys ?? this.providerKeys,
@@ -1062,6 +1072,7 @@ class SettingsController extends Notifier<AppSettings> {
       disabledTools: (p.getStringList('disabled_tools') ?? const []).toSet(),
       enabledDangerTools: (p.getStringList('danger_tools') ?? const []).toSet(),
       readOnlyMode: p.getBool('read_only_mode') ?? d.readOnlyMode,
+      contentPolicy: p.getString('content_policy') ?? d.contentPolicy,
       freshBrowserPerChat: p.getBool('fresh_browser_per_chat') ?? d.freshBrowserPerChat,
       providerEndpoints: _stringMap(p.getString('ai_provider_endpoints')),
       providerKeys: _stringMap(await _secret('ai_provider_keys')),
@@ -1484,6 +1495,11 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setFreshBrowserPerChat(bool v) async {
     state = state.copyWith(freshBrowserPerChat: v);
     await _write('fresh_browser_per_chat', v);
+  }
+
+  Future<void> setContentPolicy(String v) async {
+    state = state.copyWith(contentPolicy: v.trim());
+    await _write('content_policy', v.trim());
   }
 
   Future<void> _writeSecret(String name, String value) async {
