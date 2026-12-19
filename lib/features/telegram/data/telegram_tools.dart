@@ -16,6 +16,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 import 'package:mime/mime.dart' show lookupMimeType;
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
+import 'package:archive/archive_io.dart' show ZipFileEncoder;
 import 'package:webview_flutter/webview_flutter.dart' show WebViewCookieManager;
 
 import '../../../infrastructure/telegram/accounts.dart';
@@ -121,6 +122,7 @@ part 'telegram_resend_tools.dart';
 part 'telegram_mongodb_tools.dart';
 part 'telegram_parcel_tools.dart';
 part 'telegram_section_tools.dart';
+part 'telegram_export_tools.dart';
 
 /// What a tool hands back: JSON for the model, and the posts it showed so
 /// the chat can turn citations into chips.
@@ -1678,6 +1680,7 @@ final _tools = <TelegramTool>[
   ..._botTools,
   ..._activityTools,
   ..._analyticsTools,
+  ..._exportTools,
   ..._chatTools,
   ..._adminTools,
   ..._extraTools,
@@ -2721,6 +2724,7 @@ class TelegramToolRunner {
       _runBots(name, args) ??
       _runActivity(name, args) ??
       _runAnalytics(name, args) ??
+      _runExport(name, args) ??
       _runChats(name, args) ??
       _runDestructive(name, args) ??
       _runPremium(name, args) ??

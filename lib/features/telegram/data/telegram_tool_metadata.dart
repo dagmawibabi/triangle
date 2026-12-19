@@ -154,6 +154,7 @@ String toolApprovalDescription(TelegramTool tool, AppSettings settings) {
 // Explicit classifications for every listed tool. Add new tools here so grouping,
 // read-only filtering and tool details all use the same contract.
 const toolPolicies = <String, ToolPolicy>{
+  ..._exportToolPolicies,
   'youtube_comments': ToolPolicy(ToolAccess.read),
   'youtube_trending': ToolPolicy(ToolAccess.read),
   'youtube_live': ToolPolicy(ToolAccess.read),

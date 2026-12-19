@@ -3,6 +3,7 @@ part of 'telegram_tools.dart';
 // Output fields and limits reviewed against the current implementations.
 // Optional fields depend on the input, response and account permissions.
 const toolReferences = <String, ToolReference>{
+  ..._exportToolReferences,
   'place_phone_call': ToolReference(['id', 'status', 'to', 'next'], limits: ['Emergency and short numbers are refused. Calls last at most the user\'s limit.']),
   'place_phone_calls': ToolReference(['calls: id, status, to', 'failed: to, error'], limits: ['20 numbers per call.']),
   'get_phone_call': ToolReference(['id, status, outcome, summary, collected, cost, duration, transcript']),
