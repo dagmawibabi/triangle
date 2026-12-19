@@ -450,7 +450,8 @@ class WatchEngine {
     final routines = s.proactive
         ? _ref.read(routineStoreProvider).where((r) => r.enabled && r.trigger.kind != RoutineTriggerKind.manual).length
         : 0;
-    final needed = active.isNotEmpty || jobs > 0 || routines > 0 || s.mentionAlerts || _ref.read(onlineAlertStoreProvider).isNotEmpty;
+    // The MCP server answers agents only while the app is alive.
+    final needed = active.isNotEmpty || jobs > 0 || routines > 0 || s.mentionAlerts || s.remoteMcp || _ref.read(onlineAlertStoreProvider).isNotEmpty;
     await notifier.keepAlive(
       s.backgroundAlways || (s.keepAlive && needed),
       watches: active.length + jobs + routines,

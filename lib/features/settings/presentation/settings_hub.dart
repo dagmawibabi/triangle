@@ -39,6 +39,8 @@ import '../../telegram/presentation/tg_avatar.dart';
 import '../../usage/usage.dart';
 import '../../usage/usage_screen.dart';
 import '../../usage/ai_balance_screen.dart';
+import '../../remote/mcp_server.dart';
+import '../../remote/mcp_server_screen.dart';
 import '../data/settings.dart';
 import 'settings_screen.dart';
 import 'capability_settings.dart';
@@ -362,6 +364,18 @@ class SettingsHub extends ConsumerWidget {
                   'MCP & Skills',
                   'Discover, install, manage, and choose assistant tools',
                   () => _open(context, const McpSkillsSettingsScreen()),
+                ),
+                tile(
+                  Icons.lan_outlined,
+                  'MCP server',
+                  !s.remoteMcp
+                      ? 'Let Claude Code, Cursor or any MCP client on your computer use this app\'s tools'
+                      : () {
+                          final m = ref.watch(mcpServerProvider);
+                          if (!m.running) return m.error ?? 'Starting…';
+                          return m.clients.isEmpty ? 'On · port ${m.port} · no agents connected' : 'On · ${m.clients.length} connected';
+                        }(),
+                  () => _open(context, const McpServerScreen()),
                 ),
                 tile(
                   Icons.terminal_rounded,

@@ -2205,6 +2205,129 @@ class ChatController extends Notifier<ChatState> {
     return part;
   }
 
+  // ---- remote agents (the MCP server) -----------------------------------
+
+  /// The chat where calls from remote agents (Settings → MCP server) show,
+  /// with their approval cards.
+  static const remoteConversationId = 'remote-agent';
+
+  /// Calls from remote agents that ask the person without the content judge
+  /// (the MCP server is set to ask for every action).
+  final Set<String> _noJudge = {};
+
+  Future<Conversation> _remoteConversation() async {
+    const id = remoteConversationId;
+    final current = state.conversation;
+    final c = id == current.id ? current : (_live[id] ?? await _repo.load(id));
+    if (c != null) return c;
+    final made = Conversation(id: id, title: 'Remote agents');
+    made.entries.add(
+      AssistantEntry(
+        id: _uuid.v4(),
+        model: 'remote',
+        done: true,
+        steps: [
+          ModelStep(
+            text: 'Agents connected through the **MCP server** (Settings → MCP server) work here: '
+                'each call they make shows as a card, and the ones that need your approval wait for it here.',
+          ),
+        ],
+      ),
+    );
+    return made;
+  }
+
+  /// Opens the Remote agents chat, making it the first time.
+  Future<void> openRemoteChat() async {
+    final c = await _remoteConversation();
+    await _persist(c);
+    state = state.copyWith(conversation: c, busy: _live.containsKey(c.id));
+    _rememberOpen(c.id);
+  }
+
+  /// The tools a remote agent may use now: on, with what they need set up,
+  /// and only reading ones when the server is set to read-only.
+  List<TelegramTool> remoteTools() {
+    final c = Conversation(id: remoteConversationId);
+    final readOnly = ref.read(settingsProvider).remoteMcpApproval == 'read';
+    return [
+      for (final t in _offeredTools(c, null))
+        if (t.name != 'load_tools' && !(readOnly && t.modifiesData)) t,
+    ];
+  }
+
+  /// A new agent session starts without the hold left by text another
+  /// session read.
+  void remoteSessionStarted() => _tainted.remove(remoteConversationId);
+
+  /// Runs [name] for a remote agent ([client] names it): the call shows as
+  /// a card in the Remote agents chat, waits there for approval when the
+  /// approval settings (or the server's own) say so, and goes through the
+  /// same switches, read-only mode, holds and activity log as the app's own
+  /// assistant.
+  Future<ToolPart> runRemoteTool(String name, Map<String, dynamic> args, {required String client}) async {
+    final part = ToolPart(callId: _uuid.v4(), name: name, arguments: jsonEncode(args));
+    final tool = toolNamed(name);
+    final settings = ref.read(settingsProvider);
+    if (tool == null || name == 'load_tools') {
+      return part
+        ..status = ToolStatus.error
+        ..result = jsonEncode({'error': 'No tool named $name.'});
+    }
+    if (settings.remoteMcpApproval == 'read' && tool.modifiesData) {
+      return part
+        ..status = ToolStatus.denied
+        ..result = jsonEncode({'error': 'The MCP server is set to read-only on the phone: ${tool.label} can\'t run.'});
+    }
+    final c = await _remoteConversation();
+    c.entries.add(UserEntry(id: _uuid.v4(), text: tool.label, event: client));
+    c.entries.add(AssistantEntry(id: _uuid.v4(), model: 'remote', steps: [ModelStep(tools: [part])], done: true));
+    _touch(c);
+    await _persist(c);
+    final accounts = ref.read(accountsProvider);
+    final account = workAccountFor(accounts, tool, args);
+    final runner = ref.read(toolRunnerFamily(account));
+    final askAll = settings.remoteMcpApproval == 'ask' && tool.modifiesData;
+    final needs = askAll ||
+        (tool.requiresApproval || tool.modifiesData) &&
+            ((_mustAsk(tool, null, c, args) && callNeedsApproval(tool, args)) ||
+                _heldByTaint(tool, c, args) ||
+                _vaultIn(tool, c, args).isNotEmpty);
+    if (needs) {
+      if (askAll) _noJudge.add(part.callId);
+      // The phone may be in a pocket: say so when the card still waits.
+      final nudge = Timer(const Duration(seconds: 2), () {
+        if (part.status != ToolStatus.awaitingApproval || (_onScreen(c) && _screenVisible)) return;
+        unawaited(
+          ref.read(appNotifierProvider).show(
+            'Approval needed · $client',
+            '${tool.label}. Open to approve or decline.',
+            conversationId: c.id,
+          ),
+        );
+      });
+      final decision = await _approve(omni.ToolCallPart(id: part.callId, name: name, input: args), c, null);
+      nudge.cancel();
+      _noJudge.remove(part.callId);
+      if (!decision.approved) {
+        if (part.status != ToolStatus.denied && part.status != ToolStatus.error) {
+          part
+            ..status = ToolStatus.denied
+            ..result = jsonEncode({'error': decision.reason ?? 'The user declined. Nothing was done.'});
+        }
+        _touch(c);
+        await _persist(c);
+        return part;
+      }
+    } else {
+      _asked.add(part.callId);
+    }
+    await _execute(tool, part.callId, c, runner);
+    _touch(c);
+    await _persist(c);
+    return part;
+  }
+
   /// Runs one tool for a routine's "run a tool" step: no AI, no approval
   /// card (the user set the step up themselves), but the tool switches,
   /// read-only mode and the activity log apply as for any call. Tools that
@@ -2556,7 +2679,7 @@ class ChatController extends Notifier<ChatState> {
     // and lets it go ahead when it clearly matches. Deleting and spending,
     // vault items, the hold after outside text and MCP tools set to ask
     // still always ask.
-    if (_judgeable(tool, c, part.args) && !_heldForSafety.contains(part.callId) && !_heldForVault.containsKey(part.callId)) {
+    if (_judgeable(tool, c, part.args) && !_noJudge.contains(part.callId) && !_heldForSafety.contains(part.callId) && !_heldForVault.containsKey(part.callId)) {
       part.status = ToolStatus.awaitingApproval;
       part.judgeNote = judgeChecking;
       _touch(c);

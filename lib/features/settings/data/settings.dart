@@ -166,6 +166,12 @@ class AppSettings {
     this.disabledTools = const {},
     this.enabledDangerTools = const {},
     this.readOnlyMode = false,
+    this.remoteMcpAllTools = false,
+    this.remoteMcpApproval = 'app',
+    this.remoteMcpToken = '',
+    this.remoteMcpWifi = true,
+    this.remoteMcpPort = 8765,
+    this.remoteMcp = false,
     this.contentPolicy = '',
     this.freshBrowserPerChat = true,
     this.providerEndpoints = const {},
@@ -608,6 +614,24 @@ class AppSettings {
   /// deletes, whatever the per-tool switches say.
   final bool readOnlyMode;
 
+  /// Lists every tool to remote agents at once instead of loading groups as needed.
+  final bool remoteMcpAllTools;
+
+  /// How calls from remote agents are approved: 'app' follows Settings → Approvals, 'ask' asks for every action, 'read' allows only reading.
+  final String remoteMcpApproval;
+
+  /// The secret an agent must present to use the MCP server.
+  final String remoteMcpToken;
+
+  /// Whether the MCP server takes connections from the local network, not only over USB (adb forward).
+  final bool remoteMcpWifi;
+
+  /// The port the MCP server listens on.
+  final int remoteMcpPort;
+
+  /// Runs an MCP server on the phone, so coding agents on a computer (same Wi-Fi or USB) can use the app's tools.
+  final bool remoteMcp;
+
   /// With approvals set to Judge by content: the user's own words on what may go ahead and what must ask ("replies to my family are fine; ask before posting in channels").
   final String contentPolicy;
 
@@ -707,6 +731,12 @@ class AppSettings {
     Set<String>? disabledTools,
     Set<String>? enabledDangerTools,
     bool? readOnlyMode,
+    bool? remoteMcpAllTools,
+    String? remoteMcpApproval,
+    String? remoteMcpToken,
+    bool? remoteMcpWifi,
+    int? remoteMcpPort,
+    bool? remoteMcp,
     String? contentPolicy,
     bool? freshBrowserPerChat,
     Map<String, String>? providerEndpoints,
@@ -837,6 +867,12 @@ class AppSettings {
     disabledTools: disabledTools ?? this.disabledTools,
     enabledDangerTools: enabledDangerTools ?? this.enabledDangerTools,
     readOnlyMode: readOnlyMode ?? this.readOnlyMode,
+    remoteMcpAllTools: remoteMcpAllTools ?? this.remoteMcpAllTools,
+    remoteMcpApproval: remoteMcpApproval ?? this.remoteMcpApproval,
+    remoteMcpToken: remoteMcpToken ?? this.remoteMcpToken,
+    remoteMcpWifi: remoteMcpWifi ?? this.remoteMcpWifi,
+    remoteMcpPort: remoteMcpPort ?? this.remoteMcpPort,
+    remoteMcp: remoteMcp ?? this.remoteMcp,
     contentPolicy: contentPolicy ?? this.contentPolicy,
     freshBrowserPerChat: freshBrowserPerChat ?? this.freshBrowserPerChat,
     providerEndpoints: providerEndpoints ?? this.providerEndpoints,
@@ -1072,6 +1108,12 @@ class SettingsController extends Notifier<AppSettings> {
       disabledTools: (p.getStringList('disabled_tools') ?? const []).toSet(),
       enabledDangerTools: (p.getStringList('danger_tools') ?? const []).toSet(),
       readOnlyMode: p.getBool('read_only_mode') ?? d.readOnlyMode,
+      remoteMcpAllTools: p.getBool('remote_mcp_all_tools') ?? d.remoteMcpAllTools,
+      remoteMcpApproval: p.getString('remote_mcp_approval') ?? d.remoteMcpApproval,
+      remoteMcpToken: await _secret('remote_mcp_token') ?? '',
+      remoteMcpWifi: p.getBool('remote_mcp_wifi') ?? d.remoteMcpWifi,
+      remoteMcpPort: p.getInt('remote_mcp_port') ?? d.remoteMcpPort,
+      remoteMcp: p.getBool('remote_mcp') ?? d.remoteMcp,
       contentPolicy: p.getString('content_policy') ?? d.contentPolicy,
       freshBrowserPerChat: p.getBool('fresh_browser_per_chat') ?? d.freshBrowserPerChat,
       providerEndpoints: _stringMap(p.getString('ai_provider_endpoints')),
@@ -1500,6 +1542,38 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setContentPolicy(String v) async {
     state = state.copyWith(contentPolicy: v.trim());
     await _write('content_policy', v.trim());
+  }
+
+  Future<void> setRemoteMcp(bool v) async {
+    state = state.copyWith(remoteMcp: v);
+    await _write('remote_mcp', v);
+    _audit(v ? 'Turned on the MCP server' : 'Turned off the MCP server', v ? 'Agents on this Wi-Fi or USB with the token can use the app\'s tools.' : 'Remote agents can\'t connect.');
+  }
+
+  Future<void> setRemoteMcpPort(int v) async {
+    state = state.copyWith(remoteMcpPort: v);
+    await _write('remote_mcp_port', v);
+  }
+
+  Future<void> setRemoteMcpWifi(bool v) async {
+    state = state.copyWith(remoteMcpWifi: v);
+    await _write('remote_mcp_wifi', v);
+  }
+
+  Future<void> setRemoteMcpToken(String v) async {
+    state = state.copyWith(remoteMcpToken: v);
+    await _secure.write(key: 'remote_mcp_token', value: v);
+    _audit('Made a new MCP server token', 'Agents using the old one are disconnected.');
+  }
+
+  Future<void> setRemoteMcpApproval(String v) async {
+    state = state.copyWith(remoteMcpApproval: v);
+    await _write('remote_mcp_approval', v);
+  }
+
+  Future<void> setRemoteMcpAllTools(bool v) async {
+    state = state.copyWith(remoteMcpAllTools: v);
+    await _write('remote_mcp_all_tools', v);
   }
 
   Future<void> _writeSecret(String name, String value) async {

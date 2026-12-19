@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/assistant/watch_engine.dart';
+import '../features/remote/mcp_server.dart';
 import '../features/settings/data/app_data.dart';
 import '../features/telegram/data/telegram_store.dart';
 import '../infrastructure/telegram/accounts.dart';
@@ -39,4 +40,6 @@ void startRuntime(ProviderContainer container) {
   // without Telegram too; Telegram watches start hearing messages once an
   // account is signed in (the engine listens to TDLib's updates throughout).
   container.read(watchEngineProvider).start();
+  // The MCP server for agents on a computer, when it is on.
+  container.read(mcpServerProvider);
 }
