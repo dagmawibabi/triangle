@@ -123,6 +123,7 @@ part 'telegram_mongodb_tools.dart';
 part 'telegram_parcel_tools.dart';
 part 'telegram_section_tools.dart';
 part 'telegram_export_tools.dart';
+part 'telegram_premium_more_tools.dart';
 
 /// What a tool hands back: JSON for the model, and the posts it showed so
 /// the chat can turn citations into chips.
@@ -1681,6 +1682,7 @@ final _tools = <TelegramTool>[
   ..._activityTools,
   ..._analyticsTools,
   ..._exportTools,
+  ..._premiumMoreTools,
   ..._chatTools,
   ..._adminTools,
   ..._extraTools,
@@ -2725,6 +2727,7 @@ class TelegramToolRunner {
       _runActivity(name, args) ??
       _runAnalytics(name, args) ??
       _runExport(name, args) ??
+      _runPremiumMore(name, args) ??
       _runChats(name, args) ??
       _runDestructive(name, args) ??
       _runPremium(name, args) ??

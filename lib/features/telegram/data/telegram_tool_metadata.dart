@@ -155,6 +155,7 @@ String toolApprovalDescription(TelegramTool tool, AppSettings settings) {
 // read-only filtering and tool details all use the same contract.
 const toolPolicies = <String, ToolPolicy>{
   ..._exportToolPolicies,
+  ..._premiumMoreToolPolicies,
   'youtube_comments': ToolPolicy(ToolAccess.read),
   'youtube_trending': ToolPolicy(ToolAccess.read),
   'youtube_live': ToolPolicy(ToolAccess.read),
