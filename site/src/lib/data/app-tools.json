@@ -515,7 +515,7 @@
 	{
 		"name": "show_component",
 		"label": "Drawing a component",
-		"description": "Shows data as a visual card in the chat, drawn by the app (no AI cost). Use it when a picture says it better than text: trends and breakdowns (chart), headline numbers (stats), many rows (table), goals (progress), schedules or histories (timeline), choices (comparison), one reading on a scale (gauge). After it, add only what the card doesn't show. Fields by component:\n- chart: chart_type (line, area, bar, hbar, pie, donut), labels (x values or slice names), series [{name, values}] (pie/donut use the first series), unit.\n- stats: items [{label, value (text, e.g. \"$12.4k\"), delta (% change), up_is_bad, hint}].\n- table: columns, rows (lists of cells; markdown links allowed).\n- progress: items [{label, value, max, unit}].\n- timeline: items [{time, title, detail, status (done, next or empty)}].\n- comparison: options [{name, score (0-10), pros, cons}] (2-4), verdict.\n- gauge: value, min, max, label, unit.\nSome components may be turned off by the user; the error then lists those you can use.",
+		"description": "Shows data as a visual card in the chat, drawn by the app (no AI cost). Use it when a picture says it better than text, and pick the component that fits:\nCharts: trends and shares (chart), several scores per thing (radar), values over two dimensions like day × hour (heatmap), drop-off between stages (funnel), one whole split into parts (breakdown).\nNumbers: one headline figure with its trend (metric), several headline figures (stats), one reading on a scale (gauge), up to four goals at once (rings), a ranking (leaderboard).\nLists & plans: many rows (table), things to do or pack (checklist), a how-to (steps), dates in order (timeline), goals as bars (progress), work by status (board).\nCards: choosing between options (comparison), a tip or warning worth noticing (callout), key facts about one thing (facts), a bill or split (receipt), time left until something (countdown).\nAfter it, add only what the card doesn't show. Fields by component:\n- chart: chart_type (line, area, bar, hbar, pie, donut), labels (x values or slice names), series [{name, values}] (pie/donut use the first series), unit.\n- radar: labels (3-10 axes), series [{name, values (one per label)}] (up to 4), max (the outer ring; default the largest value).\n- heatmap: columns (labels across), rows (each its label then one number per column, e.g. [\"Mon\", 3, 5, 0]), unit.\n- funnel: items [{label, value}] from the widest stage down, unit.\n- breakdown: items [{label, value}], unit. Shares are worked out.\n- metric: value (text, e.g. \"24.8k\"), label, delta (% change), up_is_bad, trend (numbers, oldest first), hint.\n- stats: items [{label, value (text, e.g. \"$12.4k\"), delta (% change), up_is_bad, hint}].\n- gauge: value, min, max, label, unit.\n- rings: items [{label, value, max, unit}] (1-4).\n- leaderboard: items [{name, value, subtitle}] (sorted for you), unit.\n- table: columns, rows (lists of cells; markdown links allowed).\n- checklist: items [{text, done, note}] (the user can tick them).\n- steps: items [{title, detail}].\n- timeline: items [{time, title, detail, status (done, next or empty)}].\n- progress: items [{label, value, max, unit}].\n- board: lanes [{name, cards: [text or {title, detail, tags, who, due}]}] (up to 5). A lane named Done shows its cards as finished; tags like urgent or bug turn red; a due of \"today\" or \"overdue\" is flagged.\n- comparison: options [{name, score (0-10), pros, cons}] (2-4), verdict.\n- callout: tone (info, tip, success, warning, danger), text; title optional.\n- facts: emoji, title, subtitle, items [{label, value}].\n- receipt: items [{name, qty, price}], currency, tax and tip (percent), discount (amount), split (people), note. Totals are worked out.\n- countdown: target (ISO date and time, local unless it ends in Z), label (e.g. \"until the trip\").\nSome components may be turned off by the user; the error then lists those you can use.",
 		"category": "creative",
 		"categoryLabel": "Create: images, video & audio",
 		"access": "read",
@@ -1393,6 +1393,132 @@
 		"categoryLabel": "Analytics",
 		"access": "modify",
 		"approval": false
+	},
+	{
+		"name": "export_chat",
+		"label": "Exporting a chat",
+		"description": "Exports a chat, group or channel's message history to a file in Files, like Telegram Desktop's \"Export chat history\": every message with its date, sender, full text, media type and file name, replies, forwards, views and reactions. Formats: json (machine-readable, the default), html (readable in a browser), markdown or csv. Narrow it with since/until dates or a forum topic. With include_media, photos (or all media) are downloaded too and everything is packed in a .zip. Large chats take a while: Telegram is read 100 messages at a time. The result names the file, so send_message can share it.",
+		"category": "chats",
+		"categoryLabel": "Chats",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "export_chat_members",
+		"label": "Exporting members",
+		"description": "Exports the member list of a group (or a channel the user administers) to a CSV or JSON file in Files: user id, name, @username, role (owner, admin, member, restricted) and join date. Telegram shows at most about 10,000 members of a big group, and only admins can list a channel's subscribers.",
+		"category": "members",
+		"categoryLabel": "Members & administration",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "premium_status",
+		"label": "Checking Telegram Premium",
+		"description": "Whether the account has Telegram Premium, what Premium includes, and the account's limits with and without it (folders, pinned chats, joined groups, caption and bio length, stories…). Use before a Premium-only action, or when the user asks what Premium would give them.",
+		"category": "account",
+		"categoryLabel": "Account & security",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "telegram_summarize",
+		"label": "Summarizing with Telegram",
+		"description": "Telegram's own AI summary of a long message (Telegram offers it on long posts; Premium has more uses). Optionally translated (language: a code such as \"en\" or \"am\") and in a tone. Doesn't use the app's AI keys.",
+		"category": "messages",
+		"categoryLabel": "Messages",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "telegram_ai_rewrite",
+		"label": "Rewriting with Telegram AI",
+		"description": "Rewrites text with Telegram's built-in AI: in another style (style: a name Telegram offers, such as \"formal\", \"friendly\", \"short\"; empty keeps it), translated (language code), with emoji added. Returns the text, sends nothing. Free users get a few a day; then it needs Premium.",
+		"category": "messages",
+		"categoryLabel": "Messages",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "telegram_ai_fix",
+		"label": "Fixing text with Telegram AI",
+		"description": "Fixes spelling, grammar and punctuation with Telegram's built-in AI. Returns the fixed text and what changed; sends nothing.",
+		"category": "messages",
+		"categoryLabel": "Messages",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "set_name_colors",
+		"label": "Changing name colors",
+		"description": "Changes the color of the user's name in chats (accent_color_id, 0-6 for everyone, more with Premium) and of their profile page (profile_accent_color_id, Premium; -1 removes it), each optionally with a custom emoji pattern (Premium).",
+		"category": "media",
+		"categoryLabel": "Media & appearance",
+		"access": "modify",
+		"approval": true
+	},
+	{
+		"name": "set_folder_tags",
+		"label": "Changing folder tags",
+		"description": "Shows or hides folder tags: each chat in the list shows which folders it is in (Premium).",
+		"category": "folders",
+		"categoryLabel": "Folders",
+		"access": "modify",
+		"approval": true
+	},
+	{
+		"name": "business_chat_links",
+		"label": "Reading business chat links",
+		"description": "The account's Telegram Business chat links: t.me links that open a chat with the user with a message already typed, with their titles and how often each was opened.",
+		"category": "account",
+		"categoryLabel": "Account & security",
+		"access": "read",
+		"approval": false
+	},
+	{
+		"name": "save_business_chat_link",
+		"label": "Saving a business chat link",
+		"description": "Makes a Telegram Business chat link (a t.me link that opens a chat with the user with text already typed), or changes one when link is given. title is only for the user.",
+		"category": "account",
+		"categoryLabel": "Account & security",
+		"access": "modify",
+		"approval": true
+	},
+	{
+		"name": "delete_business_chat_link",
+		"label": "Deleting a business chat link",
+		"description": "Deletes a Telegram Business chat link; it stops working.",
+		"category": "account",
+		"categoryLabel": "Account & security",
+		"access": "destructive",
+		"approval": true
+	},
+	{
+		"name": "set_business_start_page",
+		"label": "Setting the business start page",
+		"description": "The Telegram Business start page: what people see in an empty chat with the user before writing (a title and message). Empty title and message remove it.",
+		"category": "account",
+		"categoryLabel": "Account & security",
+		"access": "modify",
+		"approval": true
+	},
+	{
+		"name": "set_chat_emoji_status",
+		"label": "Setting a channel's emoji status",
+		"description": "Sets the emoji status shown next to a channel's or group's name (for chats with enough boosts; the user must be an admin). Give custom_emoji_id or an emoji from list_emoji_statuses, optionally for some hours; clear removes it.",
+		"category": "chats",
+		"categoryLabel": "Chats",
+		"access": "modify",
+		"approval": true
+	},
+	{
+		"name": "set_auto_translation",
+		"label": "Changing automatic translation",
+		"description": "Turns automatic translation of a channel's posts on or off for its subscribers (the channel needs enough boosts; the user must be an admin).",
+		"category": "chats",
+		"categoryLabel": "Chats",
+		"access": "modify",
+		"approval": true
 	},
 	{
 		"name": "translate_message",

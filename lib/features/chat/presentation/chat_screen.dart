@@ -1,3 +1,5 @@
+import '../../remote/mcp_server.dart';
+import '../../remote/remote_agents_ui.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
@@ -247,7 +249,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
       return;
     }
     final settings = ref.read(settingsProvider);
-    if (!settings.hasAnyKey) {
+    // In the Remote agents chat a connected agent answers: no AI key needed.
+    final toAgent = ref.read(chatControllerProvider).conversation.id == ChatController.remoteConversationId &&
+        ref.read(mcpServerProvider.notifier).agentAvailable;
+    if (!settings.hasAnyKey && !toAgent) {
       _openAiSettings();
       showSnack(context, 'Add an AI provider API key first.');
       return;
@@ -301,6 +306,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     // The history list carries the generated or renamed title.
     final summary = chat.history.where((h) => h.id == chat.conversation.id).firstOrNull;
     final chatTitle = summary?.title ?? chat.conversation.title;
+    // The Remote agents chat shows who is connected, and its model menu
+    // offers the connected agent's models.
+    final remote = chat.conversation.id == ChatController.remoteConversationId;
+    final agents = remote ? availableAgents(ref.watch(mcpServerProvider)) : const <McpClient>[];
 
     // The drawer's page-wide swipe waits for a longer drag than usual, so
     // tables, code and cards that scroll sideways claim theirs first; the
@@ -365,8 +374,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             const AudioMiniBar(
               margin: EdgeInsets.fromLTRB(Space.m, Space.xs, Space.m, Space.s),
             ),
+            if (remote) const RemoteAgentsBar(),
             Expanded(
-              child: entries.isEmpty
+              child: entries.isEmpty && remote
+                  ? const RemoteEmptyState()
+                  : entries.isEmpty
                   ? _EmptyState(
                       onPick: _send,
                       hasKey: settings.hasAnyKey || !settings.loaded,
@@ -417,7 +429,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             ),
             const NowReadingBar(),
             if (ref.watch(settingsProvider.select((s) => s.aiChatEnabled))) ...[
-              if (settings.showModelChip)
+              if (agents.isNotEmpty)
+                AgentModelChip(agents: agents)
+              else if (settings.showModelChip)
               _ModelChip(
                 name: model?.name ?? modelLabel(settings.model).split('/').last,
                 onTap: _pickModel,

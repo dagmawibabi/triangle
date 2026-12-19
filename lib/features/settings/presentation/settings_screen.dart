@@ -41,7 +41,7 @@ import '../../assistant/presentation/memory_screen.dart';
 enum SettingsSection {
   ai(
     'AI & models',
-    'Chat, images and video, decisions',
+    'Providers, chat, images and video, decisions',
     Icons.auto_awesome_outlined,
   ),
   assistant(
@@ -198,7 +198,7 @@ class SettingsScreen extends ConsumerWidget {
       );
     }
     if (section == SettingsSection.ai) {
-      const tabs = [AiTab.chat, AiTab.media, AiTab.decisions];
+      const tabs = [AiTab.providers, AiTab.chat, AiTab.media, AiTab.decisions];
       return DefaultTabController(
         length: tabs.length,
         child: Scaffold(
@@ -243,17 +243,10 @@ class SettingsScreen extends ConsumerWidget {
               Space.xxl,
             ),
             children: [
-              if (tab == AiTab.chat) ...[
-                _FeatureSwitch(
-                  icon: Icons.chat_bubble_outline_rounded,
-                  title: 'AI chat',
-                  on: 'The assistant answers in chat.',
-                  off: 'Off: chat is paused and no model is called from it.',
-                  value: s.aiChatEnabled,
-                  onChanged: ctl.setAiChatEnabled,
-                ),
+              if (tab == AiTab.providers) ...[
                 const _Header('Providers', note: 'Any one is enough'),
                 _Fold(
+                  initiallyOpen: true,
                   summary: [
                     if (s.vercelKey.isNotEmpty) 'Vercel',
                     if (s.openRouterKey.isNotEmpty) 'OpenRouter',
@@ -270,6 +263,7 @@ class SettingsScreen extends ConsumerWidget {
                       value: s.vercelKey,
                       onSave: ctl.setVercelKey,
                       verify: (k) => ref.read(aiProvider).verifyKey('gateway', key: k),
+                      creditsId: 'gateway',
                       help: Uri.parse('https://vercel.com/ai-gateway/models'),
                     ),
                     const Divider(indent: Space.l, endIndent: Space.l),
@@ -279,6 +273,7 @@ class SettingsScreen extends ConsumerWidget {
                       value: s.openRouterKey,
                       onSave: ctl.setOpenRouterKey,
                       verify: (k) => ref.read(aiProvider).verifyKey('openrouter', key: k),
+                      creditsId: 'openrouter',
                       help: Uri.parse('https://openrouter.ai/keys'),
                     ),
                     const Divider(indent: Space.l, endIndent: Space.l),
@@ -317,6 +312,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 const _Header('More providers', note: 'Direct keys'),
                 _Fold(
+                  initiallyOpen: false,
                   summary: [
                     for (final m in moreProviders)
                       if (s.providerKeys.containsKey(m.id) || (m.keyIsAddress && s.providerEndpoints.containsKey(m.id))) m.title,
@@ -346,6 +342,7 @@ class SettingsScreen extends ConsumerWidget {
                             onSave: (v) => ctl.setProviderKey(m.id, v),
                             verify: (k) => ref.read(aiProvider).verifyKey(m.id, key: k),
                             help: Uri.parse(m.help),
+                            creditsId: m.balance ? m.id : null,
                           ),
                           if (m.endpointLabel != null)
                             _KeyTile(
@@ -366,6 +363,22 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
               if (tab == AiTab.chat) ...[
+                _FeatureSwitch(
+                  icon: Icons.chat_bubble_outline_rounded,
+                  title: 'AI chat',
+                  on: 'The assistant answers in chat.',
+                  off: 'Off: chat is paused and no model is called from it.',
+                  value: s.aiChatEnabled,
+                  onChanged: ctl.setAiChatEnabled,
+                ),
+                if (!s.hasAnyKey)
+                  Padding(
+                    padding: const EdgeInsets.only(top: Space.m),
+                    child: Text(
+                      'Add a key under Providers first; the models listed here come from the providers you set up.',
+                      style: context.text.bodySmall?.copyWith(color: AppColors.warning),
+                    ),
+                  ),
                 const _Header('Model'),
                 _Card(
                   children: [
@@ -2369,6 +2382,7 @@ List<Widget> _dividedSwitches(
 
 /// The parts of AI & models, one tab each.
 enum AiTab {
+  providers('Providers'),
   chat('Chat'),
   media('Images & video'),
   voice('Voice'),
@@ -2462,6 +2476,50 @@ class _Note extends StatelessWidget {
   );
 }
 
+/// The credit left on a provider's account, read on its own when shown.
+class _Credits extends ConsumerWidget {
+  const _Credits(this.providerId);
+  final String providerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final credits = ref.watch(providerCreditsProvider(providerId));
+    String money(double v) => '\$${v.toStringAsFixed(2)}';
+    final (text, color) = switch (credits) {
+      AsyncData(value: final c?) when c.balance != null => (
+        [
+          '${money(c.balance!)} left${c.source == 'key' ? ' on this key\'s limit' : ''}',
+          if (c.used != null) '${money(c.used!)} used',
+        ].join(' · '),
+        c.balance! < 1 ? AppColors.warning : AppColors.success,
+      ),
+      AsyncData() => ('No balance reported', AppColors.text3),
+      AsyncError() => ('Couldn\'t read the credit · tap to retry', AppColors.warning),
+      _ => ('Checking credit…', AppColors.text3),
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.xs),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.s),
+        onTap: credits.isLoading ? null : () => ref.invalidate(providerCreditsProvider(providerId)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.account_balance_wallet_outlined, size: 14, color: color),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                text,
+                style: context.text.bodySmall?.copyWith(color: color, fontFeatures: tabularFigures),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _KeyTile extends StatefulWidget {
   const _KeyTile({
     required this.title,
@@ -2473,7 +2531,12 @@ class _KeyTile extends StatefulWidget {
     this.secret = true,
     this.hint = 'Paste your key',
     this.helpLabel = 'Get a key',
+    this.creditsId,
   });
+
+  /// The omni_ai provider whose remaining credit shows under the title once
+  /// a key is saved; null for providers that publish none.
+  final String? creditsId;
 
   /// Hidden while typed (keys); an address isn't.
   final bool secret;
@@ -2566,6 +2629,7 @@ class _KeyTileState extends State<_KeyTile> {
                   children: [
                     Text(widget.title, style: context.text.titleSmall),
                     Text(widget.subtitle, style: context.text.bodySmall),
+                    if (widget.creditsId != null && widget.value.trim().isNotEmpty) _Credits(widget.creditsId!),
                   ],
                 ),
               ),
@@ -2854,19 +2918,21 @@ class _DrawerSectionTileState extends State<DrawerSectionTile> {
 
 
 /// The AI provider keys folded into one row that names the ones set, so the
-/// model choices below stay in view. Open until a key is set.
+/// rest of the page stays in view. [initiallyOpen] picks how it starts;
+/// left out, it is open until a key is set.
 class _Fold extends StatefulWidget {
-  const _Fold({required this.summary, required this.total, required this.child});
+  const _Fold({required this.summary, required this.total, required this.child, this.initiallyOpen});
   final List<String> summary;
   final int total;
   final Widget child;
+  final bool? initiallyOpen;
 
   @override
   State<_Fold> createState() => _FoldState();
 }
 
 class _FoldState extends State<_Fold> {
-  late bool _open = widget.summary.isEmpty;
+  late bool _open = widget.initiallyOpen ?? widget.summary.isEmpty;
 
   @override
   Widget build(BuildContext context) => Column(

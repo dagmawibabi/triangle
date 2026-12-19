@@ -29,6 +29,7 @@ The app is designed around reviewable actions: whenever the assistant wants to s
 - Open **Settings → MCP & Skills**, directly below AI & models, to search catalogs, review/install/remove capabilities, configure MCP servers, and choose every available assistant tool in the MCP and Skills tabs.
 - The assistant can search, preview, install, check installed capabilities, load skill instructions/files, inspect MCP tool schemas, and use MCP tools/resources/prompts on demand. Per-tool switches are checked again when a call runs; installs, removals, and MCP connections use approval cards and are excluded from read-only runs.
 - Use approval-gated Telegram actions, including messages, voice notes, live activity states, and other enabled tools.
+- Turn on **Settings → MCP server** to let Claude Code, Codex, Cursor, VS Code and other MCP clients on your computer use the app's tools over Wi-Fi or USB. Its tabs: Overview, Connect (address, token, a setup per client), Access (approvals, tools, network) and Audit. Talk to a connected agent in the **Remote agents** chat, where the model menu lists that agent's own models.
 
 ### Apps, cloud and code
 

@@ -429,7 +429,7 @@ class _ModelPickerScreenState extends ConsumerState<ModelPickerScreen> {
                           itemCount: list.length,
                           separatorBuilder: (_, _) =>
                               const SizedBox(height: Space.s),
-                          itemBuilder: (ctx, i) => _ModelTile(
+                          itemBuilder: (ctx, i) => ModelTile(
                             model: list[i],
                             selected: list[i].id == widget.current,
                             onTap: () => Navigator.pop(context, list[i].id),
@@ -567,17 +567,23 @@ class Tag extends StatelessWidget {
   );
 }
 
-class _ModelTile extends StatelessWidget {
-  const _ModelTile({
+/// One model in a picker: its name, id, price, context and capabilities.
+class ModelTile extends StatelessWidget {
+  const ModelTile({
+    super.key,
     required this.model,
     required this.selected,
     required this.onTap,
     required this.onInfo,
+    this.source,
   });
   final ModelInfo model;
   final bool selected;
   final VoidCallback onTap;
   final VoidCallback onInfo;
+
+  /// The first tag, in place of the service it's reached through.
+  final String? source;
 
   @override
   Widget build(BuildContext context) {
@@ -646,7 +652,7 @@ class _ModelTile extends StatelessWidget {
                       runSpacing: 6,
                       children: [
                         Tag(
-                          router?.short ?? m.provider,
+                          source ?? router?.short ?? m.provider,
                           color: switch (router) {
                             AiRouter.openRouter => const Color(0xFF7FB2FF),
                             AiRouter.gemini => const Color(0xFF8AB4F8),
@@ -717,11 +723,14 @@ Future<void> showModelDetails(
   ModelInfo m, {
   VoidCallback? onUse,
   String useLabel = 'Use this model',
+
+  /// The first row, in place of the router.
+  (String, String)? via,
 }) {
   String price(double? v) =>
       v == null ? '—' : (v == 0 ? 'Free' : '${ModelInfo.usd(v)} / 1M');
   final rows = <(String, String)>[
-    ('Router', AiRouter.nameOf(m.id)),
+    via ?? ('Router', AiRouter.nameOf(m.id)),
     ('Type', m.kindLabel),
     if (m.imagePrice != null) ('Per image', ModelInfo.usd(m.imagePrice!)),
     if (m.voices.isNotEmpty) ('Voices', m.voices.join(', ')),
@@ -838,7 +847,7 @@ Future<void> showModelDetails(
                 ),
             ],
           ),
-          if (!m.toolCall && m.isText) ...[
+          if (!m.toolCall && m.isText && via == null) ...[
             const SizedBox(height: Space.l),
             Text(
               'This model can\'t call tools, so it can\'t look at your Telegram.',

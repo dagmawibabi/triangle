@@ -443,6 +443,7 @@ class _ToolListState extends ConsumerState<_ToolList> {
                 style: context.text.bodySmall?.copyWith(color: danger ? AppColors.danger : null),
               ),
             ),
+            if (q.isEmpty) _NewTools(tools: [for (final t in all) if (newToolNames.contains(t.name)) t]),
             Padding(
               padding: const EdgeInsets.only(top: Space.m),
               child: TextField(
@@ -714,6 +715,89 @@ final _categoryOrder = [
 ];
 
 const _webCategories = {ToolCategory.web, ToolCategory.developer, ToolCategory.discover};
+
+/// Tools added in the latest release, called out at the top of their list.
+const newToolNames = {
+  // Export
+  'export_chat',
+  'export_chat_members',
+  // Telegram's own AI and Premium
+  'premium_status',
+  'telegram_summarize',
+  'telegram_ai_rewrite',
+  'telegram_ai_fix',
+  'set_name_colors',
+  'set_folder_tags',
+  // Telegram Business
+  'business_chat_links',
+  'save_business_chat_link',
+  'delete_business_chat_link',
+  'set_business_start_page',
+  // Channels and groups
+  'set_chat_emoji_status',
+  'set_auto_translation',
+};
+
+/// "New" with the recently added tools of a list, each a tap from its page.
+class _NewTools extends ConsumerWidget {
+  const _NewTools({required this.tools});
+  final List<TelegramTool> tools;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (tools.isEmpty) return const SizedBox.shrink();
+    return Container(
+      margin: const EdgeInsets.only(top: Space.m),
+      padding: const EdgeInsets.all(Space.m),
+      decoration: BoxDecoration(
+        color: AppColors.tint.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(Radii.l),
+        border: Border.all(color: AppColors.tint.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.auto_awesome_rounded, size: 16, color: AppColors.tint),
+              const SizedBox(width: Space.s),
+              Text('NEW · ${tools.length}', style: context.text.labelSmall?.copyWith(color: AppColors.tint)),
+            ],
+          ),
+          const SizedBox(height: Space.xs),
+          Text(
+            'Export chats and member lists, Telegram\'s own AI (summaries, rewrite, fix), Premium and Business settings, '
+            'and channel emoji status and translation. Tap one for what it does and needs.',
+            style: context.text.bodySmall,
+          ),
+          const SizedBox(height: Space.s),
+          Wrap(
+            spacing: Space.s,
+            runSpacing: Space.s,
+            children: [
+              for (final t in tools)
+                ActionChip(
+                  label: Text(t.name),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () {
+                    final scope = ref.read(toolScopeProvider);
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ProviderScope(
+                          overrides: [toolScopeProvider.overrideWithValue(scope)],
+                          child: ToolDetailScreen(tool: t),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 class _ToolRow extends ConsumerWidget {
   const _ToolRow({required this.tool, required this.enabled, this.blocked = false, this.needs});

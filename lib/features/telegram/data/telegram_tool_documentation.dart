@@ -117,6 +117,16 @@ ToolDocumentation documentationFor(TelegramTool tool) {
     if (tool.name == 'view_image') 'A chat model with image input. Local files/URLs do not need Telegram; Telegram message refs do.',
     if (tool.name == 'canvas_add')
       'Telegram message refs or IDs available to the signed-in account.',
+    if (const {'set_folder_tags'}.contains(tool.name)) 'Telegram Premium on the account.',
+    if (tool.name == 'set_name_colors')
+      'Basic name colors (0-6) work for everyone; other colors, profile colors and emoji patterns need Telegram Premium.',
+    if (tool.name == 'telegram_ai_rewrite' || tool.name == 'telegram_ai_fix' || tool.name == 'telegram_summarize')
+      'Telegram\'s own AI: free accounts get a few uses a day, Premium gets more. No AI key from this app is used.',
+    if (const {'business_chat_links', 'save_business_chat_link', 'delete_business_chat_link', 'set_business_start_page'}.contains(tool.name))
+      'Telegram Business, which comes with Telegram Premium.',
+    if (tool.name == 'set_chat_emoji_status' || tool.name == 'set_auto_translation')
+      'Admin rights in the channel or group, and enough boosts for the feature.',
+    if (tool.name == 'export_chat_members') 'Access to the member list: any member can list a group (Telegram shows about 10,000 of a big one); only admins can list a channel\'s subscribers.',
     if (tool.name == 'online_alert' || tool.name == 'list_online_alerts')
       'The other person must allow this account to see their online status.',
   ];

@@ -337,8 +337,11 @@ extension TelegramMedia on TelegramToolRunner {
     return out;
   }
 
-  /// GIFs seen in searches, so a gif_id can be looked at afterwards.
-  static final Map<String, GifItem> _gifCache = {};
+  /// GIFs seen in searches, so a gif_id can be looked at afterwards. Per
+  /// runner, so per account: their file ids only mean something in the
+  /// account's own TDLib client.
+  static final _gifCaches = Expando<Map<String, GifItem>>('gifs');
+  Map<String, GifItem> get _gifCache => _gifCaches[this] ??= {};
 
   /// The sticker whose file is [fileId], from the installed packs, favourites
   /// and recent stickers.

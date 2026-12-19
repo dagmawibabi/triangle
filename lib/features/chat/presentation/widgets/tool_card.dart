@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:mime/mime.dart' show lookupMimeType;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:handy_tdlib/api.dart' as td;
@@ -786,9 +787,23 @@ class _ApprovalCardState extends ConsumerState<ApprovalCard> {
     return [
       for (final n in named)
         ?available
-            .where((a) => a.name == n || a.path == n || a.path.endsWith(n))
-            .firstOrNull,
+                .where((a) => a.name == n || a.path == n || a.path.endsWith(n))
+                .firstOrNull ??
+            // A saved file from elsewhere (a download, the Files page): the
+            // call already names its path.
+            _savedFile(n),
     ];
+  }
+
+  static Attachment? _savedFile(String path) {
+    final f = File(path);
+    if (!f.existsSync()) return null;
+    return Attachment(
+      path: path,
+      name: path.split(RegExp(r'[\\/]')).last,
+      mime: lookupMimeType(path) ?? 'application/octet-stream',
+      size: f.lengthSync(),
+    );
   }
 
   @override

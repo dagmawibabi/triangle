@@ -343,6 +343,7 @@ IconData _actionIcon(ActivityEntry e) => e.isRun
         ActivitySource.routine => Icons.account_tree_outlined,
         ActivitySource.job => Icons.schedule_rounded,
         ActivitySource.brief => Icons.wb_twilight_rounded,
+        ActivitySource.remote => Icons.computer_rounded,
         _ => Icons.smart_toy_outlined,
       }
     : e.undoneAt != null

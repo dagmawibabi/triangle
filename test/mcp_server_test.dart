@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:teleai/features/chat/data/chat_controller.dart';
 import 'package:teleai/features/chat/domain/chat_models.dart';
+import 'package:teleai/features/remote/mcp_audit.dart';
 import 'package:teleai/features/remote/mcp_server.dart';
 import 'package:teleai/features/settings/data/settings.dart';
 import 'package:teleai/features/telegram/data/telegram_tools.dart';
@@ -44,8 +45,13 @@ class _Chat extends ChatController {
   @override
   void remoteSessionStarted() {}
 
+  final replies = <(String, String)>[];
+
   @override
-  Future<ToolPart> runRemoteTool(String name, Map<String, dynamic> args, {required String client}) async {
+  Future<void> remoteReply(String agent, String text) async => replies.add((agent, text));
+
+  @override
+  Future<ToolPart> runRemoteTool(String name, Map<String, dynamic> args, {required String client, String? session}) async {
     calls.add((name, args, client));
     return ToolPart(callId: 'c', name: name, arguments: jsonEncode(args))
       ..status = ToolStatus.done
@@ -279,5 +285,193 @@ void main() {
     expect(ok('172.32.0.1'), isFalse);
     expect(ok('::ffff:8.8.8.8'), isFalse);
     expect(ok('2001:4860::8888'), isFalse);
+  });
+
+  test('the person and the agent talk in the Remote agents chat, and the audit records it', () async {
+    expect(chat.remoteDelivery?.call('nobody', const []), isNull, reason: 'no agent yet: the phone\'s model answers');
+    final (_, headers, init) = await _send(
+      'POST',
+      '/mcp',
+      body: _rpc(1, 'initialize', {
+        'protocolVersion': '2025-06-18',
+        'capabilities': {},
+        'clientInfo': {'name': 'talker', 'version': '1.0'},
+      }),
+    );
+    final caps = _message(init)['result']['capabilities'] as Map;
+    expect((caps['experimental'] as Map).containsKey('claude/channel'), isTrue);
+    final sid = headers['mcp-session-id']!;
+    final h = {'Mcp-Session-Id': sid};
+
+    // The agent waits; the person types; the wait returns the message.
+    final waiting = _send(
+      'POST',
+      '/mcp',
+      headers: h,
+      body: _rpc(2, 'tools/call', {
+        'name': 'triangle_wait_for_message',
+        'arguments': {'timeout_seconds': 10},
+      }),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    final reached = chat.remoteDelivery!('hello from the phone', const []);
+    expect(reached!.agents, contains('talker'));
+    expect(reached.listening, greaterThanOrEqualTo(1));
+    final (_, _, got) = await waiting;
+    final body = jsonDecode(((_message(got)['result'] as Map)['content'] as List).first['text'] as String) as Map;
+    expect((body['messages'] as List).single['text'], 'hello from the phone');
+
+    // Nothing waiting: a short wait comes back empty.
+    final (_, _, empty) = await _send('POST', '/mcp', headers: h, body: _rpc(3, 'tools/call', {'name': 'triangle_wait_for_message', 'arguments': {'timeout_seconds': 0}}));
+    expect(jsonDecode(((_message(empty)['result'] as Map)['content'] as List).first['text'] as String)['messages'], isEmpty);
+
+    // The agent answers in the chat.
+    await _send('POST', '/mcp', headers: h, body: _rpc(4, 'tools/call', {'name': 'triangle_reply', 'arguments': {'text': 'hi back'}}));
+    expect(chat.replies.last, ('talker 1.0', 'hi back'));
+
+    // The audit has the session and what happened in it.
+    final audit = container.read(mcpAuditProvider);
+    final session = audit.sessions.firstWhere((s) => s.client == 'talker');
+    expect(session.version, '1.0');
+    expect(session.protocol, '2025-06-18');
+    expect(audit.eventsOf(session.id).map((e) => e.kind), containsAll([McpAuditKind.connected, McpAuditKind.call]));
+    expect(audit.events.any((e) => e.kind == McpAuditKind.refused), isTrue, reason: 'the wrong-token test was refused');
+
+    await _send('DELETE', '/mcp', headers: h);
+    final ended = container.read(mcpAuditProvider).session(session.id)!;
+    expect(ended.endReason, 'The agent closed it');
+  });
+
+  test('the phone picks the agent\'s model: known for Claude Code, reported by others, sent with each message', () async {
+    Future<Map<String, String>> connect(String name) async {
+      final (_, headers, _) = await _send(
+        'POST',
+        '/mcp',
+        body: _rpc(1, 'initialize', {
+          'protocolVersion': '2025-06-18',
+          'capabilities': {},
+          'clientInfo': {'name': name, 'version': '1'},
+        }),
+      );
+      return {'Mcp-Session-Id': headers['mcp-session-id']!};
+    }
+
+    final server = container.read(mcpServerProvider.notifier);
+    McpClient client(String name) => container.read(mcpServerProvider).clients.firstWhere((c) => c.name == name);
+
+    // Claude Code's models are known without asking.
+    final claude = await connect('claude-code (channel)');
+    expect(agentDisplayName(client('claude-code (channel)').name), 'Claude Code');
+    expect(client('claude-code (channel)').models.map((m) => m.id), containsAll(['opus', 'sonnet', 'haiku']));
+
+    // Another agent reports its own.
+    final other = await connect('codex-mcp-client');
+    expect(client('codex-mcp-client').models, isEmpty);
+    final (_, _, saved) = await _send(
+      'POST',
+      '/mcp',
+      headers: other,
+      body: _rpc(2, 'tools/call', {
+        'name': 'triangle_set_models',
+        'arguments': {
+          'models': [
+            {'id': 'model-a', 'label': 'Model A'},
+            {'id': 'model-b'},
+          ],
+          'current': 'model-a',
+        },
+      }),
+    );
+    expect(jsonDecode(((_message(saved)['result'] as Map)['content'] as List).first['text'] as String)['saved'], 2);
+    expect(client('codex-mcp-client').models.map((m) => m.label), ['Model A', 'model-b']);
+    expect(client('codex-mcp-client').currentModel, 'model-a');
+
+    // A pick goes to that agent alone, with every message after it.
+    server.chooseModel(client('claude-code (channel)').id, 'sonnet');
+    Future<List> inbox(Map<String, String> h, int id) async {
+      final (_, _, got) = await _send('POST', '/mcp', headers: h, body: _rpc(id, 'tools/call', {'name': 'triangle_wait_for_message', 'arguments': {'timeout_seconds': 0}}));
+      return jsonDecode(((_message(got)['result'] as Map)['content'] as List).first['text'] as String)['messages'] as List;
+    }
+
+    final notice = await inbox(claude, 3);
+    expect(notice.single['from'], 'triangle');
+    expect(notice.single['kind'], 'model');
+    chat.remoteDelivery!('do the thing', const []);
+    expect((await inbox(claude, 4)).single['model'], 'sonnet');
+    expect((await inbox(other, 5)).single.containsKey('model'), isFalse);
+
+    // The pick holds when the same kind of agent connects again.
+    await _send('DELETE', '/mcp', headers: claude);
+    await connect('claude-code (channel)');
+    expect(client('claude-code (channel)').chosenModel, 'sonnet');
+    server.chooseModel(client('claude-code (channel)').id, null);
+    expect(client('claude-code (channel)').chosenModel, isNull);
+  });
+
+  test('a Claude Code started without channels is tools-only: not listening, and messages go to the phone\'s model', () async {
+    final (_, started, _) = await _send(
+      'POST',
+      '/mcp',
+      body: _rpc(1, 'initialize', {
+        'protocolVersion': '2025-06-18',
+        'capabilities': {
+          'experimental': {
+            'triangle/channel': {'delivers': false},
+          },
+        },
+        'clientInfo': {'name': 'claude-code (channel)', 'version': '1'},
+      }),
+    );
+    final server = container.read(mcpServerProvider.notifier);
+    // Agents earlier tests left connected go, so only this one is there.
+    for (final other in container.read(mcpServerProvider).clients.where((c) => c.id != started['mcp-session-id'])) {
+      await server.disconnect(other.id);
+    }
+    final c = container.read(mcpServerProvider).clients.single;
+    expect(c.deaf, isTrue);
+    expect(c.available, isFalse);
+    expect(server.agentAvailable, isFalse);
+    // Nothing is handed to it: the phone's own model answers instead.
+    expect(chat.remoteDelivery!('hello', const []), isNull);
+    expect(c.inbox, isEmpty);
+  });
+
+  test('an agent disconnected on the phone stays off until it starts again', () async {
+    mcpGoneDelay = Duration.zero;
+    final (_, headers, _) = await _send(
+      'POST',
+      '/mcp',
+      body: _rpc(1, 'initialize', {
+        'protocolVersion': '2025-06-18',
+        'capabilities': {},
+        'clientInfo': {'name': 'claude-code (channel)', 'version': '1'},
+      }),
+    );
+    final h = {'Mcp-Session-Id': headers['mcp-session-id']!};
+    final server = container.read(mcpServerProvider.notifier);
+
+    // It is listening when the person taps X: the wait ends at once.
+    final waiting = _send('POST', '/mcp', headers: h, body: _rpc(2, 'tools/call', {'name': 'triangle_wait_for_message', 'arguments': {'timeout_seconds': 60}}));
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await server.disconnect(h['Mcp-Session-Id']!);
+    final (_, _, waited) = await waiting.timeout(const Duration(seconds: 5));
+    expect((_message(waited)['result'] as Map)['isError'], isTrue);
+
+    // Its session is gone, not lost, so it isn't told to initialize again.
+    final (status, _, _) = await _send('POST', '/mcp', headers: h, body: _rpc(3, 'tools/list', {}));
+    expect(status, HttpStatus.gone);
+    expect(container.read(mcpServerProvider).clients.where((c) => c.id == h['Mcp-Session-Id']), isEmpty);
+
+    // Started again, it connects.
+    final (again, _, _) = await _send(
+      'POST',
+      '/mcp',
+      body: _rpc(4, 'initialize', {
+        'protocolVersion': '2025-06-18',
+        'capabilities': {},
+        'clientInfo': {'name': 'claude-code (channel)', 'version': '1'},
+      }),
+    );
+    expect(again, HttpStatus.ok);
   });
 }

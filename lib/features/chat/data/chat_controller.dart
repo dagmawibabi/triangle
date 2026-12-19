@@ -434,7 +434,7 @@ class ChatController extends Notifier<ChatState> {
   /// Opens a saved chat, or one still running (its live copy, so its
   /// progress shows).
   Future<void> open(String id) async {
-    final c = _live[id] ?? await _repo.load(id);
+    final c = _inMemory(id) ?? await _repo.load(id);
     if (c == null) return;
     state = state.copyWith(conversation: c, busy: _live.containsKey(id));
     _rememberOpen(id);
@@ -467,7 +467,7 @@ class ChatController extends Notifier<ChatState> {
     final id = watch.conversationId;
     Conversation? c = id == null
         ? null
-        : (id == current.id ? current : (_live[id] ?? await _repo.load(id)));
+        : (id == current.id ? current : (_inMemory(id) ?? await _repo.load(id)));
     if (c == null) {
       c = Conversation(id: _uuid.v4(), title: 'Watch · ${watch.name}');
       final made = c;
@@ -538,6 +538,7 @@ class ChatController extends Notifier<ChatState> {
   /// Removes every conversation from this phone.
   Future<void> deleteAll() async {
     if (state.busy) stop();
+    _forgetRemoteChat();
     await _repo.clearAll();
     state = state.copyWith(
       history: const [],
@@ -550,6 +551,7 @@ class ChatController extends Notifier<ChatState> {
   /// run starts a new chat of its own (see [_targetFor]).
   Future<void> delete(String id) async {
     _deleted.add(id);
+    if (id == remoteConversationId) _forgetRemoteChat();
     final history = await _repo.remove(id);
     state = state.copyWith(history: history);
     if (state.conversation.id == id) newChat();
@@ -580,7 +582,7 @@ class ChatController extends Notifier<ChatState> {
   Future<Conversation?> conversationById(String id) async =>
       state.conversation.id == id
       ? state.conversation
-      : _live[id] ?? await _repo.load(id);
+      : _inMemory(id) ?? await _repo.load(id);
 
   /// A short model call for housekeeping (titles, summaries) with the chat
   /// model, counted in usage like any other.
@@ -1017,10 +1019,13 @@ class ChatController extends Notifier<ChatState> {
   }) async {
     text = text.trim();
     final c = state.conversation;
-    // AI chat turned off in Settings: nothing reaches a model from here.
-    if (!ref.read(settingsProvider).aiChatEnabled) return;
     if ((text.isEmpty && attachments.isEmpty) || _live.containsKey(c.id))
       return;
+    // A connected agent answers in the Remote agents chat (not the
+    // phone's model, so the AI chat switch doesn't apply).
+    if (c.id == remoteConversationId && await _sendToAgents(c, text, attachments)) return;
+    // AI chat turned off in Settings: nothing reaches a model from here.
+    if (!ref.read(settingsProvider).aiChatEnabled) return;
     final settings = ref.read(settingsProvider);
     if (settings.haptics) HapticFeedback.lightImpact();
     if (c.entries.isEmpty)
@@ -1981,8 +1986,8 @@ class ChatController extends Notifier<ChatState> {
       ref.read(activityLogProvider.notifier).record(
         tool: tool.name,
         toolLabel: tool.label,
-        source: source ?? _sourceOf(watch),
-        sourceName: watch?.name,
+        source: source ?? (c.id == remoteConversationId ? ActivitySource.remote : _sourceOf(watch)),
+        sourceName: c.id == remoteConversationId ? _remoteCallers[part.callId] : watch?.name,
         // Briefs and routine tool steps run in conversations nobody can open.
         conversationId: _hidden.contains(c.id) || c.id.startsWith('routine-step-') ? null : c.id,
         account: account,
@@ -2216,12 +2221,91 @@ class ChatController extends Notifier<ChatState> {
   /// (the MCP server is set to ask for every action).
   final Set<String> _noJudge = {};
 
+  /// The Remote agents chat, kept in memory once used: its approval cards
+  /// wait for the person, and opening the chat again from storage would
+  /// make a second copy where they show as never run.
+  Conversation? _remoteChat;
+
+  /// The Remote agents chat was deleted: what waits in it is declined.
+  void _forgetRemoteChat() {
+    final c = _remoteChat;
+    _remoteChat = null;
+    if (c == null) return;
+    for (final part in _pendingParts(c)) {
+      _approvals.remove(part.callId)?.complete(false);
+    }
+  }
+
+  /// A conversation already in memory: a running turn's, or the Remote
+  /// agents chat.
+  Conversation? _inMemory(String id) => _live[id] ?? (id == remoteConversationId ? _remoteChat : null);
+
+  /// Which agent made each remote call, for the activity log.
+  final Map<String, String> _remoteCallers = {};
+
+  /// Set by the MCP server: hands what the person types in the Remote
+  /// agents chat to the connected agents. Returns the agents it reached and
+  /// how many of them are listening right now (null: none connected).
+  ({List<String> agents, int listening})? Function(String text, List<Attachment> attachments)? remoteDelivery;
+
+  /// A connected agent answered in the Remote agents chat.
+  Future<void> remoteReply(String agent, String text) async {
+    final c = await _remoteConversation();
+    // "agent:" marks an agent's answer, so the chat names the agent rather
+    // than offering model details for it.
+    c.entries.add(AssistantEntry(id: _uuid.v4(), model: 'agent:$agent', done: true, steps: [ModelStep(text: text)]));
+    if (!_onScreen(c)) {
+      c.unread++;
+      unawaited(ref.read(appNotifierProvider).show(agent, text.length > 140 ? '${text.substring(0, 140)}…' : text, conversationId: c.id));
+    }
+    _touch(c);
+    await _persist(c);
+  }
+
+  /// What the person types in the Remote agents chat goes to the connected
+  /// agents instead of the phone's model. False when none is connected.
+  Future<bool> _sendToAgents(Conversation c, String text, List<Attachment> attachments) async {
+    final reached = remoteDelivery?.call(text, attachments);
+    if (reached == null) return false;
+    if (ref.read(settingsProvider).haptics) HapticFeedback.lightImpact();
+    _rememberOpen(c.id);
+    c.entries.add(UserEntry(id: _uuid.v4(), text: text, attachments: attachments));
+    if (reached.listening == 0) {
+      c.entries.add(
+        AssistantEntry(
+          id: _uuid.v4(),
+          model: 'remote',
+          done: true,
+          steps: [
+            ModelStep(
+              text: 'Sent to ${reached.agents.join(', ')}. It isn\'t waiting for messages right now: it gets this the next time it checks '
+                  '(at once, if its client takes pushed channel messages).',
+            ),
+          ],
+        ),
+      );
+    }
+    _touch(c);
+    await _persist(c);
+    return true;
+  }
+
   Future<Conversation> _remoteConversation() async {
     const id = remoteConversationId;
     final current = state.conversation;
-    final c = id == current.id ? current : (_live[id] ?? await _repo.load(id));
-    if (c != null) return c;
-    final made = Conversation(id: id, title: 'Remote agents');
+    final c = id == current.id ? current : (_inMemory(id) ?? await _repo.load(id));
+    if (c != null) {
+      _remoteChat = c;
+      // Calls saved before agents had their own field showed as watches.
+      for (var i = 0; i < c.entries.length; i++) {
+        final e = c.entries[i];
+        if (e is UserEntry && e.event != null && e.agent == null) {
+          c.entries[i] = UserEntry(id: e.id, text: e.text, at: e.at, attachments: e.attachments, agent: e.event);
+        }
+      }
+      return c;
+    }
+    final made = _remoteChat = Conversation(id: id, title: 'Remote agents');
     made.entries.add(
       AssistantEntry(
         id: _uuid.v4(),
@@ -2230,7 +2314,8 @@ class ChatController extends Notifier<ChatState> {
         steps: [
           ModelStep(
             text: 'Agents connected through the **MCP server** (Settings → MCP server) work here: '
-                'each call they make shows as a card, and the ones that need your approval wait for it here.',
+                'each call they make shows as a card, and the ones that need your approval wait for it here. '
+                'While an agent is connected, what you type here goes to it, and its answers show here.',
           ),
         ],
       ),
@@ -2266,7 +2351,7 @@ class ChatController extends Notifier<ChatState> {
   /// approval settings (or the server's own) say so, and goes through the
   /// same switches, read-only mode, holds and activity log as the app's own
   /// assistant.
-  Future<ToolPart> runRemoteTool(String name, Map<String, dynamic> args, {required String client}) async {
+  Future<ToolPart> runRemoteTool(String name, Map<String, dynamic> args, {required String client, String? session}) async {
     final part = ToolPart(callId: _uuid.v4(), name: name, arguments: jsonEncode(args));
     final tool = toolNamed(name);
     final settings = ref.read(settingsProvider);
@@ -2281,10 +2366,21 @@ class ChatController extends Notifier<ChatState> {
         ..result = jsonEncode({'error': 'The MCP server is set to read-only on the phone: ${tool.label} can\'t run.'});
     }
     final c = await _remoteConversation();
-    c.entries.add(UserEntry(id: _uuid.v4(), text: tool.label, event: client));
+    _remoteCallers[part.callId] = client;
+    c.entries.add(UserEntry(id: _uuid.v4(), text: tool.label, agent: client, agentSession: session));
     c.entries.add(AssistantEntry(id: _uuid.v4(), model: 'remote', steps: [ModelStep(tools: [part])], done: true));
     _touch(c);
     await _persist(c);
+    // A call missing its account (or naming one that isn't there) is sent
+    // back now, not after the person approved it.
+    if (_accountProblem(tool, args, null, c) case final problem?) {
+      part
+        ..status = ToolStatus.error
+        ..result = jsonEncode({'error': problem});
+      _touch(c);
+      await _persist(c);
+      return part;
+    }
     final accounts = ref.read(accountsProvider);
     final account = workAccountFor(accounts, tool, args);
     final runner = ref.read(toolRunnerFamily(account));
@@ -2320,9 +2416,9 @@ class ChatController extends Notifier<ChatState> {
         await _persist(c);
         return part;
       }
-    } else {
-      _asked.add(part.callId);
     }
+    // No card: it runs on the approval setting (or a rule), and the activity
+    // log says so rather than "You approved it".
     await _execute(tool, part.callId, c, runner);
     _touch(c);
     await _persist(c);
@@ -2652,6 +2748,12 @@ class ChatController extends Notifier<ChatState> {
       _touch(c);
       return omni.ToolApprovalDecision.deny(accountProblem);
     }
+    // Files named by name become their stored paths before the card shows
+    // them: the card only knows the files of the chat on screen, so a file
+    // downloaded elsewhere (another chat, a remote agent, the Files page)
+    // would otherwise drop off and the approved message go without it.
+    _appRoot ??= await appFilesRoot();
+    _resolveFiles(part, c);
     // The approval card shows the account that will act, so a call that
     // relies on the default gets it written in.
     if (isAccountTool(tool) && ref.read(accountsProvider).hasSeveral) {
@@ -2940,9 +3042,8 @@ class ChatController extends Notifier<ChatState> {
     final accounts = _accountsFor(c.id);
     final accountId = isAccountTool(tool) ? accountForCall(accounts, part.args) : null;
     final account = accountId == null ? null : accounts.byId(accountId);
-    // Explore and playlist tools work in the account they name; tools that
-    // touch Telegram without being routed (view_image reading a post) use
-    // the run's default account.
+    // Explore, playlist and view_image (reading a post) work in the account
+    // they name, else the run's default account.
     final runAccount = accountId ?? workAccountFor(accounts, tool, part.args);
     final accountProblem = _accountProblem(tool, part.args, watch, c);
     if (accountProblem != null) {
@@ -4270,7 +4371,9 @@ class ChatController extends Notifier<ChatState> {
     UserEntry e, {
     required bool withFiles,
   }) async {
-    var text0 = e.event == null
+    var text0 = e.agent != null
+        ? '[Remote agent "${e.agent}" called a tool through the MCP server]\n${e.text}'
+        : e.event == null
         ? '${e.text}${_exactValues(e.text)}'
         : '[Automatic event from your watch "${e.event}"]\n${e.text}';
     if (e.attachments.isEmpty) return omni.Message.user(text0);

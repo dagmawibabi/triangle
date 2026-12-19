@@ -42,8 +42,8 @@ String chatToMarkdown(Conversation c) {
   final b = StringBuffer('# ${c.title}\n\n_Exported from Triangle on ${_when.format(DateTime.now())}_\n\n');
   for (final e in c.entries) {
     switch (e) {
-      case UserEntry(:final text, :final attachments, :final event):
-        b.writeln('## ${event == null ? 'You' : 'Watch · $event'} · ${_when.format(e.at.toLocal())}\n');
+      case UserEntry(:final text, :final attachments, :final event, :final agent):
+        b.writeln('## ${agent != null ? 'Remote agent · $agent' : event == null ? 'You' : 'Watch · $event'} · ${_when.format(e.at.toLocal())}\n');
         if (text.isNotEmpty) b.writeln('$text\n');
         for (final a in attachments) {
           b.writeln('- 📎 ${a.name}');
@@ -89,7 +89,7 @@ Future<Uint8List> chatToPdf(Conversation c) async {
         ),
         for (final e in c.entries)
           switch (e) {
-            UserEntry(:final text, :final attachments, :final event) => pw.Container(
+            UserEntry(:final text, :final attachments, :final event, :final agent) => pw.Container(
               margin: const pw.EdgeInsets.only(bottom: 10, left: 60),
               padding: const pw.EdgeInsets.all(10),
               decoration: pw.BoxDecoration(
@@ -101,7 +101,7 @@ Future<Uint8List> chatToPdf(Conversation c) async {
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
                   pw.Text(
-                    '${event == null ? 'You' : 'Watch · $event'} · ${_when.format(e.at.toLocal())}',
+                    '${agent != null ? 'Remote agent · $agent' : event == null ? 'You' : 'Watch · $event'} · ${_when.format(e.at.toLocal())}',
                     style: pw.TextStyle(fontSize: 8, color: muted, fontWeight: pw.FontWeight.bold),
                   ),
                   if (text.isNotEmpty)

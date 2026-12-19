@@ -27,6 +27,8 @@ const accountScopedToolNames = {
   'update_playlist',
   'like_tracks',
   'import_playlist',
+  // Reads Telegram photos by post ref, in the account the post is in.
+  'view_image',
 };
 
 /// Section tools that don't involve any account's chats.

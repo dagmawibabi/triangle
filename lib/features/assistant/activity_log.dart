@@ -12,6 +12,7 @@ enum ActivitySource {
   job('Scheduled job', 'Jobs'),
   routine('Routine', 'Routines'),
   brief('Brief', 'Briefs'),
+  remote('Remote agent', 'Remote agents'),
   you('You', 'You');
 
   const ActivitySource(this.label, this.plural);

@@ -5,13 +5,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../app/theme.dart';
 import '../chat/data/chat_controller.dart';
 import '../settings/data/settings.dart';
+import 'mcp_audit.dart';
+import 'mcp_audit_screen.dart';
 import 'mcp_server.dart';
+import 'remote_agents_ui.dart';
 
-/// Settings → MCP server: turns the phone's MCP server on, shows where to
-/// connect (Wi-Fi address or USB), the token, ready-to-paste setups for
-/// common clients, and who is connected.
+/// Settings → MCP server, in four tabs: Overview (on/off, who is
+/// connected), Connect (address, token, client setups), Access (approvals,
+/// tools, network) and Audit (every session and call).
 class McpServerScreen extends ConsumerStatefulWidget {
   const McpServerScreen({super.key});
 
@@ -19,11 +23,8 @@ class McpServerScreen extends ConsumerStatefulWidget {
   ConsumerState<McpServerScreen> createState() => _McpServerScreenState();
 }
 
-class _McpServerScreenState extends ConsumerState<McpServerScreen> {
-  bool _showToken = false;
-
-  /// 'wifi' or 'usb': which address the setups use.
-  String _via = 'wifi';
+class _McpServerScreenState extends ConsumerState<McpServerScreen> with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: 4, vsync: this);
 
   @override
   void initState() {
@@ -33,96 +34,464 @@ class _McpServerScreenState extends ConsumerState<McpServerScreen> {
   }
 
   @override
+  void dispose() {
+    _tabs.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('MCP server'),
+        bottom: TabBar(
+          controller: _tabs,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
+          tabs: const [
+            Tab(text: 'Overview'),
+            Tab(text: 'Connect'),
+            Tab(text: 'Access'),
+            Tab(text: 'Audit'),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        controller: _tabs,
+        children: [
+          _OverviewTab(onConnect: () => _tabs.animateTo(1), onAudit: () => _tabs.animateTo(3)),
+          const _ConnectTab(),
+          const _AccessTab(),
+          const McpAuditView(),
+        ],
+      ),
+    );
+  }
+}
+
+// ---- shared pieces ----------------------------------------------------------
+
+void _copy(BuildContext context, String text, String done) {
+  Clipboard.setData(ClipboardData(text: text));
+  showSnack(context, done, icon: Icons.copy_rounded);
+}
+
+/// A page of a tab: centred, at most 640 wide, scrolling.
+class _Page extends StatelessWidget {
+  const _Page({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 640),
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(Space.l, Space.m, Space.l, Space.x4),
+        children: children,
+      ),
+    ),
+  );
+}
+
+class _Header extends StatelessWidget {
+  const _Header(this.text, {this.note});
+  final String text;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(Space.xs, Space.xl, Space.xs, Space.s),
+    child: Row(
+      children: [
+        Text(text.toUpperCase(), style: context.text.labelSmall),
+        if (note != null) ...[
+          const SizedBox(width: Space.s),
+          Flexible(
+            child: Text('· $note', overflow: TextOverflow.ellipsis, style: context.text.labelSmall?.copyWith(color: AppColors.text2)),
+          ),
+        ],
+      ],
+    ),
+  );
+}
+
+class _Card extends StatelessWidget {
+  const _Card({required this.children, this.padding});
+  final List<Widget> children;
+  final EdgeInsets? padding;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(Radii.l),
+      border: Border.all(color: AppColors.line),
+    ),
+    clipBehavior: Clip.antiAlias,
+    padding: padding,
+    child: Material(
+      type: MaterialType.transparency,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+    ),
+  );
+}
+
+/// Rows of a card with a divider between each.
+List<Widget> _divided(List<Widget> rows) => [
+  for (final (i, r) in rows.indexed) ...[
+    if (i > 0) const Divider(indent: 56),
+    r,
+  ],
+];
+
+/// A small rounded icon on a tinted square, for leading positions.
+class _Badge extends StatelessWidget {
+  const _Badge(this.icon, {this.color, this.size = 36});
+  final IconData icon;
+  final Color? color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = color ?? AppColors.tint;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: c.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(Radii.m)),
+      child: Icon(icon, size: size * 0.55, color: c),
+    );
+  }
+}
+
+/// Shown on tabs that need the server on.
+class _Off extends ConsumerWidget {
+  const _Off({required this.what});
+  final String what;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(Space.x4),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _Badge(Icons.power_settings_new_rounded, color: AppColors.text3, size: 56),
+          const SizedBox(height: Space.l),
+          Text('The server is off', style: context.text.titleMedium),
+          const SizedBox(height: Space.xs),
+          Text(what, textAlign: TextAlign.center, style: context.text.bodySmall),
+          const SizedBox(height: Space.l),
+          FilledButton.icon(
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: const Text('Turn it on'),
+            onPressed: () => ref.read(settingsProvider.notifier).setRemoteMcp(true),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+// ---- Overview ---------------------------------------------------------------
+
+class _OverviewTab extends ConsumerWidget {
+  const _OverviewTab({required this.onConnect, required this.onAudit});
+  final VoidCallback onConnect;
+  final VoidCallback onAudit;
+
+  static String _time(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(settingsProvider);
+    final m = ref.watch(mcpServerProvider);
+    final audit = ref.watch(mcpAuditProvider);
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final callsToday = audit.events.where((e) => e.kind == McpAuditKind.call && e.at.isAfter(today)).length;
+    final failing = s.remoteMcp && m.error != null;
+    final statusColor = !s.remoteMcp ? AppColors.text3 : (failing ? AppColors.danger : (m.running ? AppColors.success : AppColors.warning));
+    final status = !s.remoteMcp ? 'Off' : (failing ? 'Couldn\'t start' : (m.running ? 'Running' : 'Starting…'));
+    final detail = !s.remoteMcp
+        ? 'Turn it on to let agents on your computer use this app\'s tools.'
+        : failing
+        ? m.error!
+        : m.running
+        ? 'Port ${m.port} · ${m.wifi ? 'Wi-Fi and USB' : 'USB only'}'
+        : 'Opening port ${s.remoteMcpPort}';
+    final approval = switch (s.remoteMcpApproval) {
+      'ask' => 'Ask for each',
+      'read' => 'Read only',
+      _ => 'My settings',
+    };
+
+    Widget stat(String value, String label) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value, style: context.text.titleLarge?.copyWith(fontFeatures: tabularFigures)),
+          Text(label, style: context.text.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ],
+      ),
+    );
+
+    return _Page(
+      children: [
+        // The status card: on/off and the numbers that matter.
+        Container(
+          padding: const EdgeInsets.all(Space.l),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(Radii.xl),
+            border: Border.all(color: s.remoteMcp && m.running ? AppColors.success.withValues(alpha: 0.35) : AppColors.line),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _Badge(Icons.lan_outlined, color: statusColor, size: 44),
+                  const SizedBox(width: Space.m),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Container(width: 8, height: 8, decoration: BoxDecoration(color: statusColor, shape: BoxShape.circle)),
+                            const SizedBox(width: Space.s),
+                            Text(status, style: context.text.titleMedium),
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Text(detail, style: context.text.bodySmall?.copyWith(color: failing ? AppColors.danger : null)),
+                      ],
+                    ),
+                  ),
+                  Switch(value: s.remoteMcp, onChanged: (v) => ref.read(settingsProvider.notifier).setRemoteMcp(v)),
+                ],
+              ),
+              if (s.remoteMcp) ...[
+                const SizedBox(height: Space.l),
+                const Divider(),
+                const SizedBox(height: Space.m),
+                Row(
+                  children: [
+                    stat('${m.clients.length}', m.clients.length == 1 ? 'agent connected' : 'agents connected'),
+                    stat('$callsToday', 'calls today'),
+                    stat(approval, 'approvals'),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.xs, Space.m, Space.xs, 0),
+          child: Text(
+            'Claude Code, Codex, Cursor, VS Code, Claude Desktop and other MCP clients on your computer connect straight to this phone '
+            'and use the app\'s tools with their own AI. Nothing is installed on the computer.',
+            style: context.text.bodySmall,
+          ),
+        ),
+        if (s.remoteMcp) ...[
+          _Header('Connected agents', note: m.clients.isEmpty ? null : '${m.clients.length} now'),
+          _Card(
+            children: m.clients.isEmpty
+                ? [
+                    Padding(
+                      padding: const EdgeInsets.all(Space.l),
+                      child: Row(
+                        children: [
+                          _Badge(Icons.link_off_rounded, color: AppColors.text3),
+                          const SizedBox(width: Space.m),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('No agents connected', style: context.text.titleSmall),
+                                Text('Paste a setup into your agent to connect it.', style: context.text.bodySmall),
+                              ],
+                            ),
+                          ),
+                          TextButton(onPressed: onConnect, child: const Text('Set up')),
+                        ],
+                      ),
+                    ),
+                  ]
+                : _divided([
+                    for (final c in m.clients)
+                      ListTile(
+                        leading: _Badge(
+                          c.transport == 'sse' ? Icons.stream_rounded : Icons.terminal_rounded,
+                          color: c.deaf ? AppColors.warning : (c.available ? AppColors.success : AppColors.text3),
+                        ),
+                        title: Text(c.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        subtitle: Text(
+                          [
+                            c.address,
+                            '${c.calls} call${c.calls == 1 ? '' : 's'}',
+                            'since ${_time(c.connectedAt)}',
+                            if (c.listening) 'listening',
+                            if (c.deaf) 'tools only: can\'t receive messages',
+                          ].join(' · '),
+                          style: context.text.bodySmall,
+                        ),
+                        onTap: c.auditId == null ? null : () => openMcpSession(context, c.auditId!),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (c.deaf)
+                              IconButton(
+                                tooltip: 'Why it can\'t receive messages',
+                                icon: Icon(Icons.info_outline_rounded, color: AppColors.warning),
+                                onPressed: () => showChannelsHelp(context, agentDisplayName(c.name)),
+                              ),
+                            IconButton(
+                              tooltip: 'Disconnect',
+                              icon: const Icon(Icons.close_rounded),
+                              onPressed: () => ref.read(mcpServerProvider.notifier).disconnect(c.id),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ]),
+          ),
+        ],
+        const _Header('Shortcuts'),
+        _Card(
+          children: _divided([
+            ListTile(
+              leading: const _Badge(Icons.forum_outlined),
+              title: const Text('Remote agents chat'),
+              subtitle: Text('Their calls, approvals waiting for you, and a chat with the agent', style: context.text.bodySmall),
+              trailing: Icon(Icons.chevron_right_rounded, color: AppColors.text3),
+              onTap: () async {
+                await ref.read(chatControllerProvider.notifier).openRemoteChat();
+                if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+              },
+            ),
+            ListTile(
+              leading: const _Badge(Icons.cable_rounded),
+              title: const Text('Connect an agent'),
+              subtitle: Text('Address, token and setups for each client', style: context.text.bodySmall),
+              trailing: Icon(Icons.chevron_right_rounded, color: AppColors.text3),
+              onTap: onConnect,
+            ),
+            ListTile(
+              leading: const _Badge(Icons.fact_check_outlined),
+              title: const Text('Audit'),
+              subtitle: Text(
+                '${audit.sessions.length} session${audit.sessions.length == 1 ? '' : 's'} · '
+                '${audit.events.where((e) => e.kind == McpAuditKind.call).length} tool calls recorded',
+                style: context.text.bodySmall,
+              ),
+              trailing: Icon(Icons.chevron_right_rounded, color: AppColors.text3),
+              onTap: onAudit,
+            ),
+          ]),
+        ),
+      ],
+    );
+  }
+}
+
+// ---- Connect ----------------------------------------------------------------
+
+class _ConnectTab extends ConsumerStatefulWidget {
+  const _ConnectTab();
+
+  @override
+  ConsumerState<_ConnectTab> createState() => _ConnectTabState();
+}
+
+class _ConnectTabState extends ConsumerState<_ConnectTab> {
+  bool _showToken = false;
+
+  /// 'wifi' or 'usb': which address the setups use.
+  String _via = 'wifi';
+
+  /// The client whose setup is shown.
+  int _client = 0;
+
+  Future<void> _newToken(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Make a new token?'),
+        content: const Text('Connected agents are disconnected, and each client needs the new token.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('New token')),
+        ],
+      ),
+    );
+    if (ok == true) await ref.read(settingsProvider.notifier).setRemoteMcpToken(newMcpToken());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final s = ref.watch(settingsProvider);
     final m = ref.watch(mcpServerProvider);
-    final theme = Theme.of(context);
+    if (!s.remoteMcp) return const _Off(what: 'Turn the server on to see its address, the token and a setup for each client.');
     final port = s.remoteMcpPort;
     final via = s.remoteMcpWifi ? _via : 'usb';
     final host = via == 'usb' || m.addresses.isEmpty ? '127.0.0.1' : m.addresses.first;
     final url = 'http://${host.contains(':') ? '[$host]' : host}:$port/mcp';
     final token = s.remoteMcpToken;
+    final setups = token.isEmpty ? const <_Setup>[] : _clientSetups(url, token);
+    final setup = setups.isEmpty ? null : setups[_client.clamp(0, setups.length - 1)];
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('MCP server')),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 32),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Text(
-              'Coding agents and other MCP clients on your computer (Claude Code, Cursor, VS Code, Claude Desktop, Codex…) '
-              'connect straight to this phone and use the app\'s tools with their own AI. Nothing is installed on the computer. '
-              'Their calls show in the Remote agents chat, and actions wait there for your approval as your settings say.',
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+    return _Page(
+      children: [
+        const _Header('How the computer reaches the phone'),
+        if (s.remoteMcpWifi)
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<String>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: 'wifi', icon: Icon(Icons.wifi_rounded), label: Text('Same Wi-Fi')),
+                ButtonSegment(value: 'usb', icon: Icon(Icons.usb_rounded), label: Text('USB cable')),
+              ],
+              selected: {via},
+              onSelectionChanged: (v) => setState(() => _via = v.first),
             ),
-          ),
-          SwitchListTile(
-            title: const Text('Run the MCP server'),
-            subtitle: Text(
-              !s.remoteMcp
-                  ? 'Off'
-                  : m.running
-                  ? 'Listening on port ${m.port}${m.wifi ? ' · Wi-Fi and USB' : ' · USB only'}'
-                  : (m.error ?? 'Starting…'),
-              style: m.error != null && s.remoteMcp ? TextStyle(color: theme.colorScheme.error) : null,
-            ),
-            value: s.remoteMcp,
-            onChanged: (v) => ref.read(settingsProvider.notifier).setRemoteMcp(v),
-          ),
-          if (s.remoteMcp) ...[
-            SwitchListTile(
-              title: const Text('Allow Wi-Fi connections'),
-              subtitle: const Text('Computers on the same network can connect with the token. Off: only USB (adb forward).'),
-              value: s.remoteMcpWifi,
-              onChanged: (v) => ref.read(settingsProvider.notifier).setRemoteMcpWifi(v),
-            ),
-            ListTile(
-              title: const Text('Port'),
-              subtitle: Text('$port'),
-              trailing: const Icon(Icons.edit_outlined),
-              onTap: () => _editPort(context, port),
-            ),
-            const Divider(),
-            _Header('Connect'),
-            if (s.remoteMcpWifi)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                child: SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'wifi', icon: Icon(Icons.wifi), label: Text('Same Wi-Fi')),
-                    ButtonSegment(value: 'usb', icon: Icon(Icons.usb), label: Text('USB')),
-                  ],
-                  selected: {via},
-                  onSelectionChanged: (v) => setState(() => _via = v.first),
-                ),
-              ),
+          )
+        else
+          Text('Wi-Fi is off under Access, so only USB works.', style: context.text.bodySmall),
+        const SizedBox(height: Space.m),
+        _Card(
+          children: _divided([
             if (via == 'wifi' && m.addresses.isEmpty)
               ListTile(
-                leading: const Icon(Icons.wifi_off),
+                leading: _Badge(Icons.wifi_off_rounded, color: AppColors.warning),
                 title: const Text('No local network address'),
-                subtitle: const Text('Connect the phone to Wi-Fi (or turn on its hotspot), then refresh. USB works without one.'),
-                trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: () => ref.read(mcpServerProvider.notifier).refreshAddresses()),
-              ),
-            if (via == 'usb')
-              _Copyable(
-                label: 'On the computer, with the phone plugged in and USB debugging on',
-                value: 'adb forward tcp:$port tcp:$port',
-              ),
-            _Copyable(label: 'Server URL', value: url),
-            if (via == 'wifi' && m.addresses.length > 1)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  'Other addresses of this phone: ${m.addresses.skip(1).join(', ')}',
-                  style: theme.textTheme.bodySmall,
+                subtitle: Text('Join Wi-Fi (or turn on the hotspot), then refresh. USB works without one.', style: context.text.bodySmall),
+                trailing: IconButton(
+                  tooltip: 'Refresh',
+                  icon: const Icon(Icons.refresh_rounded),
+                  onPressed: () => ref.read(mcpServerProvider.notifier).refreshAddresses(),
                 ),
               ),
+            if (via == 'usb')
+              _CopyRow(
+                icon: Icons.usb_rounded,
+                label: 'First, on the computer (USB debugging on)',
+                value: 'adb forward tcp:$port tcp:$port',
+              ),
+            _CopyRow(
+              icon: Icons.link_rounded,
+              label: 'Server URL',
+              value: url,
+              note: via == 'wifi' && m.addresses.length > 1 ? 'Also: ${m.addresses.skip(1).join(', ')}' : null,
+            ),
             ListTile(
+              leading: const _Badge(Icons.key_rounded),
               title: const Text('Token'),
               subtitle: Text(
-                token.isEmpty ? 'Made when the server starts' : (_showToken ? token : '•' * 16),
-                style: const TextStyle(fontFamily: 'monospace'),
+                token.isEmpty ? 'Made when the server starts' : (_showToken ? token : '•' * 20),
+                style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -137,123 +506,188 @@ class _McpServerScreenState extends ConsumerState<McpServerScreen> {
                     icon: const Icon(Icons.copy_rounded),
                     onPressed: token.isEmpty ? null : () => _copy(context, token, 'Token copied'),
                   ),
-                  IconButton(
-                    tooltip: 'New token',
-                    icon: const Icon(Icons.autorenew_rounded),
-                    onPressed: () => _newToken(context),
+                  PopupMenuButton<String>(
+                    tooltip: 'More',
+                    onSelected: (_) => _newToken(context),
+                    itemBuilder: (_) => const [PopupMenuItem(value: 'new', child: Text('Make a new token'))],
                   ),
                 ],
               ),
             ),
-            if (token.isNotEmpty) ...[
-              _Header('Set up a client'),
-              for (final c in _clientSetups(url, token)) _SetupTile(setup: c),
+          ]),
+        ),
+        if (setup != null) ...[
+          const _Header('Set up a client', note: 'Pick yours, copy, paste'),
+          Wrap(
+            spacing: Space.s,
+            runSpacing: Space.s,
+            children: [
+              for (final (i, c) in setups.indexed)
+                ChoiceChip(
+                  label: Text(c.short),
+                  selected: setup == c,
+                  onSelected: (_) => setState(() => _client = i),
+                ),
+            ],
+          ),
+          const SizedBox(height: Space.m),
+          _Card(
+            padding: const EdgeInsets.all(Space.l),
+            children: [
+              Text(setup.name, style: context.text.titleSmall),
+              const SizedBox(height: 2),
+              Text(setup.where, style: context.text.bodySmall),
+              const SizedBox(height: Space.m),
+              Container(
+                padding: const EdgeInsets.all(Space.m),
+                decoration: BoxDecoration(color: AppColors.surface2, borderRadius: BorderRadius.circular(Radii.m)),
+                child: SelectableText(setup.text, style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+              ),
+              const SizedBox(height: Space.m),
+              Align(
+                alignment: Alignment.centerRight,
+                child: FilledButton.icon(
+                  icon: const Icon(Icons.copy_rounded, size: 18),
+                  label: const Text('Copy setup'),
+                  onPressed: () => _copy(context, setup.text, '${setup.short} setup copied'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.m),
+          _Card(
+            children: [
               ExpansionTile(
-                leading: const Icon(Icons.qr_code_2_rounded),
+                leading: const _Badge(Icons.qr_code_2_rounded),
+                shape: const Border(),
+                collapsedShape: const Border(),
                 title: const Text('QR code'),
-                subtitle: const Text('The URL with the token, for a client that scans'),
+                subtitle: Text('The URL with the token, for a client that scans', style: context.text.bodySmall),
                 children: [
                   Center(
                     child: Container(
-                      color: Colors.white,
-                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Radii.m)),
+                      padding: const EdgeInsets.all(Space.m),
                       child: QrImageView(data: '$url?token=$token', size: 220),
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: Space.l),
                 ],
               ),
             ],
-            const Divider(),
-            _Header('Approvals'),
-            RadioGroup<String>(
-              groupValue: s.remoteMcpApproval,
-              onChanged: (v) => ref.read(settingsProvider.notifier).setRemoteMcpApproval(v ?? 'app'),
-              child: const Column(
-                children: [
-                  RadioListTile(
-                    value: 'app',
-                    title: Text('Follow my approval settings'),
-                    subtitle: Text('As for the app\'s own assistant (Settings → Approvals): rules, holds and the content check apply.'),
-                  ),
-                  RadioListTile(
-                    value: 'ask',
-                    title: Text('Ask for every action'),
-                    subtitle: Text('Anything that sends, changes or deletes waits for a tap on the phone.'),
-                  ),
-                  RadioListTile(
-                    value: 'read',
-                    title: Text('Read only'),
-                    subtitle: Text('Agents only get tools that read.'),
-                  ),
-                ],
-              ),
-            ),
-            SwitchListTile(
-              title: const Text('List every tool at once'),
-              subtitle: const Text('Off: agents start with the core groups and load the rest as needed, which keeps their context small.'),
-              value: s.remoteMcpAllTools,
-              onChanged: (v) => ref.read(settingsProvider.notifier).setRemoteMcpAllTools(v),
-            ),
-            ListTile(
-              leading: const Icon(Icons.forum_outlined),
-              title: const Text('Open the Remote agents chat'),
-              subtitle: const Text('Every call agents make, and the ones waiting for you'),
-              onTap: () async {
-                await ref.read(chatControllerProvider.notifier).openRemoteChat();
-                if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
-              },
-            ),
-            const Divider(),
-            _Header('Connected'),
-            if (m.clients.isEmpty)
-              const ListTile(
-                leading: Icon(Icons.link_off_rounded),
-                title: Text('No agents connected'),
-              ),
-            for (final c in m.clients)
-              ListTile(
-                leading: Icon(c.transport == 'sse' ? Icons.stream_rounded : Icons.computer_rounded),
-                title: Text(c.label),
-                subtitle: Text('${c.address} · ${c.calls} call${c.calls == 1 ? '' : 's'} · since ${_time(c.connectedAt)}'),
-                trailing: IconButton(
-                  tooltip: 'Disconnect',
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: () => ref.read(mcpServerProvider.notifier).disconnect(c.id),
-                ),
-              ),
-            if (m.log.isNotEmpty)
-              ExpansionTile(
-                leading: const Icon(Icons.history_rounded),
-                title: const Text('Recent'),
-                children: [
-                  for (final l in m.log.take(30))
-                    ListTile(dense: true, title: Text(l, style: theme.textTheme.bodySmall)),
-                ],
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-              child: Text(
-                'The server runs while the app is alive; "Keep running in the background" keeps it up with the screen off. '
-                'Anyone with the token on your network can use the tools you have on, within your approval settings: '
-                'make a new token if it leaks.',
-                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-              ),
-            ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
+}
 
-  static String _time(DateTime t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+/// A client and what to paste into it.
+typedef _Setup = ({String short, String name, String where, String text});
 
-  static void _copy(BuildContext context, String text, String done) {
-    Clipboard.setData(ClipboardData(text: text));
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(done)));
-  }
+List<_Setup> _clientSetups(String url, String token) {
+  const encoder = JsonEncoder.withIndent('  ');
+  final headers = {'Authorization': 'Bearer $token'};
+  return [
+    (
+      short: 'Claude Code',
+      name: 'Claude Code: your messages land in the session',
+      where: 'Run in a terminal (Node 18+), then start Claude Code with the last line',
+      text: 'curl -o triangle-channel.mjs ${url.replaceFirst(RegExp(r'/mcp$'), '/channel.mjs')}\n'
+          'claude mcp add triangle -e TRIANGLE_URL=$url -e TRIANGLE_TOKEN=$token -- node "<full path to>/triangle-channel.mjs"\n'
+          'claude --dangerously-load-development-channels server:triangle',
+    ),
+    (
+      short: 'Claude Code (tools)',
+      name: 'Claude Code, tools only',
+      where: 'Run in a terminal',
+      text: 'claude mcp add --transport http triangle $url --header "Authorization: Bearer $token"',
+    ),
+    (
+      short: 'Codex',
+      name: 'Codex CLI',
+      where: '~/.codex/config.toml',
+      text: '[mcp_servers.triangle]\nurl = "${_withToken(url, token)}"',
+    ),
+    (
+      short: 'Cursor',
+      name: 'Cursor',
+      where: '~/.cursor/mcp.json',
+      text: encoder.convert({
+        'mcpServers': {
+          'triangle': {'url': url, 'headers': headers},
+        },
+      }),
+    ),
+    (
+      short: 'VS Code',
+      name: 'VS Code',
+      where: '.vscode/mcp.json',
+      text: encoder.convert({
+        'servers': {
+          'triangle': {'type': 'http', 'url': url, 'headers': headers},
+        },
+      }),
+    ),
+    (
+      short: 'Windsurf, Gemini',
+      name: 'Windsurf, Gemini CLI and others',
+      where: 'Their MCP settings file',
+      text: encoder.convert({
+        'mcpServers': {
+          'triangle': {'serverUrl': url, 'httpUrl': url, 'headers': headers},
+        },
+      }),
+    ),
+    (
+      short: 'Claude Desktop',
+      name: 'Claude Desktop and clients without headers',
+      where: 'Add a custom connector, or any URL field',
+      text: _withToken(url, token),
+    ),
+    (
+      short: 'Older (SSE)',
+      name: 'Older clients (SSE)',
+      where: 'For clients that only speak HTTP+SSE',
+      text: _withToken(url.replaceFirst(RegExp(r'/mcp$'), '/sse'), token),
+    ),
+  ];
+}
 
-  Future<void> _editPort(BuildContext context, int port) async {
+String _withToken(String url, String token) => url.replaceFirst(RegExp(r'/(mcp|sse)$'), '/\$1/$token');
+
+class _CopyRow extends StatelessWidget {
+  const _CopyRow({required this.icon, required this.label, required this.value, this.note});
+  final IconData icon;
+  final String label;
+  final String value;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    leading: _Badge(icon),
+    title: Text(label, style: context.text.bodySmall),
+    subtitle: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SelectableText(value, style: TextStyle(fontFamily: 'monospace', fontSize: 13, color: AppColors.text)),
+        if (note != null) Text(note!, style: context.text.labelSmall),
+      ],
+    ),
+    trailing: IconButton(
+      tooltip: 'Copy',
+      icon: const Icon(Icons.copy_rounded),
+      onPressed: () => _copy(context, value, 'Copied'),
+    ),
+  );
+}
+
+// ---- Access -----------------------------------------------------------------
+
+class _AccessTab extends ConsumerWidget {
+  const _AccessTab();
+
+  Future<void> _editPort(BuildContext context, WidgetRef ref, int port) async {
     final ctrl = TextEditingController(text: '$port');
     final v = await showDialog<int>(
       context: context,
@@ -275,139 +709,94 @@ class _McpServerScreenState extends ConsumerState<McpServerScreen> {
     await ref.read(settingsProvider.notifier).setRemoteMcpPort(v);
   }
 
-  Future<void> _newToken(BuildContext context) async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Make a new token?'),
-        content: const Text('Connected agents are disconnected, and each client needs the new token.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('New token')),
-        ],
-      ),
-    );
-    if (ok == true) await ref.read(settingsProvider.notifier).setRemoteMcpToken(newMcpToken());
-  }
-}
-
-/// A client and what to paste into it.
-typedef _Setup = ({String name, String where, String text});
-
-List<_Setup> _clientSetups(String url, String token) {
-  const encoder = JsonEncoder.withIndent('  ');
-  final headers = {'Authorization': 'Bearer $token'};
-  return [
-    (
-      name: 'Claude Code',
-      where: 'Run in a terminal',
-      text: 'claude mcp add --transport http triangle $url --header "Authorization: Bearer $token"',
-    ),
-    (
-      name: 'Codex CLI',
-      where: '~/.codex/config.toml',
-      text: '[mcp_servers.triangle]\nurl = "${_withToken(url, token)}"',
-    ),
-    (
-      name: 'Cursor',
-      where: '~/.cursor/mcp.json',
-      text: encoder.convert({
-        'mcpServers': {
-          'triangle': {'url': url, 'headers': headers},
-        },
-      }),
-    ),
-    (
-      name: 'VS Code',
-      where: '.vscode/mcp.json',
-      text: encoder.convert({
-        'servers': {
-          'triangle': {'type': 'http', 'url': url, 'headers': headers},
-        },
-      }),
-    ),
-    (
-      name: 'Windsurf, Gemini CLI and others',
-      where: 'Their MCP settings file',
-      text: encoder.convert({
-        'mcpServers': {
-          'triangle': {'serverUrl': url, 'httpUrl': url, 'headers': headers},
-        },
-      }),
-    ),
-    (
-      name: 'Claude Desktop and clients without headers',
-      where: 'Add a custom connector, or any URL field',
-      text: _withToken(url, token),
-    ),
-    (
-      name: 'Older clients (SSE)',
-      where: 'For clients that only speak HTTP+SSE',
-      text: _withToken(url.replaceFirst(RegExp(r'/mcp$'), '/sse'), token),
-    ),
-  ];
-}
-
-String _withToken(String url, String token) => url.replaceFirst(RegExp(r'/(mcp|sse)$'), '/\$1/$token');
-
-class _SetupTile extends StatelessWidget {
-  const _SetupTile({required this.setup});
-  final _Setup setup;
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ExpansionTile(
-      title: Text(setup.name),
-      subtitle: Text(setup.where),
-      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(settingsProvider);
+    final ctl = ref.read(settingsProvider.notifier);
+
+    Widget option(String value, IconData icon, String title, String subtitle) {
+      final on = s.remoteMcpApproval == value;
+      return ListTile(
+        leading: _Badge(icon, color: on ? AppColors.tint : AppColors.text3),
+        title: Text(title),
+        subtitle: Text(subtitle, style: context.text.bodySmall),
+        trailing: Icon(on ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded, color: on ? AppColors.accent : AppColors.text3),
+        onTap: () => ctl.setRemoteMcpApproval(value),
+      );
+    }
+
+    return _Page(
       children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: SelectableText(setup.text, style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+        const _Header('What agents may do'),
+        _Card(
+          children: _divided([
+            option('app', Icons.tune_rounded, 'Follow my approval settings',
+                'As for the app\'s own assistant (Settings → Approvals): rules, holds and the content check apply.'),
+            option('ask', Icons.front_hand_outlined, 'Ask for every action', 'Anything that sends, changes or deletes waits for a tap on the phone.'),
+            option('read', Icons.visibility_outlined, 'Read only', 'Agents only get tools that read.'),
+          ]),
         ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton.icon(
-            icon: const Icon(Icons.copy_rounded, size: 18),
-            label: const Text('Copy'),
-            onPressed: () => _McpServerScreenState._copy(context, setup.text, '${setup.name} setup copied'),
+        const _Header('Tools'),
+        _Card(
+          children: [
+            SwitchListTile(
+              secondary: const _Badge(Icons.handyman_outlined),
+              title: const Text('List every tool at once'),
+              subtitle: Text(
+                s.remoteMcpAllTools
+                    ? 'Agents see every tool that is on from the start. Their context fills faster.'
+                    : 'Agents start with the core groups and load the rest as needed, which keeps their context small.',
+                style: context.text.bodySmall,
+              ),
+              value: s.remoteMcpAllTools,
+              onChanged: ctl.setRemoteMcpAllTools,
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.xs, Space.s, Space.xs, 0),
+          child: Text('Which tools exist at all is set under Settings → Tools; switched-off tools are never offered.', style: context.text.bodySmall),
+        ),
+        const _Header('Network'),
+        _Card(
+          children: _divided([
+            SwitchListTile(
+              secondary: const _Badge(Icons.wifi_rounded),
+              title: const Text('Allow Wi-Fi connections'),
+              subtitle: Text('Computers on the same network can connect with the token. Off: only USB (adb forward).', style: context.text.bodySmall),
+              value: s.remoteMcpWifi,
+              onChanged: ctl.setRemoteMcpWifi,
+            ),
+            ListTile(
+              leading: const _Badge(Icons.numbers_rounded),
+              title: const Text('Port'),
+              subtitle: Text('${s.remoteMcpPort}', style: context.text.bodySmall?.copyWith(fontFeatures: tabularFigures)),
+              trailing: Icon(Icons.edit_outlined, color: AppColors.text3),
+              onTap: () => _editPort(context, ref, s.remoteMcpPort),
+            ),
+          ]),
+        ),
+        const SizedBox(height: Space.l),
+        Container(
+          padding: const EdgeInsets.all(Space.l),
+          decoration: BoxDecoration(color: AppColors.surface2, borderRadius: BorderRadius.circular(Radii.l)),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.shield_outlined, size: 20, color: AppColors.text2),
+              const SizedBox(width: Space.m),
+              Expanded(
+                child: Text(
+                  'The server runs while the app is alive; "Keep running in the background" keeps it up with the screen off. '
+                  'Only this phone and private network addresses are let in, and web pages are refused. Anyone with the token '
+                  'on your network can use the tools you have on, within these settings: make a new token under Connect if it leaks.',
+                  style: context.text.bodySmall,
+                ),
+              ),
+            ],
           ),
         ),
       ],
     );
   }
-}
-
-class _Copyable extends StatelessWidget {
-  const _Copyable({required this.label, required this.value});
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => ListTile(
-    title: Text(label),
-    subtitle: SelectableText(value, style: const TextStyle(fontFamily: 'monospace')),
-    trailing: IconButton(
-      tooltip: 'Copy',
-      icon: const Icon(Icons.copy_rounded),
-      onPressed: () => _McpServerScreenState._copy(context, value, 'Copied'),
-    ),
-  );
-}
-
-class _Header extends StatelessWidget {
-  const _Header(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-    child: Text(text, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
-  );
 }

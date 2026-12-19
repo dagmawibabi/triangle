@@ -119,6 +119,19 @@
 			]
 		},
 		{
+			name: 'Work with coding agents',
+			title: 'Your agents can use your phone.',
+			text: 'Turn on the MCP server in Settings, and Claude Code, Codex, Cursor or VS Code on your computer can use Triangle’s tools over Wi-Fi or USB. Their actions wait for your OK on the phone, and every call is kept in an audit.',
+			prompt: 'Send the release notes to the team channel once the build passes.',
+			tools: ['Claude Code connected over Wi-Fi', 'Waiting for your approval on the phone'],
+			answer: 'Sent, after you approved it.',
+			details: [
+				'The message went from your work account.',
+				'The call is in the Remote agents chat and the MCP audit.',
+				'Nothing was installed on the computer.'
+			]
+		},
+		{
 			name: 'Run code',
 			title: 'Python, charts and your cloud.',
 			text: 'Run code in a sandbox, make charts, deploy to Vercel, query MongoDB, manage Cloudflare, and add more tools with MCP servers and skills.',
@@ -239,7 +252,12 @@
 		{
 			question: 'Which AI models can I use?',
 			answer:
-				'You choose your own chat, image and audio models in Settings → AI & models. Providers include Vercel AI Gateway, OpenRouter, OpenCode Zen, Google AI Studio and LM Studio on your own computer, with ElevenLabs and Addis AI for voices and TypeSafe Jev for decisions. The model list shows only the providers you added a key for. You can also ask the assistant to add or change a key, and it asks you before saving it.'
+				'Add a key under Settings → AI & models → Providers, then choose your chat, fallback, image and video models under the other tabs. The main providers are Vercel AI Gateway, OpenRouter, OpenCode Zen, Google AI Studio and LM Studio on your own computer, with more than twenty others behind More providers, ElevenLabs and Addis AI for voices, and TypeSafe Jev for decisions. The model list shows only the providers you added a key for. You can also ask the assistant to add or change a key, and it asks you before saving it.'
+		},
+		{
+			question: 'Can Claude Code, Codex or Cursor use Triangle?',
+			answer:
+				'Yes. Turn on Settings → MCP server, and the phone serves its tools to MCP clients on your computer over the same Wi-Fi or a USB cable. Copy the setup for your client from the Connect tab. Agents follow your tool switches and approval settings (or ask for every action, or only read), work in whichever Telegram account they name, and every session and call is kept in the Audit tab. In the Remote agents chat you can see their calls, approve them and talk to the agent.'
 		},
 		{
 			question: 'Can I change how the assistant behaves?',
@@ -437,7 +455,7 @@
 					{#each apps as app}
 						<li><BrandIcon name={app} size={26} /><span>{app}</span></li>
 					{/each}
-					<li class="ticker-more"><span>and 500+ more</span></li>
+					<li class="ticker-more"><span>and 800+ more</span></li>
 				</ul>
 			{/each}
 		</div>
@@ -700,7 +718,8 @@
 					<h3>A whole Telegram client</h3>
 					<p>
 						Chats, channels, files, stickers and voice notes, with several accounts at once, your
-						own folders of any chats, and Premium and Business settings.
+						own folders of any chats, Premium and Business settings, Telegram’s own AI, and
+						chat exports to JSON, HTML, Markdown or CSV.
 					</p>
 				</div>
 			</article>

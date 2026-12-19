@@ -20,6 +20,8 @@ const outgoingTools = {
   'post_story',
   'edit_story',
   'set_welcome_message',
+  'save_business_chat_link',
+  'set_business_start_page',
   'send_inline_result',
   'stream_bot_message',
   'bot_api',

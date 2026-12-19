@@ -14,6 +14,8 @@ import '../../../voice/player_sheet.dart';
 import '../../../voice/speaker.dart';
 import '../../domain/chat_models.dart';
 import '../../../assistant/presentation/watch_event_sheet.dart';
+import '../../../remote/mcp_audit_screen.dart';
+import '../../../remote/mcp_server.dart' show agentDisplayName;
 import '../../../settings/data/settings.dart';
 import '../../../settings/presentation/model_picker_screen.dart' show showModelDetails;
 import '../../../ai/data/ai.dart';
@@ -30,6 +32,61 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 final _postRef = RegExp(r'post:(-?\d+):(\d+)');
 
+/// Above a remote agent's tool card: which agent, what it is doing, when.
+/// Tap for its session in the MCP audit.
+class _AgentCallHeader extends StatelessWidget {
+  const _AgentCallHeader({required this.entry, required this.agent, required this.showTime});
+  final UserEntry entry;
+  final String agent;
+  final bool showTime;
+
+  @override
+  Widget build(BuildContext context) {
+    final session = entry.agentSession;
+    final name = agentDisplayName(agent);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.s, top: Space.xs),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.m),
+        onTap: session == null ? null : () => openMcpSession(context, session),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: Space.xs),
+          child: Row(
+            children: [
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: AppColors.tint.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(Radii.s),
+                ),
+                child: Icon(Icons.terminal_rounded, size: 15, color: AppColors.tint),
+              ),
+              const SizedBox(width: Space.s),
+              Flexible(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                      TextSpan(text: '  ${entry.text}', style: TextStyle(color: AppColors.text2)),
+                    ],
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.bodySmall?.copyWith(color: AppColors.text),
+                ),
+              ),
+              const SizedBox(width: Space.s),
+              if (showTime) Text(TimeOfDay.fromDateTime(entry.at.toLocal()).format(context), style: context.text.labelSmall),
+              if (session != null) Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.text3),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class UserBubble extends ConsumerWidget {
   const UserBubble({super.key, required this.entry, this.posts = const {}});
   final UserEntry entry;
@@ -39,7 +96,10 @@ class UserBubble extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final showDateTime = ref.watch(settingsProvider.select((s) => s.showChatDateTime));
     final showCompact = ref.watch(settingsProvider.select((s) => s.compactChat));
-    final event = entry.event;
+    final agent = entry.agent;
+    // Older remote-agent entries were saved as watch events.
+    final event = agent == null ? entry.event : null;
+    if (agent != null) return _AgentCallHeader(entry: entry, agent: agent, showTime: showDateTime);
     if (event != null) {
       return Padding(
         padding: const EdgeInsets.only(bottom: Space.l),
@@ -386,7 +446,29 @@ class AssistantMessage extends ConsumerWidget {
                 },
               ),
               if (prefs.showChatSpeakButton && prefs.voiceEnabled) _ReadAloudButton(entry: entry, text: finalText),
-              if (entry.model.isNotEmpty && prefs.showModelName) ...[
+              if (entry.model.startsWith('agent:')) ...[
+                const SizedBox(width: Space.xs),
+                Flexible(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.terminal_rounded, size: 12, color: AppColors.text3),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            'from ${agentDisplayName(entry.model.substring(6))}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.text.labelSmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ] else if (entry.model.isNotEmpty && entry.model != 'remote' && prefs.showModelName) ...[
                 const SizedBox(width: Space.xs),
                 Flexible(
                   // The model that wrote this answer: tap for what it is and costs.

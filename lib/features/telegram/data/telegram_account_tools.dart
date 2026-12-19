@@ -151,7 +151,10 @@ extension AccountTools on TelegramToolRunner {
     _ => null,
   };
 
-  static final Map<int, String> _sessionLabels = {};
+  /// Device names by session id, for approval cards. Per runner, so each
+  /// account labels only its own sessions.
+  static final _sessionLabelsByRunner = Expando<Map<int, String>>('sessions');
+  Map<int, String> get _sessionLabels => _sessionLabelsByRunner[this] ??= {};
 
   String _sessionLabel(td.Session s) =>
       '${s.applicationName} ${s.applicationVersion} on ${s.deviceModel.isEmpty ? s.platform : s.deviceModel}'.trim();

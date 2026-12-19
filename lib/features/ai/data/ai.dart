@@ -573,3 +573,27 @@ const moreProviders = <MoreProvider>[
 
 /// Providers whose remaining balance omni_ai can read with `ai.credits`.
 const balanceProviders = {'gateway', 'openrouter', 'deepseek'};
+
+/// The credit left on [providerId]'s account, read with omni_ai as soon as
+/// something shows it: null when it has no key or publishes no balance. Read
+/// again when its key changes, and kept five minutes after nothing shows it.
+final providerCreditsProvider = FutureProvider.autoDispose.family<ProviderCredits?, String>((ref, id) async {
+  final key = ref.watch(
+    settingsProvider.select(
+      (s) => switch (id) {
+        'gateway' => s.vercelKey,
+        'openrouter' => s.openRouterKey,
+        _ => s.providerKeys[id] ?? '',
+      },
+    ),
+  );
+  if (key.trim().isEmpty || !balanceProviders.contains(id)) return null;
+  final link = ref.keepAlive();
+  final timer = Timer(const Duration(minutes: 5), link.close);
+  ref.onDispose(timer.cancel);
+  final ai = ref.read(aiProvider);
+  // The key that was just saved, in case the settings listener hasn't
+  // handed it over yet (an unchanged key is ignored).
+  ai.setApiKey(id, key, persist: false);
+  return ai.credits(id).timeout(const Duration(seconds: 20));
+});

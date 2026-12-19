@@ -38,7 +38,9 @@ Future<ToolOutput> runSafetyTool(
           },
       ],
       'muted_words': f.mutedWords,
-      'blocked_accounts': read(blockedSendersProvider).length,
+      // The block list followed live is the active account's; another
+      // account's count would be wrong, so it is left out there.
+      if (read(accountsProvider).activeId == account) 'blocked_accounts': read(blockedSendersProvider).length,
       'notices': {'accounts': f.labelBlockedAccounts, 'chats': f.labelBlockedChats, 'words': f.labelMutedWords},
       'in_archived': f.inArchived,
     };

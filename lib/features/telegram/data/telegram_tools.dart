@@ -3380,14 +3380,29 @@ class TelegramToolRunner {
     }
   }
 
+  /// The files a call names, as paths on the phone. By now names are paths
+  /// (the controller resolved them); one that still isn't a file is an
+  /// error, rather than a message that quietly goes without it.
+  List<String> _localFiles(Map<String, dynamic> args) {
+    final named = [
+      for (final f in (args['files'] as List? ?? const []))
+        if ('$f'.trim().isNotEmpty) '$f',
+    ];
+    final missing = [for (final f in named) if (!File(f).existsSync()) f.split(RegExp(r'[\\/]')).last];
+    if (missing.isNotEmpty) {
+      throw ArgumentError(
+        'No file named ${missing.map((m) => '"$m"').join(', ')} on the phone, so nothing was sent. '
+        'list_files shows the saved files (downloads included): pass a name or path from it in files.',
+      );
+    }
+    return named;
+  }
+
   /// Runs only after the person approved it in the chat.
   Future<ToolOutput> _send(Map<String, dynamic> args) async {
     final c = _requireChat(args);
     // By now these are local paths: the approval card resolved them.
-    final files = [
-      for (final f in (args['files'] as List? ?? const []))
-        if (File('$f').existsSync()) '$f',
-    ];
+    final files = _localFiles(args);
     final sent = await sendToChat(
       chatId: c.id,
       text: '${args['text'] ?? ''}',
@@ -5032,10 +5047,7 @@ class TelegramToolRunner {
       td.GetMessageThread(chatId: channel.id, messageId: postId),
       limited: true,
     );
-    final files = [
-      for (final f in (args['files'] as List? ?? const []))
-        if (File('$f').existsSync()) '$f',
-    ];
+    final files = _localFiles(args);
     final sent = await sendToChat(
       chatId: info.chatId,
       threadId: info.messageThreadId,
@@ -5084,10 +5096,7 @@ class TelegramToolRunner {
         note = "The quote isn't in the message, so the reply went without it. Copy the excerpt from the message's text.";
       }
     }
-    final files = [
-      for (final f in (args['files'] as List? ?? const []))
-        if (File('$f').existsSync()) '$f',
-    ];
+    final files = _localFiles(args);
     Future<List<td.Message>> send(td.InputTextQuote? q) => sendToChat(
       chatId: target,
       text: '${args['text'] ?? ''}',
@@ -5185,10 +5194,7 @@ class TelegramToolRunner {
     final c = _requireChat(args);
     final id = _intOrNull(args, 'message_id');
     final newText = args['text'] == null ? null : '${args['text']}'.trim();
-    final file = [
-      for (final f in (args['files'] as List? ?? const []))
-        if (File('$f').existsSync()) '$f',
-    ].firstOrNull;
+    final file = _localFiles(args).firstOrNull;
     if (id == null) throw ArgumentError('message_id is required');
     if (file == null && (newText == null || newText.isEmpty)) {
       throw ArgumentError(
@@ -5321,10 +5327,7 @@ class TelegramToolRunner {
         at.isBefore(DateTime.now().add(const Duration(seconds: 30)))) {
       throw ArgumentError('Give a future send_at (local time) or in_minutes.');
     }
-    final files = [
-      for (final f in (args['files'] as List? ?? const []))
-        if (File('$f').existsSync()) '$f',
-    ];
+    final files = _localFiles(args);
     final sent = await sendToChat(
       chatId: c.id,
       text: '${args['text'] ?? ''}',

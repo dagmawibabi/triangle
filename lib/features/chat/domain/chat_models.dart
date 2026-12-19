@@ -221,12 +221,17 @@ class Attachment {
 }
 
 class UserEntry extends ChatEntry {
-  UserEntry({required super.id, required this.text, super.at, this.attachments = const [], this.event});
+  UserEntry({required super.id, required this.text, super.at, this.attachments = const [], this.event, this.agent, this.agentSession});
   final String text;
   final List<Attachment> attachments;
 
   /// Set when a watch wrote this, not the person: the watch's name.
   final String? event;
+
+  /// Set when a remote agent (the MCP server) made this call: its name,
+  /// and its session in the MCP audit.
+  final String? agent;
+  final String? agentSession;
 
   @override
   Map<String, dynamic> toJson() => {
@@ -236,6 +241,8 @@ class UserEntry extends ChatEntry {
     'text': text,
     if (attachments.isNotEmpty) 'files': [for (final a in attachments) a.toJson()],
     'event': ?event,
+    'agent': ?agent,
+    'agent_session': ?agentSession,
   };
 
   factory UserEntry.fromJson(Map<String, dynamic> j) => UserEntry(
@@ -244,6 +251,8 @@ class UserEntry extends ChatEntry {
     at: DateTime.tryParse(j['at'] ?? ''),
     attachments: [for (final a in (j['files'] as List? ?? const [])) Attachment.fromJson(Map<String, dynamic>.from(a))],
     event: j['event'],
+    agent: j['agent'],
+    agentSession: j['agent_session'],
   );
 }
 
