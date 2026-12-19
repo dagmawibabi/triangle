@@ -26,6 +26,13 @@ class _McpServerScreenState extends ConsumerState<McpServerScreen> {
   String _via = 'wifi';
 
   @override
+  void initState() {
+    super.initState();
+    // The phone may have changed networks since the server started.
+    Future.microtask(() => ref.read(mcpServerProvider.notifier).refreshAddresses());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final s = ref.watch(settingsProvider);
     final m = ref.watch(mcpServerProvider);

@@ -1,3 +1,8 @@
+## Unreleased (vendored in Triangle)
+* Updated to TDLib 1.8.72 (ba53e6aef): bindings regenerated from its td_api.tl
+* Android `libtdjson.so` rebuilt for arm64-v8a, armeabi-v7a and x86_64 (NDK 23.2, OpenSSL 1.1.1w linked statically)
+* `GetForumTopics` takes `iconCustomEmojiId`, `excludeOpen` and `excludeClosed`; `PageBlockExpandableBlockQuote` holds `blocks` instead of `text`
+
 ## 2.3.10
 * Updated to TDLib 1.8.36 (87d881071)
 
