@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetUpgradedGiftsPromotionalAnimation** *(getUpgradedGiftsPromotionalAnimation)* - TDLib function
 ///
-/// Returns promotional animation for upgraded gifts.
+/// Returns the promotional animation for upgraded gifts.
 ///
 /// [Animation] is returned on completion.
 final class GetUpgradedGiftsPromotionalAnimation extends TdFunction {
   /// **GetUpgradedGiftsPromotionalAnimation** *(getUpgradedGiftsPromotionalAnimation)* - TDLib function
   ///
-  /// Returns promotional animation for upgraded gifts.
+  /// Returns the promotional animation for upgraded gifts.
   ///
   /// [Animation] is returned on completion.
   const GetUpgradedGiftsPromotionalAnimation();

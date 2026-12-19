@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReportPhoneNumberCodeMissing** *(reportPhoneNumberCodeMissing)* - TDLib function
 ///
-/// Reports that authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
+/// Reports that the authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
 ///
 /// * [mobileNetworkCode]: Current mobile network code.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ReportPhoneNumberCodeMissing extends TdFunction {
   /// **ReportPhoneNumberCodeMissing** *(reportPhoneNumberCodeMissing)* - TDLib function
   ///
-  /// Reports that authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
+  /// Reports that the authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
   ///
   /// * [mobileNetworkCode]: Current mobile network code.
   ///

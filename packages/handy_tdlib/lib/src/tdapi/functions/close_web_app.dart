@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Informs TDLib that a previously opened Web App was closed.
 ///
-/// * [webAppLaunchId]: Identifier of Web App launch, received from openWebApp.
+/// * [webAppLaunchId]: Identifier of the Web App launch, received from openWebApp.
 ///
 /// [Ok] is returned on completion.
 final class CloseWebApp extends TdFunction {
@@ -12,14 +12,14 @@ final class CloseWebApp extends TdFunction {
   ///
   /// Informs TDLib that a previously opened Web App was closed.
   ///
-  /// * [webAppLaunchId]: Identifier of Web App launch, received from openWebApp.
+  /// * [webAppLaunchId]: Identifier of the Web App launch, received from openWebApp.
   ///
   /// [Ok] is returned on completion.
   const CloseWebApp({
     required this.webAppLaunchId,
   });
 
-  /// Identifier of Web App launch, received from openWebApp
+  /// Identifier of the Web App launch, received from openWebApp
   final int webAppLaunchId;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class CloseWebApp extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [web_app_launch_id]: Identifier of Web App launch, received from openWebApp
+  /// * [web_app_launch_id]: Identifier of the Web App launch, received from openWebApp
   CloseWebApp copyWith({
     int? webAppLaunchId,
   }) =>

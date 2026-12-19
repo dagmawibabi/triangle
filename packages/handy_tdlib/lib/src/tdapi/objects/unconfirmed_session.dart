@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Contains information about an unconfirmed session.
 ///
 /// * [type]: Session type.
-/// * [date]: Point in time (Unix timestamp) when the user has logged in or the business bot was connected.
+/// * [date]: Point in time (Unix timestamp) when the user logged in or the business bot was connected.
 /// * [deviceModel]: Model of the device that was used for the session creation, as provided by the application.
 /// * [location]: A human-readable description of the location from which the session was created, based on the IP address.
 final class UnconfirmedSession extends TdObject {
@@ -14,7 +14,7 @@ final class UnconfirmedSession extends TdObject {
   /// Contains information about an unconfirmed session.
   ///
   /// * [type]: Session type.
-  /// * [date]: Point in time (Unix timestamp) when the user has logged in or the business bot was connected.
+  /// * [date]: Point in time (Unix timestamp) when the user logged in or the business bot was connected.
   /// * [deviceModel]: Model of the device that was used for the session creation, as provided by the application.
   /// * [location]: A human-readable description of the location from which the session was created, based on the IP address.
   const UnconfirmedSession({
@@ -27,7 +27,7 @@ final class UnconfirmedSession extends TdObject {
   /// Session type
   final SessionType type;
 
-  /// Point in time (Unix timestamp) when the user has logged in or the business bot was connected
+  /// Point in time (Unix timestamp) when the user logged in or the business bot was connected
   final int date;
 
   /// Model of the device that was used for the session creation, as provided by the application
@@ -61,7 +61,7 @@ final class UnconfirmedSession extends TdObject {
   ///
   /// Properties:
   /// * [type]: Session type
-  /// * [date]: Point in time (Unix timestamp) when the user has logged in or the business bot was connected
+  /// * [date]: Point in time (Unix timestamp) when the user logged in or the business bot was connected
   /// * [device_model]: Model of the device that was used for the session creation, as provided by the application
   /// * [location]: A human-readable description of the location from which the session was created, based on the IP address
   UnconfirmedSession copyWith({

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **TranslateMessageRichMessage** *(translateMessageRichMessage)* - TDLib function
 ///
-/// Extracts rich message of the given message and translates it to the given language.
+/// Extracts the rich message of the given message and translates it to the given language.
 ///
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class TranslateMessageRichMessage extends TdFunction {
   /// **TranslateMessageRichMessage** *(translateMessageRichMessage)* - TDLib function
   ///
-  /// Extracts rich message of the given message and translates it to the given language.
+  /// Extracts the rich message of the given message and translates it to the given language.
   ///
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.

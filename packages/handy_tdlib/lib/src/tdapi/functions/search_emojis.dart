@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchEmojis** *(searchEmojis)* - TDLib function
 ///
-/// Searches for emojis by keywords. Supported only if the file database is enabled. Order of results is unspecified.
+/// Searches for emojis by keywords. Supported only if the file database is enabled. The order of results is unspecified.
 ///
 /// * [text]: Text to search for.
 /// * [inputLanguageCodes]: List of possible IETF language tags of the user's input language; may be empty if unknown.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SearchEmojis extends TdFunction {
   /// **SearchEmojis** *(searchEmojis)* - TDLib function
   ///
-  /// Searches for emojis by keywords. Supported only if the file database is enabled. Order of results is unspecified.
+  /// Searches for emojis by keywords. Supported only if the file database is enabled. The order of results is unspecified.
   ///
   /// * [text]: Text to search for.
   /// * [inputLanguageCodes]: List of possible IETF language tags of the user's input language; may be empty if unknown.

@@ -2,37 +2,37 @@ part of '../tdapi.dart';
 
 /// **SendEphemeralMessage** *(sendEphemeralMessage)* - TDLib function
 ///
-/// Sends an ephemeral message which will be received only by one bot in a chat. Currently, only ephemeral bot commands and replies to bot ephemeral messages can be sent using the method.. The message is persistent across application restarts only if the message database is used. Returns the sent message.
+/// Sends an ephemeral message that will be received only by one bot in a chat. Currently, only ephemeral bot commands and replies to bot ephemeral messages can be sent using the method.. The message is persistent across application restarts only if the message database is used. Returns the sent message.
 ///
 /// * [chatId]: Target chat.
 /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
 /// * [receiverUserId]: Identifier of the user who will receive the message.
-/// * [callbackQueryId]: Identifier of the callback query which triggered the message; for bots only.
+/// * [callbackQueryId]: Identifier of the callback query that triggered the message; for bots only.
 /// * [replaceCallbackQueryMessage]: Pass true if the ephemeral message must replace the message from which the callback query originated; for bots only.
-/// * [replyTo]: Information about the message to be replied; pass null if none. The message can be an incoming ephemeral message *(optional)*.
+/// * [replyTo]: Information about the message to be replied to; pass null if none. The message can be an incoming ephemeral message *(optional)*.
 /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving; for bots only.
-/// * [sendingId]: Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+/// * [sendingId]: Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
 /// * [onlyPreview]: Pass true to get a fake message instead of actually sending it.
 /// * [replyMarkup]: Markup for replying to the message; pass null if none; for bots only *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact.
 ///
 /// [Message] is returned on completion.
 final class SendEphemeralMessage extends TdFunction {
   /// **SendEphemeralMessage** *(sendEphemeralMessage)* - TDLib function
   ///
-  /// Sends an ephemeral message which will be received only by one bot in a chat. Currently, only ephemeral bot commands and replies to bot ephemeral messages can be sent using the method.. The message is persistent across application restarts only if the message database is used. Returns the sent message.
+  /// Sends an ephemeral message that will be received only by one bot in a chat. Currently, only ephemeral bot commands and replies to bot ephemeral messages can be sent using the method.. The message is persistent across application restarts only if the message database is used. Returns the sent message.
   ///
   /// * [chatId]: Target chat.
   /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
   /// * [receiverUserId]: Identifier of the user who will receive the message.
-  /// * [callbackQueryId]: Identifier of the callback query which triggered the message; for bots only.
+  /// * [callbackQueryId]: Identifier of the callback query that triggered the message; for bots only.
   /// * [replaceCallbackQueryMessage]: Pass true if the ephemeral message must replace the message from which the callback query originated; for bots only.
-  /// * [replyTo]: Information about the message to be replied; pass null if none. The message can be an incoming ephemeral message *(optional)*.
+  /// * [replyTo]: Information about the message to be replied to; pass null if none. The message can be an incoming ephemeral message *(optional)*.
   /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving; for bots only.
-  /// * [sendingId]: Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+  /// * [sendingId]: Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
   /// * [onlyPreview]: Pass true to get a fake message instead of actually sending it.
   /// * [replyMarkup]: Markup for replying to the message; pass null if none; for bots only *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact.
   ///
   /// [Message] is returned on completion.
   const SendEphemeralMessage({
@@ -58,19 +58,19 @@ final class SendEphemeralMessage extends TdFunction {
   /// Identifier of the user who will receive the message
   final int receiverUserId;
 
-  /// Identifier of the callback query which triggered the message; for bots only
+  /// Identifier of the callback query that triggered the message; for bots only
   final int callbackQueryId;
 
   /// Pass true if the ephemeral message must replace the message from which the callback query originated; for bots only
   final bool replaceCallbackQueryMessage;
 
-  /// Information about the message to be replied; pass null if none. The message can be an incoming ephemeral message
+  /// Information about the message to be replied to; pass null if none. The message can be an incoming ephemeral message
   final InputMessageReplyTo? replyTo;
 
   /// Pass true if the content of the message must be protected from forwarding and saving; for bots only
   final bool protectContent;
 
-  /// Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
+  /// Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
   final int sendingId;
 
   /// Pass true to get a fake message instead of actually sending it
@@ -79,7 +79,7 @@ final class SendEphemeralMessage extends TdFunction {
   /// Markup for replying to the message; pass null if none; for bots only
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -108,14 +108,14 @@ final class SendEphemeralMessage extends TdFunction {
   /// * [chat_id]: Target chat
   /// * [topic_id]: Topic in which the message will be sent; pass null if none
   /// * [receiver_user_id]: Identifier of the user who will receive the message
-  /// * [callback_query_id]: Identifier of the callback query which triggered the message; for bots only
+  /// * [callback_query_id]: Identifier of the callback query that triggered the message; for bots only
   /// * [replace_callback_query_message]: Pass true if the ephemeral message must replace the message from which the callback query originated; for bots only
-  /// * [reply_to]: Information about the message to be replied; pass null if none. The message can be an incoming ephemeral message
+  /// * [reply_to]: Information about the message to be replied to; pass null if none. The message can be an incoming ephemeral message
   /// * [protect_content]: Pass true if the content of the message must be protected from forwarding and saving; for bots only
-  /// * [sending_id]: Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
+  /// * [sending_id]: Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
   /// * [only_preview]: Pass true to get a fake message instead of actually sending it
   /// * [reply_markup]: Markup for replying to the message; pass null if none; for bots only
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact
   SendEphemeralMessage copyWith({
     int? chatId,
     MessageTopic? topicId,

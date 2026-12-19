@@ -253,11 +253,11 @@ final class TopChatCategoryInlineBots extends TopChatCategory {
 
 /// **TopChatCategoryGuestBots** *(topChatCategoryGuestBots)* - child of TopChatCategory
 ///
-/// A category containing frequently used chats with bots, which were used as guest bots.
+/// A category containing frequently used chats with bots that were used as guest bots.
 final class TopChatCategoryGuestBots extends TopChatCategory {
   /// **TopChatCategoryGuestBots** *(topChatCategoryGuestBots)* - child of TopChatCategory
   ///
-  /// A category containing frequently used chats with bots, which were used as guest bots.
+  /// A category containing frequently used chats with bots that were used as guest bots.
   const TopChatCategoryGuestBots();
 
   /// Parse from a json
@@ -290,11 +290,11 @@ final class TopChatCategoryGuestBots extends TopChatCategory {
 
 /// **TopChatCategoryWebAppBots** *(topChatCategoryWebAppBots)* - child of TopChatCategory
 ///
-/// A category containing frequently used chats with bots, which Web Apps were opened.
+/// A category containing frequently used chats with bots whose Web Apps were opened.
 final class TopChatCategoryWebAppBots extends TopChatCategory {
   /// **TopChatCategoryWebAppBots** *(topChatCategoryWebAppBots)* - child of TopChatCategory
   ///
-  /// A category containing frequently used chats with bots, which Web Apps were opened.
+  /// A category containing frequently used chats with bots whose Web Apps were opened.
   const TopChatCategoryWebAppBots();
 
   /// Parse from a json

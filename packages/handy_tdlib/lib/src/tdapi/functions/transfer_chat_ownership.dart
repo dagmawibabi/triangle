@@ -2,20 +2,20 @@ part of '../tdapi.dart';
 
 /// **TransferChatOwnership** *(transferChatOwnership)* - TDLib function
 ///
-/// Changes the owner of a chat; for basic groups, supergroups and channel chats only; requires owner privileges in the chat. Use the method canTransferOwnership to check whether the ownership can be transferred from the current session.
+/// Changes the owner of a chat; for basic groups, supergroups, and channel chats only; requires owner privileges in the chat.. Use the method canTransferOwnership to check whether the ownership can be transferred from the current session.
 ///
 /// * [chatId]: Chat identifier.
-/// * [userId]: Identifier of the user to which transfer the ownership. The ownership can't be transferred to a bot or to a deleted user.
+/// * [userId]: Identifier of the user to whom to transfer the ownership. The ownership can't be transferred to a bot or to a deleted user.
 /// * [password]: The 2-step verification password of the current user.
 ///
 /// [Ok] is returned on completion.
 final class TransferChatOwnership extends TdFunction {
   /// **TransferChatOwnership** *(transferChatOwnership)* - TDLib function
   ///
-  /// Changes the owner of a chat; for basic groups, supergroups and channel chats only; requires owner privileges in the chat. Use the method canTransferOwnership to check whether the ownership can be transferred from the current session.
+  /// Changes the owner of a chat; for basic groups, supergroups, and channel chats only; requires owner privileges in the chat.. Use the method canTransferOwnership to check whether the ownership can be transferred from the current session.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [userId]: Identifier of the user to which transfer the ownership. The ownership can't be transferred to a bot or to a deleted user.
+  /// * [userId]: Identifier of the user to whom to transfer the ownership. The ownership can't be transferred to a bot or to a deleted user.
   /// * [password]: The 2-step verification password of the current user.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class TransferChatOwnership extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// Identifier of the user to which transfer the ownership. The ownership can't be transferred to a bot or to a deleted user
+  /// Identifier of the user to whom to transfer the ownership. The ownership can't be transferred to a bot or to a deleted user
   final int userId;
 
   /// The 2-step verification password of the current user
@@ -50,7 +50,7 @@ final class TransferChatOwnership extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [user_id]: Identifier of the user to which transfer the ownership. The ownership can't be transferred to a bot or to a deleted user
+  /// * [user_id]: Identifier of the user to whom to transfer the ownership. The ownership can't be transferred to a bot or to a deleted user
   /// * [password]: The 2-step verification password of the current user
   TransferChatOwnership copyWith({
     int? chatId,

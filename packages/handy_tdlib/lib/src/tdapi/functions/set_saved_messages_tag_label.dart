@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **SetSavedMessagesTagLabel** *(setSavedMessagesTagLabel)* - TDLib function
 ///
-/// Changes label of a Saved Messages tag; for Telegram Premium users only.
+/// Changes the label of a Saved Messages tag; for Telegram Premium users only.
 ///
-/// * [tag]: The tag which label will be changed.
+/// * [tag]: The tag whose label will be changed.
 /// * [label]: New label for the tag; 0-12 characters.
 ///
 /// [Ok] is returned on completion.
 final class SetSavedMessagesTagLabel extends TdFunction {
   /// **SetSavedMessagesTagLabel** *(setSavedMessagesTagLabel)* - TDLib function
   ///
-  /// Changes label of a Saved Messages tag; for Telegram Premium users only.
+  /// Changes the label of a Saved Messages tag; for Telegram Premium users only.
   ///
-  /// * [tag]: The tag which label will be changed.
+  /// * [tag]: The tag whose label will be changed.
   /// * [label]: New label for the tag; 0-12 characters.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetSavedMessagesTagLabel extends TdFunction {
     required this.label,
   });
 
-  /// The tag which label will be changed
+  /// The tag whose label will be changed
   final ReactionType tag;
 
   /// New label for the tag; 0-12 characters
@@ -42,7 +42,7 @@ final class SetSavedMessagesTagLabel extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [tag]: The tag which label will be changed
+  /// * [tag]: The tag whose label will be changed
   /// * [label]: New label for the tag; 0-12 characters
   SetSavedMessagesTagLabel copyWith({
     ReactionType? tag,

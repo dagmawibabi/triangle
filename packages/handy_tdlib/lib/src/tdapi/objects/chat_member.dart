@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Describes a user or a chat as a member of another chat.
 ///
-/// * [memberId]: Identifier of the chat member. Currently, other chats can be only Left or Banned. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels.
+/// * [memberId]: Identifier of the chat member. Currently, other chats can only be Left or Banned.. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels.
 /// * [tag]: Tag of the chat member or its custom title if the member is an administrator of the chat; 0-16 characters without emoji; applicable to basic groups and supergroups only.
 /// * [inviterUserId]: Identifier of a user who invited/promoted/banned this member in the chat; 0 if unknown.
 /// * [joinedChatDate]: Point in time (Unix timestamp) when the user joined/was promoted/was banned in the chat.
@@ -14,7 +14,7 @@ final class ChatMember extends TdObject {
   ///
   /// Describes a user or a chat as a member of another chat.
   ///
-  /// * [memberId]: Identifier of the chat member. Currently, other chats can be only Left or Banned. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels.
+  /// * [memberId]: Identifier of the chat member. Currently, other chats can only be Left or Banned.. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels.
   /// * [tag]: Tag of the chat member or its custom title if the member is an administrator of the chat; 0-16 characters without emoji; applicable to basic groups and supergroups only.
   /// * [inviterUserId]: Identifier of a user who invited/promoted/banned this member in the chat; 0 if unknown.
   /// * [joinedChatDate]: Point in time (Unix timestamp) when the user joined/was promoted/was banned in the chat.
@@ -29,7 +29,7 @@ final class ChatMember extends TdObject {
     this.clientId,
   });
 
-  /// Identifier of the chat member. Currently, other chats can be only Left or Banned. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels
+  /// Identifier of the chat member. Currently, other chats can only be Left or Banned.. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels
   final MessageSender memberId;
 
   /// Tag of the chat member or its custom title if the member is an administrator of the chat; 0-16 characters without emoji; applicable to basic groups and supergroups only
@@ -79,7 +79,7 @@ final class ChatMember extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [member_id]: Identifier of the chat member. Currently, other chats can be only Left or Banned. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels
+  /// * [member_id]: Identifier of the chat member. Currently, other chats can only be Left or Banned.. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels
   /// * [tag]: Tag of the chat member or its custom title if the member is an administrator of the chat; 0-16 characters without emoji; applicable to basic groups and supergroups only
   /// * [inviter_user_id]: Identifier of a user who invited/promoted/banned this member in the chat; 0 if unknown
   /// * [joined_chat_date]: Point in time (Unix timestamp) when the user joined/was promoted/was banned in the chat

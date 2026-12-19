@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [iconCustomEmojiId]: Identifier of the custom emoji that is used as the verification sign.
 /// * [organizationName]: Name of the organization that provides verification.
 /// * [defaultCustomDescription]: Default custom description of verification reason to be used as placeholder in setMessageSenderBotVerification; may be null if none *(optional)*.
-/// * [canSetCustomDescription]: True, if the bot is allowed to provide custom description for verified entities.
+/// * [canSetCustomDescription]: True, if the bot is allowed to provide a custom description for verified entities.
 final class BotVerificationParameters extends TdObject {
   /// **BotVerificationParameters** *(botVerificationParameters)* - basic class
   ///
@@ -16,7 +16,7 @@ final class BotVerificationParameters extends TdObject {
   /// * [iconCustomEmojiId]: Identifier of the custom emoji that is used as the verification sign.
   /// * [organizationName]: Name of the organization that provides verification.
   /// * [defaultCustomDescription]: Default custom description of verification reason to be used as placeholder in setMessageSenderBotVerification; may be null if none *(optional)*.
-  /// * [canSetCustomDescription]: True, if the bot is allowed to provide custom description for verified entities.
+  /// * [canSetCustomDescription]: True, if the bot is allowed to provide a custom description for verified entities.
   const BotVerificationParameters({
     required this.iconCustomEmojiId,
     required this.organizationName,
@@ -33,7 +33,7 @@ final class BotVerificationParameters extends TdObject {
   /// Default custom description of verification reason to be used as placeholder in setMessageSenderBotVerification; may be null if none
   final FormattedText? defaultCustomDescription;
 
-  /// True, if the bot is allowed to provide custom description for verified entities
+  /// True, if the bot is allowed to provide a custom description for verified entities
   final bool canSetCustomDescription;
 
   /// Parse from a json
@@ -67,7 +67,7 @@ final class BotVerificationParameters extends TdObject {
   /// * [icon_custom_emoji_id]: Identifier of the custom emoji that is used as the verification sign
   /// * [organization_name]: Name of the organization that provides verification
   /// * [default_custom_description]: Default custom description of verification reason to be used as placeholder in setMessageSenderBotVerification; may be null if none
-  /// * [can_set_custom_description]: True, if the bot is allowed to provide custom description for verified entities
+  /// * [can_set_custom_description]: True, if the bot is allowed to provide a custom description for verified entities
   BotVerificationParameters copyWith({
     int? iconCustomEmojiId,
     String? organizationName,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **TonNft** *(tonNft)* - basic class
 ///
-/// Represents an NFT in the TON blockchain.
+/// Represents an NFT on the TON blockchain.
 ///
 /// * [collectionAddress]: Address of the collection to which the NFT belongs; may be empty if unknown.
 /// * [address]: Address of the NFT.
@@ -20,7 +20,7 @@ part of '../tdapi.dart';
 final class TonNft extends TdObject {
   /// **TonNft** *(tonNft)* - basic class
   ///
-  /// Represents an NFT in the TON blockchain.
+  /// Represents an NFT on the TON blockchain.
   ///
   /// * [collectionAddress]: Address of the collection to which the NFT belongs; may be empty if unknown.
   /// * [address]: Address of the NFT.

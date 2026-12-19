@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **DeviceToken** *(deviceToken)* - parent
 ///
-/// Represents a data needed to subscribe for push notifications through registerDevice method.
+/// Represents data needed to subscribe to push notifications through the registerDevice method.
 sealed class DeviceToken extends TdObject {
   /// **DeviceToken** *(deviceToken)* - parent
   ///
-  /// Represents a data needed to subscribe for push notifications through registerDevice method.
+  /// Represents data needed to subscribe to push notifications through the registerDevice method.
   const DeviceToken();
 
   /// a DeviceToken return type can be :
@@ -146,14 +146,14 @@ final class DeviceTokenFirebaseCloudMessaging extends DeviceToken {
 
 /// **DeviceTokenApplePush** *(deviceTokenApplePush)* - child of DeviceToken
 ///
-/// A token for Apple Push Notification service.
+/// A token for the Apple Push Notification service.
 ///
 /// * [deviceToken]: Device token; may be empty to deregister a device.
 /// * [isAppSandbox]: True, if App Sandbox is enabled.
 final class DeviceTokenApplePush extends DeviceToken {
   /// **DeviceTokenApplePush** *(deviceTokenApplePush)* - child of DeviceToken
   ///
-  /// A token for Apple Push Notification service.
+  /// A token for the Apple Push Notification service.
   ///
   /// * [deviceToken]: Device token; may be empty to deregister a device.
   /// * [isAppSandbox]: True, if App Sandbox is enabled.
@@ -214,7 +214,7 @@ final class DeviceTokenApplePush extends DeviceToken {
 
 /// **DeviceTokenApplePushVoIP** *(deviceTokenApplePushVoIP)* - child of DeviceToken
 ///
-/// A token for Apple Push Notification service VoIP notifications.
+/// A token for the Apple Push Notification service VoIP notifications.
 ///
 /// * [deviceToken]: Device token; may be empty to deregister a device.
 /// * [isAppSandbox]: True, if App Sandbox is enabled.
@@ -222,7 +222,7 @@ final class DeviceTokenApplePush extends DeviceToken {
 final class DeviceTokenApplePushVoIP extends DeviceToken {
   /// **DeviceTokenApplePushVoIP** *(deviceTokenApplePushVoIP)* - child of DeviceToken
   ///
-  /// A token for Apple Push Notification service VoIP notifications.
+  /// A token for the Apple Push Notification service VoIP notifications.
   ///
   /// * [deviceToken]: Device token; may be empty to deregister a device.
   /// * [isAppSandbox]: True, if App Sandbox is enabled.
@@ -464,7 +464,7 @@ final class DeviceTokenMicrosoftPushVoIP extends DeviceToken {
 
 /// **DeviceTokenWebPush** *(deviceTokenWebPush)* - child of DeviceToken
 ///
-/// A token for web Push API.
+/// A token for the web Push API.
 ///
 /// * [endpoint]: Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device.
 /// * [p256dhBase64url]: Base64url-encoded P-256 elliptic curve Diffie-Hellman public key.
@@ -472,7 +472,7 @@ final class DeviceTokenMicrosoftPushVoIP extends DeviceToken {
 final class DeviceTokenWebPush extends DeviceToken {
   /// **DeviceTokenWebPush** *(deviceTokenWebPush)* - child of DeviceToken
   ///
-  /// A token for web Push API.
+  /// A token for the web Push API.
   ///
   /// * [endpoint]: Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device.
   /// * [p256dhBase64url]: Base64url-encoded P-256 elliptic curve Diffie-Hellman public key.
@@ -543,13 +543,13 @@ final class DeviceTokenWebPush extends DeviceToken {
 
 /// **DeviceTokenSimplePush** *(deviceTokenSimplePush)* - child of DeviceToken
 ///
-/// A token for Simple Push API for Firefox OS.
+/// A token for the Simple Push API for Firefox OS.
 ///
 /// * [endpoint]: Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device.
 final class DeviceTokenSimplePush extends DeviceToken {
   /// **DeviceTokenSimplePush** *(deviceTokenSimplePush)* - child of DeviceToken
   ///
-  /// A token for Simple Push API for Firefox OS.
+  /// A token for the Simple Push API for Firefox OS.
   ///
   /// * [endpoint]: Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device.
   const DeviceTokenSimplePush({
@@ -600,13 +600,13 @@ final class DeviceTokenSimplePush extends DeviceToken {
 
 /// **DeviceTokenUbuntuPush** *(deviceTokenUbuntuPush)* - child of DeviceToken
 ///
-/// A token for Ubuntu Push Client service.
+/// A token for the Ubuntu Push Client service.
 ///
 /// * [token]: Token; may be empty to deregister a device.
 final class DeviceTokenUbuntuPush extends DeviceToken {
   /// **DeviceTokenUbuntuPush** *(deviceTokenUbuntuPush)* - child of DeviceToken
   ///
-  /// A token for Ubuntu Push Client service.
+  /// A token for the Ubuntu Push Client service.
   ///
   /// * [token]: Token; may be empty to deregister a device.
   const DeviceTokenUbuntuPush({

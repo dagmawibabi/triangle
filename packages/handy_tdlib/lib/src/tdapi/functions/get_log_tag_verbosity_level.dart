@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **GetLogTagVerbosityLevel** *(getLogTagVerbosityLevel)* - TDLib function
 ///
-/// Returns current verbosity level for a specified TDLib internal log tag. Can be called synchronously.
+/// Returns the current verbosity level for a specified TDLib internal log tag. Can be called synchronously.
 ///
-/// * [tag]: Logging tag to change verbosity level.
+/// * [tag]: Logging tag for which to change the verbosity level.
 ///
 /// [LogVerbosityLevel] is returned on completion.
 final class GetLogTagVerbosityLevel extends TdFunction {
   /// **GetLogTagVerbosityLevel** *(getLogTagVerbosityLevel)* - TDLib function
   ///
-  /// Returns current verbosity level for a specified TDLib internal log tag. Can be called synchronously.
+  /// Returns the current verbosity level for a specified TDLib internal log tag. Can be called synchronously.
   ///
-  /// * [tag]: Logging tag to change verbosity level.
+  /// * [tag]: Logging tag for which to change the verbosity level.
   ///
   /// [LogVerbosityLevel] is returned on completion.
   const GetLogTagVerbosityLevel({
     required this.tag,
   });
 
-  /// Logging tag to change verbosity level
+  /// Logging tag for which to change the verbosity level
   final String tag;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class GetLogTagVerbosityLevel extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [tag]: Logging tag to change verbosity level
+  /// * [tag]: Logging tag for which to change the verbosity level
   GetLogTagVerbosityLevel copyWith({
     String? tag,
   }) =>

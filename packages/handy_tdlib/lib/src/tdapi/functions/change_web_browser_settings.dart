@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes web browser settings.
 ///
 /// * [openExternalBrowser]: Pass true if links must be opened in an external browser by default.
-/// * [displayCloseButton]: Pass true if a close button must be shown in the in-app browser; for Android app only.
+/// * [displayCloseButton]: Pass true if a close button must be shown in the in-app browser; for the Android app only.
 ///
 /// [Ok] is returned on completion.
 final class ChangeWebBrowserSettings extends TdFunction {
@@ -14,7 +14,7 @@ final class ChangeWebBrowserSettings extends TdFunction {
   /// Changes web browser settings.
   ///
   /// * [openExternalBrowser]: Pass true if links must be opened in an external browser by default.
-  /// * [displayCloseButton]: Pass true if a close button must be shown in the in-app browser; for Android app only.
+  /// * [displayCloseButton]: Pass true if a close button must be shown in the in-app browser; for the Android app only.
   ///
   /// [Ok] is returned on completion.
   const ChangeWebBrowserSettings({
@@ -25,7 +25,7 @@ final class ChangeWebBrowserSettings extends TdFunction {
   /// Pass true if links must be opened in an external browser by default
   final bool openExternalBrowser;
 
-  /// Pass true if a close button must be shown in the in-app browser; for Android app only
+  /// Pass true if a close button must be shown in the in-app browser; for the Android app only
   final bool displayCloseButton;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class ChangeWebBrowserSettings extends TdFunction {
   ///
   /// Properties:
   /// * [open_external_browser]: Pass true if links must be opened in an external browser by default
-  /// * [display_close_button]: Pass true if a close button must be shown in the in-app browser; for Android app only
+  /// * [display_close_button]: Pass true if a close button must be shown in the in-app browser; for the Android app only
   ChangeWebBrowserSettings copyWith({
     bool? openExternalBrowser,
     bool? displayCloseButton,

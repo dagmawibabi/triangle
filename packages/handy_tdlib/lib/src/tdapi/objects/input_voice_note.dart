@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// A voice note to be sent.
 ///
-/// * [voiceNote]: Voice note file to be sent. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio.
+/// * [voiceNote]: Voice note file to be sent.. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio.
 /// * [duration]: Duration of the voice note, in seconds.
 /// * [waveform]: Waveform representation of the voice note in 5-bit format.
 final class InputVoiceNote extends TdObject {
@@ -12,7 +12,7 @@ final class InputVoiceNote extends TdObject {
   ///
   /// A voice note to be sent.
   ///
-  /// * [voiceNote]: Voice note file to be sent. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio.
+  /// * [voiceNote]: Voice note file to be sent.. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio.
   /// * [duration]: Duration of the voice note, in seconds.
   /// * [waveform]: Waveform representation of the voice note in 5-bit format.
   const InputVoiceNote({
@@ -21,7 +21,7 @@ final class InputVoiceNote extends TdObject {
     required this.waveform,
   });
 
-  /// Voice note file to be sent. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio
+  /// Voice note file to be sent.. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio
   final InputFile voiceNote;
 
   /// Duration of the voice note, in seconds
@@ -51,7 +51,7 @@ final class InputVoiceNote extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [voice_note]: Voice note file to be sent. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio
+  /// * [voice_note]: Voice note file to be sent.. The voice note must be encoded with the Opus codec and stored inside an OGG container with a single audio channel, or be in MP3 or M4A format as regular audio
   /// * [duration]: Duration of the voice note, in seconds
   /// * [waveform]: Waveform representation of the voice note in 5-bit format
   InputVoiceNote copyWith({

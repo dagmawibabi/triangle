@@ -2,9 +2,9 @@ part of '../tdapi.dart';
 
 /// **SearchCallMessages** *(searchCallMessages)* - TDLib function
 ///
-/// Searches for call and group call messages. Returns the results in reverse chronological order (i.e., in order of decreasing message_id). For optimal performance, the number of returned messages is chosen by TDLib.
+/// Searches for call and group call messages. Returns the results in reverse chronological order (i.e., in order of decreasing message.id).. For optimal performance, the number of returned messages is chosen by TDLib.
 ///
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
 /// * [onlyMissed]: Pass true to search only for messages with missed/declined calls.
 ///
@@ -12,9 +12,9 @@ part of '../tdapi.dart';
 final class SearchCallMessages extends TdFunction {
   /// **SearchCallMessages** *(searchCallMessages)* - TDLib function
   ///
-  /// Searches for call and group call messages. Returns the results in reverse chronological order (i.e., in order of decreasing message_id). For optimal performance, the number of returned messages is chosen by TDLib.
+  /// Searches for call and group call messages. Returns the results in reverse chronological order (i.e., in order of decreasing message.id).. For optimal performance, the number of returned messages is chosen by TDLib.
   ///
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
   /// * [onlyMissed]: Pass true to search only for messages with missed/declined calls.
   ///
@@ -25,7 +25,7 @@ final class SearchCallMessages extends TdFunction {
     required this.onlyMissed,
   });
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
@@ -49,7 +49,7 @@ final class SearchCallMessages extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
   /// * [only_missed]: Pass true to search only for messages with missed/declined calls
   SearchCallMessages copyWith({

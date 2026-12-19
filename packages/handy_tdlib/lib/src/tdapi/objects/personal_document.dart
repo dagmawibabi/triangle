@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **PersonalDocument** *(personalDocument)* - basic class
 ///
-/// A personal document, containing some information about a user.
+/// A personal document containing some information about a user.
 ///
 /// * [files]: List of files containing the pages of the document.
 /// * [translation]: List of files containing a certified English translation of the document.
 final class PersonalDocument extends TdObject {
   /// **PersonalDocument** *(personalDocument)* - basic class
   ///
-  /// A personal document, containing some information about a user.
+  /// A personal document containing some information about a user.
   ///
   /// * [files]: List of files containing the pages of the document.
   /// * [translation]: List of files containing a certified English translation of the document.

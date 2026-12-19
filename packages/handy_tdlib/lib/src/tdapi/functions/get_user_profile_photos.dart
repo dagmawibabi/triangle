@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetUserProfilePhotos** *(getUserProfilePhotos)* - TDLib function
 ///
-/// Returns the profile photos of a user. Personal and public photo aren't returned.
+/// Returns the profile photos of a user. Personal and public photos aren't returned.
 ///
 /// * [userId]: User identifier.
 /// * [offset]: The number of photos to skip; must be non-negative.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class GetUserProfilePhotos extends TdFunction {
   /// **GetUserProfilePhotos** *(getUserProfilePhotos)* - TDLib function
   ///
-  /// Returns the profile photos of a user. Personal and public photo aren't returned.
+  /// Returns the profile photos of a user. Personal and public photos aren't returned.
   ///
   /// * [userId]: User identifier.
   /// * [offset]: The number of photos to skip; must be non-negative.

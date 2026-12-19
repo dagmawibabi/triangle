@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **RemoveInstalledBackground** *(removeInstalledBackground)* - TDLib function
 ///
-/// Removes background from the list of installed backgrounds.
+/// Removes a background from the list of installed backgrounds.
 ///
 /// * [backgroundId]: The background identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class RemoveInstalledBackground extends TdFunction {
   /// **RemoveInstalledBackground** *(removeInstalledBackground)* - TDLib function
   ///
-  /// Removes background from the list of installed backgrounds.
+  /// Removes a background from the list of installed backgrounds.
   ///
   /// * [backgroundId]: The background identifier.
   ///

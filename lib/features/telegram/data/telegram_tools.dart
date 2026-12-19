@@ -16,6 +16,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 import 'package:mime/mime.dart' show lookupMimeType;
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
+import 'package:webview_flutter/webview_flutter.dart' show WebViewCookieManager;
 
 import '../../../infrastructure/telegram/accounts.dart';
 import '../../../infrastructure/telegram/telegram_client.dart';
@@ -2535,6 +2536,34 @@ class TelegramToolRunner {
   final E2bSession? _e2bSession;
   final Map<String, StreamSubscription<Position>> _liveLocationStreams = {};
 
+  /// The conversation that last used the browser. Every account's runner
+  /// drives the same browser, so this is shared too.
+  static String? _browserOwner;
+
+  /// Hands the browser to [conversationId]: when another chat used it last,
+  /// it is reset first (page closed; cookies, site storage and cache
+  /// cleared), so this chat starts clean.
+  Future<void> claimBrowser(String conversationId) async {
+    final previous = _browserOwner;
+    _browserOwner = conversationId;
+    if (previous == null || previous == conversationId) return;
+    await resetBrowser();
+  }
+
+  /// Closes the browser's page and forgets every site's cookies, storage
+  /// and cache.
+  Future<void> resetBrowser() async {
+    final c = _browser.controller;
+    try {
+      await c?.clearLocalStorage();
+      await c?.clearCache();
+      await WebViewCookieManager().clearCookies();
+    } catch (_) {
+      // A view that was never opened has nothing to clear.
+    }
+    await _browser.close();
+  }
+
   static const _maxText = 1200;
 
   Future<ToolOutput> run(String name, Map<String, dynamic> args) async {
@@ -4278,6 +4307,9 @@ class TelegramToolRunner {
       td.GetForumTopics(
         chatId: c.id,
         query: '${args['query'] ?? ''}',
+        iconCustomEmojiId: 0,
+        excludeOpen: false,
+        excludeClosed: false,
         offsetDate: 0,
         offsetMessageId: 0,
         offsetForumTopicId: 0,
@@ -4858,6 +4890,9 @@ class TelegramToolRunner {
       td.GetForumTopics(
         chatId: c.id,
         query: '',
+        iconCustomEmojiId: 0,
+        excludeOpen: false,
+        excludeClosed: false,
         offsetDate: 0,
         offsetMessageId: 0,
         offsetForumTopicId: 0,

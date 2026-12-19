@@ -5,8 +5,8 @@ part of '../tdapi.dart';
 /// Contains information about a phone number.
 ///
 /// * [country]: Information about the country to which the phone number belongs; may be null *(optional)*.
-/// * [countryCallingCode]: The part of the phone number denoting country calling code or its part.
-/// * [formattedPhoneNumber]: The phone number without country calling code formatted accordingly to local rules. Expected digits are returned as '-', but even more digits might be entered by the user.
+/// * [countryCallingCode]: The part of the phone number denoting the country calling code or a part of it.
+/// * [formattedPhoneNumber]: The phone number without the country calling code formatted according to local rules. Expected digits are returned as '-', but even more digits might be entered by the user.
 /// * [isAnonymous]: True, if the phone number was bought at https://fragment.com and isn't tied to a SIM card. Information about the phone number can be received using getCollectibleItemInfo.
 final class PhoneNumberInfo extends TdObject {
   /// **PhoneNumberInfo** *(phoneNumberInfo)* - basic class
@@ -14,8 +14,8 @@ final class PhoneNumberInfo extends TdObject {
   /// Contains information about a phone number.
   ///
   /// * [country]: Information about the country to which the phone number belongs; may be null *(optional)*.
-  /// * [countryCallingCode]: The part of the phone number denoting country calling code or its part.
-  /// * [formattedPhoneNumber]: The phone number without country calling code formatted accordingly to local rules. Expected digits are returned as '-', but even more digits might be entered by the user.
+  /// * [countryCallingCode]: The part of the phone number denoting the country calling code or a part of it.
+  /// * [formattedPhoneNumber]: The phone number without the country calling code formatted according to local rules. Expected digits are returned as '-', but even more digits might be entered by the user.
   /// * [isAnonymous]: True, if the phone number was bought at https://fragment.com and isn't tied to a SIM card. Information about the phone number can be received using getCollectibleItemInfo.
   const PhoneNumberInfo({
     this.country,
@@ -29,10 +29,10 @@ final class PhoneNumberInfo extends TdObject {
   /// Information about the country to which the phone number belongs; may be null
   final CountryInfo? country;
 
-  /// The part of the phone number denoting country calling code or its part
+  /// The part of the phone number denoting the country calling code or a part of it
   final String countryCallingCode;
 
-  /// The phone number without country calling code formatted accordingly to local rules. Expected digits are returned as '-', but even more digits might be entered by the user
+  /// The phone number without the country calling code formatted according to local rules. Expected digits are returned as '-', but even more digits might be entered by the user
   final String formattedPhoneNumber;
 
   /// True, if the phone number was bought at https://fragment.com and isn't tied to a SIM card. Information about the phone number can be received using getCollectibleItemInfo
@@ -75,8 +75,8 @@ final class PhoneNumberInfo extends TdObject {
   ///
   /// Properties:
   /// * [country]: Information about the country to which the phone number belongs; may be null
-  /// * [country_calling_code]: The part of the phone number denoting country calling code or its part
-  /// * [formatted_phone_number]: The phone number without country calling code formatted accordingly to local rules. Expected digits are returned as '-', but even more digits might be entered by the user
+  /// * [country_calling_code]: The part of the phone number denoting the country calling code or a part of it
+  /// * [formatted_phone_number]: The phone number without the country calling code formatted according to local rules. Expected digits are returned as '-', but even more digits might be entered by the user
   /// * [is_anonymous]: True, if the phone number was bought at https://fragment.com and isn't tied to a SIM card. Information about the phone number can be received using getCollectibleItemInfo
   PhoneNumberInfo copyWith({
     CountryInfo? country,

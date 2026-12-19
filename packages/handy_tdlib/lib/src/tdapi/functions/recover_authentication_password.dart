@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **RecoverAuthenticationPassword** *(recoverAuthenticationPassword)* - TDLib function
 ///
-/// Recovers the 2-step verification password with a password recovery code sent to an email address that was previously set up. Works only when the current authorization state is authorizationStateWaitPassword.
+/// Recovers the 2-step verification password with a password recovery code sent to an email address that was previously set up.. Works only when the current authorization state is authorizationStateWaitPassword.
 ///
 /// * [recoveryCode]: Recovery code to check.
 /// * [newPassword]: New 2-step verification password of the user; may be empty to remove the password.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class RecoverAuthenticationPassword extends TdFunction {
   /// **RecoverAuthenticationPassword** *(recoverAuthenticationPassword)* - TDLib function
   ///
-  /// Recovers the 2-step verification password with a password recovery code sent to an email address that was previously set up. Works only when the current authorization state is authorizationStateWaitPassword.
+  /// Recovers the 2-step verification password with a password recovery code sent to an email address that was previously set up.. Works only when the current authorization state is authorizationStateWaitPassword.
   ///
   /// * [recoveryCode]: Recovery code to check.
   /// * [newPassword]: New 2-step verification password of the user; may be empty to remove the password.

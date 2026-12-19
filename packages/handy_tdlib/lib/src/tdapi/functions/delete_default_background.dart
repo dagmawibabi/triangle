@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteDefaultBackground** *(deleteDefaultBackground)* - TDLib function
 ///
-/// Deletes default background for chats.
+/// Deletes the default background for chats.
 ///
 /// * [forDarkTheme]: Pass true if the background is deleted for a dark theme.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class DeleteDefaultBackground extends TdFunction {
   /// **DeleteDefaultBackground** *(deleteDefaultBackground)* - TDLib function
   ///
-  /// Deletes default background for chats.
+  /// Deletes the default background for chats.
   ///
   /// * [forDarkTheme]: Pass true if the background is deleted for a dark theme.
   ///

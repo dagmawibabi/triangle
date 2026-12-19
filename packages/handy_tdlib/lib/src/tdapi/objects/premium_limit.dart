@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **PremiumLimit** *(premiumLimit)* - basic class
 ///
-/// Contains information about a limit, increased for Premium users.
+/// Contains information about a limit increased for Premium users.
 ///
 /// * [type]: The type of the limit.
 /// * [defaultValue]: Default value of the limit.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class PremiumLimit extends TdObject {
   /// **PremiumLimit** *(premiumLimit)* - basic class
   ///
-  /// Contains information about a limit, increased for Premium users.
+  /// Contains information about a limit increased for Premium users.
   ///
   /// * [type]: The type of the limit.
   /// * [defaultValue]: Default value of the limit.

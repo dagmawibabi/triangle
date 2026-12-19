@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetUpgradedGiftValueInfo** *(getUpgradedGiftValueInfo)* - TDLib function
 ///
-/// Returns information about value of an upgraded gift by its name.
+/// Returns information about the value of an upgraded gift by its name.
 ///
 /// * [name]: Unique name of the upgraded gift.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetUpgradedGiftValueInfo extends TdFunction {
   /// **GetUpgradedGiftValueInfo** *(getUpgradedGiftValueInfo)* - TDLib function
   ///
-  /// Returns information about value of an upgraded gift by its name.
+  /// Returns information about the value of an upgraded gift by its name.
   ///
   /// * [name]: Unique name of the upgraded gift.
   ///

@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **InputRichMessageMedia** *(inputRichMessageMedia)* - basic class
 ///
-/// Describes a media to be used in a sent rich message.
+/// Describes media to be used in a sent rich message.
 ///
 /// * [id]: Unique identifier of the media; 1-64 base64url characters.
 /// * [media]: The media to send. Must be one of the following types: inputMessageAnimation, inputMessageAudio, inputMessagePhoto, inputMessageVideo, or inputMessageVoiceNote.
 final class InputRichMessageMedia extends TdObject {
   /// **InputRichMessageMedia** *(inputRichMessageMedia)* - basic class
   ///
-  /// Describes a media to be used in a sent rich message.
+  /// Describes media to be used in a sent rich message.
   ///
   /// * [id]: Unique identifier of the media; 1-64 base64url characters.
   /// * [media]: The media to send. Must be one of the following types: inputMessageAnimation, inputMessageAudio, inputMessagePhoto, inputMessageVideo, or inputMessageVoiceNote.

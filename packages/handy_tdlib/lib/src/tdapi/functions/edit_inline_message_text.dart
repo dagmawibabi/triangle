@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [inlineMessageId]: Inline message identifier.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-/// * [inputMessageContent]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage; file upload isn't supported.
+/// * [inputMessageContent]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage; file upload isn't supported.
 ///
 /// [Ok] is returned on completion.
 final class EditInlineMessageText extends TdFunction {
@@ -16,7 +16,7 @@ final class EditInlineMessageText extends TdFunction {
   ///
   /// * [inlineMessageId]: Inline message identifier.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-  /// * [inputMessageContent]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage; file upload isn't supported.
+  /// * [inputMessageContent]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage; file upload isn't supported.
   ///
   /// [Ok] is returned on completion.
   const EditInlineMessageText({
@@ -31,7 +31,7 @@ final class EditInlineMessageText extends TdFunction {
   /// The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// New text content of the message. Must be of type inputMessageText or inputMessageRichMessage; file upload isn't supported
+  /// New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage; file upload isn't supported
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class EditInlineMessageText extends TdFunction {
   /// Properties:
   /// * [inline_message_id]: Inline message identifier
   /// * [reply_markup]: The new message reply markup; pass null if none
-  /// * [input_message_content]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage; file upload isn't supported
+  /// * [input_message_content]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage; file upload isn't supported
   EditInlineMessageText copyWith({
     String? inlineMessageId,
     ReplyMarkup? replyMarkup,

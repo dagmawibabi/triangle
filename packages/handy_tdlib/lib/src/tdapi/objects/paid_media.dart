@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **PaidMedia** *(paidMedia)* - parent
 ///
-/// Describes a paid media.
+/// Describes paid media.
 sealed class PaidMedia extends TdObject {
   /// **PaidMedia** *(paidMedia)* - parent
   ///
-  /// Describes a paid media.
+  /// Describes paid media.
   const PaidMedia();
 
   /// a PaidMedia return type can be :

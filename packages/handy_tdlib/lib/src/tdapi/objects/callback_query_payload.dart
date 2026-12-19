@@ -107,14 +107,14 @@ final class CallbackQueryPayloadData extends CallbackQueryPayload {
 
 /// **CallbackQueryPayloadDataWithPassword** *(callbackQueryPayloadDataWithPassword)* - child of CallbackQueryPayload
 ///
-/// The payload for a callback button requiring password.
+/// The payload for a callback button requiring a password.
 ///
 /// * [password]: The 2-step verification password for the current user.
 /// * [data]: Data that was attached to the callback button.
 final class CallbackQueryPayloadDataWithPassword extends CallbackQueryPayload {
   /// **CallbackQueryPayloadDataWithPassword** *(callbackQueryPayloadDataWithPassword)* - child of CallbackQueryPayload
   ///
-  /// The payload for a callback button requiring password.
+  /// The payload for a callback button requiring a password.
   ///
   /// * [password]: The 2-step verification password for the current user.
   /// * [data]: Data that was attached to the callback button.

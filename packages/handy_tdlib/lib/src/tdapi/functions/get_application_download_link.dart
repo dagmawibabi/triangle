@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetApplicationDownloadLink** *(getApplicationDownloadLink)* - TDLib function
 ///
-/// Returns the link for downloading official Telegram application to be used when the current user invites friends to Telegram.
+/// Returns the link for downloading the official Telegram application to be used when the current user invites friends to Telegram.
 ///
 /// [HttpUrl] is returned on completion.
 final class GetApplicationDownloadLink extends TdFunction {
   /// **GetApplicationDownloadLink** *(getApplicationDownloadLink)* - TDLib function
   ///
-  /// Returns the link for downloading official Telegram application to be used when the current user invites friends to Telegram.
+  /// Returns the link for downloading the official Telegram application to be used when the current user invites friends to Telegram.
   ///
   /// [HttpUrl] is returned on completion.
   const GetApplicationDownloadLink();

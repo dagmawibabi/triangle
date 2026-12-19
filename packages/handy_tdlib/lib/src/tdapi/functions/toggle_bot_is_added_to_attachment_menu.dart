@@ -2,20 +2,20 @@ part of '../tdapi.dart';
 
 /// **ToggleBotIsAddedToAttachmentMenu** *(toggleBotIsAddedToAttachmentMenu)* - TDLib function
 ///
-/// Adds or removes a bot to attachment and side menu. Bot can be added to the menu, only if userTypeBot.can_be_added_to_attachment_menu == true.
+/// Adds a bot to or removes it from the attachment and side menus. The bot can be added to the menus only if userTypeBot.can_be_added_to_attachment_menu == true.
 ///
 /// * [botUserId]: Bot's user identifier.
-/// * [isAdded]: Pass true to add the bot to attachment menu; pass false to remove the bot from attachment menu.
+/// * [isAdded]: Pass true to add the bot to the attachment menu; pass false to remove the bot from the attachment menu.
 /// * [allowWriteAccess]: Pass true if the current user allowed the bot to send them messages. Ignored if is_added is false.
 ///
 /// [Ok] is returned on completion.
 final class ToggleBotIsAddedToAttachmentMenu extends TdFunction {
   /// **ToggleBotIsAddedToAttachmentMenu** *(toggleBotIsAddedToAttachmentMenu)* - TDLib function
   ///
-  /// Adds or removes a bot to attachment and side menu. Bot can be added to the menu, only if userTypeBot.can_be_added_to_attachment_menu == true.
+  /// Adds a bot to or removes it from the attachment and side menus. The bot can be added to the menus only if userTypeBot.can_be_added_to_attachment_menu == true.
   ///
   /// * [botUserId]: Bot's user identifier.
-  /// * [isAdded]: Pass true to add the bot to attachment menu; pass false to remove the bot from attachment menu.
+  /// * [isAdded]: Pass true to add the bot to the attachment menu; pass false to remove the bot from the attachment menu.
   /// * [allowWriteAccess]: Pass true if the current user allowed the bot to send them messages. Ignored if is_added is false.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class ToggleBotIsAddedToAttachmentMenu extends TdFunction {
   /// Bot's user identifier
   final int botUserId;
 
-  /// Pass true to add the bot to attachment menu; pass false to remove the bot from attachment menu
+  /// Pass true to add the bot to the attachment menu; pass false to remove the bot from the attachment menu
   final bool isAdded;
 
   /// Pass true if the current user allowed the bot to send them messages. Ignored if is_added is false
@@ -50,7 +50,7 @@ final class ToggleBotIsAddedToAttachmentMenu extends TdFunction {
   ///
   /// Properties:
   /// * [bot_user_id]: Bot's user identifier
-  /// * [is_added]: Pass true to add the bot to attachment menu; pass false to remove the bot from attachment menu
+  /// * [is_added]: Pass true to add the bot to the attachment menu; pass false to remove the bot from the attachment menu
   /// * [allow_write_access]: Pass true if the current user allowed the bot to send them messages. Ignored if is_added is false
   ToggleBotIsAddedToAttachmentMenu copyWith({
     int? botUserId,

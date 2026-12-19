@@ -47,11 +47,11 @@ sealed class PublicChatType extends TdObject {
 
 /// **PublicChatTypeHasUsername** *(publicChatTypeHasUsername)* - child of PublicChatType
 ///
-/// The chat is public, because it has an active username.
+/// The chat is public because it has an active username.
 final class PublicChatTypeHasUsername extends PublicChatType {
   /// **PublicChatTypeHasUsername** *(publicChatTypeHasUsername)* - child of PublicChatType
   ///
-  /// The chat is public, because it has an active username.
+  /// The chat is public because it has an active username.
   const PublicChatTypeHasUsername();
 
   /// Parse from a json
@@ -84,11 +84,11 @@ final class PublicChatTypeHasUsername extends PublicChatType {
 
 /// **PublicChatTypeIsLocationBased** *(publicChatTypeIsLocationBased)* - child of PublicChatType
 ///
-/// The chat is public, because it is a location-based supergroup.
+/// The chat is public because it is a location-based supergroup.
 final class PublicChatTypeIsLocationBased extends PublicChatType {
   /// **PublicChatTypeIsLocationBased** *(publicChatTypeIsLocationBased)* - child of PublicChatType
   ///
-  /// The chat is public, because it is a location-based supergroup.
+  /// The chat is public because it is a location-based supergroup.
   const PublicChatTypeIsLocationBased();
 
   /// Parse from a json

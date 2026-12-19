@@ -193,11 +193,11 @@ final class CanPostStoryResultPremiumNeeded extends CanPostStoryResult {
 
 /// **CanPostStoryResultBoostNeeded** *(canPostStoryResultBoostNeeded)* - child of CanPostStoryResult
 ///
-/// The chat must be boosted first by Telegram Premium subscribers to post more stories. Call getChatBoostStatus to get current boost status of the chat.
+/// The chat must be boosted first by Telegram Premium subscribers to post more stories. Call getChatBoostStatus to get the current boost status of the chat.
 final class CanPostStoryResultBoostNeeded extends CanPostStoryResult {
   /// **CanPostStoryResultBoostNeeded** *(canPostStoryResultBoostNeeded)* - child of CanPostStoryResult
   ///
-  /// The chat must be boosted first by Telegram Premium subscribers to post more stories. Call getChatBoostStatus to get current boost status of the chat.
+  /// The chat must be boosted first by Telegram Premium subscribers to post more stories. Call getChatBoostStatus to get the current boost status of the chat.
   const CanPostStoryResultBoostNeeded({
     this.extra,
     this.clientId,
@@ -251,12 +251,12 @@ final class CanPostStoryResultBoostNeeded extends CanPostStoryResult {
 
 /// **CanPostStoryResultActiveStoryLimitExceeded** *(canPostStoryResultActiveStoryLimitExceeded)* - child of CanPostStoryResult
 ///
-/// The limit for the number of active stories exceeded. The user can buy Telegram Premium, delete an active story, or wait for the oldest story to expire.
+/// The limit for the number of active stories was exceeded. The user can buy Telegram Premium, delete an active story, or wait for the oldest story to expire.
 final class CanPostStoryResultActiveStoryLimitExceeded
     extends CanPostStoryResult {
   /// **CanPostStoryResultActiveStoryLimitExceeded** *(canPostStoryResultActiveStoryLimitExceeded)* - child of CanPostStoryResult
   ///
-  /// The limit for the number of active stories exceeded. The user can buy Telegram Premium, delete an active story, or wait for the oldest story to expire.
+  /// The limit for the number of active stories was exceeded. The user can buy Telegram Premium, delete an active story, or wait for the oldest story to expire.
   const CanPostStoryResultActiveStoryLimitExceeded({
     this.extra,
     this.clientId,
@@ -312,13 +312,13 @@ final class CanPostStoryResultActiveStoryLimitExceeded
 
 /// **CanPostStoryResultWeeklyLimitExceeded** *(canPostStoryResultWeeklyLimitExceeded)* - child of CanPostStoryResult
 ///
-/// The weekly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time.
+/// The weekly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time.
 ///
 /// * [retryAfter]: Time left before the user can post the next story, in seconds.
 final class CanPostStoryResultWeeklyLimitExceeded extends CanPostStoryResult {
   /// **CanPostStoryResultWeeklyLimitExceeded** *(canPostStoryResultWeeklyLimitExceeded)* - child of CanPostStoryResult
   ///
-  /// The weekly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time.
+  /// The weekly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time.
   ///
   /// * [retryAfter]: Time left before the user can post the next story, in seconds.
   const CanPostStoryResultWeeklyLimitExceeded({
@@ -386,13 +386,13 @@ final class CanPostStoryResultWeeklyLimitExceeded extends CanPostStoryResult {
 
 /// **CanPostStoryResultMonthlyLimitExceeded** *(canPostStoryResultMonthlyLimitExceeded)* - child of CanPostStoryResult
 ///
-/// The monthly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time.
+/// The monthly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time.
 ///
 /// * [retryAfter]: Time left before the user can post the next story, in seconds.
 final class CanPostStoryResultMonthlyLimitExceeded extends CanPostStoryResult {
   /// **CanPostStoryResultMonthlyLimitExceeded** *(canPostStoryResultMonthlyLimitExceeded)* - child of CanPostStoryResult
   ///
-  /// The monthly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time.
+  /// The monthly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time.
   ///
   /// * [retryAfter]: Time left before the user can post the next story, in seconds.
   const CanPostStoryResultMonthlyLimitExceeded({

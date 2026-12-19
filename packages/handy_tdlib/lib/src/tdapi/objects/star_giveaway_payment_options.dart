@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **StarGiveawayPaymentOptions** *(starGiveawayPaymentOptions)* - basic class
 ///
-/// Contains a list of options for creating of Telegram Star giveaway.
+/// Contains a list of options for creating a Telegram Star giveaway.
 ///
 /// * [options]: The list of options.
 final class StarGiveawayPaymentOptions extends TdObject {
   /// **StarGiveawayPaymentOptions** *(starGiveawayPaymentOptions)* - basic class
   ///
-  /// Contains a list of options for creating of Telegram Star giveaway.
+  /// Contains a list of options for creating a Telegram Star giveaway.
   ///
   /// * [options]: The list of options.
   const StarGiveawayPaymentOptions({

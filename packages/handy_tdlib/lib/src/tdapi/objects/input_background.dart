@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **InputBackground** *(inputBackground)* - parent
 ///
-/// Contains information about background to set.
+/// Contains information about the background to set.
 sealed class InputBackground extends TdObject {
   /// **InputBackground** *(inputBackground)* - parent
   ///
-  /// Contains information about background to set.
+  /// Contains information about the background to set.
   const InputBackground();
 
   /// a InputBackground return type can be :

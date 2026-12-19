@@ -618,21 +618,21 @@ final class ChatEventMemberJoinedByInviteLink extends ChatEventAction {
 ///
 /// A new member was accepted to the chat by an administrator.
 ///
-/// * [approverUserId]: User identifier of the chat administrator, approved user join request.
+/// * [approverUserId]: User identifier of the chat administrator who approved the user join request.
 /// * [inviteLink]: Invite link used to join the chat; may be null *(optional)*.
 final class ChatEventMemberJoinedByRequest extends ChatEventAction {
   /// **ChatEventMemberJoinedByRequest** *(chatEventMemberJoinedByRequest)* - child of ChatEventAction
   ///
   /// A new member was accepted to the chat by an administrator.
   ///
-  /// * [approverUserId]: User identifier of the chat administrator, approved user join request.
+  /// * [approverUserId]: User identifier of the chat administrator who approved the user join request.
   /// * [inviteLink]: Invite link used to join the chat; may be null *(optional)*.
   const ChatEventMemberJoinedByRequest({
     required this.approverUserId,
     this.inviteLink,
   });
 
-  /// User identifier of the chat administrator, approved user join request
+  /// User identifier of the chat administrator who approved the user join request
   final int approverUserId;
 
   /// Invite link used to join the chat; may be null
@@ -660,7 +660,7 @@ final class ChatEventMemberJoinedByRequest extends ChatEventAction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [approver_user_id]: User identifier of the chat administrator, approved user join request
+  /// * [approver_user_id]: User identifier of the chat administrator who approved the user join request
   /// * [invite_link]: Invite link used to join the chat; may be null
   @override
   ChatEventMemberJoinedByRequest copyWith({
@@ -2263,18 +2263,18 @@ final class ChatEventAccentColorChanged extends ChatEventAction {
 ///
 /// The chat's profile accent color or profile background custom emoji were changed.
 ///
-/// * [oldProfileAccentColorId]: Previous identifier of chat's profile accent color; -1 if none.
+/// * [oldProfileAccentColorId]: Previous identifier of the chat's profile accent color; -1 if none.
 /// * [oldProfileBackgroundCustomEmojiId]: Previous identifier of the custom emoji; 0 if none.
-/// * [newProfileAccentColorId]: New identifier of chat's profile accent color; -1 if none.
+/// * [newProfileAccentColorId]: New identifier of the chat's profile accent color; -1 if none.
 /// * [newProfileBackgroundCustomEmojiId]: New identifier of the custom emoji; 0 if none.
 final class ChatEventProfileAccentColorChanged extends ChatEventAction {
   /// **ChatEventProfileAccentColorChanged** *(chatEventProfileAccentColorChanged)* - child of ChatEventAction
   ///
   /// The chat's profile accent color or profile background custom emoji were changed.
   ///
-  /// * [oldProfileAccentColorId]: Previous identifier of chat's profile accent color; -1 if none.
+  /// * [oldProfileAccentColorId]: Previous identifier of the chat's profile accent color; -1 if none.
   /// * [oldProfileBackgroundCustomEmojiId]: Previous identifier of the custom emoji; 0 if none.
-  /// * [newProfileAccentColorId]: New identifier of chat's profile accent color; -1 if none.
+  /// * [newProfileAccentColorId]: New identifier of the chat's profile accent color; -1 if none.
   /// * [newProfileBackgroundCustomEmojiId]: New identifier of the custom emoji; 0 if none.
   const ChatEventProfileAccentColorChanged({
     required this.oldProfileAccentColorId,
@@ -2283,13 +2283,13 @@ final class ChatEventProfileAccentColorChanged extends ChatEventAction {
     required this.newProfileBackgroundCustomEmojiId,
   });
 
-  /// Previous identifier of chat's profile accent color; -1 if none
+  /// Previous identifier of the chat's profile accent color; -1 if none
   final int oldProfileAccentColorId;
 
   /// Previous identifier of the custom emoji; 0 if none
   final int oldProfileBackgroundCustomEmojiId;
 
-  /// New identifier of chat's profile accent color; -1 if none
+  /// New identifier of the chat's profile accent color; -1 if none
   final int newProfileAccentColorId;
 
   /// New identifier of the custom emoji; 0 if none
@@ -2332,9 +2332,9 @@ final class ChatEventProfileAccentColorChanged extends ChatEventAction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [old_profile_accent_color_id]: Previous identifier of chat's profile accent color; -1 if none
+  /// * [old_profile_accent_color_id]: Previous identifier of the chat's profile accent color; -1 if none
   /// * [old_profile_background_custom_emoji_id]: Previous identifier of the custom emoji; 0 if none
-  /// * [new_profile_accent_color_id]: New identifier of chat's profile accent color; -1 if none
+  /// * [new_profile_accent_color_id]: New identifier of the chat's profile accent color; -1 if none
   /// * [new_profile_background_custom_emoji_id]: New identifier of the custom emoji; 0 if none
   @override
   ChatEventProfileAccentColorChanged copyWith({
@@ -2428,18 +2428,18 @@ final class ChatEventHasProtectedContentToggled extends ChatEventAction {
 ///
 /// The can_invite_users permission of a supergroup chat was toggled.
 ///
-/// * [canInviteUsers]: New value of can_invite_users permission.
+/// * [canInviteUsers]: New value of the can_invite_users permission.
 final class ChatEventInvitesToggled extends ChatEventAction {
   /// **ChatEventInvitesToggled** *(chatEventInvitesToggled)* - child of ChatEventAction
   ///
   /// The can_invite_users permission of a supergroup chat was toggled.
   ///
-  /// * [canInviteUsers]: New value of can_invite_users permission.
+  /// * [canInviteUsers]: New value of the can_invite_users permission.
   const ChatEventInvitesToggled({
     required this.canInviteUsers,
   });
 
-  /// New value of can_invite_users permission
+  /// New value of the can_invite_users permission
   final bool canInviteUsers;
 
   /// Parse from a json
@@ -2460,7 +2460,7 @@ final class ChatEventInvitesToggled extends ChatEventAction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [can_invite_users]: New value of can_invite_users permission
+  /// * [can_invite_users]: New value of the can_invite_users permission
   @override
   ChatEventInvitesToggled copyWith({
     bool? canInviteUsers,
@@ -3204,18 +3204,18 @@ final class ChatEventVideoChatParticipantIsMutedToggled
 
 /// **ChatEventVideoChatParticipantVolumeLevelChanged** *(chatEventVideoChatParticipantVolumeLevelChanged)* - child of ChatEventAction
 ///
-/// A video chat participant volume level was changed.
+/// A video chat participant's volume level was changed.
 ///
 /// * [participantId]: Identifier of the affected group call participant.
-/// * [volumeLevel]: New value of volume_level; 1-20000 in hundreds of percents.
+/// * [volumeLevel]: New value of volume_level; 1-20000 in hundredths of a percent.
 final class ChatEventVideoChatParticipantVolumeLevelChanged
     extends ChatEventAction {
   /// **ChatEventVideoChatParticipantVolumeLevelChanged** *(chatEventVideoChatParticipantVolumeLevelChanged)* - child of ChatEventAction
   ///
-  /// A video chat participant volume level was changed.
+  /// A video chat participant's volume level was changed.
   ///
   /// * [participantId]: Identifier of the affected group call participant.
-  /// * [volumeLevel]: New value of volume_level; 1-20000 in hundreds of percents.
+  /// * [volumeLevel]: New value of volume_level; 1-20000 in hundredths of a percent.
   const ChatEventVideoChatParticipantVolumeLevelChanged({
     required this.participantId,
     required this.volumeLevel,
@@ -3224,7 +3224,7 @@ final class ChatEventVideoChatParticipantVolumeLevelChanged
   /// Identifier of the affected group call participant
   final MessageSender participantId;
 
-  /// New value of volume_level; 1-20000 in hundreds of percents
+  /// New value of volume_level; 1-20000 in hundredths of a percent
   final int volumeLevel;
 
   /// Parse from a json
@@ -3249,7 +3249,7 @@ final class ChatEventVideoChatParticipantVolumeLevelChanged
   ///
   /// Properties:
   /// * [participant_id]: Identifier of the affected group call participant
-  /// * [volume_level]: New value of volume_level; 1-20000 in hundreds of percents
+  /// * [volume_level]: New value of volume_level; 1-20000 in hundredths of a percent
   @override
   ChatEventVideoChatParticipantVolumeLevelChanged copyWith({
     MessageSender? participantId,

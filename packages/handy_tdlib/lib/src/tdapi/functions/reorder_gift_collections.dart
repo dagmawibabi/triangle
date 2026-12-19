@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReorderGiftCollections** *(reorderGiftCollections)* - TDLib function
 ///
-/// Changes order of gift collections. If the collections are owned by a channel chat, then requires can_post_messages administrator right in the channel chat.
+/// Changes the order of gift collections. If the collections are owned by a channel chat, then requires can_post_messages administrator right in the channel chat.
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
 /// * [collectionIds]: New order of gift collections.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ReorderGiftCollections extends TdFunction {
   /// **ReorderGiftCollections** *(reorderGiftCollections)* - TDLib function
   ///
-  /// Changes order of gift collections. If the collections are owned by a channel chat, then requires can_post_messages administrator right in the channel chat.
+  /// Changes the order of gift collections. If the collections are owned by a channel chat, then requires can_post_messages administrator right in the channel chat.
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
   /// * [collectionIds]: New order of gift collections.

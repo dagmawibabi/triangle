@@ -4,14 +4,14 @@ part of '../tdapi.dart';
 ///
 /// Describes the current weather.
 ///
-/// * [temperature]: Temperature, in degree Celsius.
+/// * [temperature]: Temperature, in degrees Celsius.
 /// * [emoji]: Emoji representing the weather.
 final class CurrentWeather extends TdObject {
   /// **CurrentWeather** *(currentWeather)* - basic class
   ///
   /// Describes the current weather.
   ///
-  /// * [temperature]: Temperature, in degree Celsius.
+  /// * [temperature]: Temperature, in degrees Celsius.
   /// * [emoji]: Emoji representing the weather.
   const CurrentWeather({
     required this.temperature,
@@ -20,7 +20,7 @@ final class CurrentWeather extends TdObject {
     this.clientId,
   });
 
-  /// Temperature, in degree Celsius
+  /// Temperature, in degrees Celsius
   final double temperature;
 
   /// Emoji representing the weather
@@ -55,7 +55,7 @@ final class CurrentWeather extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [temperature]: Temperature, in degree Celsius
+  /// * [temperature]: Temperature, in degrees Celsius
   /// * [emoji]: Emoji representing the weather
   CurrentWeather copyWith({
     double? temperature,

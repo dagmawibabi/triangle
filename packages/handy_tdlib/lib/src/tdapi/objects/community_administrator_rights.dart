@@ -7,8 +7,8 @@ part of '../tdapi.dart';
 /// * [canManageCommunity]: True, if the user is an administrator. Implied by any other privilege.
 /// * [canChangeInfo]: True, if the administrator can change the community name, photo, and other settings.
 /// * [canEditChatList]: True, if the user can change the chats added to the community.
-/// * [canPromoteMembers]: True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them.
-/// * [canBanMembers]: True, if the administrator can ban, or unban community members.
+/// * [canPromoteMembers]: True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them.
+/// * [canBanMembers]: True, if the administrator can ban or unban community members.
 final class CommunityAdministratorRights extends TdObject {
   /// **CommunityAdministratorRights** *(communityAdministratorRights)* - basic class
   ///
@@ -17,8 +17,8 @@ final class CommunityAdministratorRights extends TdObject {
   /// * [canManageCommunity]: True, if the user is an administrator. Implied by any other privilege.
   /// * [canChangeInfo]: True, if the administrator can change the community name, photo, and other settings.
   /// * [canEditChatList]: True, if the user can change the chats added to the community.
-  /// * [canPromoteMembers]: True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them.
-  /// * [canBanMembers]: True, if the administrator can ban, or unban community members.
+  /// * [canPromoteMembers]: True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them.
+  /// * [canBanMembers]: True, if the administrator can ban or unban community members.
   const CommunityAdministratorRights({
     required this.canManageCommunity,
     required this.canChangeInfo,
@@ -36,10 +36,10 @@ final class CommunityAdministratorRights extends TdObject {
   /// True, if the user can change the chats added to the community
   final bool canEditChatList;
 
-  /// True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them
+  /// True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them
   final bool canPromoteMembers;
 
-  /// True, if the administrator can ban, or unban community members
+  /// True, if the administrator can ban or unban community members
   final bool canBanMembers;
 
   /// Parse from a json
@@ -71,8 +71,8 @@ final class CommunityAdministratorRights extends TdObject {
   /// * [can_manage_community]: True, if the user is an administrator. Implied by any other privilege
   /// * [can_change_info]: True, if the administrator can change the community name, photo, and other settings
   /// * [can_edit_chat_list]: True, if the user can change the chats added to the community
-  /// * [can_promote_members]: True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them
-  /// * [can_ban_members]: True, if the administrator can ban, or unban community members
+  /// * [can_promote_members]: True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them
+  /// * [can_ban_members]: True, if the administrator can ban or unban community members
   CommunityAdministratorRights copyWith({
     bool? canManageCommunity,
     bool? canChangeInfo,

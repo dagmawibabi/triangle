@@ -8,10 +8,10 @@ part of '../tdapi.dart';
 /// * [description]: The text shown in the chat with the bot if the chat is empty.
 /// * [photo]: Photo shown in the chat with the bot if the chat is empty; may be null *(optional)*.
 /// * [animation]: Animation shown in the chat with the bot if the chat is empty; may be null *(optional)*.
-/// * [managerBotUserId]: Identifier of the bot, which manages the bot; 0 if none or unknown; for owner of the bot only.
-/// * [menuButton]: Information about a button to show instead of the bot commands menu button; may be null if ordinary bot commands menu must be shown *(optional)*.
+/// * [managerBotUserId]: Identifier of the bot that manages the bot; 0 if none or unknown; for the owner of the bot only.
+/// * [menuButton]: Information about a button to show instead of the bot commands menu button; may be null if the ordinary bot commands menu must be shown *(optional)*.
 /// * [commands]: List of the bot commands.
-/// * [privacyPolicyUrl]: The HTTP link to the privacy policy of the bot. If empty, then /privacy command must be used if supported by the bot. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened.
+/// * [privacyPolicyUrl]: The HTTP link to the privacy policy of the bot. If empty, then the /privacy command must be used if supported by the bot.. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened.
 /// * [defaultGroupAdministratorRights]: Default administrator rights for adding the bot to basic group and supergroup chats; may be null *(optional)*.
 /// * [defaultChannelAdministratorRights]: Default administrator rights for adding the bot to channels; may be null *(optional)*.
 /// * [affiliateProgram]: Information about the affiliate program of the bot; may be null if none *(optional)*.
@@ -21,12 +21,13 @@ part of '../tdapi.dart';
 /// * [webAppHeaderDarkColor]: Default dark header color for bot Web Apps; -1 if not specified.
 /// * [verificationParameters]: Parameters of the verification that can be provided by the bot; may be null if none or the current user isn't the owner of the bot *(optional)*.
 /// * [canGetRevenueStatistics]: True, if the bot's revenue statistics are available to the current user.
-/// * [canManageEmojiStatus]: True, if the bot can manage emoji status of the current user.
+/// * [canManageEmojiStatus]: True, if the bot can manage the emoji status of the current user.
 /// * [hasMediaPreviews]: True, if the bot has media previews.
-/// * [editCommandsLink]: The internal link, which can be used to edit bot commands; may be null *(optional)*.
-/// * [editDescriptionLink]: The internal link, which can be used to edit bot description; may be null *(optional)*.
-/// * [editDescriptionMediaLink]: The internal link, which can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null *(optional)*.
-/// * [editSettingsLink]: The internal link, which can be used to edit bot settings; may be null *(optional)*.
+/// * [profileWidget]: Widget that must be shown instead of the bot's profile; may be null if none *(optional)*.
+/// * [editCommandsLink]: The internal link that can be used to edit bot commands; may be null *(optional)*.
+/// * [editDescriptionLink]: The internal link that can be used to edit the bot description; may be null *(optional)*.
+/// * [editDescriptionMediaLink]: The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null *(optional)*.
+/// * [editSettingsLink]: The internal link that can be used to edit bot settings; may be null *(optional)*.
 final class BotInfo extends TdObject {
   /// **BotInfo** *(botInfo)* - basic class
   ///
@@ -36,10 +37,10 @@ final class BotInfo extends TdObject {
   /// * [description]: The text shown in the chat with the bot if the chat is empty.
   /// * [photo]: Photo shown in the chat with the bot if the chat is empty; may be null *(optional)*.
   /// * [animation]: Animation shown in the chat with the bot if the chat is empty; may be null *(optional)*.
-  /// * [managerBotUserId]: Identifier of the bot, which manages the bot; 0 if none or unknown; for owner of the bot only.
-  /// * [menuButton]: Information about a button to show instead of the bot commands menu button; may be null if ordinary bot commands menu must be shown *(optional)*.
+  /// * [managerBotUserId]: Identifier of the bot that manages the bot; 0 if none or unknown; for the owner of the bot only.
+  /// * [menuButton]: Information about a button to show instead of the bot commands menu button; may be null if the ordinary bot commands menu must be shown *(optional)*.
   /// * [commands]: List of the bot commands.
-  /// * [privacyPolicyUrl]: The HTTP link to the privacy policy of the bot. If empty, then /privacy command must be used if supported by the bot. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened.
+  /// * [privacyPolicyUrl]: The HTTP link to the privacy policy of the bot. If empty, then the /privacy command must be used if supported by the bot.. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened.
   /// * [defaultGroupAdministratorRights]: Default administrator rights for adding the bot to basic group and supergroup chats; may be null *(optional)*.
   /// * [defaultChannelAdministratorRights]: Default administrator rights for adding the bot to channels; may be null *(optional)*.
   /// * [affiliateProgram]: Information about the affiliate program of the bot; may be null if none *(optional)*.
@@ -49,12 +50,13 @@ final class BotInfo extends TdObject {
   /// * [webAppHeaderDarkColor]: Default dark header color for bot Web Apps; -1 if not specified.
   /// * [verificationParameters]: Parameters of the verification that can be provided by the bot; may be null if none or the current user isn't the owner of the bot *(optional)*.
   /// * [canGetRevenueStatistics]: True, if the bot's revenue statistics are available to the current user.
-  /// * [canManageEmojiStatus]: True, if the bot can manage emoji status of the current user.
+  /// * [canManageEmojiStatus]: True, if the bot can manage the emoji status of the current user.
   /// * [hasMediaPreviews]: True, if the bot has media previews.
-  /// * [editCommandsLink]: The internal link, which can be used to edit bot commands; may be null *(optional)*.
-  /// * [editDescriptionLink]: The internal link, which can be used to edit bot description; may be null *(optional)*.
-  /// * [editDescriptionMediaLink]: The internal link, which can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null *(optional)*.
-  /// * [editSettingsLink]: The internal link, which can be used to edit bot settings; may be null *(optional)*.
+  /// * [profileWidget]: Widget that must be shown instead of the bot's profile; may be null if none *(optional)*.
+  /// * [editCommandsLink]: The internal link that can be used to edit bot commands; may be null *(optional)*.
+  /// * [editDescriptionLink]: The internal link that can be used to edit the bot description; may be null *(optional)*.
+  /// * [editDescriptionMediaLink]: The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null *(optional)*.
+  /// * [editSettingsLink]: The internal link that can be used to edit bot settings; may be null *(optional)*.
   const BotInfo({
     required this.shortDescription,
     required this.description,
@@ -75,6 +77,7 @@ final class BotInfo extends TdObject {
     required this.canGetRevenueStatistics,
     required this.canManageEmojiStatus,
     required this.hasMediaPreviews,
+    this.profileWidget,
     this.editCommandsLink,
     this.editDescriptionLink,
     this.editDescriptionMediaLink,
@@ -93,16 +96,16 @@ final class BotInfo extends TdObject {
   /// Animation shown in the chat with the bot if the chat is empty; may be null
   final Animation? animation;
 
-  /// Identifier of the bot, which manages the bot; 0 if none or unknown; for owner of the bot only
+  /// Identifier of the bot that manages the bot; 0 if none or unknown; for the owner of the bot only
   final int managerBotUserId;
 
-  /// Information about a button to show instead of the bot commands menu button; may be null if ordinary bot commands menu must be shown
+  /// Information about a button to show instead of the bot commands menu button; may be null if the ordinary bot commands menu must be shown
   final BotMenuButton? menuButton;
 
   /// List of the bot commands
   final List<BotCommand> commands;
 
-  /// The HTTP link to the privacy policy of the bot. If empty, then /privacy command must be used if supported by the bot. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened
+  /// The HTTP link to the privacy policy of the bot. If empty, then the /privacy command must be used if supported by the bot.. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened
   final String privacyPolicyUrl;
 
   /// Default administrator rights for adding the bot to basic group and supergroup chats; may be null
@@ -132,22 +135,25 @@ final class BotInfo extends TdObject {
   /// True, if the bot's revenue statistics are available to the current user
   final bool canGetRevenueStatistics;
 
-  /// True, if the bot can manage emoji status of the current user
+  /// True, if the bot can manage the emoji status of the current user
   final bool canManageEmojiStatus;
 
   /// True, if the bot has media previews
   final bool hasMediaPreviews;
 
-  /// The internal link, which can be used to edit bot commands; may be null
+  /// Widget that must be shown instead of the bot's profile; may be null if none
+  final BotProfileWidget? profileWidget;
+
+  /// The internal link that can be used to edit bot commands; may be null
   final InternalLinkType? editCommandsLink;
 
-  /// The internal link, which can be used to edit bot description; may be null
+  /// The internal link that can be used to edit the bot description; may be null
   final InternalLinkType? editDescriptionLink;
 
-  /// The internal link, which can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null
+  /// The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null
   final InternalLinkType? editDescriptionMediaLink;
 
-  /// The internal link, which can be used to edit bot settings; may be null
+  /// The internal link that can be used to edit bot settings; may be null
   final InternalLinkType? editSettingsLink;
 
   /// Parse from a json
@@ -190,6 +196,9 @@ final class BotInfo extends TdObject {
         canGetRevenueStatistics: json['can_get_revenue_statistics'],
         canManageEmojiStatus: json['can_manage_emoji_status'],
         hasMediaPreviews: json['has_media_previews'],
+        profileWidget: json['profile_widget'] == null
+            ? null
+            : BotProfileWidget.fromJson(json['profile_widget']),
         editCommandsLink: json['edit_commands_link'] == null
             ? null
             : InternalLinkType.fromJson(json['edit_commands_link']),
@@ -230,6 +239,7 @@ final class BotInfo extends TdObject {
       "can_get_revenue_statistics": canGetRevenueStatistics,
       "can_manage_emoji_status": canManageEmojiStatus,
       "has_media_previews": hasMediaPreviews,
+      "profile_widget": profileWidget?.toJson(),
       "edit_commands_link": editCommandsLink?.toJson(),
       "edit_description_link": editDescriptionLink?.toJson(),
       "edit_description_media_link": editDescriptionMediaLink?.toJson(),
@@ -244,10 +254,10 @@ final class BotInfo extends TdObject {
   /// * [description]: The text shown in the chat with the bot if the chat is empty
   /// * [photo]: Photo shown in the chat with the bot if the chat is empty; may be null
   /// * [animation]: Animation shown in the chat with the bot if the chat is empty; may be null
-  /// * [manager_bot_user_id]: Identifier of the bot, which manages the bot; 0 if none or unknown; for owner of the bot only
-  /// * [menu_button]: Information about a button to show instead of the bot commands menu button; may be null if ordinary bot commands menu must be shown
+  /// * [manager_bot_user_id]: Identifier of the bot that manages the bot; 0 if none or unknown; for the owner of the bot only
+  /// * [menu_button]: Information about a button to show instead of the bot commands menu button; may be null if the ordinary bot commands menu must be shown
   /// * [commands]: List of the bot commands
-  /// * [privacy_policy_url]: The HTTP link to the privacy policy of the bot. If empty, then /privacy command must be used if supported by the bot. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened
+  /// * [privacy_policy_url]: The HTTP link to the privacy policy of the bot. If empty, then the /privacy command must be used if supported by the bot.. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened
   /// * [default_group_administrator_rights]: Default administrator rights for adding the bot to basic group and supergroup chats; may be null
   /// * [default_channel_administrator_rights]: Default administrator rights for adding the bot to channels; may be null
   /// * [affiliate_program]: Information about the affiliate program of the bot; may be null if none
@@ -257,12 +267,13 @@ final class BotInfo extends TdObject {
   /// * [web_app_header_dark_color]: Default dark header color for bot Web Apps; -1 if not specified
   /// * [verification_parameters]: Parameters of the verification that can be provided by the bot; may be null if none or the current user isn't the owner of the bot
   /// * [can_get_revenue_statistics]: True, if the bot's revenue statistics are available to the current user
-  /// * [can_manage_emoji_status]: True, if the bot can manage emoji status of the current user
+  /// * [can_manage_emoji_status]: True, if the bot can manage the emoji status of the current user
   /// * [has_media_previews]: True, if the bot has media previews
-  /// * [edit_commands_link]: The internal link, which can be used to edit bot commands; may be null
-  /// * [edit_description_link]: The internal link, which can be used to edit bot description; may be null
-  /// * [edit_description_media_link]: The internal link, which can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null
-  /// * [edit_settings_link]: The internal link, which can be used to edit bot settings; may be null
+  /// * [profile_widget]: Widget that must be shown instead of the bot's profile; may be null if none
+  /// * [edit_commands_link]: The internal link that can be used to edit bot commands; may be null
+  /// * [edit_description_link]: The internal link that can be used to edit the bot description; may be null
+  /// * [edit_description_media_link]: The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null
+  /// * [edit_settings_link]: The internal link that can be used to edit bot settings; may be null
   BotInfo copyWith({
     String? shortDescription,
     String? description,
@@ -283,6 +294,7 @@ final class BotInfo extends TdObject {
     bool? canGetRevenueStatistics,
     bool? canManageEmojiStatus,
     bool? hasMediaPreviews,
+    BotProfileWidget? profileWidget,
     InternalLinkType? editCommandsLink,
     InternalLinkType? editDescriptionLink,
     InternalLinkType? editDescriptionMediaLink,
@@ -316,6 +328,7 @@ final class BotInfo extends TdObject {
             canGetRevenueStatistics ?? this.canGetRevenueStatistics,
         canManageEmojiStatus: canManageEmojiStatus ?? this.canManageEmojiStatus,
         hasMediaPreviews: hasMediaPreviews ?? this.hasMediaPreviews,
+        profileWidget: profileWidget ?? this.profileWidget,
         editCommandsLink: editCommandsLink ?? this.editCommandsLink,
         editDescriptionLink: editDescriptionLink ?? this.editDescriptionLink,
         editDescriptionMediaLink:

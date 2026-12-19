@@ -2,23 +2,23 @@ part of '../tdapi.dart';
 
 /// **EditMessageText** *(editMessageText)* - TDLib function
 ///
-/// Edits the text of a message (or a text of a game message). Returns the edited message after the edit is completed on the server side.
+/// Edits the text of a message (or the text of a game message). Returns the edited message after the edit is completed on the server side.
 ///
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message. Use messageProperties.can_be_edited to check whether the message can be edited.
 /// * [replyMarkup]: The new message reply markup; pass null if none; for bots only *(optional)*.
-/// * [inputMessageContent]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage.
+/// * [inputMessageContent]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage.
 ///
 /// [Message] is returned on completion.
 final class EditMessageText extends TdFunction {
   /// **EditMessageText** *(editMessageText)* - TDLib function
   ///
-  /// Edits the text of a message (or a text of a game message). Returns the edited message after the edit is completed on the server side.
+  /// Edits the text of a message (or the text of a game message). Returns the edited message after the edit is completed on the server side.
   ///
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message. Use messageProperties.can_be_edited to check whether the message can be edited.
   /// * [replyMarkup]: The new message reply markup; pass null if none; for bots only *(optional)*.
-  /// * [inputMessageContent]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage.
+  /// * [inputMessageContent]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage.
   ///
   /// [Message] is returned on completion.
   const EditMessageText({
@@ -37,7 +37,7 @@ final class EditMessageText extends TdFunction {
   /// The new message reply markup; pass null if none; for bots only
   final ReplyMarkup? replyMarkup;
 
-  /// New text content of the message. Must be of type inputMessageText or inputMessageRichMessage
+  /// New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class EditMessageText extends TdFunction {
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message. Use messageProperties.can_be_edited to check whether the message can be edited
   /// * [reply_markup]: The new message reply markup; pass null if none; for bots only
-  /// * [input_message_content]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage
+  /// * [input_message_content]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage
   EditMessageText copyWith({
     int? chatId,
     int? messageId,

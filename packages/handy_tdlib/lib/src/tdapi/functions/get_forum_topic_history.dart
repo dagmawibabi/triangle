@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetForumTopicHistory** *(getForumTopicHistory)* - TDLib function
 ///
-/// Returns messages in a topic in a forum supergroup chat or a chat with a bot with topics. The messages are returned in reverse chronological order. (i.e., in order of decreasing message_id). For optimal performance, the number of returned messages is chosen by TDLib.
+/// Returns messages in a topic in a forum supergroup chat or a chat with a bot with topics. The messages are returned in reverse chronological order. (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
 ///
 /// * [chatId]: Chat identifier.
 /// * [forumTopicId]: Forum topic identifier.
@@ -14,7 +14,7 @@ part of '../tdapi.dart';
 final class GetForumTopicHistory extends TdFunction {
   /// **GetForumTopicHistory** *(getForumTopicHistory)* - TDLib function
   ///
-  /// Returns messages in a topic in a forum supergroup chat or a chat with a bot with topics. The messages are returned in reverse chronological order. (i.e., in order of decreasing message_id). For optimal performance, the number of returned messages is chosen by TDLib.
+  /// Returns messages in a topic in a forum supergroup chat or a chat with a bot with topics. The messages are returned in reverse chronological order. (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
   ///
   /// * [chatId]: Chat identifier.
   /// * [forumTopicId]: Forum topic identifier.

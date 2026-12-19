@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetGiftAuctionAcquiredGifts** *(getGiftAuctionAcquiredGifts)* - TDLib function
 ///
-/// Returns the gifts that were acquired by the current user on a gift auction.
+/// Returns the gifts that were acquired by the current user at a gift auction.
 ///
 /// * [giftId]: Identifier of the auctioned gift.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetGiftAuctionAcquiredGifts extends TdFunction {
   /// **GetGiftAuctionAcquiredGifts** *(getGiftAuctionAcquiredGifts)* - TDLib function
   ///
-  /// Returns the gifts that were acquired by the current user on a gift auction.
+  /// Returns the gifts that were acquired by the current user at a gift auction.
   ///
   /// * [giftId]: Identifier of the auctioned gift.
   ///

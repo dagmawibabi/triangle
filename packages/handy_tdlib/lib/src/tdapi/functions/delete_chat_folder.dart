@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteChatFolder** *(deleteChatFolder)* - TDLib function
 ///
-/// Deletes existing chat folder.
+/// Deletes an existing chat folder.
 ///
 /// * [chatFolderId]: Chat folder identifier.
 /// * [leaveChatIds]: Identifiers of the chats to leave. The chats must be pinned or always included in the folder.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class DeleteChatFolder extends TdFunction {
   /// **DeleteChatFolder** *(deleteChatFolder)* - TDLib function
   ///
-  /// Deletes existing chat folder.
+  /// Deletes an existing chat folder.
   ///
   /// * [chatFolderId]: Chat folder identifier.
   /// * [leaveChatIds]: Identifiers of the chats to leave. The chats must be pinned or always included in the folder.

@@ -315,6 +315,55 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
                 ),
+                const _Header('More providers', note: 'Direct keys'),
+                _Fold(
+                  summary: [
+                    for (final m in moreProviders)
+                      if (s.providerKeys.containsKey(m.id) || (m.keyIsAddress && s.providerEndpoints.containsKey(m.id))) m.title,
+                  ],
+                  total: moreProviders.length,
+                  child: _Card(
+                    children: [
+                      for (final (i, m) in moreProviders.indexed) ...[
+                        if (i > 0) const Divider(indent: Space.l, endIndent: Space.l),
+                        if (m.keyIsAddress)
+                          _KeyTile(
+                            title: m.title,
+                            subtitle: '${m.does} · ${m.where}',
+                            value: s.providerEndpoints[m.id] ?? '',
+                            onSave: (v) => ctl.setProviderEndpoint(m.id, v),
+                            verify: (v) => ref.read(aiProvider).verifyKey(m.id, key: v),
+                            help: Uri.parse(m.help),
+                            secret: false,
+                            hint: m.endpointHint ?? '',
+                            helpLabel: 'How to',
+                          )
+                        else ...[
+                          _KeyTile(
+                            title: m.title,
+                            subtitle: '${m.does} · ${m.where}',
+                            value: s.providerKeys[m.id] ?? '',
+                            onSave: (v) => ctl.setProviderKey(m.id, v),
+                            verify: (k) => ref.read(aiProvider).verifyKey(m.id, key: k),
+                            help: Uri.parse(m.help),
+                          ),
+                          if (m.endpointLabel != null)
+                            _KeyTile(
+                              title: '${m.title} · ${m.endpointLabel}',
+                              subtitle: 'Needed besides the key.',
+                              value: s.providerEndpoints[m.id] ?? '',
+                              onSave: (v) => ctl.setProviderEndpoint(m.id, v),
+                              verify: (_) async => null,
+                              help: Uri.parse(m.help),
+                              secret: false,
+                              hint: m.endpointHint ?? '',
+                              helpLabel: 'Where',
+                            ),
+                        ],
+                      ],
+                    ],
+                  ),
+                ),
               ],
               if (tab == AiTab.chat) ...[
                 const _Header('Model'),

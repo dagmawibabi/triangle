@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Starts a new live story on behalf of a chat; requires can_post_stories administrator right for channel chats.
 ///
-/// * [chatId]: Identifier of the chat that will start the live story. Pass Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier.
+/// * [chatId]: Identifier of the chat that will start the live story. Pass the Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier.
 /// * [privacySettings]: The privacy settings for the story; ignored for stories posted on behalf of channel chats.
 /// * [protectContent]: Pass true if the content of the story must be protected from screenshotting.
 /// * [isRtmpStream]: Pass true to create an RTMP stream instead of an ordinary group call.
@@ -17,7 +17,7 @@ final class StartLiveStory extends TdFunction {
   ///
   /// Starts a new live story on behalf of a chat; requires can_post_stories administrator right for channel chats.
   ///
-  /// * [chatId]: Identifier of the chat that will start the live story. Pass Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier.
+  /// * [chatId]: Identifier of the chat that will start the live story. Pass the Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier.
   /// * [privacySettings]: The privacy settings for the story; ignored for stories posted on behalf of channel chats.
   /// * [protectContent]: Pass true if the content of the story must be protected from screenshotting.
   /// * [isRtmpStream]: Pass true to create an RTMP stream instead of an ordinary group call.
@@ -34,7 +34,7 @@ final class StartLiveStory extends TdFunction {
     required this.paidMessageStarCount,
   });
 
-  /// Identifier of the chat that will start the live story. Pass Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier
+  /// Identifier of the chat that will start the live story. Pass the Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier
   final int chatId;
 
   /// The privacy settings for the story; ignored for stories posted on behalf of channel chats
@@ -70,7 +70,7 @@ final class StartLiveStory extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the chat that will start the live story. Pass Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier
+  /// * [chat_id]: Identifier of the chat that will start the live story. Pass the Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier
   /// * [privacy_settings]: The privacy settings for the story; ignored for stories posted on behalf of channel chats
   /// * [protect_content]: Pass true if the content of the story must be protected from screenshotting
   /// * [is_rtmp_stream]: Pass true to create an RTMP stream instead of an ordinary group call

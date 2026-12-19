@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditChatFolder** *(editChatFolder)* - TDLib function
 ///
-/// Edits existing chat folder. Returns information about the edited chat folder.
+/// Edits an existing chat folder. Returns information about the edited chat folder.
 ///
 /// * [chatFolderId]: Chat folder identifier.
 /// * [folder]: The edited chat folder.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class EditChatFolder extends TdFunction {
   /// **EditChatFolder** *(editChatFolder)* - TDLib function
   ///
-  /// Edits existing chat folder. Returns information about the edited chat folder.
+  /// Edits an existing chat folder. Returns information about the edited chat folder.
   ///
   /// * [chatFolderId]: Chat folder identifier.
   /// * [folder]: The edited chat folder.

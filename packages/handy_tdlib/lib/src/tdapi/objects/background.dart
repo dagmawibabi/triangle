@@ -5,8 +5,8 @@ part of '../tdapi.dart';
 /// Describes a chat background.
 ///
 /// * [id]: Unique background identifier.
-/// * [isDefault]: True, if this is one of default backgrounds.
-/// * [isDark]: True, if the background is dark and is recommended to be used with dark theme.
+/// * [isDefault]: True, if this is one of the default backgrounds.
+/// * [isDark]: True, if the background is dark and is recommended to be used with a dark theme.
 /// * [name]: Unique background name.
 /// * [document]: Document with the background; may be null. Null only for filled and chat theme backgrounds *(optional)*.
 /// * [type]: Type of the background.
@@ -16,8 +16,8 @@ final class Background extends TdObject {
   /// Describes a chat background.
   ///
   /// * [id]: Unique background identifier.
-  /// * [isDefault]: True, if this is one of default backgrounds.
-  /// * [isDark]: True, if the background is dark and is recommended to be used with dark theme.
+  /// * [isDefault]: True, if this is one of the default backgrounds.
+  /// * [isDark]: True, if the background is dark and is recommended to be used with a dark theme.
   /// * [name]: Unique background name.
   /// * [document]: Document with the background; may be null. Null only for filled and chat theme backgrounds *(optional)*.
   /// * [type]: Type of the background.
@@ -35,10 +35,10 @@ final class Background extends TdObject {
   /// Unique background identifier
   final int id;
 
-  /// True, if this is one of default backgrounds
+  /// True, if this is one of the default backgrounds
   final bool isDefault;
 
-  /// True, if the background is dark and is recommended to be used with dark theme
+  /// True, if the background is dark and is recommended to be used with a dark theme
   final bool isDark;
 
   /// Unique background name
@@ -90,8 +90,8 @@ final class Background extends TdObject {
   ///
   /// Properties:
   /// * [id]: Unique background identifier
-  /// * [is_default]: True, if this is one of default backgrounds
-  /// * [is_dark]: True, if the background is dark and is recommended to be used with dark theme
+  /// * [is_default]: True, if this is one of the default backgrounds
+  /// * [is_dark]: True, if the background is dark and is recommended to be used with a dark theme
   /// * [name]: Unique background name
   /// * [document]: Document with the background; may be null. Null only for filled and chat theme backgrounds
   /// * [type]: Type of the background

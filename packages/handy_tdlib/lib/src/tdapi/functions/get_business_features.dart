@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetBusinessFeatures** *(getBusinessFeatures)* - TDLib function
 ///
-/// Returns information about features, available to Business users.
+/// Returns information about features available to Business users.
 ///
 /// * [source]: Source of the request; pass null if the method is called from settings or some non-standard source *(optional)*.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetBusinessFeatures extends TdFunction {
   /// **GetBusinessFeatures** *(getBusinessFeatures)* - TDLib function
   ///
-  /// Returns information about features, available to Business users.
+  /// Returns information about features available to Business users.
   ///
   /// * [source]: Source of the request; pass null if the method is called from settings or some non-standard source *(optional)*.
   ///

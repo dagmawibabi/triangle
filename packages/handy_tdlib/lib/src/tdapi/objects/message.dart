@@ -6,18 +6,18 @@ part of '../tdapi.dart';
 ///
 /// * [id]: Message identifier; unique for the chat to which the message belongs.
 /// * [senderId]: Identifier of the sender of the message.
-/// * [receiverId]: Identifier of the user or the chat which received the ephemeral message; may be null. Always null for non-ephemeral messages *(optional)*.
+/// * [receiverId]: Identifier of the user or the chat that received the ephemeral message; may be null. Always null for non-ephemeral messages *(optional)*.
 /// * [chatId]: Chat identifier.
 /// * [sendingState]: The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent *(optional)*.
 /// * [schedulingState]: The scheduling state of the message; may be null if the message isn't scheduled *(optional)*.
 /// * [isOutgoing]: True, if the message is outgoing.
 /// * [isPinned]: True, if the message is pinned.
-/// * [isFromOffline]: True, if the message was sent because of a scheduled action by the message sender, for example, as away, or greeting service message.
-/// * [canBeSaved]: True, if content of the message can be saved locally.
-/// * [hasTimestampedMedia]: True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message.
-/// * [isChannelPost]: True, if the message is a channel post. All messages to channels are channel posts, all other messages are not channel posts.
-/// * [isPaidStarSuggestedPost]: True, if the message is a suggested channel post which was paid in Telegram Stars; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
-/// * [isPaidGramSuggestedPost]: True, if the message is a suggested channel post which was paid in TON Grams; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
+/// * [isFromOffline]: True, if the message was sent because of a scheduled action by the message sender, for example, as an away or greeting service message.
+/// * [canBeSaved]: True, if the content of the message can be saved locally.
+/// * [hasTimestampedMedia]: True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message.
+/// * [isChannelPost]: True, if the message is a channel post. All messages to channels are channel posts; all other messages are not channel posts.
+/// * [isPaidStarSuggestedPost]: True, if the message is a suggested channel post that was paid for in Telegram Stars;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
+/// * [isPaidGramSuggestedPost]: True, if the message is a suggested channel post that was paid for in TON Grams;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
 /// * [containsUnreadMention]: True, if the message contains an unread mention for the current user.
 /// * [containsUnreadPollVotes]: True, if the message is a poll message with unread votes.
 /// * [date]: Point in time (Unix timestamp) when the message was sent; 0 for scheduled messages.
@@ -26,24 +26,24 @@ part of '../tdapi.dart';
 /// * [importInfo]: Information about the initial message for messages created with importMessages; may be null if the message isn't imported *(optional)*.
 /// * [interactionInfo]: Information about interactions with the message; may be null if none *(optional)*.
 /// * [unreadReactions]: Information about unread reactions added to the message.
-/// * [factCheck]: Information about fact-check added to the message; may be null if none *(optional)*.
+/// * [factCheck]: Information about the fact-check added to the message; may be null if none *(optional)*.
 /// * [suggestedPostInfo]: Information about the suggested post; may be null if the message isn't a suggested post *(optional)*.
 /// * [replyTo]: Information about the message or the story this message is replying to; may be null if none *(optional)*.
 /// * [topicId]: Identifier of the topic within the chat to which the message belongs; may be null if none; may change when the chat is converted to a forum or back *(optional)*.
 /// * [selfDestructType]: The message's self-destruct type; may be null if none *(optional)*.
 /// * [selfDestructIn]: Time left before the message self-destruct timer expires, in seconds; 0 if self-destruction isn't scheduled yet.
-/// * [autoDeleteIn]: Time left before the message will be automatically deleted by message_auto_delete_time setting of the chat, in seconds; 0 if never.
+/// * [autoDeleteIn]: Time left before the message will be automatically deleted by the message_auto_delete_time setting of the chat, in seconds; 0 if never.
 /// * [viaBotUserId]: If non-zero, the user identifier of the inline bot through which this message was sent.
-/// * [guestBotCallerId]: The identifier of the user or chat which used a guest bot to send the message; may be null if none *(optional)*.
+/// * [guestBotCallerId]: The identifier of the user or chat that used a guest bot to send the message; may be null if none *(optional)*.
 /// * [senderBusinessBotUserId]: If non-zero, the user identifier of the business bot that sent this message.
-/// * [senderBoostCount]: Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead.
+/// * [senderBoostCount]: Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown.. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead.
 /// * [senderTag]: Tag of the sender of the message in the supergroup at the time the message was sent; may be empty if none or unknown.. For messages sent in basic groups or by supergroup administrators, the current custom title or tag must be used instead.
 /// * [paidMessageStarCount]: The number of Telegram Stars the sender paid to send the message.
 /// * [authorSignature]: For channel posts and anonymous group messages, optional author signature.
 /// * [mediaAlbumId]: Unique identifier of an album this message belongs to; 0 if none. Only audios, documents, photos and videos can be grouped together in albums.
 /// * [effectId]: Unique identifier of the effect added to the message; 0 if none.
 /// * [restrictionInfo]: Information about the restrictions that must be applied to the message content; may be null if none *(optional)*.
-/// * [summaryLanguageCode]: IETF language tag of the message language on which it can be summarized; empty if summary isn't available for the message.
+/// * [summaryLanguageCode]: IETF language tag of the message language in which it can be summarized; empty if a summary isn't available for the message.
 /// * [content]: Content of the message.
 /// * [ephemeralContent]: Content of the message, which is visible only to the current user and must be shown instead of the regular content; may be null if none *(optional)*.
 /// * [replyMarkup]: Reply markup for the message; may be null if none *(optional)*.
@@ -56,18 +56,18 @@ final class Message extends TdObject {
   ///
   /// * [id]: Message identifier; unique for the chat to which the message belongs.
   /// * [senderId]: Identifier of the sender of the message.
-  /// * [receiverId]: Identifier of the user or the chat which received the ephemeral message; may be null. Always null for non-ephemeral messages *(optional)*.
+  /// * [receiverId]: Identifier of the user or the chat that received the ephemeral message; may be null. Always null for non-ephemeral messages *(optional)*.
   /// * [chatId]: Chat identifier.
   /// * [sendingState]: The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent *(optional)*.
   /// * [schedulingState]: The scheduling state of the message; may be null if the message isn't scheduled *(optional)*.
   /// * [isOutgoing]: True, if the message is outgoing.
   /// * [isPinned]: True, if the message is pinned.
-  /// * [isFromOffline]: True, if the message was sent because of a scheduled action by the message sender, for example, as away, or greeting service message.
-  /// * [canBeSaved]: True, if content of the message can be saved locally.
-  /// * [hasTimestampedMedia]: True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message.
-  /// * [isChannelPost]: True, if the message is a channel post. All messages to channels are channel posts, all other messages are not channel posts.
-  /// * [isPaidStarSuggestedPost]: True, if the message is a suggested channel post which was paid in Telegram Stars; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
-  /// * [isPaidGramSuggestedPost]: True, if the message is a suggested channel post which was paid in TON Grams; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
+  /// * [isFromOffline]: True, if the message was sent because of a scheduled action by the message sender, for example, as an away or greeting service message.
+  /// * [canBeSaved]: True, if the content of the message can be saved locally.
+  /// * [hasTimestampedMedia]: True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message.
+  /// * [isChannelPost]: True, if the message is a channel post. All messages to channels are channel posts; all other messages are not channel posts.
+  /// * [isPaidStarSuggestedPost]: True, if the message is a suggested channel post that was paid for in Telegram Stars;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
+  /// * [isPaidGramSuggestedPost]: True, if the message is a suggested channel post that was paid for in TON Grams;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending.
   /// * [containsUnreadMention]: True, if the message contains an unread mention for the current user.
   /// * [containsUnreadPollVotes]: True, if the message is a poll message with unread votes.
   /// * [date]: Point in time (Unix timestamp) when the message was sent; 0 for scheduled messages.
@@ -76,24 +76,24 @@ final class Message extends TdObject {
   /// * [importInfo]: Information about the initial message for messages created with importMessages; may be null if the message isn't imported *(optional)*.
   /// * [interactionInfo]: Information about interactions with the message; may be null if none *(optional)*.
   /// * [unreadReactions]: Information about unread reactions added to the message.
-  /// * [factCheck]: Information about fact-check added to the message; may be null if none *(optional)*.
+  /// * [factCheck]: Information about the fact-check added to the message; may be null if none *(optional)*.
   /// * [suggestedPostInfo]: Information about the suggested post; may be null if the message isn't a suggested post *(optional)*.
   /// * [replyTo]: Information about the message or the story this message is replying to; may be null if none *(optional)*.
   /// * [topicId]: Identifier of the topic within the chat to which the message belongs; may be null if none; may change when the chat is converted to a forum or back *(optional)*.
   /// * [selfDestructType]: The message's self-destruct type; may be null if none *(optional)*.
   /// * [selfDestructIn]: Time left before the message self-destruct timer expires, in seconds; 0 if self-destruction isn't scheduled yet.
-  /// * [autoDeleteIn]: Time left before the message will be automatically deleted by message_auto_delete_time setting of the chat, in seconds; 0 if never.
+  /// * [autoDeleteIn]: Time left before the message will be automatically deleted by the message_auto_delete_time setting of the chat, in seconds; 0 if never.
   /// * [viaBotUserId]: If non-zero, the user identifier of the inline bot through which this message was sent.
-  /// * [guestBotCallerId]: The identifier of the user or chat which used a guest bot to send the message; may be null if none *(optional)*.
+  /// * [guestBotCallerId]: The identifier of the user or chat that used a guest bot to send the message; may be null if none *(optional)*.
   /// * [senderBusinessBotUserId]: If non-zero, the user identifier of the business bot that sent this message.
-  /// * [senderBoostCount]: Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead.
+  /// * [senderBoostCount]: Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown.. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead.
   /// * [senderTag]: Tag of the sender of the message in the supergroup at the time the message was sent; may be empty if none or unknown.. For messages sent in basic groups or by supergroup administrators, the current custom title or tag must be used instead.
   /// * [paidMessageStarCount]: The number of Telegram Stars the sender paid to send the message.
   /// * [authorSignature]: For channel posts and anonymous group messages, optional author signature.
   /// * [mediaAlbumId]: Unique identifier of an album this message belongs to; 0 if none. Only audios, documents, photos and videos can be grouped together in albums.
   /// * [effectId]: Unique identifier of the effect added to the message; 0 if none.
   /// * [restrictionInfo]: Information about the restrictions that must be applied to the message content; may be null if none *(optional)*.
-  /// * [summaryLanguageCode]: IETF language tag of the message language on which it can be summarized; empty if summary isn't available for the message.
+  /// * [summaryLanguageCode]: IETF language tag of the message language in which it can be summarized; empty if a summary isn't available for the message.
   /// * [content]: Content of the message.
   /// * [ephemeralContent]: Content of the message, which is visible only to the current user and must be shown instead of the regular content; may be null if none *(optional)*.
   /// * [replyMarkup]: Reply markup for the message; may be null if none *(optional)*.
@@ -155,7 +155,7 @@ final class Message extends TdObject {
   /// Identifier of the sender of the message
   final MessageSender senderId;
 
-  /// Identifier of the user or the chat which received the ephemeral message; may be null. Always null for non-ephemeral messages
+  /// Identifier of the user or the chat that received the ephemeral message; may be null. Always null for non-ephemeral messages
   final MessageSender? receiverId;
 
   /// Chat identifier
@@ -173,22 +173,22 @@ final class Message extends TdObject {
   /// True, if the message is pinned
   final bool isPinned;
 
-  /// True, if the message was sent because of a scheduled action by the message sender, for example, as away, or greeting service message
+  /// True, if the message was sent because of a scheduled action by the message sender, for example, as an away or greeting service message
   final bool isFromOffline;
 
-  /// True, if content of the message can be saved locally
+  /// True, if the content of the message can be saved locally
   final bool canBeSaved;
 
-  /// True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message
+  /// True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message
   final bool hasTimestampedMedia;
 
-  /// True, if the message is a channel post. All messages to channels are channel posts, all other messages are not channel posts
+  /// True, if the message is a channel post. All messages to channels are channel posts; all other messages are not channel posts
   final bool isChannelPost;
 
-  /// True, if the message is a suggested channel post which was paid in Telegram Stars; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
+  /// True, if the message is a suggested channel post that was paid for in Telegram Stars;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
   final bool isPaidStarSuggestedPost;
 
-  /// True, if the message is a suggested channel post which was paid in TON Grams; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
+  /// True, if the message is a suggested channel post that was paid for in TON Grams;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
   final bool isPaidGramSuggestedPost;
 
   /// True, if the message contains an unread mention for the current user
@@ -215,7 +215,7 @@ final class Message extends TdObject {
   /// Information about unread reactions added to the message
   final List<UnreadReaction> unreadReactions;
 
-  /// Information about fact-check added to the message; may be null if none
+  /// Information about the fact-check added to the message; may be null if none
   final FactCheck? factCheck;
 
   /// Information about the suggested post; may be null if the message isn't a suggested post
@@ -233,19 +233,19 @@ final class Message extends TdObject {
   /// Time left before the message self-destruct timer expires, in seconds; 0 if self-destruction isn't scheduled yet
   final double selfDestructIn;
 
-  /// Time left before the message will be automatically deleted by message_auto_delete_time setting of the chat, in seconds; 0 if never
+  /// Time left before the message will be automatically deleted by the message_auto_delete_time setting of the chat, in seconds; 0 if never
   final double autoDeleteIn;
 
   /// If non-zero, the user identifier of the inline bot through which this message was sent
   final int viaBotUserId;
 
-  /// The identifier of the user or chat which used a guest bot to send the message; may be null if none
+  /// The identifier of the user or chat that used a guest bot to send the message; may be null if none
   final MessageSender? guestBotCallerId;
 
   /// If non-zero, the user identifier of the business bot that sent this message
   final int senderBusinessBotUserId;
 
-  /// Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead
+  /// Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown.. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead
   final int senderBoostCount;
 
   /// Tag of the sender of the message in the supergroup at the time the message was sent; may be empty if none or unknown.. For messages sent in basic groups or by supergroup administrators, the current custom title or tag must be used instead
@@ -266,7 +266,7 @@ final class Message extends TdObject {
   /// Information about the restrictions that must be applied to the message content; may be null if none
   final RestrictionInfo? restrictionInfo;
 
-  /// IETF language tag of the message language on which it can be summarized; empty if summary isn't available for the message
+  /// IETF language tag of the message language in which it can be summarized; empty if a summary isn't available for the message
   final String summaryLanguageCode;
 
   /// Content of the message
@@ -440,18 +440,18 @@ final class Message extends TdObject {
   /// Properties:
   /// * [id]: Message identifier; unique for the chat to which the message belongs
   /// * [sender_id]: Identifier of the sender of the message
-  /// * [receiver_id]: Identifier of the user or the chat which received the ephemeral message; may be null. Always null for non-ephemeral messages
+  /// * [receiver_id]: Identifier of the user or the chat that received the ephemeral message; may be null. Always null for non-ephemeral messages
   /// * [chat_id]: Chat identifier
   /// * [sending_state]: The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent
   /// * [scheduling_state]: The scheduling state of the message; may be null if the message isn't scheduled
   /// * [is_outgoing]: True, if the message is outgoing
   /// * [is_pinned]: True, if the message is pinned
-  /// * [is_from_offline]: True, if the message was sent because of a scheduled action by the message sender, for example, as away, or greeting service message
-  /// * [can_be_saved]: True, if content of the message can be saved locally
-  /// * [has_timestamped_media]: True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message
-  /// * [is_channel_post]: True, if the message is a channel post. All messages to channels are channel posts, all other messages are not channel posts
-  /// * [is_paid_star_suggested_post]: True, if the message is a suggested channel post which was paid in Telegram Stars; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
-  /// * [is_paid_gram_suggested_post]: True, if the message is a suggested channel post which was paid in TON Grams; a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
+  /// * [is_from_offline]: True, if the message was sent because of a scheduled action by the message sender, for example, as an away or greeting service message
+  /// * [can_be_saved]: True, if the content of the message can be saved locally
+  /// * [has_timestamped_media]: True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message
+  /// * [is_channel_post]: True, if the message is a channel post. All messages to channels are channel posts; all other messages are not channel posts
+  /// * [is_paid_star_suggested_post]: True, if the message is a suggested channel post that was paid for in Telegram Stars;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
+  /// * [is_paid_gram_suggested_post]: True, if the message is a suggested channel post that was paid for in TON Grams;. a warning must be shown if the message is deleted in less than getOption("suggested_post_lifetime_min") seconds after sending
   /// * [contains_unread_mention]: True, if the message contains an unread mention for the current user
   /// * [contains_unread_poll_votes]: True, if the message is a poll message with unread votes
   /// * [date]: Point in time (Unix timestamp) when the message was sent; 0 for scheduled messages
@@ -460,24 +460,24 @@ final class Message extends TdObject {
   /// * [import_info]: Information about the initial message for messages created with importMessages; may be null if the message isn't imported
   /// * [interaction_info]: Information about interactions with the message; may be null if none
   /// * [unread_reactions]: Information about unread reactions added to the message
-  /// * [fact_check]: Information about fact-check added to the message; may be null if none
+  /// * [fact_check]: Information about the fact-check added to the message; may be null if none
   /// * [suggested_post_info]: Information about the suggested post; may be null if the message isn't a suggested post
   /// * [reply_to]: Information about the message or the story this message is replying to; may be null if none
   /// * [topic_id]: Identifier of the topic within the chat to which the message belongs; may be null if none; may change when the chat is converted to a forum or back
   /// * [self_destruct_type]: The message's self-destruct type; may be null if none
   /// * [self_destruct_in]: Time left before the message self-destruct timer expires, in seconds; 0 if self-destruction isn't scheduled yet
-  /// * [auto_delete_in]: Time left before the message will be automatically deleted by message_auto_delete_time setting of the chat, in seconds; 0 if never
+  /// * [auto_delete_in]: Time left before the message will be automatically deleted by the message_auto_delete_time setting of the chat, in seconds; 0 if never
   /// * [via_bot_user_id]: If non-zero, the user identifier of the inline bot through which this message was sent
-  /// * [guest_bot_caller_id]: The identifier of the user or chat which used a guest bot to send the message; may be null if none
+  /// * [guest_bot_caller_id]: The identifier of the user or chat that used a guest bot to send the message; may be null if none
   /// * [sender_business_bot_user_id]: If non-zero, the user identifier of the business bot that sent this message
-  /// * [sender_boost_count]: Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead
+  /// * [sender_boost_count]: Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown.. For messages sent by the current user, supergroupFullInfo.my_boost_count must be used instead
   /// * [sender_tag]: Tag of the sender of the message in the supergroup at the time the message was sent; may be empty if none or unknown.. For messages sent in basic groups or by supergroup administrators, the current custom title or tag must be used instead
   /// * [paid_message_star_count]: The number of Telegram Stars the sender paid to send the message
   /// * [author_signature]: For channel posts and anonymous group messages, optional author signature
   /// * [media_album_id]: Unique identifier of an album this message belongs to; 0 if none. Only audios, documents, photos and videos can be grouped together in albums
   /// * [effect_id]: Unique identifier of the effect added to the message; 0 if none
   /// * [restriction_info]: Information about the restrictions that must be applied to the message content; may be null if none
-  /// * [summary_language_code]: IETF language tag of the message language on which it can be summarized; empty if summary isn't available for the message
+  /// * [summary_language_code]: IETF language tag of the message language in which it can be summarized; empty if a summary isn't available for the message
   /// * [content]: Content of the message
   /// * [ephemeral_content]: Content of the message, which is visible only to the current user and must be shown instead of the regular content; may be null if none
   /// * [reply_markup]: Reply markup for the message; may be null if none

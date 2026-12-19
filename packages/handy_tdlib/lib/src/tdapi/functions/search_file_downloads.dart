@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [query]: Query to search for; may be empty to return all downloaded files.
 /// * [onlyActive]: Pass true to search only for active downloads, including paused.
 /// * [onlyCompleted]: Pass true to search only for completed downloads.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of files to be returned.
 ///
 /// [FoundFileDownloads] is returned on completion.
@@ -19,7 +19,7 @@ final class SearchFileDownloads extends TdFunction {
   /// * [query]: Query to search for; may be empty to return all downloaded files.
   /// * [onlyActive]: Pass true to search only for active downloads, including paused.
   /// * [onlyCompleted]: Pass true to search only for completed downloads.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of files to be returned.
   ///
   /// [FoundFileDownloads] is returned on completion.
@@ -40,7 +40,7 @@ final class SearchFileDownloads extends TdFunction {
   /// Pass true to search only for completed downloads
   final bool onlyCompleted;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of files to be returned
@@ -66,7 +66,7 @@ final class SearchFileDownloads extends TdFunction {
   /// * [query]: Query to search for; may be empty to return all downloaded files
   /// * [only_active]: Pass true to search only for active downloads, including paused
   /// * [only_completed]: Pass true to search only for completed downloads
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of files to be returned
   SearchFileDownloads copyWith({
     String? query,

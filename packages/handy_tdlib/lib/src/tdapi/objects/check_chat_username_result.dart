@@ -300,12 +300,12 @@ final class CheckChatUsernameResultUsernamePurchasable
 
 /// **CheckChatUsernameResultPublicChatsTooMany** *(checkChatUsernameResultPublicChatsTooMany)* - child of CheckChatUsernameResult
 ///
-/// The user has too many chats with username, one of them must be made private first.
+/// The user has too many chats with a username; one of them must be made private first.
 final class CheckChatUsernameResultPublicChatsTooMany
     extends CheckChatUsernameResult {
   /// **CheckChatUsernameResultPublicChatsTooMany** *(checkChatUsernameResultPublicChatsTooMany)* - child of CheckChatUsernameResult
   ///
-  /// The user has too many chats with username, one of them must be made private first.
+  /// The user has too many chats with a username; one of them must be made private first.
   const CheckChatUsernameResultPublicChatsTooMany({
     this.extra,
     this.clientId,

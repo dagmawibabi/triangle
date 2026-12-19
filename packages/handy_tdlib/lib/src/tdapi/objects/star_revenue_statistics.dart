@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **StarRevenueStatistics** *(starRevenueStatistics)* - basic class
 ///
-/// A detailed statistics about Telegram Stars earned by a user or a chat.
+/// Detailed statistics about Telegram Stars earned by a user or a chat.
 ///
-/// * [revenueByDayGraph]: A graph containing amount of revenue in a given day.
+/// * [revenueByDayGraph]: A graph containing the amount of revenue on a given day.
 /// * [status]: Telegram Star revenue status.
 /// * [usdRate]: Current exchange rate of a Telegram Star to USD.
 final class StarRevenueStatistics extends TdObject {
   /// **StarRevenueStatistics** *(starRevenueStatistics)* - basic class
   ///
-  /// A detailed statistics about Telegram Stars earned by a user or a chat.
+  /// Detailed statistics about Telegram Stars earned by a user or a chat.
   ///
-  /// * [revenueByDayGraph]: A graph containing amount of revenue in a given day.
+  /// * [revenueByDayGraph]: A graph containing the amount of revenue on a given day.
   /// * [status]: Telegram Star revenue status.
   /// * [usdRate]: Current exchange rate of a Telegram Star to USD.
   const StarRevenueStatistics({
@@ -23,7 +23,7 @@ final class StarRevenueStatistics extends TdObject {
     this.clientId,
   });
 
-  /// A graph containing amount of revenue in a given day
+  /// A graph containing the amount of revenue on a given day
   final StatisticalGraph revenueByDayGraph;
 
   /// Telegram Star revenue status
@@ -65,7 +65,7 @@ final class StarRevenueStatistics extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [revenue_by_day_graph]: A graph containing amount of revenue in a given day
+  /// * [revenue_by_day_graph]: A graph containing the amount of revenue on a given day
   /// * [status]: Telegram Star revenue status
   /// * [usd_rate]: Current exchange rate of a Telegram Star to USD
   StarRevenueStatistics copyWith({

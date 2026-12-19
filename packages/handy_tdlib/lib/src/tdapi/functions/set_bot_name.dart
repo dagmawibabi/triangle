@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [botUserId]: Identifier of the target bot.
 /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose languages there is no dedicated name.
-/// * [name]: New bot's name on the specified language; 0-64 characters; must be non-empty if language code is empty.
+/// * [name]: New bot's name in the specified language; 0-64 characters; must be non-empty if the language code is empty.
 ///
 /// [Ok] is returned on completion.
 final class SetBotName extends TdFunction {
@@ -16,7 +16,7 @@ final class SetBotName extends TdFunction {
   ///
   /// * [botUserId]: Identifier of the target bot.
   /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose languages there is no dedicated name.
-  /// * [name]: New bot's name on the specified language; 0-64 characters; must be non-empty if language code is empty.
+  /// * [name]: New bot's name in the specified language; 0-64 characters; must be non-empty if the language code is empty.
   ///
   /// [Ok] is returned on completion.
   const SetBotName({
@@ -31,7 +31,7 @@ final class SetBotName extends TdFunction {
   /// A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose languages there is no dedicated name
   final String languageCode;
 
-  /// New bot's name on the specified language; 0-64 characters; must be non-empty if language code is empty
+  /// New bot's name in the specified language; 0-64 characters; must be non-empty if the language code is empty
   final String name;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class SetBotName extends TdFunction {
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot
   /// * [language_code]: A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose languages there is no dedicated name
-  /// * [name]: New bot's name on the specified language; 0-64 characters; must be non-empty if language code is empty
+  /// * [name]: New bot's name in the specified language; 0-64 characters; must be non-empty if the language code is empty
   SetBotName copyWith({
     int? botUserId,
     String? languageCode,

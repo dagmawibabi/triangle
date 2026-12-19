@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **ChatRevenueStatistics** *(chatRevenueStatistics)* - basic class
 ///
-/// A detailed statistics about revenue earned from sponsored messages in a chat.
+/// Detailed statistics about revenue earned from sponsored messages in a chat.
 ///
-/// * [revenueByHourGraph]: A graph containing amount of revenue in a given hour.
-/// * [revenueGraph]: A graph containing amount of revenue.
+/// * [revenueByHourGraph]: A graph containing the amount of revenue in a given hour.
+/// * [revenueGraph]: A graph containing the amount of revenue.
 /// * [revenueAmount]: Amount of earned revenue.
 /// * [usdRate]: Current exchange rate of the cryptocurrency in which revenue is calculated to USD.
 final class ChatRevenueStatistics extends TdObject {
   /// **ChatRevenueStatistics** *(chatRevenueStatistics)* - basic class
   ///
-  /// A detailed statistics about revenue earned from sponsored messages in a chat.
+  /// Detailed statistics about revenue earned from sponsored messages in a chat.
   ///
-  /// * [revenueByHourGraph]: A graph containing amount of revenue in a given hour.
-  /// * [revenueGraph]: A graph containing amount of revenue.
+  /// * [revenueByHourGraph]: A graph containing the amount of revenue in a given hour.
+  /// * [revenueGraph]: A graph containing the amount of revenue.
   /// * [revenueAmount]: Amount of earned revenue.
   /// * [usdRate]: Current exchange rate of the cryptocurrency in which revenue is calculated to USD.
   const ChatRevenueStatistics({
@@ -26,10 +26,10 @@ final class ChatRevenueStatistics extends TdObject {
     this.clientId,
   });
 
-  /// A graph containing amount of revenue in a given hour
+  /// A graph containing the amount of revenue in a given hour
   final StatisticalGraph revenueByHourGraph;
 
-  /// A graph containing amount of revenue
+  /// A graph containing the amount of revenue
   final StatisticalGraph revenueGraph;
 
   /// Amount of earned revenue
@@ -73,8 +73,8 @@ final class ChatRevenueStatistics extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [revenue_by_hour_graph]: A graph containing amount of revenue in a given hour
-  /// * [revenue_graph]: A graph containing amount of revenue
+  /// * [revenue_by_hour_graph]: A graph containing the amount of revenue in a given hour
+  /// * [revenue_graph]: A graph containing the amount of revenue
   /// * [revenue_amount]: Amount of earned revenue
   /// * [usd_rate]: Current exchange rate of the cryptocurrency in which revenue is calculated to USD
   ChatRevenueStatistics copyWith({

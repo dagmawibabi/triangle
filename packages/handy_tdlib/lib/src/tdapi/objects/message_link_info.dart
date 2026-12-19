@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Contains information about a link to a message or a forum topic in a chat.
 ///
 /// * [isPublic]: True, if the link is a public link for a message or a forum topic in a chat.
-/// * [chatId]: If found, identifier of the chat to which the link points, 0 otherwise.
+/// * [chatId]: If found, the identifier of the chat to which the link points; 0 otherwise.
 /// * [topicId]: Identifier of the specific topic in which the message must be opened, or a topic to open if the message is missing; may be null if none *(optional)*.
 /// * [message]: If found, the linked message; may be null *(optional)*.
 /// * [mediaTimestamp]: Timestamp from which the video/audio/video note/voice note/story playing must start, in seconds; 0 if not specified. The media can be in the message content or in its link preview.
@@ -18,7 +18,7 @@ final class MessageLinkInfo extends TdObject {
   /// Contains information about a link to a message or a forum topic in a chat.
   ///
   /// * [isPublic]: True, if the link is a public link for a message or a forum topic in a chat.
-  /// * [chatId]: If found, identifier of the chat to which the link points, 0 otherwise.
+  /// * [chatId]: If found, the identifier of the chat to which the link points; 0 otherwise.
   /// * [topicId]: Identifier of the specific topic in which the message must be opened, or a topic to open if the message is missing; may be null if none *(optional)*.
   /// * [message]: If found, the linked message; may be null *(optional)*.
   /// * [mediaTimestamp]: Timestamp from which the video/audio/video note/voice note/story playing must start, in seconds; 0 if not specified. The media can be in the message content or in its link preview.
@@ -41,7 +41,7 @@ final class MessageLinkInfo extends TdObject {
   /// True, if the link is a public link for a message or a forum topic in a chat
   final bool isPublic;
 
-  /// If found, identifier of the chat to which the link points, 0 otherwise
+  /// If found, the identifier of the chat to which the link points; 0 otherwise
   final int chatId;
 
   /// Identifier of the specific topic in which the message must be opened, or a topic to open if the message is missing; may be null if none
@@ -108,7 +108,7 @@ final class MessageLinkInfo extends TdObject {
   ///
   /// Properties:
   /// * [is_public]: True, if the link is a public link for a message or a forum topic in a chat
-  /// * [chat_id]: If found, identifier of the chat to which the link points, 0 otherwise
+  /// * [chat_id]: If found, the identifier of the chat to which the link points; 0 otherwise
   /// * [topic_id]: Identifier of the specific topic in which the message must be opened, or a topic to open if the message is missing; may be null if none
   /// * [message]: If found, the linked message; may be null
   /// * [media_timestamp]: Timestamp from which the video/audio/video note/voice note/story playing must start, in seconds; 0 if not specified. The media can be in the message content or in its link preview

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReplacePrimaryChatInviteLink** *(replacePrimaryChatInviteLink)* - TDLib function
 ///
-/// Replaces current primary invite link for a chat with a new primary invite link. Available for basic groups, supergroups, and channels. Requires administrator privileges and can_invite_users right.
+/// Replaces the current primary invite link for a chat with a new primary invite link. Available in basic groups, supergroups, and channels.. Requires administrator privileges and can_invite_users right.
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ReplacePrimaryChatInviteLink extends TdFunction {
   /// **ReplacePrimaryChatInviteLink** *(replacePrimaryChatInviteLink)* - TDLib function
   ///
-  /// Replaces current primary invite link for a chat with a new primary invite link. Available for basic groups, supergroups, and channels. Requires administrator privileges and can_invite_users right.
+  /// Replaces the current primary invite link for a chat with a new primary invite link. Available in basic groups, supergroups, and channels.. Requires administrator privileges and can_invite_users right.
   ///
   /// * [chatId]: Chat identifier.
   ///

@@ -215,11 +215,11 @@ final class StarTransactionTypePremiumBotDeposit extends StarTransactionType {
 
 /// **StarTransactionTypeAppStoreDeposit** *(starTransactionTypeAppStoreDeposit)* - child of StarTransactionType
 ///
-/// The transaction is a deposit of Telegram Stars from App Store; relevant for regular users only.
+/// The transaction is a deposit of Telegram Stars from the App Store; relevant for regular users only.
 final class StarTransactionTypeAppStoreDeposit extends StarTransactionType {
   /// **StarTransactionTypeAppStoreDeposit** *(starTransactionTypeAppStoreDeposit)* - child of StarTransactionType
   ///
-  /// The transaction is a deposit of Telegram Stars from App Store; relevant for regular users only.
+  /// The transaction is a deposit of Telegram Stars from the App Store; relevant for regular users only.
   const StarTransactionTypeAppStoreDeposit();
 
   /// Parse from a json
@@ -470,13 +470,13 @@ final class StarTransactionTypeGiveawayDeposit extends StarTransactionType {
 
 /// **StarTransactionTypeFragmentWithdrawal** *(starTransactionTypeFragmentWithdrawal)* - child of StarTransactionType
 ///
-/// The transaction is a withdrawal of earned Telegram Stars to Fragment; relevant for regular users, bots, supergroup and channel chats only.
+/// The transaction is a withdrawal of earned Telegram Stars to Fragment; relevant for regular users, bots, and supergroup and channel chats only.
 ///
 /// * [withdrawalState]: State of the withdrawal; may be null for refunds from Fragment *(optional)*.
 final class StarTransactionTypeFragmentWithdrawal extends StarTransactionType {
   /// **StarTransactionTypeFragmentWithdrawal** *(starTransactionTypeFragmentWithdrawal)* - child of StarTransactionType
   ///
-  /// The transaction is a withdrawal of earned Telegram Stars to Fragment; relevant for regular users, bots, supergroup and channel chats only.
+  /// The transaction is a withdrawal of earned Telegram Stars to Fragment; relevant for regular users, bots, and supergroup and channel chats only.
   ///
   /// * [withdrawalState]: State of the withdrawal; may be null for refunds from Fragment *(optional)*.
   const StarTransactionTypeFragmentWithdrawal({
@@ -530,12 +530,12 @@ final class StarTransactionTypeFragmentWithdrawal extends StarTransactionType {
 
 /// **StarTransactionTypeTelegramAdsWithdrawal** *(starTransactionTypeTelegramAdsWithdrawal)* - child of StarTransactionType
 ///
-/// The transaction is a withdrawal of earned Telegram Stars to Telegram Ad platform; relevant for bots and channel chats only.
+/// The transaction is a withdrawal of earned Telegram Stars to the Telegram Ad platform; relevant for bots and channel chats only.
 final class StarTransactionTypeTelegramAdsWithdrawal
     extends StarTransactionType {
   /// **StarTransactionTypeTelegramAdsWithdrawal** *(starTransactionTypeTelegramAdsWithdrawal)* - child of StarTransactionType
   ///
-  /// The transaction is a withdrawal of earned Telegram Stars to Telegram Ad platform; relevant for bots and channel chats only.
+  /// The transaction is a withdrawal of earned Telegram Stars to the Telegram Ad platform; relevant for bots and channel chats only.
   const StarTransactionTypeTelegramAdsWithdrawal();
 
   /// Parse from a json
@@ -707,7 +707,7 @@ final class StarTransactionTypeBotPaidMediaPurchase
 /// * [userId]: Identifier of the user who bought the media.
 /// * [media]: The bought media.
 /// * [payload]: Bot-provided payload.
-/// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none *(optional)*.
+/// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none *(optional)*.
 final class StarTransactionTypeBotPaidMediaSale extends StarTransactionType {
   /// **StarTransactionTypeBotPaidMediaSale** *(starTransactionTypeBotPaidMediaSale)* - child of StarTransactionType
   ///
@@ -716,7 +716,7 @@ final class StarTransactionTypeBotPaidMediaSale extends StarTransactionType {
   /// * [userId]: Identifier of the user who bought the media.
   /// * [media]: The bought media.
   /// * [payload]: Bot-provided payload.
-  /// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none *(optional)*.
+  /// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none *(optional)*.
   const StarTransactionTypeBotPaidMediaSale({
     required this.userId,
     required this.media,
@@ -733,7 +733,7 @@ final class StarTransactionTypeBotPaidMediaSale extends StarTransactionType {
   /// Bot-provided payload
   final String payload;
 
-  /// Information about the affiliate which received commission from the transaction; may be null if none
+  /// Information about the affiliate that received commission from the transaction; may be null if none
   final AffiliateInfo? affiliate;
 
   /// Parse from a json
@@ -768,7 +768,7 @@ final class StarTransactionTypeBotPaidMediaSale extends StarTransactionType {
   /// * [user_id]: Identifier of the user who bought the media
   /// * [media]: The bought media
   /// * [payload]: Bot-provided payload
-  /// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none
+  /// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none
   @override
   StarTransactionTypeBotPaidMediaSale copyWith({
     int? userId,
@@ -1039,7 +1039,7 @@ final class StarTransactionTypeBotInvoicePurchase extends StarTransactionType {
 /// * [userId]: Identifier of the user who bought the product.
 /// * [productInfo]: Information about the bought product.
 /// * [invoicePayload]: Invoice payload.
-/// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none *(optional)*.
+/// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none *(optional)*.
 final class StarTransactionTypeBotInvoiceSale extends StarTransactionType {
   /// **StarTransactionTypeBotInvoiceSale** *(starTransactionTypeBotInvoiceSale)* - child of StarTransactionType
   ///
@@ -1048,7 +1048,7 @@ final class StarTransactionTypeBotInvoiceSale extends StarTransactionType {
   /// * [userId]: Identifier of the user who bought the product.
   /// * [productInfo]: Information about the bought product.
   /// * [invoicePayload]: Invoice payload.
-  /// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none *(optional)*.
+  /// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none *(optional)*.
   const StarTransactionTypeBotInvoiceSale({
     required this.userId,
     required this.productInfo,
@@ -1065,7 +1065,7 @@ final class StarTransactionTypeBotInvoiceSale extends StarTransactionType {
   /// Invoice payload
   final String invoicePayload;
 
-  /// Information about the affiliate which received commission from the transaction; may be null if none
+  /// Information about the affiliate that received commission from the transaction; may be null if none
   final AffiliateInfo? affiliate;
 
   /// Parse from a json
@@ -1098,7 +1098,7 @@ final class StarTransactionTypeBotInvoiceSale extends StarTransactionType {
   /// * [user_id]: Identifier of the user who bought the product
   /// * [product_info]: Information about the bought product
   /// * [invoice_payload]: Invoice payload
-  /// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none
+  /// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none
   @override
   StarTransactionTypeBotInvoiceSale copyWith({
     int? userId,
@@ -1130,7 +1130,7 @@ final class StarTransactionTypeBotInvoiceSale extends StarTransactionType {
 /// The transaction is a purchase of a subscription from a bot or a business account by the current user; relevant for regular users only.
 ///
 /// * [userId]: Identifier of the bot or the business account user who created the subscription link.
-/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
 /// * [productInfo]: Information about the bought subscription; may be null if no information about the subscription is available *(optional)*.
 final class StarTransactionTypeBotSubscriptionPurchase
     extends StarTransactionType {
@@ -1139,7 +1139,7 @@ final class StarTransactionTypeBotSubscriptionPurchase
   /// The transaction is a purchase of a subscription from a bot or a business account by the current user; relevant for regular users only.
   ///
   /// * [userId]: Identifier of the bot or the business account user who created the subscription link.
-  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
   /// * [productInfo]: Information about the bought subscription; may be null if no information about the subscription is available *(optional)*.
   const StarTransactionTypeBotSubscriptionPurchase({
     required this.userId,
@@ -1150,7 +1150,7 @@ final class StarTransactionTypeBotSubscriptionPurchase
   /// Identifier of the bot or the business account user who created the subscription link
   final int userId;
 
-  /// The number of seconds between consecutive Telegram Star debitings
+  /// The number of seconds between consecutive Telegram Star debits
   final int subscriptionPeriod;
 
   /// Information about the bought subscription; may be null if no information about the subscription is available
@@ -1182,7 +1182,7 @@ final class StarTransactionTypeBotSubscriptionPurchase
   ///
   /// Properties:
   /// * [user_id]: Identifier of the bot or the business account user who created the subscription link
-  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debitings
+  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debits
   /// * [product_info]: Information about the bought subscription; may be null if no information about the subscription is available
   @override
   StarTransactionTypeBotSubscriptionPurchase copyWith({
@@ -1214,20 +1214,20 @@ final class StarTransactionTypeBotSubscriptionPurchase
 /// The transaction is a sale of a subscription by the bot; relevant for bots only.
 ///
 /// * [userId]: Identifier of the user who bought the subscription.
-/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
 /// * [productInfo]: Information about the bought subscription; may be null if no information about the subscription is available *(optional)*.
 /// * [invoicePayload]: Invoice payload.
-/// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none *(optional)*.
+/// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none *(optional)*.
 final class StarTransactionTypeBotSubscriptionSale extends StarTransactionType {
   /// **StarTransactionTypeBotSubscriptionSale** *(starTransactionTypeBotSubscriptionSale)* - child of StarTransactionType
   ///
   /// The transaction is a sale of a subscription by the bot; relevant for bots only.
   ///
   /// * [userId]: Identifier of the user who bought the subscription.
-  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
   /// * [productInfo]: Information about the bought subscription; may be null if no information about the subscription is available *(optional)*.
   /// * [invoicePayload]: Invoice payload.
-  /// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none *(optional)*.
+  /// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none *(optional)*.
   const StarTransactionTypeBotSubscriptionSale({
     required this.userId,
     required this.subscriptionPeriod,
@@ -1239,7 +1239,7 @@ final class StarTransactionTypeBotSubscriptionSale extends StarTransactionType {
   /// Identifier of the user who bought the subscription
   final int userId;
 
-  /// The number of seconds between consecutive Telegram Star debitings
+  /// The number of seconds between consecutive Telegram Star debits
   final int subscriptionPeriod;
 
   /// Information about the bought subscription; may be null if no information about the subscription is available
@@ -1248,7 +1248,7 @@ final class StarTransactionTypeBotSubscriptionSale extends StarTransactionType {
   /// Invoice payload
   final String invoicePayload;
 
-  /// Information about the affiliate which received commission from the transaction; may be null if none
+  /// Information about the affiliate that received commission from the transaction; may be null if none
   final AffiliateInfo? affiliate;
 
   /// Parse from a json
@@ -1283,10 +1283,10 @@ final class StarTransactionTypeBotSubscriptionSale extends StarTransactionType {
   ///
   /// Properties:
   /// * [user_id]: Identifier of the user who bought the subscription
-  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debitings
+  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debits
   /// * [product_info]: Information about the bought subscription; may be null if no information about the subscription is available
   /// * [invoice_payload]: Invoice payload
-  /// * [affiliate]: Information about the affiliate which received commission from the transaction; may be null if none
+  /// * [affiliate]: Information about the affiliate that received commission from the transaction; may be null if none
   @override
   StarTransactionTypeBotSubscriptionSale copyWith({
     int? userId,
@@ -1321,7 +1321,7 @@ final class StarTransactionTypeBotSubscriptionSale extends StarTransactionType {
 /// The transaction is a purchase of a subscription to a channel chat by the current user; relevant for regular users only.
 ///
 /// * [chatId]: Identifier of the channel chat that created the subscription.
-/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
 final class StarTransactionTypeChannelSubscriptionPurchase
     extends StarTransactionType {
   /// **StarTransactionTypeChannelSubscriptionPurchase** *(starTransactionTypeChannelSubscriptionPurchase)* - child of StarTransactionType
@@ -1329,7 +1329,7 @@ final class StarTransactionTypeChannelSubscriptionPurchase
   /// The transaction is a purchase of a subscription to a channel chat by the current user; relevant for regular users only.
   ///
   /// * [chatId]: Identifier of the channel chat that created the subscription.
-  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
   const StarTransactionTypeChannelSubscriptionPurchase({
     required this.chatId,
     required this.subscriptionPeriod,
@@ -1338,7 +1338,7 @@ final class StarTransactionTypeChannelSubscriptionPurchase
   /// Identifier of the channel chat that created the subscription
   final int chatId;
 
-  /// The number of seconds between consecutive Telegram Star debitings
+  /// The number of seconds between consecutive Telegram Star debits
   final int subscriptionPeriod;
 
   /// Parse from a json
@@ -1363,7 +1363,7 @@ final class StarTransactionTypeChannelSubscriptionPurchase
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the channel chat that created the subscription
-  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debitings
+  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debits
   @override
   StarTransactionTypeChannelSubscriptionPurchase copyWith({
     int? chatId,
@@ -1392,7 +1392,7 @@ final class StarTransactionTypeChannelSubscriptionPurchase
 /// The transaction is a sale of a subscription by the channel chat; relevant for channel chats only.
 ///
 /// * [userId]: Identifier of the user who bought the subscription.
-/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
 final class StarTransactionTypeChannelSubscriptionSale
     extends StarTransactionType {
   /// **StarTransactionTypeChannelSubscriptionSale** *(starTransactionTypeChannelSubscriptionSale)* - child of StarTransactionType
@@ -1400,7 +1400,7 @@ final class StarTransactionTypeChannelSubscriptionSale
   /// The transaction is a sale of a subscription by the channel chat; relevant for channel chats only.
   ///
   /// * [userId]: Identifier of the user who bought the subscription.
-  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debitings.
+  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits.
   const StarTransactionTypeChannelSubscriptionSale({
     required this.userId,
     required this.subscriptionPeriod,
@@ -1409,7 +1409,7 @@ final class StarTransactionTypeChannelSubscriptionSale
   /// Identifier of the user who bought the subscription
   final int userId;
 
-  /// The number of seconds between consecutive Telegram Star debitings
+  /// The number of seconds between consecutive Telegram Star debits
   final int subscriptionPeriod;
 
   /// Parse from a json
@@ -1434,7 +1434,7 @@ final class StarTransactionTypeChannelSubscriptionSale
   ///
   /// Properties:
   /// * [user_id]: Identifier of the user who bought the subscription
-  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debitings
+  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debits
   @override
   StarTransactionTypeChannelSubscriptionSale copyWith({
     int? userId,
@@ -1723,7 +1723,7 @@ final class StarTransactionTypeGiftTransfer extends StarTransactionType {
 
 /// **StarTransactionTypeGiftOriginalDetailsDrop** *(starTransactionTypeGiftOriginalDetailsDrop)* - child of StarTransactionType
 ///
-/// The transaction is a drop of original details of an upgraded gift; relevant for regular users only.
+/// The transaction is a drop of the original details of an upgraded gift; relevant for regular users only.
 ///
 /// * [ownerId]: Identifier of the user or the channel that owns the gift.
 /// * [gift]: The gift.
@@ -1731,7 +1731,7 @@ final class StarTransactionTypeGiftOriginalDetailsDrop
     extends StarTransactionType {
   /// **StarTransactionTypeGiftOriginalDetailsDrop** *(starTransactionTypeGiftOriginalDetailsDrop)* - child of StarTransactionType
   ///
-  /// The transaction is a drop of original details of an upgraded gift; relevant for regular users only.
+  /// The transaction is a drop of the original details of an upgraded gift; relevant for regular users only.
   ///
   /// * [ownerId]: Identifier of the user or the channel that owns the gift.
   /// * [gift]: The gift.
@@ -2075,7 +2075,7 @@ final class StarTransactionTypeUpgradedGiftPurchase
 ///
 /// * [userId]: Identifier of the user who bought the gift.
 /// * [gift]: The gift.
-/// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars received by the seller of the gift.
+/// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars received by the seller of the gift.
 /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
 /// * [viaOffer]: True, if the gift was sold through a purchase offer.
 final class StarTransactionTypeUpgradedGiftSale extends StarTransactionType {
@@ -2085,7 +2085,7 @@ final class StarTransactionTypeUpgradedGiftSale extends StarTransactionType {
   ///
   /// * [userId]: Identifier of the user who bought the gift.
   /// * [gift]: The gift.
-  /// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars received by the seller of the gift.
+  /// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars received by the seller of the gift.
   /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
   /// * [viaOffer]: True, if the gift was sold through a purchase offer.
   const StarTransactionTypeUpgradedGiftSale({
@@ -2102,7 +2102,7 @@ final class StarTransactionTypeUpgradedGiftSale extends StarTransactionType {
   /// The gift
   final UpgradedGift gift;
 
-  /// The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars received by the seller of the gift
+  /// The number of Telegram Stars received by Telegram for each 1000 Telegram Stars received by the seller of the gift
   final int commissionPerMille;
 
   /// The Telegram Star amount that was received by Telegram; can be negative for refunds
@@ -2141,7 +2141,7 @@ final class StarTransactionTypeUpgradedGiftSale extends StarTransactionType {
   /// Properties:
   /// * [user_id]: Identifier of the user who bought the gift
   /// * [gift]: The gift
-  /// * [commission_per_mille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars received by the seller of the gift
+  /// * [commission_per_mille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars received by the seller of the gift
   /// * [commission_star_amount]: The Telegram Star amount that was received by Telegram; can be negative for refunds
   /// * [via_offer]: True, if the gift was sold through a purchase offer
   @override
@@ -2174,18 +2174,18 @@ final class StarTransactionTypeUpgradedGiftSale extends StarTransactionType {
 
 /// **StarTransactionTypeChannelPaidReactionSend** *(starTransactionTypeChannelPaidReactionSend)* - child of StarTransactionType
 ///
-/// The transaction is a sending of a paid reaction to a message in a channel chat by the current user; relevant for regular users only.
+/// The transaction is the sending of a paid reaction to a message in a channel chat by the current user; relevant for regular users only.
 ///
 /// * [chatId]: Identifier of the channel chat.
-/// * [messageId]: Identifier of the reacted message; may be 0 or an identifier of a deleted message.
+/// * [messageId]: Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message.
 final class StarTransactionTypeChannelPaidReactionSend
     extends StarTransactionType {
   /// **StarTransactionTypeChannelPaidReactionSend** *(starTransactionTypeChannelPaidReactionSend)* - child of StarTransactionType
   ///
-  /// The transaction is a sending of a paid reaction to a message in a channel chat by the current user; relevant for regular users only.
+  /// The transaction is the sending of a paid reaction to a message in a channel chat by the current user; relevant for regular users only.
   ///
   /// * [chatId]: Identifier of the channel chat.
-  /// * [messageId]: Identifier of the reacted message; may be 0 or an identifier of a deleted message.
+  /// * [messageId]: Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message.
   const StarTransactionTypeChannelPaidReactionSend({
     required this.chatId,
     required this.messageId,
@@ -2194,7 +2194,7 @@ final class StarTransactionTypeChannelPaidReactionSend
   /// Identifier of the channel chat
   final int chatId;
 
-  /// Identifier of the reacted message; may be 0 or an identifier of a deleted message
+  /// Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message
   final int messageId;
 
   /// Parse from a json
@@ -2219,7 +2219,7 @@ final class StarTransactionTypeChannelPaidReactionSend
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the channel chat
-  /// * [message_id]: Identifier of the reacted message; may be 0 or an identifier of a deleted message
+  /// * [message_id]: Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message
   @override
   StarTransactionTypeChannelPaidReactionSend copyWith({
     int? chatId,
@@ -2245,18 +2245,18 @@ final class StarTransactionTypeChannelPaidReactionSend
 
 /// **StarTransactionTypeChannelPaidReactionReceive** *(starTransactionTypeChannelPaidReactionReceive)* - child of StarTransactionType
 ///
-/// The transaction is a receiving of a paid reaction to a message by the channel chat; relevant for channel chats only.
+/// The transaction is the receiving of a paid reaction to a message by the channel chat; relevant for channel chats only.
 ///
 /// * [userId]: Identifier of the user who added the paid reaction.
-/// * [messageId]: Identifier of the reacted message; may be 0 or an identifier of a deleted message.
+/// * [messageId]: Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message.
 final class StarTransactionTypeChannelPaidReactionReceive
     extends StarTransactionType {
   /// **StarTransactionTypeChannelPaidReactionReceive** *(starTransactionTypeChannelPaidReactionReceive)* - child of StarTransactionType
   ///
-  /// The transaction is a receiving of a paid reaction to a message by the channel chat; relevant for channel chats only.
+  /// The transaction is the receiving of a paid reaction to a message by the channel chat; relevant for channel chats only.
   ///
   /// * [userId]: Identifier of the user who added the paid reaction.
-  /// * [messageId]: Identifier of the reacted message; may be 0 or an identifier of a deleted message.
+  /// * [messageId]: Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message.
   const StarTransactionTypeChannelPaidReactionReceive({
     required this.userId,
     required this.messageId,
@@ -2265,7 +2265,7 @@ final class StarTransactionTypeChannelPaidReactionReceive
   /// Identifier of the user who added the paid reaction
   final int userId;
 
-  /// Identifier of the reacted message; may be 0 or an identifier of a deleted message
+  /// Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message
   final int messageId;
 
   /// Parse from a json
@@ -2290,7 +2290,7 @@ final class StarTransactionTypeChannelPaidReactionReceive
   ///
   /// Properties:
   /// * [user_id]: Identifier of the user who added the paid reaction
-  /// * [message_id]: Identifier of the reacted message; may be 0 or an identifier of a deleted message
+  /// * [message_id]: Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message
   @override
   StarTransactionTypeChannelPaidReactionReceive copyWith({
     int? userId,
@@ -2316,7 +2316,7 @@ final class StarTransactionTypeChannelPaidReactionReceive
 
 /// **StarTransactionTypeAffiliateProgramCommission** *(starTransactionTypeAffiliateProgramCommission)* - child of StarTransactionType
 ///
-/// The transaction is a receiving of a commission from an affiliate program; relevant for regular users, bots and channel chats only.
+/// The transaction is the receiving of a commission from an affiliate program; relevant for regular users, bots, and channel chats only.
 ///
 /// * [chatId]: Identifier of the chat that created the affiliate program.
 /// * [commissionPerMille]: The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner.
@@ -2324,7 +2324,7 @@ final class StarTransactionTypeAffiliateProgramCommission
     extends StarTransactionType {
   /// **StarTransactionTypeAffiliateProgramCommission** *(starTransactionTypeAffiliateProgramCommission)* - child of StarTransactionType
   ///
-  /// The transaction is a receiving of a commission from an affiliate program; relevant for regular users, bots and channel chats only.
+  /// The transaction is the receiving of a commission from an affiliate program; relevant for regular users, bots, and channel chats only.
   ///
   /// * [chatId]: Identifier of the chat that created the affiliate program.
   /// * [commissionPerMille]: The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner.
@@ -2387,14 +2387,14 @@ final class StarTransactionTypeAffiliateProgramCommission
 
 /// **StarTransactionTypePaidMessageSend** *(starTransactionTypePaidMessageSend)* - child of StarTransactionType
 ///
-/// The transaction is a sending of a paid message; relevant for regular users only.
+/// The transaction is the sending of a paid message; relevant for regular users only.
 ///
 /// * [chatId]: Identifier of the chat that received the payment.
 /// * [messageCount]: Number of sent paid messages.
 final class StarTransactionTypePaidMessageSend extends StarTransactionType {
   /// **StarTransactionTypePaidMessageSend** *(starTransactionTypePaidMessageSend)* - child of StarTransactionType
   ///
-  /// The transaction is a sending of a paid message; relevant for regular users only.
+  /// The transaction is the sending of a paid message; relevant for regular users only.
   ///
   /// * [chatId]: Identifier of the chat that received the payment.
   /// * [messageCount]: Number of sent paid messages.
@@ -2456,20 +2456,20 @@ final class StarTransactionTypePaidMessageSend extends StarTransactionType {
 
 /// **StarTransactionTypePaidMessageReceive** *(starTransactionTypePaidMessageReceive)* - child of StarTransactionType
 ///
-/// The transaction is a receiving of a paid message; relevant for regular users, supergroup and channel chats only.
+/// The transaction is the receiving of a paid message; relevant for regular users and supergroup and channel chats only.
 ///
 /// * [senderId]: Identifier of the sender of the message.
 /// * [messageCount]: Number of received paid messages.
-/// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending.
+/// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending.
 /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
 final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
   /// **StarTransactionTypePaidMessageReceive** *(starTransactionTypePaidMessageReceive)* - child of StarTransactionType
   ///
-  /// The transaction is a receiving of a paid message; relevant for regular users, supergroup and channel chats only.
+  /// The transaction is the receiving of a paid message; relevant for regular users and supergroup and channel chats only.
   ///
   /// * [senderId]: Identifier of the sender of the message.
   /// * [messageCount]: Number of received paid messages.
-  /// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending.
+  /// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending.
   /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
   const StarTransactionTypePaidMessageReceive({
     required this.senderId,
@@ -2484,7 +2484,7 @@ final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
   /// Number of received paid messages
   final int messageCount;
 
-  /// The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending
+  /// The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending
   final int commissionPerMille;
 
   /// The Telegram Star amount that was received by Telegram; can be negative for refunds
@@ -2518,7 +2518,7 @@ final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
   /// Properties:
   /// * [sender_id]: Identifier of the sender of the message
   /// * [message_count]: Number of received paid messages
-  /// * [commission_per_mille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending
+  /// * [commission_per_mille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending
   /// * [commission_star_amount]: The Telegram Star amount that was received by Telegram; can be negative for refunds
   @override
   StarTransactionTypePaidMessageReceive copyWith({
@@ -2548,14 +2548,14 @@ final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
 
 /// **StarTransactionTypePaidGroupCallMessageSend** *(starTransactionTypePaidGroupCallMessageSend)* - child of StarTransactionType
 ///
-/// The transaction is a sending of a paid group call message; relevant for regular users only.
+/// The transaction is the sending of a paid group call message; relevant for regular users only.
 ///
 /// * [chatId]: Identifier of the chat that received the payment.
 final class StarTransactionTypePaidGroupCallMessageSend
     extends StarTransactionType {
   /// **StarTransactionTypePaidGroupCallMessageSend** *(starTransactionTypePaidGroupCallMessageSend)* - child of StarTransactionType
   ///
-  /// The transaction is a sending of a paid group call message; relevant for regular users only.
+  /// The transaction is the sending of a paid group call message; relevant for regular users only.
   ///
   /// * [chatId]: Identifier of the chat that received the payment.
   const StarTransactionTypePaidGroupCallMessageSend({
@@ -2608,19 +2608,19 @@ final class StarTransactionTypePaidGroupCallMessageSend
 
 /// **StarTransactionTypePaidGroupCallMessageReceive** *(starTransactionTypePaidGroupCallMessageReceive)* - child of StarTransactionType
 ///
-/// The transaction is a receiving of a paid group call message; relevant for regular users and channel chats only.
+/// The transaction is the receiving of a paid group call message; relevant for regular users and channel chats only.
 ///
 /// * [senderId]: Identifier of the sender of the message.
-/// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending.
+/// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending.
 /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
 final class StarTransactionTypePaidGroupCallMessageReceive
     extends StarTransactionType {
   /// **StarTransactionTypePaidGroupCallMessageReceive** *(starTransactionTypePaidGroupCallMessageReceive)* - child of StarTransactionType
   ///
-  /// The transaction is a receiving of a paid group call message; relevant for regular users and channel chats only.
+  /// The transaction is the receiving of a paid group call message; relevant for regular users and channel chats only.
   ///
   /// * [senderId]: Identifier of the sender of the message.
-  /// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending.
+  /// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending.
   /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
   const StarTransactionTypePaidGroupCallMessageReceive({
     required this.senderId,
@@ -2631,7 +2631,7 @@ final class StarTransactionTypePaidGroupCallMessageReceive
   /// Identifier of the sender of the message
   final MessageSender senderId;
 
-  /// The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending
+  /// The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending
   final int commissionPerMille;
 
   /// The Telegram Star amount that was received by Telegram; can be negative for refunds
@@ -2662,7 +2662,7 @@ final class StarTransactionTypePaidGroupCallMessageReceive
   ///
   /// Properties:
   /// * [sender_id]: Identifier of the sender of the message
-  /// * [commission_per_mille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending
+  /// * [commission_per_mille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending
   /// * [commission_star_amount]: The Telegram Star amount that was received by Telegram; can be negative for refunds
   @override
   StarTransactionTypePaidGroupCallMessageReceive copyWith({
@@ -2691,14 +2691,14 @@ final class StarTransactionTypePaidGroupCallMessageReceive
 
 /// **StarTransactionTypePaidGroupCallReactionSend** *(starTransactionTypePaidGroupCallReactionSend)* - child of StarTransactionType
 ///
-/// The transaction is a sending of a paid group call reaction; relevant for regular users only.
+/// The transaction is the sending of a paid group call reaction; relevant for regular users only.
 ///
 /// * [chatId]: Identifier of the chat that received the payment.
 final class StarTransactionTypePaidGroupCallReactionSend
     extends StarTransactionType {
   /// **StarTransactionTypePaidGroupCallReactionSend** *(starTransactionTypePaidGroupCallReactionSend)* - child of StarTransactionType
   ///
-  /// The transaction is a sending of a paid group call reaction; relevant for regular users only.
+  /// The transaction is the sending of a paid group call reaction; relevant for regular users only.
   ///
   /// * [chatId]: Identifier of the chat that received the payment.
   const StarTransactionTypePaidGroupCallReactionSend({
@@ -2751,19 +2751,19 @@ final class StarTransactionTypePaidGroupCallReactionSend
 
 /// **StarTransactionTypePaidGroupCallReactionReceive** *(starTransactionTypePaidGroupCallReactionReceive)* - child of StarTransactionType
 ///
-/// The transaction is a receiving of a paid group call reaction; relevant for regular users and channel chats only.
+/// The transaction is the receiving of a paid group call reaction; relevant for regular users and channel chats only.
 ///
 /// * [senderId]: Identifier of the sender of the reaction.
-/// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for reaction sending.
+/// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for reaction sending.
 /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
 final class StarTransactionTypePaidGroupCallReactionReceive
     extends StarTransactionType {
   /// **StarTransactionTypePaidGroupCallReactionReceive** *(starTransactionTypePaidGroupCallReactionReceive)* - child of StarTransactionType
   ///
-  /// The transaction is a receiving of a paid group call reaction; relevant for regular users and channel chats only.
+  /// The transaction is the receiving of a paid group call reaction; relevant for regular users and channel chats only.
   ///
   /// * [senderId]: Identifier of the sender of the reaction.
-  /// * [commissionPerMille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for reaction sending.
+  /// * [commissionPerMille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for reaction sending.
   /// * [commissionStarAmount]: The Telegram Star amount that was received by Telegram; can be negative for refunds.
   const StarTransactionTypePaidGroupCallReactionReceive({
     required this.senderId,
@@ -2774,7 +2774,7 @@ final class StarTransactionTypePaidGroupCallReactionReceive
   /// Identifier of the sender of the reaction
   final MessageSender senderId;
 
-  /// The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for reaction sending
+  /// The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for reaction sending
   final int commissionPerMille;
 
   /// The Telegram Star amount that was received by Telegram; can be negative for refunds
@@ -2805,7 +2805,7 @@ final class StarTransactionTypePaidGroupCallReactionReceive
   ///
   /// Properties:
   /// * [sender_id]: Identifier of the sender of the reaction
-  /// * [commission_per_mille]: The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for reaction sending
+  /// * [commission_per_mille]: The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for reaction sending
   /// * [commission_star_amount]: The Telegram Star amount that was received by Telegram; can be negative for refunds
   @override
   StarTransactionTypePaidGroupCallReactionReceive copyWith({
@@ -2894,14 +2894,14 @@ final class StarTransactionTypeSuggestedPostPaymentSend
 
 /// **StarTransactionTypeSuggestedPostPaymentReceive** *(starTransactionTypeSuggestedPostPaymentReceive)* - child of StarTransactionType
 ///
-/// The transaction is a receiving of a payment for a suggested post by the channel chat; relevant for channel chats only.
+/// The transaction is the receiving of a payment for a suggested post by the channel chat; relevant for channel chats only.
 ///
 /// * [userId]: Identifier of the user who paid for the suggested post.
 final class StarTransactionTypeSuggestedPostPaymentReceive
     extends StarTransactionType {
   /// **StarTransactionTypeSuggestedPostPaymentReceive** *(starTransactionTypeSuggestedPostPaymentReceive)* - child of StarTransactionType
   ///
-  /// The transaction is a receiving of a payment for a suggested post by the channel chat; relevant for channel chats only.
+  /// The transaction is the receiving of a payment for a suggested post by the channel chat; relevant for channel chats only.
   ///
   /// * [userId]: Identifier of the user who paid for the suggested post.
   const StarTransactionTypeSuggestedPostPaymentReceive({
@@ -2954,7 +2954,7 @@ final class StarTransactionTypeSuggestedPostPaymentReceive
 
 /// **StarTransactionTypePremiumPurchase** *(starTransactionTypePremiumPurchase)* - child of StarTransactionType
 ///
-/// The transaction is a purchase of Telegram Premium subscription; relevant for regular users and bots only.
+/// The transaction is a purchase of a Telegram Premium subscription; relevant for regular users and bots only.
 ///
 /// * [userId]: Identifier of the user who received the Telegram Premium subscription.
 /// * [monthCount]: Number of months the Telegram Premium subscription will be active.
@@ -2962,7 +2962,7 @@ final class StarTransactionTypeSuggestedPostPaymentReceive
 final class StarTransactionTypePremiumPurchase extends StarTransactionType {
   /// **StarTransactionTypePremiumPurchase** *(starTransactionTypePremiumPurchase)* - child of StarTransactionType
   ///
-  /// The transaction is a purchase of Telegram Premium subscription; relevant for regular users and bots only.
+  /// The transaction is a purchase of a Telegram Premium subscription; relevant for regular users and bots only.
   ///
   /// * [userId]: Identifier of the user who received the Telegram Premium subscription.
   /// * [monthCount]: Number of months the Telegram Premium subscription will be active.

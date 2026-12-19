@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [description]: Group description. Updated only after the basic group is opened.
 /// * [creatorUserId]: User identifier of the creator of the group; 0 if unknown.
 /// * [members]: Group members.
-/// * [canHideMembers]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators after upgrading the basic group to a supergroup.
+/// * [canHideMembers]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators. after upgrading the basic group to a supergroup.
 /// * [canToggleAggressiveAntiSpam]: True, if aggressive anti-spam checks can be enabled or disabled in the supergroup after upgrading the basic group to a supergroup.
 /// * [inviteLink]: Primary invite link for this group; may be null. For chat administrators with can_invite_users right only. Updated only after the basic group is opened *(optional)*.
 /// * [botCommands]: List of commands of bots in the group.
@@ -21,7 +21,7 @@ final class BasicGroupFullInfo extends TdObject {
   /// * [description]: Group description. Updated only after the basic group is opened.
   /// * [creatorUserId]: User identifier of the creator of the group; 0 if unknown.
   /// * [members]: Group members.
-  /// * [canHideMembers]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators after upgrading the basic group to a supergroup.
+  /// * [canHideMembers]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators. after upgrading the basic group to a supergroup.
   /// * [canToggleAggressiveAntiSpam]: True, if aggressive anti-spam checks can be enabled or disabled in the supergroup after upgrading the basic group to a supergroup.
   /// * [inviteLink]: Primary invite link for this group; may be null. For chat administrators with can_invite_users right only. Updated only after the basic group is opened *(optional)*.
   /// * [botCommands]: List of commands of bots in the group.
@@ -50,7 +50,7 @@ final class BasicGroupFullInfo extends TdObject {
   /// Group members
   final List<ChatMember> members;
 
-  /// True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators after upgrading the basic group to a supergroup
+  /// True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators. after upgrading the basic group to a supergroup
   final bool canHideMembers;
 
   /// True, if aggressive anti-spam checks can be enabled or disabled in the supergroup after upgrading the basic group to a supergroup
@@ -114,7 +114,7 @@ final class BasicGroupFullInfo extends TdObject {
   /// * [description]: Group description. Updated only after the basic group is opened
   /// * [creator_user_id]: User identifier of the creator of the group; 0 if unknown
   /// * [members]: Group members
-  /// * [can_hide_members]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators after upgrading the basic group to a supergroup
+  /// * [can_hide_members]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators. after upgrading the basic group to a supergroup
   /// * [can_toggle_aggressive_anti_spam]: True, if aggressive anti-spam checks can be enabled or disabled in the supergroup after upgrading the basic group to a supergroup
   /// * [invite_link]: Primary invite link for this group; may be null. For chat administrators with can_invite_users right only. Updated only after the basic group is opened
   /// * [bot_commands]: List of commands of bots in the group

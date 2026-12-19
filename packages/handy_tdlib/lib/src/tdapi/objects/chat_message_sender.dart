@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **ChatMessageSender** *(chatMessageSender)* - basic class
 ///
-/// Represents a message sender, which can be used to send messages in a chat.
+/// Represents a message sender that can be used to send messages in a chat.
 ///
 /// * [sender]: The message sender.
 /// * [needsPremium]: True, if Telegram Premium is needed to use the message sender.
 final class ChatMessageSender extends TdObject {
   /// **ChatMessageSender** *(chatMessageSender)* - basic class
   ///
-  /// Represents a message sender, which can be used to send messages in a chat.
+  /// Represents a message sender that can be used to send messages in a chat.
   ///
   /// * [sender]: The message sender.
   /// * [needsPremium]: True, if Telegram Premium is needed to use the message sender.

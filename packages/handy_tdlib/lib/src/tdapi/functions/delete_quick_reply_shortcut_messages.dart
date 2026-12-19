@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteQuickReplyShortcutMessages** *(deleteQuickReplyShortcutMessages)* - TDLib function
 ///
-/// Deletes specified quick reply messages.
+/// Deletes the specified quick reply messages.
 ///
 /// * [shortcutId]: Unique identifier of the quick reply shortcut to which the messages belong.
 /// * [messageIds]: Unique identifiers of the messages.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class DeleteQuickReplyShortcutMessages extends TdFunction {
   /// **DeleteQuickReplyShortcutMessages** *(deleteQuickReplyShortcutMessages)* - TDLib function
   ///
-  /// Deletes specified quick reply messages.
+  /// Deletes the specified quick reply messages.
   ///
   /// * [shortcutId]: Unique identifier of the quick reply shortcut to which the messages belong.
   /// * [messageIds]: Unique identifiers of the messages.

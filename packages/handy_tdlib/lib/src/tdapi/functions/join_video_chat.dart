@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **JoinVideoChat** *(joinVideoChat)* - TDLib function
 ///
-/// Joins an active video chat. Returns join response payload for tgcalls.
+/// Joins an active video chat. Returns the join response payload for tgcalls.
 ///
 /// * [groupCallId]: Group call identifier.
-/// * [participantId]: Identifier of a group call participant, which will be used to join the call; pass null to join as self *(optional)*.
+/// * [participantId]: Identifier of a group call participant that will be used to join the call; pass null to join as self *(optional)*.
 /// * [joinParameters]: Parameters to join the call.
 /// * [inviteHash]: Invite hash as received from internalLinkTypeVideoChat.
 ///
@@ -13,10 +13,10 @@ part of '../tdapi.dart';
 final class JoinVideoChat extends TdFunction {
   /// **JoinVideoChat** *(joinVideoChat)* - TDLib function
   ///
-  /// Joins an active video chat. Returns join response payload for tgcalls.
+  /// Joins an active video chat. Returns the join response payload for tgcalls.
   ///
   /// * [groupCallId]: Group call identifier.
-  /// * [participantId]: Identifier of a group call participant, which will be used to join the call; pass null to join as self *(optional)*.
+  /// * [participantId]: Identifier of a group call participant that will be used to join the call; pass null to join as self *(optional)*.
   /// * [joinParameters]: Parameters to join the call.
   /// * [inviteHash]: Invite hash as received from internalLinkTypeVideoChat.
   ///
@@ -31,7 +31,7 @@ final class JoinVideoChat extends TdFunction {
   /// Group call identifier
   final int groupCallId;
 
-  /// Identifier of a group call participant, which will be used to join the call; pass null to join as self
+  /// Identifier of a group call participant that will be used to join the call; pass null to join as self
   final MessageSender? participantId;
 
   /// Parameters to join the call
@@ -57,7 +57,7 @@ final class JoinVideoChat extends TdFunction {
   ///
   /// Properties:
   /// * [group_call_id]: Group call identifier
-  /// * [participant_id]: Identifier of a group call participant, which will be used to join the call; pass null to join as self
+  /// * [participant_id]: Identifier of a group call participant that will be used to join the call; pass null to join as self
   /// * [join_parameters]: Parameters to join the call
   /// * [invite_hash]: Invite hash as received from internalLinkTypeVideoChat
   JoinVideoChat copyWith({

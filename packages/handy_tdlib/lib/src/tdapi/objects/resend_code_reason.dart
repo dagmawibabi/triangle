@@ -84,13 +84,13 @@ final class ResendCodeReasonUserRequest extends ResendCodeReason {
 
 /// **ResendCodeReasonVerificationFailed** *(resendCodeReasonVerificationFailed)* - child of ResendCodeReason
 ///
-/// The code is re-sent, because device verification has failed.
+/// The code is re-sent because device verification has failed.
 ///
 /// * [errorMessage]: Cause of the verification failure, for example, "PLAY_SERVICES_NOT_AVAILABLE", "APNS_RECEIVE_TIMEOUT", or "APNS_INIT_FAILED".
 final class ResendCodeReasonVerificationFailed extends ResendCodeReason {
   /// **ResendCodeReasonVerificationFailed** *(resendCodeReasonVerificationFailed)* - child of ResendCodeReason
   ///
-  /// The code is re-sent, because device verification has failed.
+  /// The code is re-sent because device verification has failed.
   ///
   /// * [errorMessage]: Cause of the verification failure, for example, "PLAY_SERVICES_NOT_AVAILABLE", "APNS_RECEIVE_TIMEOUT", or "APNS_INIT_FAILED".
   const ResendCodeReasonVerificationFailed({

@@ -731,6 +731,8 @@ class _WatchMenu extends ConsumerWidget {
           case 'chat':
             ref.read(chatControllerProvider.notifier).open(w.conversationId!);
             Navigator.of(context).popUntil((r) => r.isFirst);
+          case 'fresh':
+            await _moveToNewChat(context, ref, w);
           case 'copy':
             _openEditor(context, draft: w.copyWith(name: '${w.name} (copy)'));
           case 'delete':
@@ -742,6 +744,7 @@ class _WatchMenu extends ConsumerWidget {
       itemBuilder: (_) => [
         const PopupMenuItem(value: 'run', child: _MenuRow(Icons.play_arrow_rounded, 'Run now')),
         if (w.conversationId != null) const PopupMenuItem(value: 'chat', child: _MenuRow(Icons.forum_outlined, 'Open its chat')),
+        const PopupMenuItem(value: 'fresh', child: _MenuRow(Icons.add_comment_outlined, 'Move to a new chat')),
         const PopupMenuItem(value: 'copy', child: _MenuRow(Icons.copy_rounded, 'Duplicate')),
         PopupMenuItem(
           value: 'delete',
@@ -750,6 +753,41 @@ class _WatchMenu extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Moves [w] to a new chat (clean context) after asking, and offers to
+/// open it.
+Future<void> _moveToNewChat(BuildContext context, WidgetRef ref, Watch w) async {
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: const Icon(Icons.add_comment_outlined),
+      title: const Text('Move to a new chat?'),
+      content: Text(
+        '"${w.name}" starts writing in a new chat, so its next runs don\'t carry its old updates along. '
+        'The old chat stays in your history.',
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Move')),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted) return;
+  final id = await ref.read(chatControllerProvider.notifier).moveWatchToNewChat(w);
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text('${w.name} now writes in a new chat'),
+      action: SnackBarAction(
+        label: 'Open',
+        onPressed: () {
+          ref.read(chatControllerProvider.notifier).open(id);
+          Navigator.of(context).popUntil((r) => r.isFirst);
+        },
+      ),
+    ),
+  );
 }
 
 class _MenuRow extends StatelessWidget {
@@ -2799,6 +2837,12 @@ class _CheckInSheetState extends ConsumerState<_CheckInSheet> {
                 icon: const Icon(Icons.play_arrow_rounded, size: 18),
                 label: const Text('Check now'),
               ),
+            ),
+            const SizedBox(width: Space.s),
+            IconButton.outlined(
+              tooltip: 'Move to a new chat',
+              icon: const Icon(Icons.add_comment_outlined, size: 18),
+              onPressed: () => _moveToNewChat(context, ref, w),
             ),
             const SizedBox(width: Space.s),
             Expanded(

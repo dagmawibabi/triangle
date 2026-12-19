@@ -126,11 +126,11 @@ final class OptionValueBoolean extends OptionValue {
 
 /// **OptionValueEmpty** *(optionValueEmpty)* - child of OptionValue
 ///
-/// Represents an unknown option or an option which has a default value.
+/// Represents an unknown option or an option that has a default value.
 final class OptionValueEmpty extends OptionValue {
   /// **OptionValueEmpty** *(optionValueEmpty)* - child of OptionValue
   ///
-  /// Represents an unknown option or an option which has a default value.
+  /// Represents an unknown option or an option that has a default value.
   const OptionValueEmpty({
     this.extra,
     this.clientId,

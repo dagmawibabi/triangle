@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Sends a message to other participants of a group call. Requires groupCall.can_send_messages right.
 ///
 /// * [groupCallId]: Group call identifier.
-/// * [text]: Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depends on paid_message_star_count. Can't contain line feeds for live stories. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories.
+/// * [text]: Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depend on paid_message_star_count. Can't contain line feeds for live stories.. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories.
 /// * [paidMessageStarCount]: The number of Telegram Stars the user agreed to pay to send the message; for live stories only; 0-getOption("paid_group_call_message_star_count_max").. Must be 0 for messages sent to live stories posted by the current user.
 ///
 /// [Ok] is returned on completion.
@@ -15,7 +15,7 @@ final class SendGroupCallMessage extends TdFunction {
   /// Sends a message to other participants of a group call. Requires groupCall.can_send_messages right.
   ///
   /// * [groupCallId]: Group call identifier.
-  /// * [text]: Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depends on paid_message_star_count. Can't contain line feeds for live stories. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories.
+  /// * [text]: Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depend on paid_message_star_count. Can't contain line feeds for live stories.. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories.
   /// * [paidMessageStarCount]: The number of Telegram Stars the user agreed to pay to send the message; for live stories only; 0-getOption("paid_group_call_message_star_count_max").. Must be 0 for messages sent to live stories posted by the current user.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class SendGroupCallMessage extends TdFunction {
   /// Group call identifier
   final int groupCallId;
 
-  /// Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depends on paid_message_star_count. Can't contain line feeds for live stories. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories
+  /// Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depend on paid_message_star_count. Can't contain line feeds for live stories.. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories
   final FormattedText text;
 
   /// The number of Telegram Stars the user agreed to pay to send the message; for live stories only; 0-getOption("paid_group_call_message_star_count_max").. Must be 0 for messages sent to live stories posted by the current user
@@ -50,7 +50,7 @@ final class SendGroupCallMessage extends TdFunction {
   ///
   /// Properties:
   /// * [group_call_id]: Group call identifier
-  /// * [text]: Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depends on paid_message_star_count. Can't contain line feeds for live stories. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories
+  /// * [text]: Text of the message to send; 1-getOption("group_call_message_text_length_max") characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions,. which depend on paid_message_star_count. Can't contain line feeds for live stories.. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories
   /// * [paid_message_star_count]: The number of Telegram Stars the user agreed to pay to send the message; for live stories only; 0-getOption("paid_group_call_message_star_count_max").. Must be 0 for messages sent to live stories posted by the current user
   SendGroupCallMessage copyWith({
     int? groupCallId,

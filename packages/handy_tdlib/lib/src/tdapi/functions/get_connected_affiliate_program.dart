@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetConnectedAffiliateProgram** *(getConnectedAffiliateProgram)* - TDLib function
 ///
-/// Returns an affiliate program that was connected to the given affiliate by identifier of the bot that created the program.
+/// Returns an affiliate program that was connected to the given affiliate by the identifier of the bot that created the program.
 ///
 /// * [affiliate]: The affiliate to which the affiliate program is connected.
 /// * [botUserId]: Identifier of the bot that created the program.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetConnectedAffiliateProgram extends TdFunction {
   /// **GetConnectedAffiliateProgram** *(getConnectedAffiliateProgram)* - TDLib function
   ///
-  /// Returns an affiliate program that was connected to the given affiliate by identifier of the bot that created the program.
+  /// Returns an affiliate program that was connected to the given affiliate by the identifier of the bot that created the program.
   ///
   /// * [affiliate]: The affiliate to which the affiliate program is connected.
   /// * [botUserId]: Identifier of the bot that created the program.

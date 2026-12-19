@@ -2,23 +2,23 @@ part of '../tdapi.dart';
 
 /// **EncryptGroupCallData** *(encryptGroupCallData)* - TDLib function
 ///
-/// Encrypts group call data before sending them over network using tgcalls.
+/// Encrypts group call data before sending it over the network using tgcalls.
 ///
 /// * [groupCallId]: Group call identifier. The call must not be a video chat.
 /// * [dataChannel]: Data channel for which data is encrypted.
 /// * [data]: Data to encrypt.
-/// * [unencryptedPrefixSize]: Size of data prefix that must be kept unencrypted.
+/// * [unencryptedPrefixSize]: Size of the data prefix that must be kept unencrypted.
 ///
 /// [Data] is returned on completion.
 final class EncryptGroupCallData extends TdFunction {
   /// **EncryptGroupCallData** *(encryptGroupCallData)* - TDLib function
   ///
-  /// Encrypts group call data before sending them over network using tgcalls.
+  /// Encrypts group call data before sending it over the network using tgcalls.
   ///
   /// * [groupCallId]: Group call identifier. The call must not be a video chat.
   /// * [dataChannel]: Data channel for which data is encrypted.
   /// * [data]: Data to encrypt.
-  /// * [unencryptedPrefixSize]: Size of data prefix that must be kept unencrypted.
+  /// * [unencryptedPrefixSize]: Size of the data prefix that must be kept unencrypted.
   ///
   /// [Data] is returned on completion.
   const EncryptGroupCallData({
@@ -37,7 +37,7 @@ final class EncryptGroupCallData extends TdFunction {
   /// Data to encrypt
   final String data;
 
-  /// Size of data prefix that must be kept unencrypted
+  /// Size of the data prefix that must be kept unencrypted
   final int unencryptedPrefixSize;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class EncryptGroupCallData extends TdFunction {
   /// * [group_call_id]: Group call identifier. The call must not be a video chat
   /// * [data_channel]: Data channel for which data is encrypted
   /// * [data]: Data to encrypt
-  /// * [unencrypted_prefix_size]: Size of data prefix that must be kept unencrypted
+  /// * [unencrypted_prefix_size]: Size of the data prefix that must be kept unencrypted
   EncryptGroupCallData copyWith({
     int? groupCallId,
     GroupCallDataChannel? dataChannel,

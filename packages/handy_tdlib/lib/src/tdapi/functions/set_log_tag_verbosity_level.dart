@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Sets the verbosity level for a specified TDLib internal log tag. Can be called synchronously.
 ///
-/// * [tag]: Logging tag to change verbosity level.
+/// * [tag]: Logging tag for which to change the verbosity level.
 /// * [newVerbosityLevel]: New verbosity level; 1-1024.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class SetLogTagVerbosityLevel extends TdFunction {
   ///
   /// Sets the verbosity level for a specified TDLib internal log tag. Can be called synchronously.
   ///
-  /// * [tag]: Logging tag to change verbosity level.
+  /// * [tag]: Logging tag for which to change the verbosity level.
   /// * [newVerbosityLevel]: New verbosity level; 1-1024.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetLogTagVerbosityLevel extends TdFunction {
     required this.newVerbosityLevel,
   });
 
-  /// Logging tag to change verbosity level
+  /// Logging tag for which to change the verbosity level
   final String tag;
 
   /// New verbosity level; 1-1024
@@ -42,7 +42,7 @@ final class SetLogTagVerbosityLevel extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [tag]: Logging tag to change verbosity level
+  /// * [tag]: Logging tag for which to change the verbosity level
   /// * [new_verbosity_level]: New verbosity level; 1-1024
   SetLogTagVerbosityLevel copyWith({
     String? tag,

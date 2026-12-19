@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **PremiumFeatures** *(premiumFeatures)* - basic class
 ///
-/// Contains information about features, available to Premium users.
+/// Contains information about features available to Premium users.
 ///
 /// * [features]: The list of available features.
-/// * [limits]: The list of limits, increased for Premium users.
+/// * [limits]: The list of limits increased for Premium users.
 /// * [paymentLink]: An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available *(optional)*.
 final class PremiumFeatures extends TdObject {
   /// **PremiumFeatures** *(premiumFeatures)* - basic class
   ///
-  /// Contains information about features, available to Premium users.
+  /// Contains information about features available to Premium users.
   ///
   /// * [features]: The list of available features.
-  /// * [limits]: The list of limits, increased for Premium users.
+  /// * [limits]: The list of limits increased for Premium users.
   /// * [paymentLink]: An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available *(optional)*.
   const PremiumFeatures({
     required this.features,
@@ -26,7 +26,7 @@ final class PremiumFeatures extends TdObject {
   /// The list of available features
   final List<PremiumFeature> features;
 
-  /// The list of limits, increased for Premium users
+  /// The list of limits increased for Premium users
   final List<PremiumLimit> limits;
 
   /// An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available
@@ -71,7 +71,7 @@ final class PremiumFeatures extends TdObject {
   ///
   /// Properties:
   /// * [features]: The list of available features
-  /// * [limits]: The list of limits, increased for Premium users
+  /// * [limits]: The list of limits increased for Premium users
   /// * [payment_link]: An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available
   PremiumFeatures copyWith({
     List<PremiumFeature>? features,

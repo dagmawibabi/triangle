@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleDownloadIsPaused** *(toggleDownloadIsPaused)* - TDLib function
 ///
-/// Changes pause state of a file in the file download list.
+/// Changes the pause state of a file in the file download list.
 ///
 /// * [fileId]: Identifier of the downloaded file.
 /// * [isPaused]: Pass true if the download is paused.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ToggleDownloadIsPaused extends TdFunction {
   /// **ToggleDownloadIsPaused** *(toggleDownloadIsPaused)* - TDLib function
   ///
-  /// Changes pause state of a file in the file download list.
+  /// Changes the pause state of a file in the file download list.
   ///
   /// * [fileId]: Identifier of the downloaded file.
   /// * [isPaused]: Pass true if the download is paused.

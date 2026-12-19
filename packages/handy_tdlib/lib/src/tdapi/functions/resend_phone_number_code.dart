@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Resends the authentication code sent to a phone number. Works only if the previously received authenticationCodeInfo.next_type was not null and the server-specified timeout has passed.
 ///
-/// * [reason]: Reason of code resending; pass null if unknown *(optional)*.
+/// * [reason]: Reason for code resending; pass null if unknown *(optional)*.
 ///
 /// [AuthenticationCodeInfo] is returned on completion.
 final class ResendPhoneNumberCode extends TdFunction {
@@ -12,14 +12,14 @@ final class ResendPhoneNumberCode extends TdFunction {
   ///
   /// Resends the authentication code sent to a phone number. Works only if the previously received authenticationCodeInfo.next_type was not null and the server-specified timeout has passed.
   ///
-  /// * [reason]: Reason of code resending; pass null if unknown *(optional)*.
+  /// * [reason]: Reason for code resending; pass null if unknown *(optional)*.
   ///
   /// [AuthenticationCodeInfo] is returned on completion.
   const ResendPhoneNumberCode({
     this.reason,
   });
 
-  /// Reason of code resending; pass null if unknown
+  /// Reason for code resending; pass null if unknown
   final ResendCodeReason? reason;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class ResendPhoneNumberCode extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [reason]: Reason of code resending; pass null if unknown
+  /// * [reason]: Reason for code resending; pass null if unknown
   ResendPhoneNumberCode copyWith({
     ResendCodeReason? reason,
   }) =>

@@ -6,10 +6,10 @@ part of '../tdapi.dart';
 ///
 /// * [title]: Title of the checklist; may contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities.
 /// * [tasks]: List of tasks in the checklist.
-/// * [othersCanAddTasks]: True, if users other than creator of the list can add tasks to the list.
-/// * [canAddTasks]: True, if the current user can add tasks to the list if they have Telegram Premium subscription.
-/// * [othersCanMarkTasksAsDone]: True, if users other than creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist".
-/// * [canMarkTasksAsDone]: True, if the current user can mark tasks as done or not done if they have Telegram Premium subscription.
+/// * [othersCanAddTasks]: True, if users other than the creator of the list can add tasks to the list.
+/// * [canAddTasks]: True, if the current user can add tasks to the list if they have a Telegram Premium subscription.
+/// * [othersCanMarkTasksAsDone]: True, if users other than the creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist".
+/// * [canMarkTasksAsDone]: True, if the current user can mark tasks as done or not done if they have a Telegram Premium subscription.
 final class Checklist extends TdObject {
   /// **Checklist** *(checklist)* - basic class
   ///
@@ -17,10 +17,10 @@ final class Checklist extends TdObject {
   ///
   /// * [title]: Title of the checklist; may contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities.
   /// * [tasks]: List of tasks in the checklist.
-  /// * [othersCanAddTasks]: True, if users other than creator of the list can add tasks to the list.
-  /// * [canAddTasks]: True, if the current user can add tasks to the list if they have Telegram Premium subscription.
-  /// * [othersCanMarkTasksAsDone]: True, if users other than creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist".
-  /// * [canMarkTasksAsDone]: True, if the current user can mark tasks as done or not done if they have Telegram Premium subscription.
+  /// * [othersCanAddTasks]: True, if users other than the creator of the list can add tasks to the list.
+  /// * [canAddTasks]: True, if the current user can add tasks to the list if they have a Telegram Premium subscription.
+  /// * [othersCanMarkTasksAsDone]: True, if users other than the creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist".
+  /// * [canMarkTasksAsDone]: True, if the current user can mark tasks as done or not done if they have a Telegram Premium subscription.
   const Checklist({
     required this.title,
     required this.tasks,
@@ -36,16 +36,16 @@ final class Checklist extends TdObject {
   /// List of tasks in the checklist
   final List<ChecklistTask> tasks;
 
-  /// True, if users other than creator of the list can add tasks to the list
+  /// True, if users other than the creator of the list can add tasks to the list
   final bool othersCanAddTasks;
 
-  /// True, if the current user can add tasks to the list if they have Telegram Premium subscription
+  /// True, if the current user can add tasks to the list if they have a Telegram Premium subscription
   final bool canAddTasks;
 
-  /// True, if users other than creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist"
+  /// True, if users other than the creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist"
   final bool othersCanMarkTasksAsDone;
 
-  /// True, if the current user can mark tasks as done or not done if they have Telegram Premium subscription
+  /// True, if the current user can mark tasks as done or not done if they have a Telegram Premium subscription
   final bool canMarkTasksAsDone;
 
   /// Parse from a json
@@ -79,10 +79,10 @@ final class Checklist extends TdObject {
   /// Properties:
   /// * [title]: Title of the checklist; may contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities
   /// * [tasks]: List of tasks in the checklist
-  /// * [others_can_add_tasks]: True, if users other than creator of the list can add tasks to the list
-  /// * [can_add_tasks]: True, if the current user can add tasks to the list if they have Telegram Premium subscription
-  /// * [others_can_mark_tasks_as_done]: True, if users other than creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist"
-  /// * [can_mark_tasks_as_done]: True, if the current user can mark tasks as done or not done if they have Telegram Premium subscription
+  /// * [others_can_add_tasks]: True, if users other than the creator of the list can add tasks to the list
+  /// * [can_add_tasks]: True, if the current user can add tasks to the list if they have a Telegram Premium subscription
+  /// * [others_can_mark_tasks_as_done]: True, if users other than the creator of the list can mark tasks as done or not done. If true, then the checklist is called "group checklist"
+  /// * [can_mark_tasks_as_done]: True, if the current user can mark tasks as done or not done if they have a Telegram Premium subscription
   Checklist copyWith({
     FormattedText? title,
     List<ChecklistTask>? tasks,

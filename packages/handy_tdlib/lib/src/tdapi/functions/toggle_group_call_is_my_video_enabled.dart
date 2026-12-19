@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleGroupCallIsMyVideoEnabled** *(toggleGroupCallIsMyVideoEnabled)* - TDLib function
 ///
-/// Toggles whether current user's video is enabled.
+/// Toggles whether the current user's video is enabled.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [isMyVideoEnabled]: Pass true if the current user's video is enabled.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ToggleGroupCallIsMyVideoEnabled extends TdFunction {
   /// **ToggleGroupCallIsMyVideoEnabled** *(toggleGroupCallIsMyVideoEnabled)* - TDLib function
   ///
-  /// Toggles whether current user's video is enabled.
+  /// Toggles whether the current user's video is enabled.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [isMyVideoEnabled]: Pass true if the current user's video is enabled.

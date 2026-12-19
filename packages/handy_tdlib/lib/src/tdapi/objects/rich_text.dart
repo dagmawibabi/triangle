@@ -996,14 +996,14 @@ final class RichTextBankCardNumber extends RichText {
 
 /// **RichTextTonAddress** *(richTextTonAddress)* - child of RichText
 ///
-/// An address in the TON blockchain.
+/// An address on the TON blockchain.
 ///
 /// * [text]: Text.
 /// * [address]: The address.
 final class RichTextTonAddress extends RichText {
   /// **RichTextTonAddress** *(richTextTonAddress)* - child of RichText
   ///
-  /// An address in the TON blockchain.
+  /// An address on the TON blockchain.
   ///
   /// * [text]: Text.
   /// * [address]: The address.
@@ -1260,7 +1260,7 @@ final class RichTextMentionName extends RichText {
 ///
 /// * [text]: Text.
 /// * [url]: URL.
-/// * [isCached]: True, if the URL has cached instant view server-side; instant view only.
+/// * [isCached]: True, if the URL has a cached instant view server-side; instant view only.
 final class RichTextUrl extends RichText {
   /// **RichTextUrl** *(richTextUrl)* - child of RichText
   ///
@@ -1268,7 +1268,7 @@ final class RichTextUrl extends RichText {
   ///
   /// * [text]: Text.
   /// * [url]: URL.
-  /// * [isCached]: True, if the URL has cached instant view server-side; instant view only.
+  /// * [isCached]: True, if the URL has a cached instant view server-side; instant view only.
   const RichTextUrl({
     required this.text,
     required this.url,
@@ -1281,7 +1281,7 @@ final class RichTextUrl extends RichText {
   /// URL
   final String url;
 
-  /// True, if the URL has cached instant view server-side; instant view only
+  /// True, if the URL has a cached instant view server-side; instant view only
   final bool isCached;
 
   /// Parse from a json
@@ -1307,7 +1307,7 @@ final class RichTextUrl extends RichText {
   /// Properties:
   /// * [text]: Text
   /// * [url]: URL
-  /// * [is_cached]: True, if the URL has cached instant view server-side; instant view only
+  /// * [is_cached]: True, if the URL has a cached instant view server-side; instant view only
   @override
   RichTextUrl copyWith({
     RichText? text,
@@ -2004,7 +2004,7 @@ final class RichTextAnchor extends RichText {
 /// A link to an anchor on the same page.
 ///
 /// * [text]: The link text.
-/// * [anchorName]: The anchor name. If the name is empty, the link must bring back to top.
+/// * [anchorName]: The anchor name. If the name is empty, the link must bring back to the top.
 /// * [url]: An HTTP URL that opens the anchor.
 final class RichTextAnchorLink extends RichText {
   /// **RichTextAnchorLink** *(richTextAnchorLink)* - child of RichText
@@ -2012,7 +2012,7 @@ final class RichTextAnchorLink extends RichText {
   /// A link to an anchor on the same page.
   ///
   /// * [text]: The link text.
-  /// * [anchorName]: The anchor name. If the name is empty, the link must bring back to top.
+  /// * [anchorName]: The anchor name. If the name is empty, the link must bring back to the top.
   /// * [url]: An HTTP URL that opens the anchor.
   const RichTextAnchorLink({
     required this.text,
@@ -2023,7 +2023,7 @@ final class RichTextAnchorLink extends RichText {
   /// The link text
   final RichText text;
 
-  /// The anchor name. If the name is empty, the link must bring back to top
+  /// The anchor name. If the name is empty, the link must bring back to the top
   final String anchorName;
 
   /// An HTTP URL that opens the anchor
@@ -2052,7 +2052,7 @@ final class RichTextAnchorLink extends RichText {
   ///
   /// Properties:
   /// * [text]: The link text
-  /// * [anchor_name]: The anchor name. If the name is empty, the link must bring back to top
+  /// * [anchor_name]: The anchor name. If the name is empty, the link must bring back to the top
   /// * [url]: An HTTP URL that opens the anchor
   @override
   RichTextAnchorLink copyWith({

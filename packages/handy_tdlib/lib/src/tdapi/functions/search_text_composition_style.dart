@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchTextCompositionStyle** *(searchTextCompositionStyle)* - TDLib function
 ///
-/// Searches a custom text composition style by its name.
+/// Searches for a custom text composition style by its name.
 ///
 /// * [name]: Name of the style.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SearchTextCompositionStyle extends TdFunction {
   /// **SearchTextCompositionStyle** *(searchTextCompositionStyle)* - TDLib function
   ///
-  /// Searches a custom text composition style by its name.
+  /// Searches for a custom text composition style by its name.
   ///
   /// * [name]: Name of the style.
   ///

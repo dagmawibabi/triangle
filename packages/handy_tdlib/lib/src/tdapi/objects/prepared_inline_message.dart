@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **PreparedInlineMessage** *(preparedInlineMessage)* - basic class
 ///
-/// Represents a ready to send inline message. Use sendInlineQueryResultMessage to send the message.
+/// Represents a ready-to-send inline message. Use sendInlineQueryResultMessage to send the message.
 ///
 /// * [inlineQueryId]: Unique identifier of the inline query to pass to sendInlineQueryResultMessage.
-/// * [result]: Resulted inline message of the query.
+/// * [result]: Resulting inline message of the query.
 /// * [chatTypes]: Types of the chats to which the message can be sent.
 final class PreparedInlineMessage extends TdObject {
   /// **PreparedInlineMessage** *(preparedInlineMessage)* - basic class
   ///
-  /// Represents a ready to send inline message. Use sendInlineQueryResultMessage to send the message.
+  /// Represents a ready-to-send inline message. Use sendInlineQueryResultMessage to send the message.
   ///
   /// * [inlineQueryId]: Unique identifier of the inline query to pass to sendInlineQueryResultMessage.
-  /// * [result]: Resulted inline message of the query.
+  /// * [result]: Resulting inline message of the query.
   /// * [chatTypes]: Types of the chats to which the message can be sent.
   const PreparedInlineMessage({
     required this.inlineQueryId,
@@ -26,7 +26,7 @@ final class PreparedInlineMessage extends TdObject {
   /// Unique identifier of the inline query to pass to sendInlineQueryResultMessage
   final int inlineQueryId;
 
-  /// Resulted inline message of the query
+  /// Resulting inline message of the query
   final InlineQueryResult result;
 
   /// Types of the chats to which the message can be sent
@@ -67,7 +67,7 @@ final class PreparedInlineMessage extends TdObject {
   ///
   /// Properties:
   /// * [inline_query_id]: Unique identifier of the inline query to pass to sendInlineQueryResultMessage
-  /// * [result]: Resulted inline message of the query
+  /// * [result]: Resulting inline message of the query
   /// * [chat_types]: Types of the chats to which the message can be sent
   PreparedInlineMessage copyWith({
     int? inlineQueryId,

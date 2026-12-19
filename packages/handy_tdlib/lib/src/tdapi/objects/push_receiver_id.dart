@@ -4,20 +4,20 @@ part of '../tdapi.dart';
 ///
 /// Contains a globally unique push receiver identifier, which can be used to identify which account has received a push notification.
 ///
-/// * [id]: The globally unique identifier of push notification subscription.
+/// * [id]: The globally unique identifier of the push notification subscription.
 final class PushReceiverId extends TdObject {
   /// **PushReceiverId** *(pushReceiverId)* - basic class
   ///
   /// Contains a globally unique push receiver identifier, which can be used to identify which account has received a push notification.
   ///
-  /// * [id]: The globally unique identifier of push notification subscription.
+  /// * [id]: The globally unique identifier of the push notification subscription.
   const PushReceiverId({
     required this.id,
     this.extra,
     this.clientId,
   });
 
-  /// The globally unique identifier of push notification subscription
+  /// The globally unique identifier of the push notification subscription
   final int id;
 
   /// [extra] callback sign
@@ -47,7 +47,7 @@ final class PushReceiverId extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [id]: The globally unique identifier of push notification subscription
+  /// * [id]: The globally unique identifier of the push notification subscription
   PushReceiverId copyWith({
     int? id,
     dynamic extra,

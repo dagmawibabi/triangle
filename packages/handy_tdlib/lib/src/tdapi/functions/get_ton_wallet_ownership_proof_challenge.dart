@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetTonWalletOwnershipProofChallenge** *(getTonWalletOwnershipProofChallenge)* - TDLib function
 ///
-/// Returns a challenge which may be used to prove ownership of a TON wallet; can be used only if getOption("can_use_ton_wallet").
+/// Returns a challenge that may be used to prove ownership of a TON wallet; can be used only if getOption("can_use_ton_wallet").
 ///
 /// [TonWalletOwnershipProofChallenge] is returned on completion.
 final class GetTonWalletOwnershipProofChallenge extends TdFunction {
   /// **GetTonWalletOwnershipProofChallenge** *(getTonWalletOwnershipProofChallenge)* - TDLib function
   ///
-  /// Returns a challenge which may be used to prove ownership of a TON wallet; can be used only if getOption("can_use_ton_wallet").
+  /// Returns a challenge that may be used to prove ownership of a TON wallet; can be used only if getOption("can_use_ton_wallet").
   ///
   /// [TonWalletOwnershipProofChallenge] is returned on completion.
   const GetTonWalletOwnershipProofChallenge();

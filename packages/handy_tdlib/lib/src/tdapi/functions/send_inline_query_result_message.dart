@@ -6,11 +6,11 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Target chat.
 /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
-/// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
 /// * [options]: Options to be used to send the message; pass null to use default options *(optional)*.
 /// * [queryId]: Identifier of the inline query.
 /// * [resultId]: Identifier of the inline query result.
-/// * [hideViaBot]: Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption("animation_search_bot_username"), getOption("photo_search_bot_username"), and getOption("venue_search_bot_username").
+/// * [hideViaBot]: Pass true to hide the bot via which the message is sent. Can be used only for bots getOption("animation_search_bot_username") and getOption("photo_search_bot_username").
 ///
 /// [Message] is returned on completion.
 final class SendInlineQueryResultMessage extends TdFunction {
@@ -20,11 +20,11 @@ final class SendInlineQueryResultMessage extends TdFunction {
   ///
   /// * [chatId]: Target chat.
   /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
-  /// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
   /// * [options]: Options to be used to send the message; pass null to use default options *(optional)*.
   /// * [queryId]: Identifier of the inline query.
   /// * [resultId]: Identifier of the inline query result.
-  /// * [hideViaBot]: Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption("animation_search_bot_username"), getOption("photo_search_bot_username"), and getOption("venue_search_bot_username").
+  /// * [hideViaBot]: Pass true to hide the bot via which the message is sent. Can be used only for bots getOption("animation_search_bot_username") and getOption("photo_search_bot_username").
   ///
   /// [Message] is returned on completion.
   const SendInlineQueryResultMessage({
@@ -43,7 +43,7 @@ final class SendInlineQueryResultMessage extends TdFunction {
   /// Topic in which the message will be sent; pass null if none
   final MessageTopic? topicId;
 
-  /// Information about the message or story to be replied; pass null if none
+  /// Information about the message or story to be replied to; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Options to be used to send the message; pass null to use default options
@@ -55,7 +55,7 @@ final class SendInlineQueryResultMessage extends TdFunction {
   /// Identifier of the inline query result
   final String resultId;
 
-  /// Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption("animation_search_bot_username"), getOption("photo_search_bot_username"), and getOption("venue_search_bot_username")
+  /// Pass true to hide the bot via which the message is sent. Can be used only for bots getOption("animation_search_bot_username") and getOption("photo_search_bot_username")
   final bool hideViaBot;
 
   /// Convert model to TDLib JSON format
@@ -79,11 +79,11 @@ final class SendInlineQueryResultMessage extends TdFunction {
   /// Properties:
   /// * [chat_id]: Target chat
   /// * [topic_id]: Topic in which the message will be sent; pass null if none
-  /// * [reply_to]: Information about the message or story to be replied; pass null if none
+  /// * [reply_to]: Information about the message or story to be replied to; pass null if none
   /// * [options]: Options to be used to send the message; pass null to use default options
   /// * [query_id]: Identifier of the inline query
   /// * [result_id]: Identifier of the inline query result
-  /// * [hide_via_bot]: Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption("animation_search_bot_username"), getOption("photo_search_bot_username"), and getOption("venue_search_bot_username")
+  /// * [hide_via_bot]: Pass true to hide the bot via which the message is sent. Can be used only for bots getOption("animation_search_bot_username") and getOption("photo_search_bot_username")
   SendInlineQueryResultMessage copyWith({
     int? chatId,
     MessageTopic? topicId,

@@ -166,18 +166,18 @@ final class SpeechRecognitionResultText extends SpeechRecognitionResult {
 ///
 /// The speech recognition failed.
 ///
-/// * [error]: Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when media duration is too big to be recognized.
+/// * [error]: Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when the media duration is too long to be recognized.
 final class SpeechRecognitionResultError extends SpeechRecognitionResult {
   /// **SpeechRecognitionResultError** *(speechRecognitionResultError)* - child of SpeechRecognitionResult
   ///
   /// The speech recognition failed.
   ///
-  /// * [error]: Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when media duration is too big to be recognized.
+  /// * [error]: Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when the media duration is too long to be recognized.
   const SpeechRecognitionResultError({
     required this.error,
   });
 
-  /// Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when media duration is too big to be recognized
+  /// Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when the media duration is too long to be recognized
   final TdError error;
 
   /// Parse from a json
@@ -198,7 +198,7 @@ final class SpeechRecognitionResultError extends SpeechRecognitionResult {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [error]: Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when media duration is too big to be recognized
+  /// * [error]: Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is returned when the media duration is too long to be recognized
   @override
   SpeechRecognitionResultError copyWith({
     TdError? error,

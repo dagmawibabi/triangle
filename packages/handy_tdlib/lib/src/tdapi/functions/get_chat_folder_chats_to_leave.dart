@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChatFolderChatsToLeave** *(getChatFolderChatsToLeave)* - TDLib function
 ///
-/// Returns identifiers of pinned or always included chats from a chat folder, which are suggested to be left when the chat folder is deleted.
+/// Returns identifiers of pinned or always included chats from a chat folder that are suggested to be left when the chat folder is deleted.
 ///
 /// * [chatFolderId]: Chat folder identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetChatFolderChatsToLeave extends TdFunction {
   /// **GetChatFolderChatsToLeave** *(getChatFolderChatsToLeave)* - TDLib function
   ///
-  /// Returns identifiers of pinned or always included chats from a chat folder, which are suggested to be left when the chat folder is deleted.
+  /// Returns identifiers of pinned or always included chats from a chat folder that are suggested to be left when the chat folder is deleted.
   ///
   /// * [chatFolderId]: Chat folder identifier.
   ///

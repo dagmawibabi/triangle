@@ -229,31 +229,24 @@ class _ModelPickerScreenState extends ConsumerState<ModelPickerScreen> {
                   Space.l,
                   Space.s,
                 ),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<AiRouter?>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
-                        value: null,
-                        label: Text('All · ${all.length}', maxLines: 1),
-                      ),
-                      for (final r in keyed)
-                        ButtonSegment(
-                          value: r,
-                          label: Text(
-                            '${r.short} · ${counts[r]}',
-                            maxLines: 1,
-                            overflow: TextOverflow.fade,
-                            softWrap: false,
+                // One chip per service with a key; scrolls when there are many.
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final r in <AiRouter?>[null, ...keyed])
+                        Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: ChoiceChip(
+                            label: Text(r == null ? 'All · ${all.length}' : '${r.short} · ${counts[r]}', maxLines: 1),
+                            selected: _router == r,
+                            onSelected: (_) => setState(() {
+                              _router = r;
+                              _provider = null;
+                            }),
                           ),
                         ),
                     ],
-                    selected: {_router},
-                    onSelectionChanged: (v) => setState(() {
-                      _router = v.first;
-                      _provider = null;
-                    }),
                   ),
                 ),
               ),
@@ -346,7 +339,8 @@ class _ModelPickerScreenState extends ConsumerState<ModelPickerScreen> {
                       AiRouter.openRouter => 'Add your OpenRouter key in Settings to use these models.',
                       AiRouter.openCode => 'Add your OpenCode Zen key in Settings to use these models.',
                       AiRouter.gemini => 'Add your Google AI Studio Gemini key in Settings to use these models.',
-                      _ => 'Add your Vercel AI Gateway key in Settings to use these models.',
+                      AiRouter.vercel || null => 'Add your Vercel AI Gateway key in Settings to use these models.',
+                      final r => 'Add your ${r.title} key in Settings → AI → More providers to use these models.',
                     },
                     style: context.text.bodySmall?.copyWith(
                       color: AppColors.warning,
@@ -874,4 +868,6 @@ bool hasKeyFor(AppSettings s, AiRouter r) => switch (r) {
   AiRouter.gemini => s.hasGeminiKey,
   AiRouter.openCode => s.hasOpenCodeKey,
   AiRouter.lmStudio => s.hasLmStudio,
+  AiRouter.ollama => s.providerEndpoints.containsKey('ollama'),
+  final r => s.providerKeys.containsKey(r.providerId),
 };

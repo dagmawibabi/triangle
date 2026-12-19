@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetCommunityName** *(setCommunityName)* - TDLib function
 ///
-/// Changes name of the given community; requires can_change_info administrator right in the community.
+/// Changes the name of the given community; requires can_change_info administrator right in the community.
 ///
 /// * [communityId]: Identifier of the community.
 /// * [name]: New name of the community.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetCommunityName extends TdFunction {
   /// **SetCommunityName** *(setCommunityName)* - TDLib function
   ///
-  /// Changes name of the given community; requires can_change_info administrator right in the community.
+  /// Changes the name of the given community; requires can_change_info administrator right in the community.
   ///
   /// * [communityId]: Identifier of the community.
   /// * [name]: New name of the community.

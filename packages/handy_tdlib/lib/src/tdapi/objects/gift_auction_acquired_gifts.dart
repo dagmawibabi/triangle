@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GiftAuctionAcquiredGifts** *(giftAuctionAcquiredGifts)* - basic class
 ///
-/// Represents a list of gifts that were acquired by the current user on an auction.
+/// Represents a list of gifts that were acquired by the current user at an auction.
 ///
 /// * [gifts]: The list of acquired gifts.
 final class GiftAuctionAcquiredGifts extends TdObject {
   /// **GiftAuctionAcquiredGifts** *(giftAuctionAcquiredGifts)* - basic class
   ///
-  /// Represents a list of gifts that were acquired by the current user on an auction.
+  /// Represents a list of gifts that were acquired by the current user at an auction.
   ///
   /// * [gifts]: The list of acquired gifts.
   const GiftAuctionAcquiredGifts({

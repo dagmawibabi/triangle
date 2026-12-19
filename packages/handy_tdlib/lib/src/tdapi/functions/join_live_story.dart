@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **JoinLiveStory** *(joinLiveStory)* - TDLib function
 ///
-/// Joins a group call of an active live story. Returns join response payload for tgcalls.
+/// Joins a group call of an active live story. Returns the join response payload for tgcalls.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [joinParameters]: Parameters to join the call.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class JoinLiveStory extends TdFunction {
   /// **JoinLiveStory** *(joinLiveStory)* - TDLib function
   ///
-  /// Joins a group call of an active live story. Returns join response payload for tgcalls.
+  /// Joins a group call of an active live story. Returns the join response payload for tgcalls.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [joinParameters]: Parameters to join the call.

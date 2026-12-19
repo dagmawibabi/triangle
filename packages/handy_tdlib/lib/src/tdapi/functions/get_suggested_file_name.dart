@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetSuggestedFileName** *(getSuggestedFileName)* - TDLib function
 ///
-/// Returns suggested name for saving a file in a given directory.
+/// Returns a suggested name for saving a file in a given directory.
 ///
 /// * [fileId]: Identifier of the file.
 /// * [directory]: Directory in which the file is expected to be saved.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetSuggestedFileName extends TdFunction {
   /// **GetSuggestedFileName** *(getSuggestedFileName)* - TDLib function
   ///
-  /// Returns suggested name for saving a file in a given directory.
+  /// Returns a suggested name for saving a file in a given directory.
   ///
   /// * [fileId]: Identifier of the file.
   /// * [directory]: Directory in which the file is expected to be saved.

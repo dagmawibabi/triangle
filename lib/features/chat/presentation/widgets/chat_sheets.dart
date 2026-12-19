@@ -249,6 +249,12 @@ class _ContextSheetState extends ConsumerState<_ContextSheet> {
           style: context.text.bodySmall,
           textAlign: TextAlign.center,
         ),
+        const SizedBox(height: Space.l),
+        OutlinedButton.icon(
+          onPressed: compacting ? null : () => confirmClearContext(context, ref),
+          icon: const Icon(Icons.cleaning_services_outlined),
+          label: const Text('Clear context'),
+        ),
         if (c.summary case final summary?) ...[
           const SizedBox(height: Space.xl),
           Text('CURRENT SUMMARY', style: context.text.labelSmall),
@@ -267,9 +273,12 @@ class _ContextSheetState extends ConsumerState<_ContextSheet> {
 /// The line in the chat where compaction ends: what is above it the model
 /// reads as a summary. While [compacting], it says so with a spinner.
 class CompactionDivider extends StatelessWidget {
-  const CompactionDivider({super.key, required this.compacting, this.onTap});
+  const CompactionDivider({super.key, required this.compacting, this.onTap, this.cleared = false});
   final bool compacting;
   final VoidCallback? onTap;
+
+  /// The context was cleared here (no summary): the model reads nothing above.
+  final bool cleared;
 
   @override
   Widget build(BuildContext context) {
@@ -290,10 +299,14 @@ class CompactionDivider extends StatelessWidget {
                   if (compacting)
                     SizedBox.square(dimension: 12, child: CircularProgressIndicator(strokeWidth: 1.6, color: color))
                   else
-                    Icon(Icons.compress_rounded, size: 14, color: color),
+                    Icon(cleared ? Icons.cleaning_services_outlined : Icons.compress_rounded, size: 14, color: color),
                   const SizedBox(width: Space.xs),
                   Text(
-                    compacting ? 'Compacting earlier messages…' : 'Earlier messages summarised · view',
+                    compacting
+                        ? 'Compacting earlier messages…'
+                        : cleared
+                        ? 'Context cleared · the assistant doesn\'t see messages above'
+                        : 'Earlier messages summarised · view',
                     style: context.text.labelSmall?.copyWith(color: color),
                   ),
                 ],
@@ -384,3 +397,38 @@ Future<void> showExportSheet(BuildContext context, Conversation c) => showFormSh
     ],
   ),
 );
+
+
+/// Asks how to clear the chat on screen, then does it: keep the messages
+/// on screen and start the assistant fresh, or delete them.
+Future<void> confirmClearContext(BuildContext context, WidgetRef ref) async {
+  final choice = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: const Icon(Icons.cleaning_services_outlined),
+      title: const Text('Clear this chat\'s context?'),
+      content: const Text(
+        'The assistant forgets everything said here so far and starts fresh with your next message. '
+        'Memories, settings and other chats are not touched.',
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text('Delete messages', style: TextStyle(color: AppColors.danger)),
+        ),
+        FilledButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep messages')),
+      ],
+    ),
+  );
+  if (choice == null || !context.mounted) return;
+  final ok = await ref.read(chatControllerProvider.notifier).clearContext(deleteMessages: choice);
+  if (!context.mounted) return;
+  showSnack(
+    context,
+    ok
+        ? (choice ? 'Messages deleted; the next message starts fresh' : 'Context cleared; the messages stay on screen')
+        : 'Wait for the answer to finish, then try again.',
+    icon: ok ? Icons.cleaning_services_outlined : Icons.info_outline_rounded,
+  );
+}

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetArchiveChatListSettings** *(setArchiveChatListSettings)* - TDLib function
 ///
-/// Changes settings for automatic moving of chats to and from the Archive chat lists.
+/// Changes settings for automatic moving of chats to and from the Archive chat list.
 ///
 /// * [settings]: New settings.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetArchiveChatListSettings extends TdFunction {
   /// **SetArchiveChatListSettings** *(setArchiveChatListSettings)* - TDLib function
   ///
-  /// Changes settings for automatic moving of chats to and from the Archive chat lists.
+  /// Changes settings for automatic moving of chats to and from the Archive chat list.
   ///
   /// * [settings]: New settings.
   ///

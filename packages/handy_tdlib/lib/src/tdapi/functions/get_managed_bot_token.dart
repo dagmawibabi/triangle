@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetManagedBotToken** *(getManagedBotToken)* - TDLib function
 ///
-/// Returns token of a managed bot; for bots only.
+/// Returns the token of a managed bot; for bots only.
 ///
 /// * [botUserId]: Identifier of the managed bot.
 /// * [revoke]: Pass true to revoke the current token and create a new one.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetManagedBotToken extends TdFunction {
   /// **GetManagedBotToken** *(getManagedBotToken)* - TDLib function
   ///
-  /// Returns token of a managed bot; for bots only.
+  /// Returns the token of a managed bot; for bots only.
   ///
   /// * [botUserId]: Identifier of the managed bot.
   /// * [revoke]: Pass true to revoke the current token and create a new one.

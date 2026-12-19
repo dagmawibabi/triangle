@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **RevokeGroupCallInviteLink** *(revokeGroupCallInviteLink)* - TDLib function
 ///
-/// Revokes invite link for a group call. Requires groupCall.can_be_managed right for video chats or groupCall.is_owned otherwise.
+/// Revokes an invite link for a group call. Requires groupCall.can_be_managed right for video chats or groupCall.is_owned otherwise.
 ///
 /// * [groupCallId]: Group call identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class RevokeGroupCallInviteLink extends TdFunction {
   /// **RevokeGroupCallInviteLink** *(revokeGroupCallInviteLink)* - TDLib function
   ///
-  /// Revokes invite link for a group call. Requires groupCall.can_be_managed right for video chats or groupCall.is_owned otherwise.
+  /// Revokes an invite link for a group call. Requires groupCall.can_be_managed right for video chats or groupCall.is_owned otherwise.
   ///
   /// * [groupCallId]: Group call identifier.
   ///

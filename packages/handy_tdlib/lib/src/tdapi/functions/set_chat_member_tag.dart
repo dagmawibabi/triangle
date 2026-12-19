@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetChatMemberTag** *(setChatMemberTag)* - TDLib function
 ///
-/// Changes the tag or custom title of a chat member; requires can_manage_tags administrator right to change tag of other users; for basic groups and supergroups only.
+/// Changes the tag or custom title of a chat member; requires can_manage_tags administrator right to change the tag of other users; for basic groups and supergroups only.
 ///
 /// * [chatId]: Chat identifier.
 /// * [userId]: Identifier of the user whose tag is changed. Chats can't have member tags.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetChatMemberTag extends TdFunction {
   /// **SetChatMemberTag** *(setChatMemberTag)* - TDLib function
   ///
-  /// Changes the tag or custom title of a chat member; requires can_manage_tags administrator right to change tag of other users; for basic groups and supergroups only.
+  /// Changes the tag or custom title of a chat member; requires can_manage_tags administrator right to change the tag of other users; for basic groups and supergroups only.
   ///
   /// * [chatId]: Chat identifier.
   /// * [userId]: Identifier of the user whose tag is changed. Chats can't have member tags.

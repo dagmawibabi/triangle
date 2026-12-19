@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetGiftAuctionState** *(getGiftAuctionState)* - TDLib function
 ///
-/// Returns auction state for a gift.
+/// Returns the auction state for a gift.
 ///
 /// * [auctionId]: Unique identifier of the auction.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetGiftAuctionState extends TdFunction {
   /// **GetGiftAuctionState** *(getGiftAuctionState)* - TDLib function
   ///
-  /// Returns auction state for a gift.
+  /// Returns the auction state for a gift.
   ///
   /// * [auctionId]: Unique identifier of the auction.
   ///

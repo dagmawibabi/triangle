@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleSupergroupHasHiddenMembers** *(toggleSupergroupHasHiddenMembers)* - TDLib function
 ///
-/// Toggles whether non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers. Can be called only if supergroupFullInfo.can_hide_members == true.
+/// Toggles whether non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers.. Can be called only if supergroupFullInfo.can_hide_members == true.
 ///
 /// * [supergroupId]: Identifier of the supergroup.
 /// * [hasHiddenMembers]: New value of has_hidden_members.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ToggleSupergroupHasHiddenMembers extends TdFunction {
   /// **ToggleSupergroupHasHiddenMembers** *(toggleSupergroupHasHiddenMembers)* - TDLib function
   ///
-  /// Toggles whether non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers. Can be called only if supergroupFullInfo.can_hide_members == true.
+  /// Toggles whether non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers.. Can be called only if supergroupFullInfo.can_hide_members == true.
   ///
   /// * [supergroupId]: Identifier of the supergroup.
   /// * [hasHiddenMembers]: New value of has_hidden_members.

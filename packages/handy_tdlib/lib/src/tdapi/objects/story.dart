@@ -12,17 +12,17 @@ part of '../tdapi.dart';
 /// * [isBeingEdited]: True, if the story is being edited by the current user.
 /// * [isEdited]: True, if the story was edited.
 /// * [isPostedToChatPage]: True, if the story is saved in the profile of the chat that posted it and will be available there after expiration.
-/// * [isVisibleOnlyForSelf]: True, if the story is visible only for the current user.
+/// * [isVisibleOnlyForSelf]: True, if the story is visible only to the current user.
 /// * [canBeAddedToAlbum]: True, if the story can be added to an album using createStoryAlbum and addStoryAlbumStories.
 /// * [canBeDeleted]: True, if the story can be deleted.
 /// * [canBeEdited]: True, if the story can be edited.
-/// * [canBeForwarded]: True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must be also forbidden.
-/// * [canBeReplied]: True, if the story can be replied in the chat with the user who posted the story.
+/// * [canBeForwarded]: True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must also be forbidden.
+/// * [canBeReplied]: True, if the story can be replied to in the chat with the user who posted the story.
 /// * [canSetPrivacySettings]: True, if the story privacy settings can be changed.
 /// * [canToggleIsPostedToChatPage]: True, if the story's is_posted_to_chat_page value can be changed.
 /// * [canGetStatistics]: True, if the story statistics are available through getStoryStatistics.
 /// * [canGetInteractions]: True, if interactions with the story can be received through getStoryInteractions.
-/// * [hasExpiredViewers]: True, if users who viewed the story can't be received, because the story has expired more than getOption("story_viewers_expiration_delay") seconds ago.
+/// * [hasExpiredViewers]: True, if users who viewed the story can't be received because the story expired more than getOption("story_viewers_expiration_delay") seconds ago.
 /// * [repostInfo]: Information about the original story; may be null if the story wasn't reposted *(optional)*.
 /// * [interactionInfo]: Information about interactions with the story; may be null if the story isn't owned or there were no interactions *(optional)*.
 /// * [chosenReactionType]: Type of the chosen reaction; may be null if none *(optional)*.
@@ -30,6 +30,7 @@ part of '../tdapi.dart';
 /// * [content]: Content of the story.
 /// * [areas]: Clickable areas to be shown on the story content.
 /// * [caption]: Caption of the story.
+/// * [music]: Music attached to the story; may be null if none *(optional)*.
 /// * [albumIds]: Identifiers of story albums to which the story is added; only for manageable stories.
 final class Story extends TdObject {
   /// **Story** *(story)* - basic class
@@ -44,17 +45,17 @@ final class Story extends TdObject {
   /// * [isBeingEdited]: True, if the story is being edited by the current user.
   /// * [isEdited]: True, if the story was edited.
   /// * [isPostedToChatPage]: True, if the story is saved in the profile of the chat that posted it and will be available there after expiration.
-  /// * [isVisibleOnlyForSelf]: True, if the story is visible only for the current user.
+  /// * [isVisibleOnlyForSelf]: True, if the story is visible only to the current user.
   /// * [canBeAddedToAlbum]: True, if the story can be added to an album using createStoryAlbum and addStoryAlbumStories.
   /// * [canBeDeleted]: True, if the story can be deleted.
   /// * [canBeEdited]: True, if the story can be edited.
-  /// * [canBeForwarded]: True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must be also forbidden.
-  /// * [canBeReplied]: True, if the story can be replied in the chat with the user who posted the story.
+  /// * [canBeForwarded]: True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must also be forbidden.
+  /// * [canBeReplied]: True, if the story can be replied to in the chat with the user who posted the story.
   /// * [canSetPrivacySettings]: True, if the story privacy settings can be changed.
   /// * [canToggleIsPostedToChatPage]: True, if the story's is_posted_to_chat_page value can be changed.
   /// * [canGetStatistics]: True, if the story statistics are available through getStoryStatistics.
   /// * [canGetInteractions]: True, if interactions with the story can be received through getStoryInteractions.
-  /// * [hasExpiredViewers]: True, if users who viewed the story can't be received, because the story has expired more than getOption("story_viewers_expiration_delay") seconds ago.
+  /// * [hasExpiredViewers]: True, if users who viewed the story can't be received because the story expired more than getOption("story_viewers_expiration_delay") seconds ago.
   /// * [repostInfo]: Information about the original story; may be null if the story wasn't reposted *(optional)*.
   /// * [interactionInfo]: Information about interactions with the story; may be null if the story isn't owned or there were no interactions *(optional)*.
   /// * [chosenReactionType]: Type of the chosen reaction; may be null if none *(optional)*.
@@ -62,6 +63,7 @@ final class Story extends TdObject {
   /// * [content]: Content of the story.
   /// * [areas]: Clickable areas to be shown on the story content.
   /// * [caption]: Caption of the story.
+  /// * [music]: Music attached to the story; may be null if none *(optional)*.
   /// * [albumIds]: Identifiers of story albums to which the story is added; only for manageable stories.
   const Story({
     required this.id,
@@ -90,6 +92,7 @@ final class Story extends TdObject {
     required this.content,
     required this.areas,
     required this.caption,
+    this.music,
     required this.albumIds,
     this.extra,
     this.clientId,
@@ -119,7 +122,7 @@ final class Story extends TdObject {
   /// True, if the story is saved in the profile of the chat that posted it and will be available there after expiration
   final bool isPostedToChatPage;
 
-  /// True, if the story is visible only for the current user
+  /// True, if the story is visible only to the current user
   final bool isVisibleOnlyForSelf;
 
   /// True, if the story can be added to an album using createStoryAlbum and addStoryAlbumStories
@@ -131,10 +134,10 @@ final class Story extends TdObject {
   /// True, if the story can be edited
   final bool canBeEdited;
 
-  /// True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must be also forbidden
+  /// True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must also be forbidden
   final bool canBeForwarded;
 
-  /// True, if the story can be replied in the chat with the user who posted the story
+  /// True, if the story can be replied to in the chat with the user who posted the story
   final bool canBeReplied;
 
   /// True, if the story privacy settings can be changed
@@ -149,7 +152,7 @@ final class Story extends TdObject {
   /// True, if interactions with the story can be received through getStoryInteractions
   final bool canGetInteractions;
 
-  /// True, if users who viewed the story can't be received, because the story has expired more than getOption("story_viewers_expiration_delay") seconds ago
+  /// True, if users who viewed the story can't be received because the story expired more than getOption("story_viewers_expiration_delay") seconds ago
   final bool hasExpiredViewers;
 
   /// Information about the original story; may be null if the story wasn't reposted
@@ -172,6 +175,9 @@ final class Story extends TdObject {
 
   /// Caption of the story
   final FormattedText caption;
+
+  /// Music attached to the story; may be null if none
+  final Audio? music;
 
   /// Identifiers of story albums to which the story is added; only for manageable stories
   final List<int> albumIds;
@@ -223,6 +229,7 @@ final class Story extends TdObject {
             .map((item) => StoryArea.fromJson(item))
             .toList()),
         caption: FormattedText.fromJson(json['caption']),
+        music: json['music'] == null ? null : Audio.fromJson(json['music']),
         albumIds: List<int>.from(
             (json['album_ids'] ?? []).map((item) => item).toList()),
         extra: json['@extra'],
@@ -260,6 +267,7 @@ final class Story extends TdObject {
       "content": content.toJson(),
       "areas": areas.map((i) => i.toJson()).toList(),
       "caption": caption.toJson(),
+      "music": music?.toJson(),
       "album_ids": albumIds.map((i) => i).toList(),
     };
   }
@@ -275,17 +283,17 @@ final class Story extends TdObject {
   /// * [is_being_edited]: True, if the story is being edited by the current user
   /// * [is_edited]: True, if the story was edited
   /// * [is_posted_to_chat_page]: True, if the story is saved in the profile of the chat that posted it and will be available there after expiration
-  /// * [is_visible_only_for_self]: True, if the story is visible only for the current user
+  /// * [is_visible_only_for_self]: True, if the story is visible only to the current user
   /// * [can_be_added_to_album]: True, if the story can be added to an album using createStoryAlbum and addStoryAlbumStories
   /// * [can_be_deleted]: True, if the story can be deleted
   /// * [can_be_edited]: True, if the story can be edited
-  /// * [can_be_forwarded]: True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must be also forbidden
-  /// * [can_be_replied]: True, if the story can be replied in the chat with the user who posted the story
+  /// * [can_be_forwarded]: True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must also be forbidden
+  /// * [can_be_replied]: True, if the story can be replied to in the chat with the user who posted the story
   /// * [can_set_privacy_settings]: True, if the story privacy settings can be changed
   /// * [can_toggle_is_posted_to_chat_page]: True, if the story's is_posted_to_chat_page value can be changed
   /// * [can_get_statistics]: True, if the story statistics are available through getStoryStatistics
   /// * [can_get_interactions]: True, if interactions with the story can be received through getStoryInteractions
-  /// * [has_expired_viewers]: True, if users who viewed the story can't be received, because the story has expired more than getOption("story_viewers_expiration_delay") seconds ago
+  /// * [has_expired_viewers]: True, if users who viewed the story can't be received because the story expired more than getOption("story_viewers_expiration_delay") seconds ago
   /// * [repost_info]: Information about the original story; may be null if the story wasn't reposted
   /// * [interaction_info]: Information about interactions with the story; may be null if the story isn't owned or there were no interactions
   /// * [chosen_reaction_type]: Type of the chosen reaction; may be null if none
@@ -293,6 +301,7 @@ final class Story extends TdObject {
   /// * [content]: Content of the story
   /// * [areas]: Clickable areas to be shown on the story content
   /// * [caption]: Caption of the story
+  /// * [music]: Music attached to the story; may be null if none
   /// * [album_ids]: Identifiers of story albums to which the story is added; only for manageable stories
   Story copyWith({
     int? id,
@@ -321,6 +330,7 @@ final class Story extends TdObject {
     StoryContent? content,
     List<StoryArea>? areas,
     FormattedText? caption,
+    Audio? music,
     List<int>? albumIds,
     dynamic extra,
     int? clientId,
@@ -354,6 +364,7 @@ final class Story extends TdObject {
         content: content ?? this.content,
         areas: areas ?? this.areas,
         caption: caption ?? this.caption,
+        music: music ?? this.music,
         albumIds: albumIds ?? this.albumIds,
         extra: extra ?? this.extra,
         clientId: clientId ?? this.clientId,

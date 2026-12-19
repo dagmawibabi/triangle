@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Creates a new group call that isn't bound to a chat.
 ///
-/// * [joinParameters]: Parameters to join the call; pass null to only create call link without joining the call *(optional)*.
+/// * [joinParameters]: Parameters to join the call; pass null to only create a call link without joining the call *(optional)*.
 ///
 /// [GroupCallInfo] is returned on completion.
 final class CreateGroupCall extends TdFunction {
@@ -12,14 +12,14 @@ final class CreateGroupCall extends TdFunction {
   ///
   /// Creates a new group call that isn't bound to a chat.
   ///
-  /// * [joinParameters]: Parameters to join the call; pass null to only create call link without joining the call *(optional)*.
+  /// * [joinParameters]: Parameters to join the call; pass null to only create a call link without joining the call *(optional)*.
   ///
   /// [GroupCallInfo] is returned on completion.
   const CreateGroupCall({
     this.joinParameters,
   });
 
-  /// Parameters to join the call; pass null to only create call link without joining the call
+  /// Parameters to join the call; pass null to only create a call link without joining the call
   final GroupCallJoinParameters? joinParameters;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class CreateGroupCall extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [join_parameters]: Parameters to join the call; pass null to only create call link without joining the call
+  /// * [join_parameters]: Parameters to join the call; pass null to only create a call link without joining the call
   CreateGroupCall copyWith({
     GroupCallJoinParameters? joinParameters,
   }) =>

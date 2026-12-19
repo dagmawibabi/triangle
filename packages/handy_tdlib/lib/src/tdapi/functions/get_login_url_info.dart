@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetLoginUrlInfo** *(getLoginUrlInfo)* - TDLib function
 ///
-/// Returns information about a button of type inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the user presses the button.
+/// Returns information about a button of the type inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the user presses the button.
 ///
 /// * [chatId]: Chat identifier of the message with the button.
 /// * [messageId]: Message identifier of the message with the button. The message must not be scheduled.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class GetLoginUrlInfo extends TdFunction {
   /// **GetLoginUrlInfo** *(getLoginUrlInfo)* - TDLib function
   ///
-  /// Returns information about a button of type inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the user presses the button.
+  /// Returns information about a button of the type inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the user presses the button.
   ///
   /// * [chatId]: Chat identifier of the message with the button.
   /// * [messageId]: Message identifier of the message with the button. The message must not be scheduled.

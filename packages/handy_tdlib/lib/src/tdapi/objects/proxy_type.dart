@@ -121,19 +121,19 @@ final class ProxyTypeSocks5 extends ProxyType {
 
 /// **ProxyTypeHttp** *(proxyTypeHttp)* - child of ProxyType
 ///
-/// A HTTP transparent proxy server.
+/// An HTTP transparent proxy server.
 ///
 /// * [username]: Username for logging in; may be empty.
 /// * [password]: Password for logging in; may be empty.
-/// * [httpOnly]: Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via HTTP CONNECT method.
+/// * [httpOnly]: Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via the HTTP CONNECT method.
 final class ProxyTypeHttp extends ProxyType {
   /// **ProxyTypeHttp** *(proxyTypeHttp)* - child of ProxyType
   ///
-  /// A HTTP transparent proxy server.
+  /// An HTTP transparent proxy server.
   ///
   /// * [username]: Username for logging in; may be empty.
   /// * [password]: Password for logging in; may be empty.
-  /// * [httpOnly]: Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via HTTP CONNECT method.
+  /// * [httpOnly]: Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via the HTTP CONNECT method.
   const ProxyTypeHttp({
     required this.username,
     required this.password,
@@ -146,7 +146,7 @@ final class ProxyTypeHttp extends ProxyType {
   /// Password for logging in; may be empty
   final String password;
 
-  /// Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via HTTP CONNECT method
+  /// Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via the HTTP CONNECT method
   final bool httpOnly;
 
   /// Parse from a json
@@ -172,7 +172,7 @@ final class ProxyTypeHttp extends ProxyType {
   /// Properties:
   /// * [username]: Username for logging in; may be empty
   /// * [password]: Password for logging in; may be empty
-  /// * [http_only]: Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via HTTP CONNECT method
+  /// * [http_only]: Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via the HTTP CONNECT method
   @override
   ProxyTypeHttp copyWith({
     String? username,

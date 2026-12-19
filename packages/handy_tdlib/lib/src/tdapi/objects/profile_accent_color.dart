@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ProfileAccentColor** *(profileAccentColor)* - basic class
 ///
-/// Contains information about supported accent color for user profile photo background.
+/// Contains information about a supported accent color for user profile photo background.
 ///
 /// * [id]: Profile accent color identifier.
 /// * [lightThemeColors]: Accent colors expected to be used in light themes.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class ProfileAccentColor extends TdObject {
   /// **ProfileAccentColor** *(profileAccentColor)* - basic class
   ///
-  /// Contains information about supported accent color for user profile photo background.
+  /// Contains information about a supported accent color for user profile photo background.
   ///
   /// * [id]: Profile accent color identifier.
   /// * [lightThemeColors]: Accent colors expected to be used in light themes.

@@ -7,13 +7,13 @@ part of '../tdapi.dart';
 /// * [features]: The list of features.
 /// * [minProfileBackgroundCustomEmojiBoostLevel]: The minimum boost level required to set custom emoji for profile background.
 /// * [minBackgroundCustomEmojiBoostLevel]: The minimum boost level required to set custom emoji for reply header and link preview background; for channel chats only.
-/// * [minEmojiStatusBoostLevel]: The minimum boost level required to set emoji status.
+/// * [minEmojiStatusBoostLevel]: The minimum boost level required to set an emoji status.
 /// * [minChatThemeBackgroundBoostLevel]: The minimum boost level required to set a chat theme background as chat background.
-/// * [minCustomBackgroundBoostLevel]: The minimum boost level required to set custom chat background.
-/// * [minCustomEmojiStickerSetBoostLevel]: The minimum boost level required to set custom emoji sticker set for the chat; for supergroup chats only.
-/// * [minAutomaticTranslationBoostLevel]: The minimum boost level allowing to enable automatic translation of messages for non-Premium users; for channel chats only.
-/// * [minSpeechRecognitionBoostLevel]: The minimum boost level allowing to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only.
-/// * [minSponsoredMessageDisableBoostLevel]: The minimum boost level allowing to disable sponsored messages in the chat; for channel chats only.
+/// * [minCustomBackgroundBoostLevel]: The minimum boost level required to set a custom chat background.
+/// * [minCustomEmojiStickerSetBoostLevel]: The minimum boost level required to set a custom emoji sticker set for the chat; for supergroup chats only.
+/// * [minAutomaticTranslationBoostLevel]: The minimum boost level required to enable automatic translation of messages for non-Premium users; for channel chats only.
+/// * [minSpeechRecognitionBoostLevel]: The minimum boost level required to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only.
+/// * [minSponsoredMessageDisableBoostLevel]: The minimum boost level required to disable sponsored messages in the chat; for channel chats only.
 final class ChatBoostFeatures extends TdObject {
   /// **ChatBoostFeatures** *(chatBoostFeatures)* - basic class
   ///
@@ -22,13 +22,13 @@ final class ChatBoostFeatures extends TdObject {
   /// * [features]: The list of features.
   /// * [minProfileBackgroundCustomEmojiBoostLevel]: The minimum boost level required to set custom emoji for profile background.
   /// * [minBackgroundCustomEmojiBoostLevel]: The minimum boost level required to set custom emoji for reply header and link preview background; for channel chats only.
-  /// * [minEmojiStatusBoostLevel]: The minimum boost level required to set emoji status.
+  /// * [minEmojiStatusBoostLevel]: The minimum boost level required to set an emoji status.
   /// * [minChatThemeBackgroundBoostLevel]: The minimum boost level required to set a chat theme background as chat background.
-  /// * [minCustomBackgroundBoostLevel]: The minimum boost level required to set custom chat background.
-  /// * [minCustomEmojiStickerSetBoostLevel]: The minimum boost level required to set custom emoji sticker set for the chat; for supergroup chats only.
-  /// * [minAutomaticTranslationBoostLevel]: The minimum boost level allowing to enable automatic translation of messages for non-Premium users; for channel chats only.
-  /// * [minSpeechRecognitionBoostLevel]: The minimum boost level allowing to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only.
-  /// * [minSponsoredMessageDisableBoostLevel]: The minimum boost level allowing to disable sponsored messages in the chat; for channel chats only.
+  /// * [minCustomBackgroundBoostLevel]: The minimum boost level required to set a custom chat background.
+  /// * [minCustomEmojiStickerSetBoostLevel]: The minimum boost level required to set a custom emoji sticker set for the chat; for supergroup chats only.
+  /// * [minAutomaticTranslationBoostLevel]: The minimum boost level required to enable automatic translation of messages for non-Premium users; for channel chats only.
+  /// * [minSpeechRecognitionBoostLevel]: The minimum boost level required to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only.
+  /// * [minSponsoredMessageDisableBoostLevel]: The minimum boost level required to disable sponsored messages in the chat; for channel chats only.
   const ChatBoostFeatures({
     required this.features,
     required this.minProfileBackgroundCustomEmojiBoostLevel,
@@ -53,25 +53,25 @@ final class ChatBoostFeatures extends TdObject {
   /// The minimum boost level required to set custom emoji for reply header and link preview background; for channel chats only
   final int minBackgroundCustomEmojiBoostLevel;
 
-  /// The minimum boost level required to set emoji status
+  /// The minimum boost level required to set an emoji status
   final int minEmojiStatusBoostLevel;
 
   /// The minimum boost level required to set a chat theme background as chat background
   final int minChatThemeBackgroundBoostLevel;
 
-  /// The minimum boost level required to set custom chat background
+  /// The minimum boost level required to set a custom chat background
   final int minCustomBackgroundBoostLevel;
 
-  /// The minimum boost level required to set custom emoji sticker set for the chat; for supergroup chats only
+  /// The minimum boost level required to set a custom emoji sticker set for the chat; for supergroup chats only
   final int minCustomEmojiStickerSetBoostLevel;
 
-  /// The minimum boost level allowing to enable automatic translation of messages for non-Premium users; for channel chats only
+  /// The minimum boost level required to enable automatic translation of messages for non-Premium users; for channel chats only
   final int minAutomaticTranslationBoostLevel;
 
-  /// The minimum boost level allowing to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only
+  /// The minimum boost level required to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only
   final int minSpeechRecognitionBoostLevel;
 
-  /// The minimum boost level allowing to disable sponsored messages in the chat; for channel chats only
+  /// The minimum boost level required to disable sponsored messages in the chat; for channel chats only
   final int minSponsoredMessageDisableBoostLevel;
 
   /// [extra] callback sign
@@ -138,13 +138,13 @@ final class ChatBoostFeatures extends TdObject {
   /// * [features]: The list of features
   /// * [min_profile_background_custom_emoji_boost_level]: The minimum boost level required to set custom emoji for profile background
   /// * [min_background_custom_emoji_boost_level]: The minimum boost level required to set custom emoji for reply header and link preview background; for channel chats only
-  /// * [min_emoji_status_boost_level]: The minimum boost level required to set emoji status
+  /// * [min_emoji_status_boost_level]: The minimum boost level required to set an emoji status
   /// * [min_chat_theme_background_boost_level]: The minimum boost level required to set a chat theme background as chat background
-  /// * [min_custom_background_boost_level]: The minimum boost level required to set custom chat background
-  /// * [min_custom_emoji_sticker_set_boost_level]: The minimum boost level required to set custom emoji sticker set for the chat; for supergroup chats only
-  /// * [min_automatic_translation_boost_level]: The minimum boost level allowing to enable automatic translation of messages for non-Premium users; for channel chats only
-  /// * [min_speech_recognition_boost_level]: The minimum boost level allowing to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only
-  /// * [min_sponsored_message_disable_boost_level]: The minimum boost level allowing to disable sponsored messages in the chat; for channel chats only
+  /// * [min_custom_background_boost_level]: The minimum boost level required to set a custom chat background
+  /// * [min_custom_emoji_sticker_set_boost_level]: The minimum boost level required to set a custom emoji sticker set for the chat; for supergroup chats only
+  /// * [min_automatic_translation_boost_level]: The minimum boost level required to enable automatic translation of messages for non-Premium users; for channel chats only
+  /// * [min_speech_recognition_boost_level]: The minimum boost level required to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only
+  /// * [min_sponsored_message_disable_boost_level]: The minimum boost level required to disable sponsored messages in the chat; for channel chats only
   ChatBoostFeatures copyWith({
     List<ChatBoostLevelFeatures>? features,
     int? minProfileBackgroundCustomEmojiBoostLevel,

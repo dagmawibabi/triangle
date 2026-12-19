@@ -49,18 +49,18 @@ sealed class ChatTheme extends TdObject {
 ///
 /// A chat theme based on an emoji.
 ///
-/// * [name]: Name of the theme; full theme description is received through updateEmojiChatThemes.
+/// * [name]: Name of the theme; the full theme description is received through updateEmojiChatThemes.
 final class ChatThemeEmoji extends ChatTheme {
   /// **ChatThemeEmoji** *(chatThemeEmoji)* - child of ChatTheme
   ///
   /// A chat theme based on an emoji.
   ///
-  /// * [name]: Name of the theme; full theme description is received through updateEmojiChatThemes.
+  /// * [name]: Name of the theme; the full theme description is received through updateEmojiChatThemes.
   const ChatThemeEmoji({
     required this.name,
   });
 
-  /// Name of the theme; full theme description is received through updateEmojiChatThemes
+  /// Name of the theme; the full theme description is received through updateEmojiChatThemes
   final String name;
 
   /// Parse from a json
@@ -80,7 +80,7 @@ final class ChatThemeEmoji extends ChatTheme {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [name]: Name of the theme; full theme description is received through updateEmojiChatThemes
+  /// * [name]: Name of the theme; the full theme description is received through updateEmojiChatThemes
   @override
   ChatThemeEmoji copyWith({
     String? name,

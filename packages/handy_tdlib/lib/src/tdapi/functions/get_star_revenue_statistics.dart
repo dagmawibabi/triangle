@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns detailed Telegram Star revenue statistics.
 ///
-/// * [ownerId]: Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true.
+/// * [ownerId]: Identifier of the owner of the Telegram Stars;. can be an identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true.
 /// * [isDark]: Pass true if a dark theme is used by the application.
 ///
 /// [StarRevenueStatistics] is returned on completion.
@@ -13,7 +13,7 @@ final class GetStarRevenueStatistics extends TdFunction {
   ///
   /// Returns detailed Telegram Star revenue statistics.
   ///
-  /// * [ownerId]: Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true.
+  /// * [ownerId]: Identifier of the owner of the Telegram Stars;. can be an identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true.
   /// * [isDark]: Pass true if a dark theme is used by the application.
   ///
   /// [StarRevenueStatistics] is returned on completion.
@@ -22,7 +22,7 @@ final class GetStarRevenueStatistics extends TdFunction {
     required this.isDark,
   });
 
-  /// Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true
+  /// Identifier of the owner of the Telegram Stars;. can be an identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true
   final MessageSender ownerId;
 
   /// Pass true if a dark theme is used by the application
@@ -42,7 +42,7 @@ final class GetStarRevenueStatistics extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [owner_id]: Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true
+  /// * [owner_id]: Identifier of the owner of the Telegram Stars;. can be an identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.can_get_star_revenue_statistics == true
   /// * [is_dark]: Pass true if a dark theme is used by the application
   GetStarRevenueStatistics copyWith({
     MessageSender? ownerId,

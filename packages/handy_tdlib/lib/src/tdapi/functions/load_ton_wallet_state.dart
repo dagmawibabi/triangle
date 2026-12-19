@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **LoadTonWalletState** *(loadTonWalletState)* - TDLib function
 ///
-/// Loads state of the TON wallet of the current user; can be used only if getOption("can_use_ton_wallet").
+/// Loads the state of the TON wallet of the current user; can be used only if getOption("can_use_ton_wallet").
 ///
 /// [Ok] is returned on completion.
 final class LoadTonWalletState extends TdFunction {
   /// **LoadTonWalletState** *(loadTonWalletState)* - TDLib function
   ///
-  /// Loads state of the TON wallet of the current user; can be used only if getOption("can_use_ton_wallet").
+  /// Loads the state of the TON wallet of the current user; can be used only if getOption("can_use_ton_wallet").
   ///
   /// [Ok] is returned on completion.
   const LoadTonWalletState();

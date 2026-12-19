@@ -188,12 +188,12 @@ final class CanSendMessageToUserResultUserHasPaidMessages
 
 /// **CanSendMessageToUserResultUserIsDeleted** *(canSendMessageToUserResultUserIsDeleted)* - child of CanSendMessageToUserResult
 ///
-/// The user can't be messaged, because they are deleted or unknown.
+/// The user can't be messaged because they are deleted or unknown.
 final class CanSendMessageToUserResultUserIsDeleted
     extends CanSendMessageToUserResult {
   /// **CanSendMessageToUserResultUserIsDeleted** *(canSendMessageToUserResultUserIsDeleted)* - child of CanSendMessageToUserResult
   ///
-  /// The user can't be messaged, because they are deleted or unknown.
+  /// The user can't be messaged because they are deleted or unknown.
   const CanSendMessageToUserResultUserIsDeleted({
     this.extra,
     this.clientId,
@@ -249,12 +249,12 @@ final class CanSendMessageToUserResultUserIsDeleted
 
 /// **CanSendMessageToUserResultUserRestrictsNewChats** *(canSendMessageToUserResultUserRestrictsNewChats)* - child of CanSendMessageToUserResult
 ///
-/// The user can't be messaged, because they restrict new chats with non-contacts.
+/// The user can't be messaged because they restrict new chats with non-contacts.
 final class CanSendMessageToUserResultUserRestrictsNewChats
     extends CanSendMessageToUserResult {
   /// **CanSendMessageToUserResultUserRestrictsNewChats** *(canSendMessageToUserResultUserRestrictsNewChats)* - child of CanSendMessageToUserResult
   ///
-  /// The user can't be messaged, because they restrict new chats with non-contacts.
+  /// The user can't be messaged because they restrict new chats with non-contacts.
   const CanSendMessageToUserResultUserRestrictsNewChats({
     this.extra,
     this.clientId,

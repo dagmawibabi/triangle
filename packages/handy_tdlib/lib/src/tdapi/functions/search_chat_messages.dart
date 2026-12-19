@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **SearchChatMessages** *(searchChatMessages)* - TDLib function
 ///
-/// Searches for messages with given words in the chat. Returns the results in reverse chronological order, i.e. in order of decreasing message_id. Cannot be used in secret chats with a non-empty query. (searchSecretMessages must be used instead), or without an enabled message database. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.. A combination of query, sender_id, filter and topic_id search criteria is expected to be supported, only if it is required for Telegram official application implementation.
+/// Searches for messages with given words in the chat. Returns the results in reverse chronological order, i.e., in order of decreasing message.id.. Cannot be used in secret chats with a non-empty query. (searchSecretMessages must be used instead), or without an enabled message database.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.. A combination of query, sender_id, filter, and topic_id search criteria is expected to be supported only if it is required for the official Telegram application implementation.
 ///
 /// * [chatId]: Identifier of the chat in which to search messages.
-/// * [topicId]: Pass topic identifier to search messages only in specific topic; pass null to search for messages in all topics *(optional)*.
+/// * [topicId]: Pass a topic identifier to search messages only in a specific topic; pass null to search for messages in all topics *(optional)*.
 /// * [query]: Query to search for.
 /// * [senderId]: Identifier of the sender of messages to search for; pass null to search for messages from any sender. Not supported in secret chats *(optional)*.
 /// * [fromMessageId]: Identifier of the message starting from which history must be fetched; use 0 to get results from the last message.
@@ -17,10 +17,10 @@ part of '../tdapi.dart';
 final class SearchChatMessages extends TdFunction {
   /// **SearchChatMessages** *(searchChatMessages)* - TDLib function
   ///
-  /// Searches for messages with given words in the chat. Returns the results in reverse chronological order, i.e. in order of decreasing message_id. Cannot be used in secret chats with a non-empty query. (searchSecretMessages must be used instead), or without an enabled message database. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.. A combination of query, sender_id, filter and topic_id search criteria is expected to be supported, only if it is required for Telegram official application implementation.
+  /// Searches for messages with given words in the chat. Returns the results in reverse chronological order, i.e., in order of decreasing message.id.. Cannot be used in secret chats with a non-empty query. (searchSecretMessages must be used instead), or without an enabled message database.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.. A combination of query, sender_id, filter, and topic_id search criteria is expected to be supported only if it is required for the official Telegram application implementation.
   ///
   /// * [chatId]: Identifier of the chat in which to search messages.
-  /// * [topicId]: Pass topic identifier to search messages only in specific topic; pass null to search for messages in all topics *(optional)*.
+  /// * [topicId]: Pass a topic identifier to search messages only in a specific topic; pass null to search for messages in all topics *(optional)*.
   /// * [query]: Query to search for.
   /// * [senderId]: Identifier of the sender of messages to search for; pass null to search for messages from any sender. Not supported in secret chats *(optional)*.
   /// * [fromMessageId]: Identifier of the message starting from which history must be fetched; use 0 to get results from the last message.
@@ -43,7 +43,7 @@ final class SearchChatMessages extends TdFunction {
   /// Identifier of the chat in which to search messages
   final int chatId;
 
-  /// Pass topic identifier to search messages only in specific topic; pass null to search for messages in all topics
+  /// Pass a topic identifier to search messages only in a specific topic; pass null to search for messages in all topics
   final MessageTopic? topicId;
 
   /// Query to search for
@@ -85,7 +85,7 @@ final class SearchChatMessages extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the chat in which to search messages
-  /// * [topic_id]: Pass topic identifier to search messages only in specific topic; pass null to search for messages in all topics
+  /// * [topic_id]: Pass a topic identifier to search messages only in a specific topic; pass null to search for messages in all topics
   /// * [query]: Query to search for
   /// * [sender_id]: Identifier of the sender of messages to search for; pass null to search for messages from any sender. Not supported in secret chats
   /// * [from_message_id]: Identifier of the message starting from which history must be fetched; use 0 to get results from the last message

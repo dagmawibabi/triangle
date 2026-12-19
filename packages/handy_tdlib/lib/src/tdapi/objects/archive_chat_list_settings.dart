@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **ArchiveChatListSettings** *(archiveChatListSettings)* - basic class
 ///
-/// Contains settings for automatic moving of chats to and from the Archive chat lists.
+/// Contains settings for automatic moving of chats to and from the Archive chat list.
 ///
-/// * [archiveAndMuteNewChatsFromUnknownUsers]: True, if new chats from non-contacts will be automatically archived and muted. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true.
+/// * [archiveAndMuteNewChatsFromUnknownUsers]: True, if new chats from non-contacts will be automatically archived and muted.. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true.
 /// * [keepUnmutedChatsArchived]: True, if unmuted chats will be kept in the Archive chat list when they get a new message.
-/// * [keepChatsFromFoldersArchived]: True, if unmuted chats, that are always included or pinned in a folder, will be kept in the Archive chat list when they get a new message. Ignored if keep_unmuted_chats_archived == true.
+/// * [keepChatsFromFoldersArchived]: True, if unmuted chats that are always included or pinned in a folder will be kept in the Archive chat list when they get a new message.. Ignored if keep_unmuted_chats_archived == true.
 final class ArchiveChatListSettings extends TdObject {
   /// **ArchiveChatListSettings** *(archiveChatListSettings)* - basic class
   ///
-  /// Contains settings for automatic moving of chats to and from the Archive chat lists.
+  /// Contains settings for automatic moving of chats to and from the Archive chat list.
   ///
-  /// * [archiveAndMuteNewChatsFromUnknownUsers]: True, if new chats from non-contacts will be automatically archived and muted. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true.
+  /// * [archiveAndMuteNewChatsFromUnknownUsers]: True, if new chats from non-contacts will be automatically archived and muted.. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true.
   /// * [keepUnmutedChatsArchived]: True, if unmuted chats will be kept in the Archive chat list when they get a new message.
-  /// * [keepChatsFromFoldersArchived]: True, if unmuted chats, that are always included or pinned in a folder, will be kept in the Archive chat list when they get a new message. Ignored if keep_unmuted_chats_archived == true.
+  /// * [keepChatsFromFoldersArchived]: True, if unmuted chats that are always included or pinned in a folder will be kept in the Archive chat list when they get a new message.. Ignored if keep_unmuted_chats_archived == true.
   const ArchiveChatListSettings({
     required this.archiveAndMuteNewChatsFromUnknownUsers,
     required this.keepUnmutedChatsArchived,
@@ -23,13 +23,13 @@ final class ArchiveChatListSettings extends TdObject {
     this.clientId,
   });
 
-  /// True, if new chats from non-contacts will be automatically archived and muted. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true
+  /// True, if new chats from non-contacts will be automatically archived and muted.. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true
   final bool archiveAndMuteNewChatsFromUnknownUsers;
 
   /// True, if unmuted chats will be kept in the Archive chat list when they get a new message
   final bool keepUnmutedChatsArchived;
 
-  /// True, if unmuted chats, that are always included or pinned in a folder, will be kept in the Archive chat list when they get a new message. Ignored if keep_unmuted_chats_archived == true
+  /// True, if unmuted chats that are always included or pinned in a folder will be kept in the Archive chat list when they get a new message.. Ignored if keep_unmuted_chats_archived == true
   final bool keepChatsFromFoldersArchived;
 
   /// [extra] callback sign
@@ -66,9 +66,9 @@ final class ArchiveChatListSettings extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [archive_and_mute_new_chats_from_unknown_users]: True, if new chats from non-contacts will be automatically archived and muted. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true
+  /// * [archive_and_mute_new_chats_from_unknown_users]: True, if new chats from non-contacts will be automatically archived and muted.. Can be set to true only if the option "can_archive_and_mute_new_chats_from_unknown_users" is true
   /// * [keep_unmuted_chats_archived]: True, if unmuted chats will be kept in the Archive chat list when they get a new message
-  /// * [keep_chats_from_folders_archived]: True, if unmuted chats, that are always included or pinned in a folder, will be kept in the Archive chat list when they get a new message. Ignored if keep_unmuted_chats_archived == true
+  /// * [keep_chats_from_folders_archived]: True, if unmuted chats that are always included or pinned in a folder will be kept in the Archive chat list when they get a new message.. Ignored if keep_unmuted_chats_archived == true
   ArchiveChatListSettings copyWith({
     bool? archiveAndMuteNewChatsFromUnknownUsers,
     bool? keepUnmutedChatsArchived,

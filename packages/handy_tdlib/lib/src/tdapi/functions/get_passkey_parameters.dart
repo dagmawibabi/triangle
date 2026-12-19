@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetPasskeyParameters** *(getPasskeyParameters)* - TDLib function
 ///
-/// Returns parameters for creating of a new passkey as JSON-serialized string.
+/// Returns parameters for creating a new passkey as a JSON-serialized string.
 ///
 /// [Text] is returned on completion.
 final class GetPasskeyParameters extends TdFunction {
   /// **GetPasskeyParameters** *(getPasskeyParameters)* - TDLib function
   ///
-  /// Returns parameters for creating of a new passkey as JSON-serialized string.
+  /// Returns parameters for creating a new passkey as a JSON-serialized string.
   ///
   /// [Text] is returned on completion.
   const GetPasskeyParameters();

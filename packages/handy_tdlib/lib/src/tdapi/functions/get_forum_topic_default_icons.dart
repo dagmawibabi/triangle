@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetForumTopicDefaultIcons** *(getForumTopicDefaultIcons)* - TDLib function
 ///
-/// Returns the list of custom emoji, which can be used as forum topic icon by all users.
+/// Returns the list of custom emoji that can be used as forum topic icon by all users.
 ///
 /// [Stickers] is returned on completion.
 final class GetForumTopicDefaultIcons extends TdFunction {
   /// **GetForumTopicDefaultIcons** *(getForumTopicDefaultIcons)* - TDLib function
   ///
-  /// Returns the list of custom emoji, which can be used as forum topic icon by all users.
+  /// Returns the list of custom emoji that can be used as forum topic icon by all users.
   ///
   /// [Stickers] is returned on completion.
   const GetForumTopicDefaultIcons();

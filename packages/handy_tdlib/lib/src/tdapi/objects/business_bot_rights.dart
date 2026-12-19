@@ -8,15 +8,15 @@ part of '../tdapi.dart';
 /// * [canReadMessages]: True, if the bot can mark incoming private messages as read.
 /// * [canDeleteSentMessages]: True, if the bot can delete sent messages.
 /// * [canDeleteAllMessages]: True, if the bot can delete any message.
-/// * [canEditName]: True, if the bot can edit name of the business account.
-/// * [canEditBio]: True, if the bot can edit bio of the business account.
-/// * [canEditProfilePhoto]: True, if the bot can edit profile photo of the business account.
-/// * [canEditUsername]: True, if the bot can edit username of the business account.
-/// * [canViewGiftsAndStars]: True, if the bot can view gifts and Telegram Star amount owned by the business account.
+/// * [canEditName]: True, if the bot can edit the name of the business account.
+/// * [canEditBio]: True, if the bot can edit the bio of the business account.
+/// * [canEditProfilePhoto]: True, if the bot can edit the profile photo of the business account.
+/// * [canEditUsername]: True, if the bot can edit the username of the business account.
+/// * [canViewGiftsAndStars]: True, if the bot can view gifts and the Telegram Star amount owned by the business account.
 /// * [canSellGifts]: True, if the bot can sell or delete regular gifts received by the business account.
 /// * [canChangeGiftSettings]: True, if the bot can change gift receiving settings of the business account.
 /// * [canTransferAndUpgradeGifts]: True, if the bot can transfer and upgrade gifts received by the business account.
-/// * [canTransferStars]: True, if the bot can transfer Telegram Stars received by the business account to account of the bot, or use them to upgrade and transfer gifts.
+/// * [canTransferStars]: True, if the bot can transfer Telegram Stars received by the business account to the account of the bot, or use them to upgrade and transfer gifts.
 /// * [canManageStories]: True, if the bot can post, edit and delete stories.
 final class BusinessBotRights extends TdObject {
   /// **BusinessBotRights** *(businessBotRights)* - basic class
@@ -27,15 +27,15 @@ final class BusinessBotRights extends TdObject {
   /// * [canReadMessages]: True, if the bot can mark incoming private messages as read.
   /// * [canDeleteSentMessages]: True, if the bot can delete sent messages.
   /// * [canDeleteAllMessages]: True, if the bot can delete any message.
-  /// * [canEditName]: True, if the bot can edit name of the business account.
-  /// * [canEditBio]: True, if the bot can edit bio of the business account.
-  /// * [canEditProfilePhoto]: True, if the bot can edit profile photo of the business account.
-  /// * [canEditUsername]: True, if the bot can edit username of the business account.
-  /// * [canViewGiftsAndStars]: True, if the bot can view gifts and Telegram Star amount owned by the business account.
+  /// * [canEditName]: True, if the bot can edit the name of the business account.
+  /// * [canEditBio]: True, if the bot can edit the bio of the business account.
+  /// * [canEditProfilePhoto]: True, if the bot can edit the profile photo of the business account.
+  /// * [canEditUsername]: True, if the bot can edit the username of the business account.
+  /// * [canViewGiftsAndStars]: True, if the bot can view gifts and the Telegram Star amount owned by the business account.
   /// * [canSellGifts]: True, if the bot can sell or delete regular gifts received by the business account.
   /// * [canChangeGiftSettings]: True, if the bot can change gift receiving settings of the business account.
   /// * [canTransferAndUpgradeGifts]: True, if the bot can transfer and upgrade gifts received by the business account.
-  /// * [canTransferStars]: True, if the bot can transfer Telegram Stars received by the business account to account of the bot, or use them to upgrade and transfer gifts.
+  /// * [canTransferStars]: True, if the bot can transfer Telegram Stars received by the business account to the account of the bot, or use them to upgrade and transfer gifts.
   /// * [canManageStories]: True, if the bot can post, edit and delete stories.
   const BusinessBotRights({
     required this.canReply,
@@ -66,19 +66,19 @@ final class BusinessBotRights extends TdObject {
   /// True, if the bot can delete any message
   final bool canDeleteAllMessages;
 
-  /// True, if the bot can edit name of the business account
+  /// True, if the bot can edit the name of the business account
   final bool canEditName;
 
-  /// True, if the bot can edit bio of the business account
+  /// True, if the bot can edit the bio of the business account
   final bool canEditBio;
 
-  /// True, if the bot can edit profile photo of the business account
+  /// True, if the bot can edit the profile photo of the business account
   final bool canEditProfilePhoto;
 
-  /// True, if the bot can edit username of the business account
+  /// True, if the bot can edit the username of the business account
   final bool canEditUsername;
 
-  /// True, if the bot can view gifts and Telegram Star amount owned by the business account
+  /// True, if the bot can view gifts and the Telegram Star amount owned by the business account
   final bool canViewGiftsAndStars;
 
   /// True, if the bot can sell or delete regular gifts received by the business account
@@ -90,7 +90,7 @@ final class BusinessBotRights extends TdObject {
   /// True, if the bot can transfer and upgrade gifts received by the business account
   final bool canTransferAndUpgradeGifts;
 
-  /// True, if the bot can transfer Telegram Stars received by the business account to account of the bot, or use them to upgrade and transfer gifts
+  /// True, if the bot can transfer Telegram Stars received by the business account to the account of the bot, or use them to upgrade and transfer gifts
   final bool canTransferStars;
 
   /// True, if the bot can post, edit and delete stories
@@ -144,15 +144,15 @@ final class BusinessBotRights extends TdObject {
   /// * [can_read_messages]: True, if the bot can mark incoming private messages as read
   /// * [can_delete_sent_messages]: True, if the bot can delete sent messages
   /// * [can_delete_all_messages]: True, if the bot can delete any message
-  /// * [can_edit_name]: True, if the bot can edit name of the business account
-  /// * [can_edit_bio]: True, if the bot can edit bio of the business account
-  /// * [can_edit_profile_photo]: True, if the bot can edit profile photo of the business account
-  /// * [can_edit_username]: True, if the bot can edit username of the business account
-  /// * [can_view_gifts_and_stars]: True, if the bot can view gifts and Telegram Star amount owned by the business account
+  /// * [can_edit_name]: True, if the bot can edit the name of the business account
+  /// * [can_edit_bio]: True, if the bot can edit the bio of the business account
+  /// * [can_edit_profile_photo]: True, if the bot can edit the profile photo of the business account
+  /// * [can_edit_username]: True, if the bot can edit the username of the business account
+  /// * [can_view_gifts_and_stars]: True, if the bot can view gifts and the Telegram Star amount owned by the business account
   /// * [can_sell_gifts]: True, if the bot can sell or delete regular gifts received by the business account
   /// * [can_change_gift_settings]: True, if the bot can change gift receiving settings of the business account
   /// * [can_transfer_and_upgrade_gifts]: True, if the bot can transfer and upgrade gifts received by the business account
-  /// * [can_transfer_stars]: True, if the bot can transfer Telegram Stars received by the business account to account of the bot, or use them to upgrade and transfer gifts
+  /// * [can_transfer_stars]: True, if the bot can transfer Telegram Stars received by the business account to the account of the bot, or use them to upgrade and transfer gifts
   /// * [can_manage_stories]: True, if the bot can post, edit and delete stories
   BusinessBotRights copyWith({
     bool? canReply,

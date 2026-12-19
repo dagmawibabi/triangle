@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier.
 /// * [topicId]: Identifier of the topic in which the action is performed; pass null if none *(optional)*.
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request; for bots only.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request; for bots only.
 /// * [action]: The action description; pass null to cancel the currently active action *(optional)*.
 ///
 /// [Ok] is returned on completion.
@@ -17,7 +17,7 @@ final class SendChatAction extends TdFunction {
   ///
   /// * [chatId]: Chat identifier.
   /// * [topicId]: Identifier of the topic in which the action is performed; pass null if none *(optional)*.
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request; for bots only.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request; for bots only.
   /// * [action]: The action description; pass null to cancel the currently active action *(optional)*.
   ///
   /// [Ok] is returned on completion.
@@ -34,7 +34,7 @@ final class SendChatAction extends TdFunction {
   /// Identifier of the topic in which the action is performed; pass null if none
   final MessageTopic? topicId;
 
-  /// Unique identifier of business connection on behalf of which to send the request; for bots only
+  /// Unique identifier of the business connection on behalf of which to send the request; for bots only
   final String businessConnectionId;
 
   /// The action description; pass null to cancel the currently active action
@@ -58,7 +58,7 @@ final class SendChatAction extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [topic_id]: Identifier of the topic in which the action is performed; pass null if none
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which to send the request; for bots only
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which to send the request; for bots only
   /// * [action]: The action description; pass null to cancel the currently active action
   SendChatAction copyWith({
     int? chatId,

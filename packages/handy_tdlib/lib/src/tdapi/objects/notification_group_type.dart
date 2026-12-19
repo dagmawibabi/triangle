@@ -53,11 +53,11 @@ sealed class NotificationGroupType extends TdObject {
 
 /// **NotificationGroupTypeMessages** *(notificationGroupTypeMessages)* - child of NotificationGroupType
 ///
-/// A group containing notifications of type notificationTypeNewMessage and notificationTypeNewPushMessage with ordinary unread messages.
+/// A group containing notifications of the types notificationTypeNewMessage and notificationTypeNewPushMessage with ordinary unread messages.
 final class NotificationGroupTypeMessages extends NotificationGroupType {
   /// **NotificationGroupTypeMessages** *(notificationGroupTypeMessages)* - child of NotificationGroupType
   ///
-  /// A group containing notifications of type notificationTypeNewMessage and notificationTypeNewPushMessage with ordinary unread messages.
+  /// A group containing notifications of the types notificationTypeNewMessage and notificationTypeNewPushMessage with ordinary unread messages.
   const NotificationGroupTypeMessages();
 
   /// Parse from a json
@@ -91,11 +91,11 @@ final class NotificationGroupTypeMessages extends NotificationGroupType {
 
 /// **NotificationGroupTypeMentions** *(notificationGroupTypeMentions)* - child of NotificationGroupType
 ///
-/// A group containing notifications of type notificationTypeNewMessage and notificationTypeNewPushMessage with unread mentions of the current user, replies to their messages, or a pinned message.
+/// A group containing notifications of the types notificationTypeNewMessage and notificationTypeNewPushMessage with unread mentions of the current user,. replies to their messages, or a pinned message.
 final class NotificationGroupTypeMentions extends NotificationGroupType {
   /// **NotificationGroupTypeMentions** *(notificationGroupTypeMentions)* - child of NotificationGroupType
   ///
-  /// A group containing notifications of type notificationTypeNewMessage and notificationTypeNewPushMessage with unread mentions of the current user, replies to their messages, or a pinned message.
+  /// A group containing notifications of the types notificationTypeNewMessage and notificationTypeNewPushMessage with unread mentions of the current user,. replies to their messages, or a pinned message.
   const NotificationGroupTypeMentions();
 
   /// Parse from a json
@@ -129,11 +129,11 @@ final class NotificationGroupTypeMentions extends NotificationGroupType {
 
 /// **NotificationGroupTypeSecretChat** *(notificationGroupTypeSecretChat)* - child of NotificationGroupType
 ///
-/// A group containing a notification of type notificationTypeNewSecretChat.
+/// A group containing a notification of the type notificationTypeNewSecretChat.
 final class NotificationGroupTypeSecretChat extends NotificationGroupType {
   /// **NotificationGroupTypeSecretChat** *(notificationGroupTypeSecretChat)* - child of NotificationGroupType
   ///
-  /// A group containing a notification of type notificationTypeNewSecretChat.
+  /// A group containing a notification of the type notificationTypeNewSecretChat.
   const NotificationGroupTypeSecretChat();
 
   /// Parse from a json
@@ -167,11 +167,11 @@ final class NotificationGroupTypeSecretChat extends NotificationGroupType {
 
 /// **NotificationGroupTypeCalls** *(notificationGroupTypeCalls)* - child of NotificationGroupType
 ///
-/// A group containing notifications of type notificationTypeNewCall.
+/// A group containing notifications of the type notificationTypeNewCall.
 final class NotificationGroupTypeCalls extends NotificationGroupType {
   /// **NotificationGroupTypeCalls** *(notificationGroupTypeCalls)* - child of NotificationGroupType
   ///
-  /// A group containing notifications of type notificationTypeNewCall.
+  /// A group containing notifications of the type notificationTypeNewCall.
   const NotificationGroupTypeCalls();
 
   /// Parse from a json

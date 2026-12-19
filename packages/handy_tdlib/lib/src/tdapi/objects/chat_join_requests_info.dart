@@ -5,14 +5,14 @@ part of '../tdapi.dart';
 /// Contains information about pending join requests for a chat.
 ///
 /// * [totalCount]: Total number of pending join requests.
-/// * [userIds]: Identifiers of at most 3 users sent the newest pending join requests.
+/// * [userIds]: Identifiers of at most 3 users who sent the newest pending join requests.
 final class ChatJoinRequestsInfo extends TdObject {
   /// **ChatJoinRequestsInfo** *(chatJoinRequestsInfo)* - basic class
   ///
   /// Contains information about pending join requests for a chat.
   ///
   /// * [totalCount]: Total number of pending join requests.
-  /// * [userIds]: Identifiers of at most 3 users sent the newest pending join requests.
+  /// * [userIds]: Identifiers of at most 3 users who sent the newest pending join requests.
   const ChatJoinRequestsInfo({
     required this.totalCount,
     required this.userIds,
@@ -21,7 +21,7 @@ final class ChatJoinRequestsInfo extends TdObject {
   /// Total number of pending join requests
   final int totalCount;
 
-  /// Identifiers of at most 3 users sent the newest pending join requests
+  /// Identifiers of at most 3 users who sent the newest pending join requests
   final List<int> userIds;
 
   /// Parse from a json
@@ -46,7 +46,7 @@ final class ChatJoinRequestsInfo extends TdObject {
   ///
   /// Properties:
   /// * [total_count]: Total number of pending join requests
-  /// * [user_ids]: Identifiers of at most 3 users sent the newest pending join requests
+  /// * [user_ids]: Identifiers of at most 3 users who sent the newest pending join requests
   ChatJoinRequestsInfo copyWith({
     int? totalCount,
     List<int>? userIds,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **CheckAuthenticationBotToken** *(checkAuthenticationBotToken)* - TDLib function
 ///
-/// Checks the authentication token of a bot; to log in as a bot.. Works only when the current authorization state is authorizationStateWaitPhoneNumber.. Can be used instead of setAuthenticationPhoneNumber and checkAuthenticationCode to log in.
+/// Checks the authentication token of a bot to log in as a bot.. Works only when the current authorization state is authorizationStateWaitPhoneNumber.. Can be used instead of setAuthenticationPhoneNumber and checkAuthenticationCode to log in.
 ///
 /// * [token]: The bot token.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class CheckAuthenticationBotToken extends TdFunction {
   /// **CheckAuthenticationBotToken** *(checkAuthenticationBotToken)* - TDLib function
   ///
-  /// Checks the authentication token of a bot; to log in as a bot.. Works only when the current authorization state is authorizationStateWaitPhoneNumber.. Can be used instead of setAuthenticationPhoneNumber and checkAuthenticationCode to log in.
+  /// Checks the authentication token of a bot to log in as a bot.. Works only when the current authorization state is authorizationStateWaitPhoneNumber.. Can be used instead of setAuthenticationPhoneNumber and checkAuthenticationCode to log in.
   ///
   /// * [token]: The bot token.
   ///

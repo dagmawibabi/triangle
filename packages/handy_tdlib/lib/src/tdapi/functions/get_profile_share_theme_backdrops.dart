@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetProfileShareThemeBackdrops** *(getProfileShareThemeBackdrops)* - TDLib function
 ///
-/// Returns the list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+/// Returns the list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
 ///
 /// [ProfileShareThemeBackdrops] is returned on completion.
 final class GetProfileShareThemeBackdrops extends TdFunction {
   /// **GetProfileShareThemeBackdrops** *(getProfileShareThemeBackdrops)* - TDLib function
   ///
-  /// Returns the list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+  /// Returns the list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
   ///
   /// [ProfileShareThemeBackdrops] is returned on completion.
   const GetProfileShareThemeBackdrops();

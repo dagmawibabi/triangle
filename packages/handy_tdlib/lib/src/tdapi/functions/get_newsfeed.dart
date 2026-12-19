@@ -1,0 +1,96 @@
+part of '../tdapi.dart';
+
+/// **GetNewsfeed** *(getNewsfeed)* - TDLib function
+///
+/// Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user,. including the channels hidden from chat lists, or only from the channels in a chat folder.. Can be used only if getOption("is_newsfeed_available"). If getOption("need_premium_for_newsfeed"), then the method can be used only by Telegram Premium users.
+///
+/// * [chatFolderId]: Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+/// * [fromPosition]: Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true *(optional)*.
+/// * [fromReadPosition]: Pass true to get results starting from the position of the last read message.
+/// * [offset]: Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+/// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be. greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+///
+/// [Messages] is returned on completion.
+final class GetNewsfeed extends TdFunction {
+  /// **GetNewsfeed** *(getNewsfeed)* - TDLib function
+  ///
+  /// Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user,. including the channels hidden from chat lists, or only from the channels in a chat folder.. Can be used only if getOption("is_newsfeed_available"). If getOption("need_premium_for_newsfeed"), then the method can be used only by Telegram Premium users.
+  ///
+  /// * [chatFolderId]: Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+  /// * [fromPosition]: Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true *(optional)*.
+  /// * [fromReadPosition]: Pass true to get results starting from the position of the last read message.
+  /// * [offset]: Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+  /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be. greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+  ///
+  /// [Messages] is returned on completion.
+  const GetNewsfeed({
+    required this.chatFolderId,
+    this.fromPosition,
+    required this.fromReadPosition,
+    required this.offset,
+    required this.limit,
+  });
+
+  /// Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels
+  final int chatFolderId;
+
+  /// Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true
+  final NewsfeedPosition? fromPosition;
+
+  /// Pass true to get results starting from the position of the last read message
+  final bool fromReadPosition;
+
+  /// Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages
+  final int offset;
+
+  /// The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be. greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit
+  final int limit;
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson([dynamic extra]) {
+    return {
+      "@type": defaultObjectId,
+      "chat_folder_id": chatFolderId,
+      "from_position": fromPosition?.toJson(),
+      "from_read_position": fromReadPosition,
+      "offset": offset,
+      "limit": limit,
+      "@extra": extra,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [chat_folder_id]: Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels
+  /// * [from_position]: Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if from_read_position is true
+  /// * [from_read_position]: Pass true to get results starting from the position of the last read message
+  /// * [offset]: Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages
+  /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be. greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit
+  GetNewsfeed copyWith({
+    int? chatFolderId,
+    NewsfeedPosition? fromPosition,
+    bool? fromReadPosition,
+    int? offset,
+    int? limit,
+  }) =>
+      GetNewsfeed(
+        chatFolderId: chatFolderId ?? this.chatFolderId,
+        fromPosition: fromPosition ?? this.fromPosition,
+        fromReadPosition: fromReadPosition ?? this.fromReadPosition,
+        offset: offset ?? this.offset,
+        limit: limit ?? this.limit,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'getNewsfeed';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}

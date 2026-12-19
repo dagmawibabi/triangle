@@ -212,18 +212,18 @@ final class UserStatusOffline extends UserStatus {
 ///
 /// The user was online recently.
 ///
-/// * [byMyPrivacySettings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
+/// * [byMyPrivacySettings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
 final class UserStatusRecently extends UserStatus {
   /// **UserStatusRecently** *(userStatusRecently)* - child of UserStatus
   ///
   /// The user was online recently.
   ///
-  /// * [byMyPrivacySettings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
+  /// * [byMyPrivacySettings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
   const UserStatusRecently({
     required this.byMyPrivacySettings,
   });
 
-  /// Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+  /// The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
   final bool byMyPrivacySettings;
 
   /// Parse from a json
@@ -244,7 +244,7 @@ final class UserStatusRecently extends UserStatus {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [by_my_privacy_settings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+  /// * [by_my_privacy_settings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
   @override
   UserStatusRecently copyWith({
     bool? byMyPrivacySettings,
@@ -269,18 +269,18 @@ final class UserStatusRecently extends UserStatus {
 ///
 /// The user is offline, but was online last week.
 ///
-/// * [byMyPrivacySettings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
+/// * [byMyPrivacySettings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
 final class UserStatusLastWeek extends UserStatus {
   /// **UserStatusLastWeek** *(userStatusLastWeek)* - child of UserStatus
   ///
   /// The user is offline, but was online last week.
   ///
-  /// * [byMyPrivacySettings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
+  /// * [byMyPrivacySettings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
   const UserStatusLastWeek({
     required this.byMyPrivacySettings,
   });
 
-  /// Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+  /// The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
   final bool byMyPrivacySettings;
 
   /// Parse from a json
@@ -301,7 +301,7 @@ final class UserStatusLastWeek extends UserStatus {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [by_my_privacy_settings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+  /// * [by_my_privacy_settings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
   @override
   UserStatusLastWeek copyWith({
     bool? byMyPrivacySettings,
@@ -326,18 +326,18 @@ final class UserStatusLastWeek extends UserStatus {
 ///
 /// The user is offline, but was online last month.
 ///
-/// * [byMyPrivacySettings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
+/// * [byMyPrivacySettings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
 final class UserStatusLastMonth extends UserStatus {
   /// **UserStatusLastMonth** *(userStatusLastMonth)* - child of UserStatus
   ///
   /// The user is offline, but was online last month.
   ///
-  /// * [byMyPrivacySettings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
+  /// * [byMyPrivacySettings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium.
   const UserStatusLastMonth({
     required this.byMyPrivacySettings,
   });
 
-  /// Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+  /// The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
   final bool byMyPrivacySettings;
 
   /// Parse from a json
@@ -358,7 +358,7 @@ final class UserStatusLastMonth extends UserStatus {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [by_my_privacy_settings]: Exact user's status is hidden because the current user enabled userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
+  /// * [by_my_privacy_settings]: The user's exact status is hidden because the current user enabled the userPrivacySettingShowStatus privacy setting for the user and has no Telegram Premium
   @override
   UserStatusLastMonth copyWith({
     bool? byMyPrivacySettings,

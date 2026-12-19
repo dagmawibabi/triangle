@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Reads a message on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection through which the message was received.
+/// * [businessConnectionId]: Unique identifier of the business connection through which the message was received.
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message.
 ///
@@ -14,7 +14,7 @@ final class ReadBusinessMessage extends TdFunction {
   ///
   /// Reads a message on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection through which the message was received.
+  /// * [businessConnectionId]: Unique identifier of the business connection through which the message was received.
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message.
   ///
@@ -25,7 +25,7 @@ final class ReadBusinessMessage extends TdFunction {
     required this.messageId,
   });
 
-  /// Unique identifier of business connection through which the message was received
+  /// Unique identifier of the business connection through which the message was received
   final String businessConnectionId;
 
   /// The chat the message belongs to
@@ -49,7 +49,7 @@ final class ReadBusinessMessage extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection through which the message was received
+  /// * [business_connection_id]: Unique identifier of the business connection through which the message was received
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message
   ReadBusinessMessage copyWith({

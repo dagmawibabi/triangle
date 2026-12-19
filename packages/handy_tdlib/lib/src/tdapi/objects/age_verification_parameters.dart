@@ -5,16 +5,16 @@ part of '../tdapi.dart';
 /// Describes parameters for age verification of the current user.
 ///
 /// * [minAge]: The minimum age required to view restricted content.
-/// * [verificationBotUsername]: Username of the bot which main Web App may be used to verify age of the user.
-/// * [country]: Unique name for the country or region, which legislation required age verification. May be used to get the corresponding localization key.
+/// * [verificationBotUsername]: Username of the bot whose main Web App may be used to verify the age of the user.
+/// * [country]: Unique name for the country or region whose legislation required age verification. May be used to get the corresponding localization key.
 final class AgeVerificationParameters extends TdObject {
   /// **AgeVerificationParameters** *(ageVerificationParameters)* - basic class
   ///
   /// Describes parameters for age verification of the current user.
   ///
   /// * [minAge]: The minimum age required to view restricted content.
-  /// * [verificationBotUsername]: Username of the bot which main Web App may be used to verify age of the user.
-  /// * [country]: Unique name for the country or region, which legislation required age verification. May be used to get the corresponding localization key.
+  /// * [verificationBotUsername]: Username of the bot whose main Web App may be used to verify the age of the user.
+  /// * [country]: Unique name for the country or region whose legislation required age verification. May be used to get the corresponding localization key.
   const AgeVerificationParameters({
     required this.minAge,
     required this.verificationBotUsername,
@@ -24,10 +24,10 @@ final class AgeVerificationParameters extends TdObject {
   /// The minimum age required to view restricted content
   final int minAge;
 
-  /// Username of the bot which main Web App may be used to verify age of the user
+  /// Username of the bot whose main Web App may be used to verify the age of the user
   final String verificationBotUsername;
 
-  /// Unique name for the country or region, which legislation required age verification. May be used to get the corresponding localization key
+  /// Unique name for the country or region whose legislation required age verification. May be used to get the corresponding localization key
   final String country;
 
   /// Parse from a json
@@ -53,8 +53,8 @@ final class AgeVerificationParameters extends TdObject {
   ///
   /// Properties:
   /// * [min_age]: The minimum age required to view restricted content
-  /// * [verification_bot_username]: Username of the bot which main Web App may be used to verify age of the user
-  /// * [country]: Unique name for the country or region, which legislation required age verification. May be used to get the corresponding localization key
+  /// * [verification_bot_username]: Username of the bot whose main Web App may be used to verify the age of the user
+  /// * [country]: Unique name for the country or region whose legislation required age verification. May be used to get the corresponding localization key
   AgeVerificationParameters copyWith({
     int? minAge,
     String? verificationBotUsername,

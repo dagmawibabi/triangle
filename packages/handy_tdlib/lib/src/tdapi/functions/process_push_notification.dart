@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ProcessPushNotification** *(processPushNotification)* - TDLib function
 ///
-/// Handles a push notification. Returns error with code 406 if the push notification is not supported and connection to the server is required to fetch new data. Can be called before authorization.
+/// Handles a push notification. Returns an error with code 406 if the push notification is not supported and a connection to the server is required to fetch new data.. Can be called before authorization.
 ///
 /// * [payload]: JSON-encoded push notification payload with all fields sent by the server, and "google.sent_time" and "google.notification.sound" fields added.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ProcessPushNotification extends TdFunction {
   /// **ProcessPushNotification** *(processPushNotification)* - TDLib function
   ///
-  /// Handles a push notification. Returns error with code 406 if the push notification is not supported and connection to the server is required to fetch new data. Can be called before authorization.
+  /// Handles a push notification. Returns an error with code 406 if the push notification is not supported and a connection to the server is required to fetch new data.. Can be called before authorization.
   ///
   /// * [payload]: JSON-encoded push notification payload with all fields sent by the server, and "google.sent_time" and "google.notification.sound" fields added.
   ///

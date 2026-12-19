@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleHasSponsoredMessagesEnabled** *(toggleHasSponsoredMessagesEnabled)* - TDLib function
 ///
-/// Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for which sponsored messages are always enabled.
+/// Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for whom sponsored messages are always enabled.
 ///
 /// * [hasSponsoredMessagesEnabled]: Pass true to enable sponsored messages for the current user; false to disable them.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ToggleHasSponsoredMessagesEnabled extends TdFunction {
   /// **ToggleHasSponsoredMessagesEnabled** *(toggleHasSponsoredMessagesEnabled)* - TDLib function
   ///
-  /// Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for which sponsored messages are always enabled.
+  /// Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for whom sponsored messages are always enabled.
   ///
   /// * [hasSponsoredMessagesEnabled]: Pass true to enable sponsored messages for the current user; false to disable them.
   ///

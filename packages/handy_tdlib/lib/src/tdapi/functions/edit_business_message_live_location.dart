@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Edits the content of a live location in a message sent on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
@@ -16,7 +16,7 @@ final class EditBusinessMessageLiveLocation extends TdFunction {
   ///
   /// Edits the content of a live location in a message sent on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
@@ -31,7 +31,7 @@ final class EditBusinessMessageLiveLocation extends TdFunction {
     this.location,
   });
 
-  /// Unique identifier of business connection on behalf of which the message was sent
+  /// Unique identifier of the business connection on behalf of which the message was sent
   final String businessConnectionId;
 
   /// The chat the message belongs to
@@ -63,7 +63,7 @@ final class EditBusinessMessageLiveLocation extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which the message was sent
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which the message was sent
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message
   /// * [reply_markup]: The new message reply markup; pass null if none

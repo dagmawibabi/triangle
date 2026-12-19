@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **OpenChatSimilarChat** *(openChatSimilarChat)* - TDLib function
 ///
-/// Informs TDLib that a chat was opened from the list of similar chats. The method is independent of openChat and closeChat methods.
+/// Informs TDLib that a chat was opened from the list of similar chats. The method is independent of the openChat and closeChat methods.
 ///
-/// * [chatId]: Identifier of the original chat, which similar chats were requested.
+/// * [chatId]: Identifier of the original chat for which similar chats were requested.
 /// * [openedChatId]: Identifier of the opened chat.
 ///
 /// [Ok] is returned on completion.
 final class OpenChatSimilarChat extends TdFunction {
   /// **OpenChatSimilarChat** *(openChatSimilarChat)* - TDLib function
   ///
-  /// Informs TDLib that a chat was opened from the list of similar chats. The method is independent of openChat and closeChat methods.
+  /// Informs TDLib that a chat was opened from the list of similar chats. The method is independent of the openChat and closeChat methods.
   ///
-  /// * [chatId]: Identifier of the original chat, which similar chats were requested.
+  /// * [chatId]: Identifier of the original chat for which similar chats were requested.
   /// * [openedChatId]: Identifier of the opened chat.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class OpenChatSimilarChat extends TdFunction {
     required this.openedChatId,
   });
 
-  /// Identifier of the original chat, which similar chats were requested
+  /// Identifier of the original chat for which similar chats were requested
   final int chatId;
 
   /// Identifier of the opened chat
@@ -42,7 +42,7 @@ final class OpenChatSimilarChat extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the original chat, which similar chats were requested
+  /// * [chat_id]: Identifier of the original chat for which similar chats were requested
   /// * [opened_chat_id]: Identifier of the opened chat
   OpenChatSimilarChat copyWith({
     int? chatId,

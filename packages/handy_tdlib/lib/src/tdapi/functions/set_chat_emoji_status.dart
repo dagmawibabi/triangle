@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes the emoji status of a chat. Use chatBoostLevelFeatures.can_set_emoji_status to check whether an emoji status can be set. Requires can_change_info administrator right.
 ///
 /// * [chatId]: Chat identifier.
-/// * [emojiStatus]: New emoji status; pass null to remove emoji status *(optional)*.
+/// * [emojiStatus]: New emoji status; pass null to remove the emoji status *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class SetChatEmojiStatus extends TdFunction {
@@ -14,7 +14,7 @@ final class SetChatEmojiStatus extends TdFunction {
   /// Changes the emoji status of a chat. Use chatBoostLevelFeatures.can_set_emoji_status to check whether an emoji status can be set. Requires can_change_info administrator right.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [emojiStatus]: New emoji status; pass null to remove emoji status *(optional)*.
+  /// * [emojiStatus]: New emoji status; pass null to remove the emoji status *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const SetChatEmojiStatus({
@@ -25,7 +25,7 @@ final class SetChatEmojiStatus extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// New emoji status; pass null to remove emoji status
+  /// New emoji status; pass null to remove the emoji status
   final EmojiStatus? emojiStatus;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetChatEmojiStatus extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [emoji_status]: New emoji status; pass null to remove emoji status
+  /// * [emoji_status]: New emoji status; pass null to remove the emoji status
   SetChatEmojiStatus copyWith({
     int? chatId,
     EmojiStatus? emojiStatus,

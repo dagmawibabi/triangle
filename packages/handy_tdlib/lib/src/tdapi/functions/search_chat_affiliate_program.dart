@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchChatAffiliateProgram** *(searchChatAffiliateProgram)* - TDLib function
 ///
-/// Searches a chat with an affiliate program. Returns the chat if found and the program is active.
+/// Searches for a chat with an affiliate program. Returns the chat if found and the program is active.
 ///
 /// * [username]: Username of the chat.
 /// * [referrer]: The referrer from an internalLinkTypeChatAffiliateProgram link.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SearchChatAffiliateProgram extends TdFunction {
   /// **SearchChatAffiliateProgram** *(searchChatAffiliateProgram)* - TDLib function
   ///
-  /// Searches a chat with an affiliate program. Returns the chat if found and the program is active.
+  /// Searches for a chat with an affiliate program. Returns the chat if found and the program is active.
   ///
   /// * [username]: Username of the chat.
   /// * [referrer]: The referrer from an internalLinkTypeChatAffiliateProgram link.

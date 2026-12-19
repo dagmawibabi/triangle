@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleForumTopicIsClosed** *(toggleForumTopicIsClosed)* - TDLib function
 ///
-/// Toggles whether a topic is closed in a forum supergroup chat; requires can_manage_topics administrator right in the supergroup unless the user is creator of the topic.
+/// Toggles whether a topic is closed in a forum supergroup chat; requires can_manage_topics administrator right in the supergroup unless the user is the creator of the topic.
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [forumTopicId]: Forum topic identifier.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class ToggleForumTopicIsClosed extends TdFunction {
   /// **ToggleForumTopicIsClosed** *(toggleForumTopicIsClosed)* - TDLib function
   ///
-  /// Toggles whether a topic is closed in a forum supergroup chat; requires can_manage_topics administrator right in the supergroup unless the user is creator of the topic.
+  /// Toggles whether a topic is closed in a forum supergroup chat; requires can_manage_topics administrator right in the supergroup unless the user is the creator of the topic.
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [forumTopicId]: Forum topic identifier.

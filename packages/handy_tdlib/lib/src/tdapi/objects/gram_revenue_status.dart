@@ -4,18 +4,18 @@ part of '../tdapi.dart';
 ///
 /// Contains information about TON Grams earned by the current user.
 ///
-/// * [totalAmount]: Total Gram amount earned; in the smallest units of the cryptocurrency.
-/// * [balanceAmount]: The Gram amount that isn't withdrawn yet; in the smallest units of the cryptocurrency.
-/// * [availableAmount]: The Gram amount that is available for withdrawal; in the smallest units of the cryptocurrency.
+/// * [totalAmount]: Total amount earned, in the smallest units of TON Grams.
+/// * [balanceAmount]: The amount that isn't withdrawn yet, in the smallest units of TON Grams.
+/// * [availableAmount]: The amount that is available for withdrawal, in the smallest units of TON Grams.
 /// * [withdrawalEnabled]: True, if Grams can be withdrawn.
 final class GramRevenueStatus extends TdObject {
   /// **GramRevenueStatus** *(gramRevenueStatus)* - basic class
   ///
   /// Contains information about TON Grams earned by the current user.
   ///
-  /// * [totalAmount]: Total Gram amount earned; in the smallest units of the cryptocurrency.
-  /// * [balanceAmount]: The Gram amount that isn't withdrawn yet; in the smallest units of the cryptocurrency.
-  /// * [availableAmount]: The Gram amount that is available for withdrawal; in the smallest units of the cryptocurrency.
+  /// * [totalAmount]: Total amount earned, in the smallest units of TON Grams.
+  /// * [balanceAmount]: The amount that isn't withdrawn yet, in the smallest units of TON Grams.
+  /// * [availableAmount]: The amount that is available for withdrawal, in the smallest units of TON Grams.
   /// * [withdrawalEnabled]: True, if Grams can be withdrawn.
   const GramRevenueStatus({
     required this.totalAmount,
@@ -24,13 +24,13 @@ final class GramRevenueStatus extends TdObject {
     required this.withdrawalEnabled,
   });
 
-  /// Total Gram amount earned; in the smallest units of the cryptocurrency
+  /// Total amount earned, in the smallest units of TON Grams
   final int totalAmount;
 
-  /// The Gram amount that isn't withdrawn yet; in the smallest units of the cryptocurrency
+  /// The amount that isn't withdrawn yet, in the smallest units of TON Grams
   final int balanceAmount;
 
-  /// The Gram amount that is available for withdrawal; in the smallest units of the cryptocurrency
+  /// The amount that is available for withdrawal, in the smallest units of TON Grams
   final int availableAmount;
 
   /// True, if Grams can be withdrawn
@@ -66,9 +66,9 @@ final class GramRevenueStatus extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [total_amount]: Total Gram amount earned; in the smallest units of the cryptocurrency
-  /// * [balance_amount]: The Gram amount that isn't withdrawn yet; in the smallest units of the cryptocurrency
-  /// * [available_amount]: The Gram amount that is available for withdrawal; in the smallest units of the cryptocurrency
+  /// * [total_amount]: Total amount earned, in the smallest units of TON Grams
+  /// * [balance_amount]: The amount that isn't withdrawn yet, in the smallest units of TON Grams
+  /// * [available_amount]: The amount that is available for withdrawal, in the smallest units of TON Grams
   /// * [withdrawal_enabled]: True, if Grams can be withdrawn
   GramRevenueStatus copyWith({
     int? totalAmount,

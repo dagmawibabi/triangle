@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteChatHistory** *(deleteChatHistory)* - TDLib function
 ///
-/// Deletes all messages in the chat. Use chat.can_be_deleted_only_for_self and chat.can_be_deleted_for_all_users fields to find whether and how the method can be applied to the chat.
+/// Deletes all messages in the chat. Use the chat.can_be_deleted_only_for_self and chat.can_be_deleted_for_all_users fields to find whether and how the method can be applied to the chat.
 ///
 /// * [chatId]: Chat identifier.
 /// * [removeFromChatList]: Pass true to remove the chat from all chat lists.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class DeleteChatHistory extends TdFunction {
   /// **DeleteChatHistory** *(deleteChatHistory)* - TDLib function
   ///
-  /// Deletes all messages in the chat. Use chat.can_be_deleted_only_for_self and chat.can_be_deleted_for_all_users fields to find whether and how the method can be applied to the chat.
+  /// Deletes all messages in the chat. Use the chat.can_be_deleted_only_for_self and chat.can_be_deleted_for_all_users fields to find whether and how the method can be applied to the chat.
   ///
   /// * [chatId]: Chat identifier.
   /// * [removeFromChatList]: Pass true to remove the chat from all chat lists.

@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **ListenToAudio** *(listenToAudio)* - TDLib function
 ///
-/// Informs TDLib that an audio was listened by the user.
+/// Informs TDLib that an audio file was listened to by the user.
 ///
-/// * [audioFileId]: Identifier of the file with an audio.
-/// * [duration]: Duration of the listening to the audio, in seconds.
+/// * [audioFileId]: Identifier of the file with the audio.
+/// * [duration]: Duration of listening to the audio, in seconds.
 ///
 /// [Ok] is returned on completion.
 final class ListenToAudio extends TdFunction {
   /// **ListenToAudio** *(listenToAudio)* - TDLib function
   ///
-  /// Informs TDLib that an audio was listened by the user.
+  /// Informs TDLib that an audio file was listened to by the user.
   ///
-  /// * [audioFileId]: Identifier of the file with an audio.
-  /// * [duration]: Duration of the listening to the audio, in seconds.
+  /// * [audioFileId]: Identifier of the file with the audio.
+  /// * [duration]: Duration of listening to the audio, in seconds.
   ///
   /// [Ok] is returned on completion.
   const ListenToAudio({
@@ -22,10 +22,10 @@ final class ListenToAudio extends TdFunction {
     required this.duration,
   });
 
-  /// Identifier of the file with an audio
+  /// Identifier of the file with the audio
   final int audioFileId;
 
-  /// Duration of the listening to the audio, in seconds
+  /// Duration of listening to the audio, in seconds
   final int duration;
 
   /// Convert model to TDLib JSON format
@@ -42,8 +42,8 @@ final class ListenToAudio extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [audio_file_id]: Identifier of the file with an audio
-  /// * [duration]: Duration of the listening to the audio, in seconds
+  /// * [audio_file_id]: Identifier of the file with the audio
+  /// * [duration]: Duration of listening to the audio, in seconds
   ListenToAudio copyWith({
     int? audioFileId,
     int? duration,

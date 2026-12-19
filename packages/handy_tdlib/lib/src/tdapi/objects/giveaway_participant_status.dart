@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **GiveawayParticipantStatus** *(giveawayParticipantStatus)* - parent
 ///
-/// Contains information about status of a user in a giveaway.
+/// Contains information about the status of a user in a giveaway.
 sealed class GiveawayParticipantStatus extends TdObject {
   /// **GiveawayParticipantStatus** *(giveawayParticipantStatus)* - parent
   ///
-  /// Contains information about status of a user in a giveaway.
+  /// Contains information about the status of a user in a giveaway.
   const GiveawayParticipantStatus();
 
   /// a GiveawayParticipantStatus return type can be :
@@ -137,14 +137,14 @@ final class GiveawayParticipantStatusParticipating
 
 /// **GiveawayParticipantStatusAlreadyWasMember** *(giveawayParticipantStatusAlreadyWasMember)* - child of GiveawayParticipantStatus
 ///
-/// The user can't participate in the giveaway, because they have already been member of the chat.
+/// The user can't participate in the giveaway because they have already been a member of the chat.
 ///
 /// * [joinedChatDate]: Point in time (Unix timestamp) when the user joined the chat.
 final class GiveawayParticipantStatusAlreadyWasMember
     extends GiveawayParticipantStatus {
   /// **GiveawayParticipantStatusAlreadyWasMember** *(giveawayParticipantStatusAlreadyWasMember)* - child of GiveawayParticipantStatus
   ///
-  /// The user can't participate in the giveaway, because they have already been member of the chat.
+  /// The user can't participate in the giveaway because they have already been a member of the chat.
   ///
   /// * [joinedChatDate]: Point in time (Unix timestamp) when the user joined the chat.
   const GiveawayParticipantStatusAlreadyWasMember({
@@ -197,14 +197,14 @@ final class GiveawayParticipantStatusAlreadyWasMember
 
 /// **GiveawayParticipantStatusAdministrator** *(giveawayParticipantStatusAdministrator)* - child of GiveawayParticipantStatus
 ///
-/// The user can't participate in the giveaway, because they are an administrator in one of the chats that created the giveaway.
+/// The user can't participate in the giveaway because they are an administrator in one of the chats that created the giveaway.
 ///
 /// * [chatId]: Identifier of the chat administered by the user.
 final class GiveawayParticipantStatusAdministrator
     extends GiveawayParticipantStatus {
   /// **GiveawayParticipantStatusAdministrator** *(giveawayParticipantStatusAdministrator)* - child of GiveawayParticipantStatus
   ///
-  /// The user can't participate in the giveaway, because they are an administrator in one of the chats that created the giveaway.
+  /// The user can't participate in the giveaway because they are an administrator in one of the chats that created the giveaway.
   ///
   /// * [chatId]: Identifier of the chat administered by the user.
   const GiveawayParticipantStatusAdministrator({
@@ -257,14 +257,14 @@ final class GiveawayParticipantStatusAdministrator
 
 /// **GiveawayParticipantStatusDisallowedCountry** *(giveawayParticipantStatusDisallowedCountry)* - child of GiveawayParticipantStatus
 ///
-/// The user can't participate in the giveaway, because their phone number is from a disallowed country.
+/// The user can't participate in the giveaway because their phone number is from a disallowed country.
 ///
 /// * [userCountryCode]: A two-letter ISO 3166-1 alpha-2 country code of the user's country.
 final class GiveawayParticipantStatusDisallowedCountry
     extends GiveawayParticipantStatus {
   /// **GiveawayParticipantStatusDisallowedCountry** *(giveawayParticipantStatusDisallowedCountry)* - child of GiveawayParticipantStatus
   ///
-  /// The user can't participate in the giveaway, because their phone number is from a disallowed country.
+  /// The user can't participate in the giveaway because their phone number is from a disallowed country.
   ///
   /// * [userCountryCode]: A two-letter ISO 3166-1 alpha-2 country code of the user's country.
   const GiveawayParticipantStatusDisallowedCountry({

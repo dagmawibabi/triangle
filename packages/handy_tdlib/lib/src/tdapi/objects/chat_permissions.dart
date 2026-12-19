@@ -12,10 +12,10 @@ part of '../tdapi.dart';
 /// * [canSendVideoNotes]: True, if the user can send video notes.
 /// * [canSendVoiceNotes]: True, if the user can send voice notes.
 /// * [canSendPolls]: True, if the user can send polls and checklists.
-/// * [canSendOtherMessages]: True, if the user can send animations, games, stickers, and dice and use inline bots.
+/// * [canSendOtherMessages]: True, if the user can send animations, games, stickers, widgets, and dice and use inline bots.
 /// * [canAddLinkPreviews]: True, if the user may add a link preview to their messages.
 /// * [canReactToMessages]: True, if the user can react to messages.
-/// * [canEditTag]: True, if the user may change the tag of self.
+/// * [canEditTag]: True, if the user may change their own tag.
 /// * [canChangeInfo]: True, if the user can change the chat title, photo, and other settings.
 /// * [canInviteUsers]: True, if the user can invite new users to the chat.
 /// * [canPinMessages]: True, if the user can pin messages.
@@ -33,10 +33,10 @@ final class ChatPermissions extends TdObject {
   /// * [canSendVideoNotes]: True, if the user can send video notes.
   /// * [canSendVoiceNotes]: True, if the user can send voice notes.
   /// * [canSendPolls]: True, if the user can send polls and checklists.
-  /// * [canSendOtherMessages]: True, if the user can send animations, games, stickers, and dice and use inline bots.
+  /// * [canSendOtherMessages]: True, if the user can send animations, games, stickers, widgets, and dice and use inline bots.
   /// * [canAddLinkPreviews]: True, if the user may add a link preview to their messages.
   /// * [canReactToMessages]: True, if the user can react to messages.
-  /// * [canEditTag]: True, if the user may change the tag of self.
+  /// * [canEditTag]: True, if the user may change their own tag.
   /// * [canChangeInfo]: True, if the user can change the chat title, photo, and other settings.
   /// * [canInviteUsers]: True, if the user can invite new users to the chat.
   /// * [canPinMessages]: True, if the user can pin messages.
@@ -84,7 +84,7 @@ final class ChatPermissions extends TdObject {
   /// True, if the user can send polls and checklists
   final bool canSendPolls;
 
-  /// True, if the user can send animations, games, stickers, and dice and use inline bots
+  /// True, if the user can send animations, games, stickers, widgets, and dice and use inline bots
   final bool canSendOtherMessages;
 
   /// True, if the user may add a link preview to their messages
@@ -93,7 +93,7 @@ final class ChatPermissions extends TdObject {
   /// True, if the user can react to messages
   final bool canReactToMessages;
 
-  /// True, if the user may change the tag of self
+  /// True, if the user may change their own tag
   final bool canEditTag;
 
   /// True, if the user can change the chat title, photo, and other settings
@@ -164,10 +164,10 @@ final class ChatPermissions extends TdObject {
   /// * [can_send_video_notes]: True, if the user can send video notes
   /// * [can_send_voice_notes]: True, if the user can send voice notes
   /// * [can_send_polls]: True, if the user can send polls and checklists
-  /// * [can_send_other_messages]: True, if the user can send animations, games, stickers, and dice and use inline bots
+  /// * [can_send_other_messages]: True, if the user can send animations, games, stickers, widgets, and dice and use inline bots
   /// * [can_add_link_previews]: True, if the user may add a link preview to their messages
   /// * [can_react_to_messages]: True, if the user can react to messages
-  /// * [can_edit_tag]: True, if the user may change the tag of self
+  /// * [can_edit_tag]: True, if the user may change their own tag
   /// * [can_change_info]: True, if the user can change the chat title, photo, and other settings
   /// * [can_invite_users]: True, if the user can invite new users to the chat
   /// * [can_pin_messages]: True, if the user can pin messages

@@ -237,11 +237,11 @@ final class CommunityMemberStatusLeft extends CommunityMemberStatus {
 
 /// **CommunityMemberStatusBanned** *(communityMemberStatusBanned)* - child of CommunityMemberStatus
 ///
-/// The user or the chat was banned in the community; implies ban in all chats in the community.
+/// The user or the chat was banned in the community; implies a ban in all chats in the community.
 final class CommunityMemberStatusBanned extends CommunityMemberStatus {
   /// **CommunityMemberStatusBanned** *(communityMemberStatusBanned)* - child of CommunityMemberStatus
   ///
-  /// The user or the chat was banned in the community; implies ban in all chats in the community.
+  /// The user or the chat was banned in the community; implies a ban in all chats in the community.
   const CommunityMemberStatusBanned();
 
   /// Parse from a json

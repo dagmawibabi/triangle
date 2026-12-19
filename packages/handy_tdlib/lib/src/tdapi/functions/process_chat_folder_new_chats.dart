@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Processes new chats added to a shareable chat folder by its owner.
 ///
 /// * [chatFolderId]: Chat folder identifier.
-/// * [addedChatIds]: Identifiers of the new chats, which are added to the chat folder. The chats are automatically joined if they aren't joined yet.
+/// * [addedChatIds]: Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet.
 ///
 /// [Ok] is returned on completion.
 final class ProcessChatFolderNewChats extends TdFunction {
@@ -14,7 +14,7 @@ final class ProcessChatFolderNewChats extends TdFunction {
   /// Processes new chats added to a shareable chat folder by its owner.
   ///
   /// * [chatFolderId]: Chat folder identifier.
-  /// * [addedChatIds]: Identifiers of the new chats, which are added to the chat folder. The chats are automatically joined if they aren't joined yet.
+  /// * [addedChatIds]: Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet.
   ///
   /// [Ok] is returned on completion.
   const ProcessChatFolderNewChats({
@@ -25,7 +25,7 @@ final class ProcessChatFolderNewChats extends TdFunction {
   /// Chat folder identifier
   final int chatFolderId;
 
-  /// Identifiers of the new chats, which are added to the chat folder. The chats are automatically joined if they aren't joined yet
+  /// Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet
   final List<int> addedChatIds;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class ProcessChatFolderNewChats extends TdFunction {
   ///
   /// Properties:
   /// * [chat_folder_id]: Chat folder identifier
-  /// * [added_chat_ids]: Identifiers of the new chats, which are added to the chat folder. The chats are automatically joined if they aren't joined yet
+  /// * [added_chat_ids]: Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet
   ProcessChatFolderNewChats copyWith({
     int? chatFolderId,
     List<int>? addedChatIds,

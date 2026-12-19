@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **BusinessAwayMessageSchedule** *(businessAwayMessageSchedule)* - parent
 ///
-/// Describes conditions for sending of away messages by a Telegram Business account.
+/// Describes conditions for sending away messages by a Telegram Business account.
 sealed class BusinessAwayMessageSchedule extends TdObject {
   /// **BusinessAwayMessageSchedule** *(businessAwayMessageSchedule)* - parent
   ///
-  /// Describes conditions for sending of away messages by a Telegram Business account.
+  /// Describes conditions for sending away messages by a Telegram Business account.
   const BusinessAwayMessageSchedule();
 
   /// a BusinessAwayMessageSchedule return type can be :
@@ -134,7 +134,7 @@ final class BusinessAwayMessageScheduleOutsideOfOpeningHours
 /// Send away messages only in the specified time span.
 ///
 /// * [startDate]: Point in time (Unix timestamp) when the away messages will start to be sent.
-/// * [endDate]: Point in time (Unix timestamp) when the away messages will stop to be sent.
+/// * [endDate]: Point in time (Unix timestamp) when the away messages will stop being sent.
 final class BusinessAwayMessageScheduleCustom
     extends BusinessAwayMessageSchedule {
   /// **BusinessAwayMessageScheduleCustom** *(businessAwayMessageScheduleCustom)* - child of BusinessAwayMessageSchedule
@@ -142,7 +142,7 @@ final class BusinessAwayMessageScheduleCustom
   /// Send away messages only in the specified time span.
   ///
   /// * [startDate]: Point in time (Unix timestamp) when the away messages will start to be sent.
-  /// * [endDate]: Point in time (Unix timestamp) when the away messages will stop to be sent.
+  /// * [endDate]: Point in time (Unix timestamp) when the away messages will stop being sent.
   const BusinessAwayMessageScheduleCustom({
     required this.startDate,
     required this.endDate,
@@ -151,7 +151,7 @@ final class BusinessAwayMessageScheduleCustom
   /// Point in time (Unix timestamp) when the away messages will start to be sent
   final int startDate;
 
-  /// Point in time (Unix timestamp) when the away messages will stop to be sent
+  /// Point in time (Unix timestamp) when the away messages will stop being sent
   final int endDate;
 
   /// Parse from a json
@@ -176,7 +176,7 @@ final class BusinessAwayMessageScheduleCustom
   ///
   /// Properties:
   /// * [start_date]: Point in time (Unix timestamp) when the away messages will start to be sent
-  /// * [end_date]: Point in time (Unix timestamp) when the away messages will stop to be sent
+  /// * [end_date]: Point in time (Unix timestamp) when the away messages will stop being sent
   @override
   BusinessAwayMessageScheduleCustom copyWith({
     int? startDate,

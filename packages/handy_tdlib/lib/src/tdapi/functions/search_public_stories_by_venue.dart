@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [venueProvider]: Provider of the venue.
 /// * [venueId]: Identifier of the venue in the provider database.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// [FoundStories] is returned on completion.
@@ -17,7 +17,7 @@ final class SearchPublicStoriesByVenue extends TdFunction {
   ///
   /// * [venueProvider]: Provider of the venue.
   /// * [venueId]: Identifier of the venue in the provider database.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// [FoundStories] is returned on completion.
@@ -34,7 +34,7 @@ final class SearchPublicStoriesByVenue extends TdFunction {
   /// Identifier of the venue in the provider database
   final String venueId;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
@@ -58,7 +58,7 @@ final class SearchPublicStoriesByVenue extends TdFunction {
   /// Properties:
   /// * [venue_provider]: Provider of the venue
   /// * [venue_id]: Identifier of the venue in the provider database
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
   SearchPublicStoriesByVenue copyWith({
     String? venueProvider,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AddLoginPasskey** *(addLoginPasskey)* - TDLib function
 ///
-/// Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating of the passkey.
+/// Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating the passkey.
 ///
 /// * [clientData]: JSON-encoded client data.
 /// * [attestationObject]: Passkey attestation object.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class AddLoginPasskey extends TdFunction {
   /// **AddLoginPasskey** *(addLoginPasskey)* - TDLib function
   ///
-  /// Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating of the passkey.
+  /// Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating the passkey.
   ///
   /// * [clientData]: JSON-encoded client data.
   /// * [attestationObject]: Passkey attestation object.

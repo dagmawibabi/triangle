@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetMessages** *(getMessages)* - TDLib function
 ///
-/// Returns information about messages. If a message is not found, returns null on the corresponding position of the result.
+/// Returns information about messages. If a message is not found, returns null at the corresponding position of the result.
 ///
 /// * [chatId]: Identifier of the chat the messages belong to.
 /// * [messageIds]: Identifiers of the messages to get.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetMessages extends TdFunction {
   /// **GetMessages** *(getMessages)* - TDLib function
   ///
-  /// Returns information about messages. If a message is not found, returns null on the corresponding position of the result.
+  /// Returns information about messages. If a message is not found, returns null at the corresponding position of the result.
   ///
   /// * [chatId]: Identifier of the chat the messages belong to.
   /// * [messageIds]: Identifiers of the messages to get.

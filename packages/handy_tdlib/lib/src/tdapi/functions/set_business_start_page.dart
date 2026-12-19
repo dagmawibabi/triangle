@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **SetBusinessStartPage** *(setBusinessStartPage)* - TDLib function
 ///
-/// Changes the business start page of the current user. Requires Telegram Business subscription.
+/// Changes the business start page of the current user. Requires a Telegram Business subscription.
 ///
-/// * [startPage]: The new start page of the business; pass null to remove custom start page *(optional)*.
+/// * [startPage]: The new start page of the business; pass null to remove the custom start page *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class SetBusinessStartPage extends TdFunction {
   /// **SetBusinessStartPage** *(setBusinessStartPage)* - TDLib function
   ///
-  /// Changes the business start page of the current user. Requires Telegram Business subscription.
+  /// Changes the business start page of the current user. Requires a Telegram Business subscription.
   ///
-  /// * [startPage]: The new start page of the business; pass null to remove custom start page *(optional)*.
+  /// * [startPage]: The new start page of the business; pass null to remove the custom start page *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const SetBusinessStartPage({
     this.startPage,
   });
 
-  /// The new start page of the business; pass null to remove custom start page
+  /// The new start page of the business; pass null to remove the custom start page
   final InputBusinessStartPage? startPage;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class SetBusinessStartPage extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [start_page]: The new start page of the business; pass null to remove custom start page
+  /// * [start_page]: The new start page of the business; pass null to remove the custom start page
   SetBusinessStartPage copyWith({
     InputBusinessStartPage? startPage,
   }) =>

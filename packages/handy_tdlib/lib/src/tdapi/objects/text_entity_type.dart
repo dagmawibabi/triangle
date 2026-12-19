@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **TextEntityType** *(textEntityType)* - parent
 ///
-/// Represents a part of the text which must be formatted differently.
+/// Represents a part of the text that must be formatted differently.
 sealed class TextEntityType extends TdObject {
   /// **TextEntityType** *(textEntityType)* - parent
   ///
-  /// Represents a part of the text which must be formatted differently.
+  /// Represents a part of the text that must be formatted differently.
   const TextEntityType();
 
   /// a TextEntityType return type can be :
@@ -410,11 +410,11 @@ final class TextEntityTypeBankCardNumber extends TextEntityType {
 
 /// **TextEntityTypeTonAddress** *(textEntityTypeTonAddress)* - child of TextEntityType
 ///
-/// An address in the TON blockchain.
+/// An address on the TON blockchain.
 final class TextEntityTypeTonAddress extends TextEntityType {
   /// **TextEntityTypeTonAddress** *(textEntityTypeTonAddress)* - child of TextEntityType
   ///
-  /// An address in the TON blockchain.
+  /// An address on the TON blockchain.
   const TextEntityTypeTonAddress();
 
   /// Parse from a json
@@ -706,13 +706,13 @@ final class TextEntityTypePre extends TextEntityType {
 
 /// **TextEntityTypePreCode** *(textEntityTypePreCode)* - child of TextEntityType
 ///
-/// Text that must be formatted as if inside pre, and code HTML tags.
+/// Text that must be formatted as if inside pre and code HTML tags.
 ///
 /// * [language]: Programming language of the code; as defined by the sender.
 final class TextEntityTypePreCode extends TextEntityType {
   /// **TextEntityTypePreCode** *(textEntityTypePreCode)* - child of TextEntityType
   ///
-  /// Text that must be formatted as if inside pre, and code HTML tags.
+  /// Text that must be formatted as if inside pre and code HTML tags.
   ///
   /// * [language]: Programming language of the code; as defined by the sender.
   const TextEntityTypePreCode({
@@ -800,11 +800,11 @@ final class TextEntityTypeBlockQuote extends TextEntityType {
 
 /// **TextEntityTypeExpandableBlockQuote** *(textEntityTypeExpandableBlockQuote)* - child of TextEntityType
 ///
-/// Text that must be formatted as if inside a blockquote HTML tag and collapsed by default to 3 lines with the ability to show full text; not supported in secret chats.
+/// Text that must be formatted as if inside a blockquote HTML tag and collapsed by default to 3 lines with the ability to show the full text; not supported in secret chats.
 final class TextEntityTypeExpandableBlockQuote extends TextEntityType {
   /// **TextEntityTypeExpandableBlockQuote** *(textEntityTypeExpandableBlockQuote)* - child of TextEntityType
   ///
-  /// Text that must be formatted as if inside a blockquote HTML tag and collapsed by default to 3 lines with the ability to show full text; not supported in secret chats.
+  /// Text that must be formatted as if inside a blockquote HTML tag and collapsed by default to 3 lines with the ability to show the full text; not supported in secret chats.
   const TextEntityTypeExpandableBlockQuote();
 
   /// Parse from a json
@@ -1014,18 +1014,18 @@ final class TextEntityTypeCustomEmoji extends TextEntityType {
 ///
 /// A media timestamp.
 ///
-/// * [mediaTimestamp]: Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied message.
+/// * [mediaTimestamp]: Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied-to message.
 final class TextEntityTypeMediaTimestamp extends TextEntityType {
   /// **TextEntityTypeMediaTimestamp** *(textEntityTypeMediaTimestamp)* - child of TextEntityType
   ///
   /// A media timestamp.
   ///
-  /// * [mediaTimestamp]: Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied message.
+  /// * [mediaTimestamp]: Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied-to message.
   const TextEntityTypeMediaTimestamp({
     required this.mediaTimestamp,
   });
 
-  /// Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied message
+  /// Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied-to message
   final int mediaTimestamp;
 
   /// Parse from a json
@@ -1046,7 +1046,7 @@ final class TextEntityTypeMediaTimestamp extends TextEntityType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [media_timestamp]: Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied message
+  /// * [media_timestamp]: Timestamp from which a video/audio/video note/voice note/story playing must start, in seconds.. The media can be in the content or the link preview of the current message, or in the same places in the replied-to message
   @override
   TextEntityTypeMediaTimestamp copyWith({
     int? mediaTimestamp,

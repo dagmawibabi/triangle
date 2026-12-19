@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **AttachmentMenuBotColor** *(attachmentMenuBotColor)* - basic class
 ///
-/// Describes a color to highlight a bot added to attachment menu.
+/// Describes a color to highlight a bot added to the attachment menu.
 ///
 /// * [lightColor]: Color in the RGB format for light themes.
 /// * [darkColor]: Color in the RGB format for dark themes.
 final class AttachmentMenuBotColor extends TdObject {
   /// **AttachmentMenuBotColor** *(attachmentMenuBotColor)* - basic class
   ///
-  /// Describes a color to highlight a bot added to attachment menu.
+  /// Describes a color to highlight a bot added to the attachment menu.
   ///
   /// * [lightColor]: Color in the RGB format for light themes.
   /// * [darkColor]: Color in the RGB format for dark themes.

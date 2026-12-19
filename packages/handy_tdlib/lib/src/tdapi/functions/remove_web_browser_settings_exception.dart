@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **RemoveWebBrowserSettingsException** *(removeWebBrowserSettingsException)* - TDLib function
 ///
-/// Removes a special handling for the opening of the specified URL.
+/// Removes special handling for the opening of the specified URL.
 ///
 /// * [url]: URL of the website.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class RemoveWebBrowserSettingsException extends TdFunction {
   /// **RemoveWebBrowserSettingsException** *(removeWebBrowserSettingsException)* - TDLib function
   ///
-  /// Removes a special handling for the opening of the specified URL.
+  /// Removes special handling for the opening of the specified URL.
   ///
   /// * [url]: URL of the website.
   ///

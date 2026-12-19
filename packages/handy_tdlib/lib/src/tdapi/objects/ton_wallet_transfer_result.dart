@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **TonWalletTransferResult** *(tonWalletTransferResult)* - basic class
 ///
-/// Represents result of cryptocurrency transfer from the current user's TON wallet.
+/// Represents result of sending a transaction from the current user's TON wallet.
 ///
 /// * [isGasless]: True, if the transfer is gasless.
 /// * [msgHash]: Unique identifier of the sent message; use getTonWalletTransactionByMsgHash to poll information about the transaction.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class TonWalletTransferResult extends TdObject {
   /// **TonWalletTransferResult** *(tonWalletTransferResult)* - basic class
   ///
-  /// Represents result of cryptocurrency transfer from the current user's TON wallet.
+  /// Represents result of sending a transaction from the current user's TON wallet.
   ///
   /// * [isGasless]: True, if the transfer is gasless.
   /// * [msgHash]: Unique identifier of the sent message; use getTonWalletTransactionByMsgHash to poll information about the transaction.

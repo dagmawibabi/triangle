@@ -6,8 +6,8 @@ part of '../tdapi.dart';
 ///
 /// * [url]: URL of the OAuth deep link.
 /// * [matchCode]: The matching code chosen by the user.
-/// * [allowWriteAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to send them messages.
-/// * [allowPhoneNumberAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to access their phone number.
+/// * [allowWriteAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to send them messages.
+/// * [allowPhoneNumberAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to access their phone number.
 /// * [tonConnectConnectData]: Pass data required to access the user's TON wallet via TON Connect if the current user allowed this; pass null if the access wasn't requested or the user declined access *(optional)*.
 ///
 /// [HttpUrl] is returned on completion.
@@ -18,8 +18,8 @@ final class AcceptOauthRequest extends TdFunction {
   ///
   /// * [url]: URL of the OAuth deep link.
   /// * [matchCode]: The matching code chosen by the user.
-  /// * [allowWriteAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to send them messages.
-  /// * [allowPhoneNumberAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to access their phone number.
+  /// * [allowWriteAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to send them messages.
+  /// * [allowPhoneNumberAccess]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to access their phone number.
   /// * [tonConnectConnectData]: Pass data required to access the user's TON wallet via TON Connect if the current user allowed this; pass null if the access wasn't requested or the user declined access *(optional)*.
   ///
   /// [HttpUrl] is returned on completion.
@@ -37,10 +37,10 @@ final class AcceptOauthRequest extends TdFunction {
   /// The matching code chosen by the user
   final String matchCode;
 
-  /// Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to send them messages
+  /// Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to send them messages
   final bool allowWriteAccess;
 
-  /// Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to access their phone number
+  /// Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to access their phone number
   final bool allowPhoneNumberAccess;
 
   /// Pass data required to access the user's TON wallet via TON Connect if the current user allowed this; pass null if the access wasn't requested or the user declined access
@@ -65,8 +65,8 @@ final class AcceptOauthRequest extends TdFunction {
   /// Properties:
   /// * [url]: URL of the OAuth deep link
   /// * [match_code]: The matching code chosen by the user
-  /// * [allow_write_access]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to send them messages
-  /// * [allow_phone_number_access]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to access their phone number
+  /// * [allow_write_access]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to send them messages
+  /// * [allow_phone_number_access]: Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to access their phone number
   /// * [ton_connect_connect_data]: Pass data required to access the user's TON wallet via TON Connect if the current user allowed this; pass null if the access wasn't requested or the user declined access
   AcceptOauthRequest copyWith({
     String? url,

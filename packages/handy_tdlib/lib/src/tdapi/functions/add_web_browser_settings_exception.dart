@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **AddWebBrowserSettingsException** *(addWebBrowserSettingsException)* - TDLib function
 ///
-/// Adds a special handling for the opening of the specified URL.
+/// Adds special handling for the opening of the specified URL.
 ///
-/// * [openExternalBrowser]: Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser. There can be at most 100 exceptions in each list of the exceptions.
+/// * [openExternalBrowser]: Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser.. There can be at most 100 exceptions in each list of the exceptions.
 /// * [url]: URL of the website.
 ///
 /// [Ok] is returned on completion.
 final class AddWebBrowserSettingsException extends TdFunction {
   /// **AddWebBrowserSettingsException** *(addWebBrowserSettingsException)* - TDLib function
   ///
-  /// Adds a special handling for the opening of the specified URL.
+  /// Adds special handling for the opening of the specified URL.
   ///
-  /// * [openExternalBrowser]: Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser. There can be at most 100 exceptions in each list of the exceptions.
+  /// * [openExternalBrowser]: Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser.. There can be at most 100 exceptions in each list of the exceptions.
   /// * [url]: URL of the website.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class AddWebBrowserSettingsException extends TdFunction {
     required this.url,
   });
 
-  /// Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser. There can be at most 100 exceptions in each list of the exceptions
+  /// Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser.. There can be at most 100 exceptions in each list of the exceptions
   final bool openExternalBrowser;
 
   /// URL of the website
@@ -42,7 +42,7 @@ final class AddWebBrowserSettingsException extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [open_external_browser]: Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser. There can be at most 100 exceptions in each list of the exceptions
+  /// * [open_external_browser]: Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser.. There can be at most 100 exceptions in each list of the exceptions
   /// * [url]: URL of the website
   AddWebBrowserSettingsException copyWith({
     bool? openExternalBrowser,

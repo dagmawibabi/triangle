@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [id]: Chat event identifier.
 /// * [date]: Point in time (Unix timestamp) when the event happened.
-/// * [memberId]: Identifier of the user or chat who performed the action.
+/// * [memberId]: Identifier of the user or chat that performed the action.
 /// * [action]: The action.
 final class ChatEvent extends TdObject {
   /// **ChatEvent** *(chatEvent)* - basic class
@@ -15,7 +15,7 @@ final class ChatEvent extends TdObject {
   ///
   /// * [id]: Chat event identifier.
   /// * [date]: Point in time (Unix timestamp) when the event happened.
-  /// * [memberId]: Identifier of the user or chat who performed the action.
+  /// * [memberId]: Identifier of the user or chat that performed the action.
   /// * [action]: The action.
   const ChatEvent({
     required this.id,
@@ -30,7 +30,7 @@ final class ChatEvent extends TdObject {
   /// Point in time (Unix timestamp) when the event happened
   final int date;
 
-  /// Identifier of the user or chat who performed the action
+  /// Identifier of the user or chat that performed the action
   final MessageSender memberId;
 
   /// The action
@@ -61,7 +61,7 @@ final class ChatEvent extends TdObject {
   /// Properties:
   /// * [id]: Chat event identifier
   /// * [date]: Point in time (Unix timestamp) when the event happened
-  /// * [member_id]: Identifier of the user or chat who performed the action
+  /// * [member_id]: Identifier of the user or chat that performed the action
   /// * [action]: The action
   ChatEvent copyWith({
     int? id,

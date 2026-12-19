@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Identifier of the chat in which to search. Specify 0 to search in all secret chats.
 /// * [query]: Query to search for. If empty, searchChatMessages must be used instead.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
 /// * [filter]: Additional filter for messages to search; pass null to search for all messages *(optional)*.
 ///
@@ -18,7 +18,7 @@ final class SearchSecretMessages extends TdFunction {
   ///
   /// * [chatId]: Identifier of the chat in which to search. Specify 0 to search in all secret chats.
   /// * [query]: Query to search for. If empty, searchChatMessages must be used instead.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
   /// * [filter]: Additional filter for messages to search; pass null to search for all messages *(optional)*.
   ///
@@ -37,7 +37,7 @@ final class SearchSecretMessages extends TdFunction {
   /// Query to search for. If empty, searchChatMessages must be used instead
   final String query;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
@@ -65,7 +65,7 @@ final class SearchSecretMessages extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat in which to search. Specify 0 to search in all secret chats
   /// * [query]: Query to search for. If empty, searchChatMessages must be used instead
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
   /// * [filter]: Additional filter for messages to search; pass null to search for all messages
   SearchSecretMessages copyWith({

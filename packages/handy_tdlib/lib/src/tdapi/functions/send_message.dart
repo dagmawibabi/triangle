@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Target chat.
 /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
-/// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
 /// * [options]: Options to be used to send the message; pass null to use default options *(optional)*.
 /// * [replyMarkup]: Markup for replying to the message; pass null if none; for bots only *(optional)*.
 /// * [inputMessageContent]: The content of the message to be sent.
@@ -19,7 +19,7 @@ final class SendMessage extends TdFunction {
   ///
   /// * [chatId]: Target chat.
   /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
-  /// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
   /// * [options]: Options to be used to send the message; pass null to use default options *(optional)*.
   /// * [replyMarkup]: Markup for replying to the message; pass null if none; for bots only *(optional)*.
   /// * [inputMessageContent]: The content of the message to be sent.
@@ -40,7 +40,7 @@ final class SendMessage extends TdFunction {
   /// Topic in which the message will be sent; pass null if none
   final MessageTopic? topicId;
 
-  /// Information about the message or story to be replied; pass null if none
+  /// Information about the message or story to be replied to; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Options to be used to send the message; pass null to use default options
@@ -72,7 +72,7 @@ final class SendMessage extends TdFunction {
   /// Properties:
   /// * [chat_id]: Target chat
   /// * [topic_id]: Topic in which the message will be sent; pass null if none
-  /// * [reply_to]: Information about the message or story to be replied; pass null if none
+  /// * [reply_to]: Information about the message or story to be replied to; pass null if none
   /// * [options]: Options to be used to send the message; pass null to use default options
   /// * [reply_markup]: Markup for replying to the message; pass null if none; for bots only
   /// * [input_message_content]: The content of the message to be sent

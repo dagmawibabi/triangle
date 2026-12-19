@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [albumCoverThumbnail]: Thumbnail of the cover for the album; pass null to skip thumbnail uploading *(optional)*.
 /// * [duration]: Duration of the audio, in seconds; may be replaced by the server.
 /// * [title]: Title of the audio; 0-64 characters; may be replaced by the server.
-/// * [performer]: Performer of the audio; 0-64 characters, may be replaced by the server.
+/// * [performer]: Performer of the audio; 0-64 characters; may be replaced by the server.
 final class InputAudio extends TdObject {
   /// **InputAudio** *(inputAudio)* - basic class
   ///
@@ -18,7 +18,7 @@ final class InputAudio extends TdObject {
   /// * [albumCoverThumbnail]: Thumbnail of the cover for the album; pass null to skip thumbnail uploading *(optional)*.
   /// * [duration]: Duration of the audio, in seconds; may be replaced by the server.
   /// * [title]: Title of the audio; 0-64 characters; may be replaced by the server.
-  /// * [performer]: Performer of the audio; 0-64 characters, may be replaced by the server.
+  /// * [performer]: Performer of the audio; 0-64 characters; may be replaced by the server.
   const InputAudio({
     required this.audio,
     this.albumCoverThumbnail,
@@ -39,7 +39,7 @@ final class InputAudio extends TdObject {
   /// Title of the audio; 0-64 characters; may be replaced by the server
   final String title;
 
-  /// Performer of the audio; 0-64 characters, may be replaced by the server
+  /// Performer of the audio; 0-64 characters; may be replaced by the server
   final String performer;
 
   /// Parse from a json
@@ -73,7 +73,7 @@ final class InputAudio extends TdObject {
   /// * [album_cover_thumbnail]: Thumbnail of the cover for the album; pass null to skip thumbnail uploading
   /// * [duration]: Duration of the audio, in seconds; may be replaced by the server
   /// * [title]: Title of the audio; 0-64 characters; may be replaced by the server
-  /// * [performer]: Performer of the audio; 0-64 characters, may be replaced by the server
+  /// * [performer]: Performer of the audio; 0-64 characters; may be replaced by the server
   InputAudio copyWith({
     InputFile? audio,
     InputThumbnail? albumCoverThumbnail,

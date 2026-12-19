@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChatSimilarChatCount** *(getChatSimilarChatCount)* - TDLib function
 ///
-/// Returns approximate number of chats similar to the given chat.
+/// Returns the approximate number of chats similar to the given chat.
 ///
 /// * [chatId]: Identifier of the target chat; must be an identifier of a channel chat.
 /// * [returnLocal]: Pass true to get the number of chats without sending network requests, or -1 if the number of chats is unknown locally.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetChatSimilarChatCount extends TdFunction {
   /// **GetChatSimilarChatCount** *(getChatSimilarChatCount)* - TDLib function
   ///
-  /// Returns approximate number of chats similar to the given chat.
+  /// Returns the approximate number of chats similar to the given chat.
   ///
   /// * [chatId]: Identifier of the target chat; must be an identifier of a channel chat.
   /// * [returnLocal]: Pass true to get the number of chats without sending network requests, or -1 if the number of chats is unknown locally.

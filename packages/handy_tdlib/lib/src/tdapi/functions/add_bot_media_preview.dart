@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Adds a new media preview to the beginning of the list of media previews of a bot. Returns the added preview. after addition is completed server-side. The total number of previews must not exceed getOption("bot_media_preview_count_max") for the given language.
 ///
 /// * [botUserId]: Identifier of the target bot. The bot must be owned and must have the main Web App.
-/// * [languageCode]: A two-letter ISO 639-1 language code for which preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo.
+/// * [languageCode]: A two-letter ISO 639-1 language code for which the preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo.
 /// * [content]: Content of the added preview.
 ///
 /// [BotMediaPreview] is returned on completion.
@@ -15,7 +15,7 @@ final class AddBotMediaPreview extends TdFunction {
   /// Adds a new media preview to the beginning of the list of media previews of a bot. Returns the added preview. after addition is completed server-side. The total number of previews must not exceed getOption("bot_media_preview_count_max") for the given language.
   ///
   /// * [botUserId]: Identifier of the target bot. The bot must be owned and must have the main Web App.
-  /// * [languageCode]: A two-letter ISO 639-1 language code for which preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo.
+  /// * [languageCode]: A two-letter ISO 639-1 language code for which the preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo.
   /// * [content]: Content of the added preview.
   ///
   /// [BotMediaPreview] is returned on completion.
@@ -28,7 +28,7 @@ final class AddBotMediaPreview extends TdFunction {
   /// Identifier of the target bot. The bot must be owned and must have the main Web App
   final int botUserId;
 
-  /// A two-letter ISO 639-1 language code for which preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo
+  /// A two-letter ISO 639-1 language code for which the preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo
   final String languageCode;
 
   /// Content of the added preview
@@ -50,7 +50,7 @@ final class AddBotMediaPreview extends TdFunction {
   ///
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot. The bot must be owned and must have the main Web App
-  /// * [language_code]: A two-letter ISO 639-1 language code for which preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo
+  /// * [language_code]: A two-letter ISO 639-1 language code for which the preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews.. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo
   /// * [content]: Content of the added preview
   AddBotMediaPreview copyWith({
     int? botUserId,

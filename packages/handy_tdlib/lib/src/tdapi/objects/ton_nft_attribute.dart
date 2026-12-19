@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **TonNftAttribute** *(tonNftAttribute)* - basic class
 ///
-/// Represents an attribute of an NFT in the TON blockchain.
+/// Represents an attribute of an NFT on the TON blockchain.
 ///
 /// * [traitType]: Trait type.
 /// * [value]: Value of the attribute.
 final class TonNftAttribute extends TdObject {
   /// **TonNftAttribute** *(tonNftAttribute)* - basic class
   ///
-  /// Represents an attribute of an NFT in the TON blockchain.
+  /// Represents an attribute of an NFT on the TON blockchain.
   ///
   /// * [traitType]: Trait type.
   /// * [value]: Value of the attribute.

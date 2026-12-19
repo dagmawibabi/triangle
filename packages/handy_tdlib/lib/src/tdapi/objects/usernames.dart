@@ -4,21 +4,21 @@ part of '../tdapi.dart';
 ///
 /// Describes usernames assigned to a user, a supergroup, or a channel.
 ///
-/// * [activeUsernames]: List of active usernames; the first one must be shown as the primary username. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames.
+/// * [activeUsernames]: List of active usernames; the first one must be shown as the primary username.. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames.
 /// * [disabledUsernames]: List of currently disabled usernames; the username can be activated with toggleUsernameIsActive, toggleBotUsernameIsActive, or toggleSupergroupUsernameIsActive.
 /// * [editableUsername]: Active or disabled username, which may be changed with setUsername or setSupergroupUsername.
 /// * [collectibleUsernames]: Collectible usernames that were purchased at https://fragment.com and can be passed to getCollectibleItemInfo for more details.
-/// * [secondaryUsername]: Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then Telegram Premium subscription is required to re-enable it.
+/// * [secondaryUsername]: Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it.
 final class Usernames extends TdObject {
   /// **Usernames** *(usernames)* - basic class
   ///
   /// Describes usernames assigned to a user, a supergroup, or a channel.
   ///
-  /// * [activeUsernames]: List of active usernames; the first one must be shown as the primary username. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames.
+  /// * [activeUsernames]: List of active usernames; the first one must be shown as the primary username.. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames.
   /// * [disabledUsernames]: List of currently disabled usernames; the username can be activated with toggleUsernameIsActive, toggleBotUsernameIsActive, or toggleSupergroupUsernameIsActive.
   /// * [editableUsername]: Active or disabled username, which may be changed with setUsername or setSupergroupUsername.
   /// * [collectibleUsernames]: Collectible usernames that were purchased at https://fragment.com and can be passed to getCollectibleItemInfo for more details.
-  /// * [secondaryUsername]: Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then Telegram Premium subscription is required to re-enable it.
+  /// * [secondaryUsername]: Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it.
   const Usernames({
     required this.activeUsernames,
     required this.disabledUsernames,
@@ -27,7 +27,7 @@ final class Usernames extends TdObject {
     required this.secondaryUsername,
   });
 
-  /// List of active usernames; the first one must be shown as the primary username. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames
+  /// List of active usernames; the first one must be shown as the primary username.. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames
   final List<String> activeUsernames;
 
   /// List of currently disabled usernames; the username can be activated with toggleUsernameIsActive, toggleBotUsernameIsActive, or toggleSupergroupUsernameIsActive
@@ -39,7 +39,7 @@ final class Usernames extends TdObject {
   /// Collectible usernames that were purchased at https://fragment.com and can be passed to getCollectibleItemInfo for more details
   final List<String> collectibleUsernames;
 
-  /// Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then Telegram Premium subscription is required to re-enable it
+  /// Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it
   final String secondaryUsername;
 
   /// Parse from a json
@@ -70,11 +70,11 @@ final class Usernames extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [active_usernames]: List of active usernames; the first one must be shown as the primary username. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames
+  /// * [active_usernames]: List of active usernames; the first one must be shown as the primary username.. The order of active usernames can be changed with reorderActiveUsernames, reorderBotActiveUsernames, or reorderSupergroupActiveUsernames
   /// * [disabled_usernames]: List of currently disabled usernames; the username can be activated with toggleUsernameIsActive, toggleBotUsernameIsActive, or toggleSupergroupUsernameIsActive
   /// * [editable_username]: Active or disabled username, which may be changed with setUsername or setSupergroupUsername
   /// * [collectible_usernames]: Collectible usernames that were purchased at https://fragment.com and can be passed to getCollectibleItemInfo for more details
-  /// * [secondary_username]: Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then Telegram Premium subscription is required to re-enable it
+  /// * [secondary_username]: Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive;. use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it
   Usernames copyWith({
     List<String>? activeUsernames,
     List<String>? disabledUsernames,

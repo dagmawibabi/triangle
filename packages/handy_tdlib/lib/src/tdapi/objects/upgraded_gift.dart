@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **UpgradedGift** *(upgradedGift)* - basic class
 ///
-/// Describes an upgraded gift that can be transferred to another owner or transferred to the TON blockchain as an NFT.
+/// Describes an upgraded gift that can be transferred to another owner or minted as an NFT on the TON blockchain.
 ///
 /// * [id]: Unique identifier of the gift.
-/// * [regularGiftId]: Unique identifier of the regular gift from which the gift was upgraded; may be 0 for short period of time for old gifts from database.
+/// * [regularGiftId]: Unique identifier of the regular gift from which the gift was upgraded; may be 0 for a short period of time for old gifts from the database.
 /// * [publisherChatId]: Identifier of the chat that published the gift; 0 if none.
 /// * [title]: The title of the upgraded gift.
 /// * [name]: Unique name of the upgraded gift that can be used with internalLinkTypeUpgradedGift or sendResoldGift.
@@ -17,30 +17,33 @@ part of '../tdapi.dart';
 /// * [isPremium]: True, if the original gift could have been bought only by Telegram Premium subscribers.
 /// * [isThemeAvailable]: True, if the gift can be used to set a theme in a chat.
 /// * [usedThemeChatId]: Identifier of the chat for which the gift is used to set a theme; 0 if none or the gift isn't owned by the current user.
-/// * [hostId]: Identifier of the user or the chat to which the upgraded gift was assigned from blockchain; may be null if none or unknown *(optional)*.
+/// * [hostId]: Identifier of the user or the chat to which the minted gift is linked; may be null if none or unknown *(optional)*.
 /// * [ownerId]: Identifier of the user or the chat that owns the upgraded gift; may be null if none or unknown *(optional)*.
-/// * [ownerAddress]: Address of the gift NFT owner in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
-/// * [ownerName]: Name of the owner for the case when owner identifier and address aren't known.
-/// * [giftAddress]: Address of the gift NFT in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
+/// * [ownerAddress]: Address of the gift NFT owner on the TON blockchain; may be empty if none.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
+/// * [ownerName]: Name of the owner for the case when the owner identifier and address aren't known.
+/// * [giftAddress]: Address of the gift NFT on the TON blockchain; empty if the gift isn't minted.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
 /// * [canBeTonWalletCardBackground]: True, if the gift NFT can be used as background_nft_address in setTonWalletCardStickers.
 /// * [model]: Model of the upgraded gift.
 /// * [symbol]: Symbol of the upgraded gift.
 /// * [backdrop]: Backdrop of the upgraded gift.
 /// * [originalDetails]: Information about the originally sent gift; may be null if unknown *(optional)*.
-/// * [colors]: Colors that can be set for user's name, background of empty chat photo, replies to messages and link previews; may be null if none or unknown *(optional)*.
+/// * [colors]: Colors that can be set for user's name, background of empty chat photo, replies to messages, and link previews; may be null if none or unknown *(optional)*.
+/// * [usesOnChainResale]: True, if the gift must be bought, put up for sale, and delisted using getGiftOnChainPurchaseTransaction, getGiftOnChainListingTransaction,. and getGiftOnChainDelistingTransaction; otherwise, sendResoldGift and setGiftResalePrice must be used.
 /// * [resaleParameters]: Resale parameters of the gift; may be null if resale isn't possible *(optional)*.
+/// * [feeBasisPoints]: The fee for the sale of the gift, in basis points; 1 basis point is 0.01%; 0 if unknown. The fee is deducted from the price received by the seller.
 /// * [canSendPurchaseOffer]: True, if an offer to purchase the gift can be sent using sendGiftPurchaseOffer.
+/// * [minOnChainPurchaseOfferGramAmount]: The minimum price for an on-chain offer to purchase the gift, in the smallest units of TON Grams; 0 if on-chain purchase offers can't be sent for the gift.
 /// * [craftProbabilityPerMille]: Probability that the gift adds to the chance of successful crafting of a new gift; 0 if the gift can't be used for crafting.
-/// * [valueCurrency]: ISO 4217 currency code of the currency in which value of the gift is represented; may be empty if unavailable.
-/// * [valueAmount]: Estimated value of the gift; in the smallest units of the currency; 0 if unavailable.
+/// * [valueCurrency]: ISO 4217 currency code of the currency in which the value of the gift is represented; may be empty if unavailable.
+/// * [valueAmount]: Estimated value of the gift, in the smallest units of the currency; 0 if unavailable.
 /// * [valueUsdAmount]: Estimated value of the gift in USD; in USD cents; 0 if unavailable.
 final class UpgradedGift extends TdObject {
   /// **UpgradedGift** *(upgradedGift)* - basic class
   ///
-  /// Describes an upgraded gift that can be transferred to another owner or transferred to the TON blockchain as an NFT.
+  /// Describes an upgraded gift that can be transferred to another owner or minted as an NFT on the TON blockchain.
   ///
   /// * [id]: Unique identifier of the gift.
-  /// * [regularGiftId]: Unique identifier of the regular gift from which the gift was upgraded; may be 0 for short period of time for old gifts from database.
+  /// * [regularGiftId]: Unique identifier of the regular gift from which the gift was upgraded; may be 0 for a short period of time for old gifts from the database.
   /// * [publisherChatId]: Identifier of the chat that published the gift; 0 if none.
   /// * [title]: The title of the upgraded gift.
   /// * [name]: Unique name of the upgraded gift that can be used with internalLinkTypeUpgradedGift or sendResoldGift.
@@ -52,22 +55,25 @@ final class UpgradedGift extends TdObject {
   /// * [isPremium]: True, if the original gift could have been bought only by Telegram Premium subscribers.
   /// * [isThemeAvailable]: True, if the gift can be used to set a theme in a chat.
   /// * [usedThemeChatId]: Identifier of the chat for which the gift is used to set a theme; 0 if none or the gift isn't owned by the current user.
-  /// * [hostId]: Identifier of the user or the chat to which the upgraded gift was assigned from blockchain; may be null if none or unknown *(optional)*.
+  /// * [hostId]: Identifier of the user or the chat to which the minted gift is linked; may be null if none or unknown *(optional)*.
   /// * [ownerId]: Identifier of the user or the chat that owns the upgraded gift; may be null if none or unknown *(optional)*.
-  /// * [ownerAddress]: Address of the gift NFT owner in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
-  /// * [ownerName]: Name of the owner for the case when owner identifier and address aren't known.
-  /// * [giftAddress]: Address of the gift NFT in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
+  /// * [ownerAddress]: Address of the gift NFT owner on the TON blockchain; may be empty if none.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
+  /// * [ownerName]: Name of the owner for the case when the owner identifier and address aren't known.
+  /// * [giftAddress]: Address of the gift NFT on the TON blockchain; empty if the gift isn't minted.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address.
   /// * [canBeTonWalletCardBackground]: True, if the gift NFT can be used as background_nft_address in setTonWalletCardStickers.
   /// * [model]: Model of the upgraded gift.
   /// * [symbol]: Symbol of the upgraded gift.
   /// * [backdrop]: Backdrop of the upgraded gift.
   /// * [originalDetails]: Information about the originally sent gift; may be null if unknown *(optional)*.
-  /// * [colors]: Colors that can be set for user's name, background of empty chat photo, replies to messages and link previews; may be null if none or unknown *(optional)*.
+  /// * [colors]: Colors that can be set for user's name, background of empty chat photo, replies to messages, and link previews; may be null if none or unknown *(optional)*.
+  /// * [usesOnChainResale]: True, if the gift must be bought, put up for sale, and delisted using getGiftOnChainPurchaseTransaction, getGiftOnChainListingTransaction,. and getGiftOnChainDelistingTransaction; otherwise, sendResoldGift and setGiftResalePrice must be used.
   /// * [resaleParameters]: Resale parameters of the gift; may be null if resale isn't possible *(optional)*.
+  /// * [feeBasisPoints]: The fee for the sale of the gift, in basis points; 1 basis point is 0.01%; 0 if unknown. The fee is deducted from the price received by the seller.
   /// * [canSendPurchaseOffer]: True, if an offer to purchase the gift can be sent using sendGiftPurchaseOffer.
+  /// * [minOnChainPurchaseOfferGramAmount]: The minimum price for an on-chain offer to purchase the gift, in the smallest units of TON Grams; 0 if on-chain purchase offers can't be sent for the gift.
   /// * [craftProbabilityPerMille]: Probability that the gift adds to the chance of successful crafting of a new gift; 0 if the gift can't be used for crafting.
-  /// * [valueCurrency]: ISO 4217 currency code of the currency in which value of the gift is represented; may be empty if unavailable.
-  /// * [valueAmount]: Estimated value of the gift; in the smallest units of the currency; 0 if unavailable.
+  /// * [valueCurrency]: ISO 4217 currency code of the currency in which the value of the gift is represented; may be empty if unavailable.
+  /// * [valueAmount]: Estimated value of the gift, in the smallest units of the currency; 0 if unavailable.
   /// * [valueUsdAmount]: Estimated value of the gift in USD; in USD cents; 0 if unavailable.
   const UpgradedGift({
     required this.id,
@@ -94,8 +100,11 @@ final class UpgradedGift extends TdObject {
     required this.backdrop,
     this.originalDetails,
     this.colors,
+    required this.usesOnChainResale,
     this.resaleParameters,
+    required this.feeBasisPoints,
     required this.canSendPurchaseOffer,
+    required this.minOnChainPurchaseOfferGramAmount,
     required this.craftProbabilityPerMille,
     required this.valueCurrency,
     required this.valueAmount,
@@ -107,7 +116,7 @@ final class UpgradedGift extends TdObject {
   /// Unique identifier of the gift
   final int id;
 
-  /// Unique identifier of the regular gift from which the gift was upgraded; may be 0 for short period of time for old gifts from database
+  /// Unique identifier of the regular gift from which the gift was upgraded; may be 0 for a short period of time for old gifts from the database
   final int regularGiftId;
 
   /// Identifier of the chat that published the gift; 0 if none
@@ -143,19 +152,19 @@ final class UpgradedGift extends TdObject {
   /// Identifier of the chat for which the gift is used to set a theme; 0 if none or the gift isn't owned by the current user
   final int usedThemeChatId;
 
-  /// Identifier of the user or the chat to which the upgraded gift was assigned from blockchain; may be null if none or unknown
+  /// Identifier of the user or the chat to which the minted gift is linked; may be null if none or unknown
   final MessageSender? hostId;
 
   /// Identifier of the user or the chat that owns the upgraded gift; may be null if none or unknown
   final MessageSender? ownerId;
 
-  /// Address of the gift NFT owner in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
+  /// Address of the gift NFT owner on the TON blockchain; may be empty if none.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
   final String ownerAddress;
 
-  /// Name of the owner for the case when owner identifier and address aren't known
+  /// Name of the owner for the case when the owner identifier and address aren't known
   final String ownerName;
 
-  /// Address of the gift NFT in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
+  /// Address of the gift NFT on the TON blockchain; empty if the gift isn't minted.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
   final String giftAddress;
 
   /// True, if the gift NFT can be used as background_nft_address in setTonWalletCardStickers
@@ -173,22 +182,31 @@ final class UpgradedGift extends TdObject {
   /// Information about the originally sent gift; may be null if unknown
   final UpgradedGiftOriginalDetails? originalDetails;
 
-  /// Colors that can be set for user's name, background of empty chat photo, replies to messages and link previews; may be null if none or unknown
+  /// Colors that can be set for user's name, background of empty chat photo, replies to messages, and link previews; may be null if none or unknown
   final UpgradedGiftColors? colors;
+
+  /// True, if the gift must be bought, put up for sale, and delisted using getGiftOnChainPurchaseTransaction, getGiftOnChainListingTransaction,. and getGiftOnChainDelistingTransaction; otherwise, sendResoldGift and setGiftResalePrice must be used
+  final bool usesOnChainResale;
 
   /// Resale parameters of the gift; may be null if resale isn't possible
   final GiftResaleParameters? resaleParameters;
 
+  /// The fee for the sale of the gift, in basis points; 1 basis point is 0.01%; 0 if unknown. The fee is deducted from the price received by the seller
+  final int feeBasisPoints;
+
   /// True, if an offer to purchase the gift can be sent using sendGiftPurchaseOffer
   final bool canSendPurchaseOffer;
+
+  /// The minimum price for an on-chain offer to purchase the gift, in the smallest units of TON Grams; 0 if on-chain purchase offers can't be sent for the gift
+  final int minOnChainPurchaseOfferGramAmount;
 
   /// Probability that the gift adds to the chance of successful crafting of a new gift; 0 if the gift can't be used for crafting
   final int craftProbabilityPerMille;
 
-  /// ISO 4217 currency code of the currency in which value of the gift is represented; may be empty if unavailable
+  /// ISO 4217 currency code of the currency in which the value of the gift is represented; may be empty if unavailable
   final String valueCurrency;
 
-  /// Estimated value of the gift; in the smallest units of the currency; 0 if unavailable
+  /// Estimated value of the gift, in the smallest units of the currency; 0 if unavailable
   final int valueAmount;
 
   /// Estimated value of the gift in USD; in USD cents; 0 if unavailable
@@ -238,10 +256,16 @@ final class UpgradedGift extends TdObject {
         colors: json['colors'] == null
             ? null
             : UpgradedGiftColors.fromJson(json['colors']),
+        usesOnChainResale: json['uses_on_chain_resale'],
         resaleParameters: json['resale_parameters'] == null
             ? null
             : GiftResaleParameters.fromJson(json['resale_parameters']),
+        feeBasisPoints: json['fee_basis_points'],
         canSendPurchaseOffer: json['can_send_purchase_offer'],
+        minOnChainPurchaseOfferGramAmount:
+            json['min_on_chain_purchase_offer_gram_amount'] is int
+                ? json['min_on_chain_purchase_offer_gram_amount']
+                : int.parse(json['min_on_chain_purchase_offer_gram_amount']),
         craftProbabilityPerMille: json['craft_probability_per_mille'],
         valueCurrency: json['value_currency'],
         valueAmount: json['value_amount'],
@@ -279,8 +303,12 @@ final class UpgradedGift extends TdObject {
       "backdrop": backdrop.toJson(),
       "original_details": originalDetails?.toJson(),
       "colors": colors?.toJson(),
+      "uses_on_chain_resale": usesOnChainResale,
       "resale_parameters": resaleParameters?.toJson(),
+      "fee_basis_points": feeBasisPoints,
       "can_send_purchase_offer": canSendPurchaseOffer,
+      "min_on_chain_purchase_offer_gram_amount":
+          minOnChainPurchaseOfferGramAmount,
       "craft_probability_per_mille": craftProbabilityPerMille,
       "value_currency": valueCurrency,
       "value_amount": valueAmount,
@@ -292,7 +320,7 @@ final class UpgradedGift extends TdObject {
   ///
   /// Properties:
   /// * [id]: Unique identifier of the gift
-  /// * [regular_gift_id]: Unique identifier of the regular gift from which the gift was upgraded; may be 0 for short period of time for old gifts from database
+  /// * [regular_gift_id]: Unique identifier of the regular gift from which the gift was upgraded; may be 0 for a short period of time for old gifts from the database
   /// * [publisher_chat_id]: Identifier of the chat that published the gift; 0 if none
   /// * [title]: The title of the upgraded gift
   /// * [name]: Unique name of the upgraded gift that can be used with internalLinkTypeUpgradedGift or sendResoldGift
@@ -304,22 +332,25 @@ final class UpgradedGift extends TdObject {
   /// * [is_premium]: True, if the original gift could have been bought only by Telegram Premium subscribers
   /// * [is_theme_available]: True, if the gift can be used to set a theme in a chat
   /// * [used_theme_chat_id]: Identifier of the chat for which the gift is used to set a theme; 0 if none or the gift isn't owned by the current user
-  /// * [host_id]: Identifier of the user or the chat to which the upgraded gift was assigned from blockchain; may be null if none or unknown
+  /// * [host_id]: Identifier of the user or the chat to which the minted gift is linked; may be null if none or unknown
   /// * [owner_id]: Identifier of the user or the chat that owns the upgraded gift; may be null if none or unknown
-  /// * [owner_address]: Address of the gift NFT owner in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
-  /// * [owner_name]: Name of the owner for the case when owner identifier and address aren't known
-  /// * [gift_address]: Address of the gift NFT in TON blockchain; may be empty if none. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
+  /// * [owner_address]: Address of the gift NFT owner on the TON blockchain; may be empty if none.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
+  /// * [owner_name]: Name of the owner for the case when the owner identifier and address aren't known
+  /// * [gift_address]: Address of the gift NFT on the TON blockchain; empty if the gift isn't minted.. Append the address to getOption("ton_blockchain_explorer_url") to get a link with information about the address
   /// * [can_be_ton_wallet_card_background]: True, if the gift NFT can be used as background_nft_address in setTonWalletCardStickers
   /// * [model]: Model of the upgraded gift
   /// * [symbol]: Symbol of the upgraded gift
   /// * [backdrop]: Backdrop of the upgraded gift
   /// * [original_details]: Information about the originally sent gift; may be null if unknown
-  /// * [colors]: Colors that can be set for user's name, background of empty chat photo, replies to messages and link previews; may be null if none or unknown
+  /// * [colors]: Colors that can be set for user's name, background of empty chat photo, replies to messages, and link previews; may be null if none or unknown
+  /// * [uses_on_chain_resale]: True, if the gift must be bought, put up for sale, and delisted using getGiftOnChainPurchaseTransaction, getGiftOnChainListingTransaction,. and getGiftOnChainDelistingTransaction; otherwise, sendResoldGift and setGiftResalePrice must be used
   /// * [resale_parameters]: Resale parameters of the gift; may be null if resale isn't possible
+  /// * [fee_basis_points]: The fee for the sale of the gift, in basis points; 1 basis point is 0.01%; 0 if unknown. The fee is deducted from the price received by the seller
   /// * [can_send_purchase_offer]: True, if an offer to purchase the gift can be sent using sendGiftPurchaseOffer
+  /// * [min_on_chain_purchase_offer_gram_amount]: The minimum price for an on-chain offer to purchase the gift, in the smallest units of TON Grams; 0 if on-chain purchase offers can't be sent for the gift
   /// * [craft_probability_per_mille]: Probability that the gift adds to the chance of successful crafting of a new gift; 0 if the gift can't be used for crafting
-  /// * [value_currency]: ISO 4217 currency code of the currency in which value of the gift is represented; may be empty if unavailable
-  /// * [value_amount]: Estimated value of the gift; in the smallest units of the currency; 0 if unavailable
+  /// * [value_currency]: ISO 4217 currency code of the currency in which the value of the gift is represented; may be empty if unavailable
+  /// * [value_amount]: Estimated value of the gift, in the smallest units of the currency; 0 if unavailable
   /// * [value_usd_amount]: Estimated value of the gift in USD; in USD cents; 0 if unavailable
   UpgradedGift copyWith({
     int? id,
@@ -346,8 +377,11 @@ final class UpgradedGift extends TdObject {
     UpgradedGiftBackdrop? backdrop,
     UpgradedGiftOriginalDetails? originalDetails,
     UpgradedGiftColors? colors,
+    bool? usesOnChainResale,
     GiftResaleParameters? resaleParameters,
+    int? feeBasisPoints,
     bool? canSendPurchaseOffer,
+    int? minOnChainPurchaseOfferGramAmount,
     int? craftProbabilityPerMille,
     String? valueCurrency,
     int? valueAmount,
@@ -381,8 +415,12 @@ final class UpgradedGift extends TdObject {
         backdrop: backdrop ?? this.backdrop,
         originalDetails: originalDetails ?? this.originalDetails,
         colors: colors ?? this.colors,
+        usesOnChainResale: usesOnChainResale ?? this.usesOnChainResale,
         resaleParameters: resaleParameters ?? this.resaleParameters,
+        feeBasisPoints: feeBasisPoints ?? this.feeBasisPoints,
         canSendPurchaseOffer: canSendPurchaseOffer ?? this.canSendPurchaseOffer,
+        minOnChainPurchaseOfferGramAmount: minOnChainPurchaseOfferGramAmount ??
+            this.minOnChainPurchaseOfferGramAmount,
         craftProbabilityPerMille:
             craftProbabilityPerMille ?? this.craftProbabilityPerMille,
         valueCurrency: valueCurrency ?? this.valueCurrency,

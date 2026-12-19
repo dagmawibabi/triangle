@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetPassportAuthorizationFormAvailableElements** *(getPassportAuthorizationFormAvailableElements)* - TDLib function
 ///
-/// Returns already available Telegram Passport elements suitable for completing a Telegram Passport authorization form. Result can be received only once for each authorization form.
+/// Returns already available Telegram Passport elements suitable for completing a Telegram Passport authorization form. The result can be received only once for each authorization form.
 ///
 /// * [authorizationFormId]: Authorization form identifier.
 /// * [password]: The 2-step verification password of the current user.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetPassportAuthorizationFormAvailableElements extends TdFunction {
   /// **GetPassportAuthorizationFormAvailableElements** *(getPassportAuthorizationFormAvailableElements)* - TDLib function
   ///
-  /// Returns already available Telegram Passport elements suitable for completing a Telegram Passport authorization form. Result can be received only once for each authorization form.
+  /// Returns already available Telegram Passport elements suitable for completing a Telegram Passport authorization form. The result can be received only once for each authorization form.
   ///
   /// * [authorizationFormId]: Authorization form identifier.
   /// * [password]: The 2-step verification password of the current user.

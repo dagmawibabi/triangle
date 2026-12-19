@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **GetFileDownloadedPrefixSize** *(getFileDownloadedPrefixSize)* - TDLib function
 ///
-/// Returns file downloaded prefix size from a given offset, in bytes.
+/// Returns the size of the downloaded prefix of a file from a given offset, in bytes.
 ///
 /// * [fileId]: Identifier of the file.
-/// * [offset]: Offset from which downloaded prefix size needs to be calculated.
+/// * [offset]: Offset from which the downloaded prefix size needs to be calculated.
 ///
 /// [FileDownloadedPrefixSize] is returned on completion.
 final class GetFileDownloadedPrefixSize extends TdFunction {
   /// **GetFileDownloadedPrefixSize** *(getFileDownloadedPrefixSize)* - TDLib function
   ///
-  /// Returns file downloaded prefix size from a given offset, in bytes.
+  /// Returns the size of the downloaded prefix of a file from a given offset, in bytes.
   ///
   /// * [fileId]: Identifier of the file.
-  /// * [offset]: Offset from which downloaded prefix size needs to be calculated.
+  /// * [offset]: Offset from which the downloaded prefix size needs to be calculated.
   ///
   /// [FileDownloadedPrefixSize] is returned on completion.
   const GetFileDownloadedPrefixSize({
@@ -25,7 +25,7 @@ final class GetFileDownloadedPrefixSize extends TdFunction {
   /// Identifier of the file
   final int fileId;
 
-  /// Offset from which downloaded prefix size needs to be calculated
+  /// Offset from which the downloaded prefix size needs to be calculated
   final int offset;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class GetFileDownloadedPrefixSize extends TdFunction {
   ///
   /// Properties:
   /// * [file_id]: Identifier of the file
-  /// * [offset]: Offset from which downloaded prefix size needs to be calculated
+  /// * [offset]: Offset from which the downloaded prefix size needs to be calculated
   GetFileDownloadedPrefixSize copyWith({
     int? fileId,
     int? offset,

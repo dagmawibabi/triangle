@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [starCount]: The number of Telegram Stars to place in the bid.
 /// * [userId]: Identifier of the user who will receive the gift.
 /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages.
-/// * [isPrivate]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+/// * [isPrivate]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
 ///
 /// [Ok] is returned on completion.
 final class PlaceGiftAuctionBid extends TdFunction {
@@ -20,7 +20,7 @@ final class PlaceGiftAuctionBid extends TdFunction {
   /// * [starCount]: The number of Telegram Stars to place in the bid.
   /// * [userId]: Identifier of the user who will receive the gift.
   /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages.
-  /// * [isPrivate]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+  /// * [isPrivate]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
   ///
   /// [Ok] is returned on completion.
   const PlaceGiftAuctionBid({
@@ -43,7 +43,7 @@ final class PlaceGiftAuctionBid extends TdFunction {
   /// Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages
   final FormattedText text;
 
-  /// Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+  /// Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
   final bool isPrivate;
 
   /// Convert model to TDLib JSON format
@@ -67,7 +67,7 @@ final class PlaceGiftAuctionBid extends TdFunction {
   /// * [star_count]: The number of Telegram Stars to place in the bid
   /// * [user_id]: Identifier of the user who will receive the gift
   /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages
-  /// * [is_private]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+  /// * [is_private]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
   PlaceGiftAuctionBid copyWith({
     int? giftId,
     int? starCount,

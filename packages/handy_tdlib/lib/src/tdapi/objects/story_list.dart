@@ -47,11 +47,11 @@ sealed class StoryList extends TdObject {
 
 /// **StoryListMain** *(storyListMain)* - child of StoryList
 ///
-/// The list of stories, shown in the main chat list and folder chat lists.
+/// The list of stories shown in the main chat list and folder chat lists.
 final class StoryListMain extends StoryList {
   /// **StoryListMain** *(storyListMain)* - child of StoryList
   ///
-  /// The list of stories, shown in the main chat list and folder chat lists.
+  /// The list of stories shown in the main chat list and folder chat lists.
   const StoryListMain();
 
   /// Parse from a json
@@ -84,11 +84,11 @@ final class StoryListMain extends StoryList {
 
 /// **StoryListArchive** *(storyListArchive)* - child of StoryList
 ///
-/// The list of stories, shown in the Archive chat list.
+/// The list of stories shown in the Archive chat list.
 final class StoryListArchive extends StoryList {
   /// **StoryListArchive** *(storyListArchive)* - child of StoryList
   ///
-  /// The list of stories, shown in the Archive chat list.
+  /// The list of stories shown in the Archive chat list.
   const StoryListArchive();
 
   /// Parse from a json

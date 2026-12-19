@@ -116,14 +116,14 @@ sealed class InputPageBlock extends TdObject {
 /// A section heading.
 ///
 /// * [text]: Text of the section heading.
-/// * [size]: Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest.
+/// * [size]: Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest.
 final class InputPageBlockSectionHeading extends InputPageBlock {
   /// **InputPageBlockSectionHeading** *(inputPageBlockSectionHeading)* - child of InputPageBlock
   ///
   /// A section heading.
   ///
   /// * [text]: Text of the section heading.
-  /// * [size]: Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest.
+  /// * [size]: Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest.
   const InputPageBlockSectionHeading({
     required this.text,
     required this.size,
@@ -132,7 +132,7 @@ final class InputPageBlockSectionHeading extends InputPageBlock {
   /// Text of the section heading
   final RichText text;
 
-  /// Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+  /// Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest
   final int size;
 
   /// Parse from a json
@@ -156,7 +156,7 @@ final class InputPageBlockSectionHeading extends InputPageBlock {
   ///
   /// Properties:
   /// * [text]: Text of the section heading
-  /// * [size]: Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+  /// * [size]: Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest
   @override
   InputPageBlockSectionHeading copyWith({
     RichText? text,
@@ -704,22 +704,22 @@ final class InputPageBlockBlockQuote extends InputPageBlock {
 ///
 /// An expandable block quote.
 ///
-/// * [text]: Quote text.
+/// * [blocks]: Quote blocks.
 /// * [credit]: Quote credit; pass null if none *(optional)*.
 final class InputPageBlockExpandableBlockQuote extends InputPageBlock {
   /// **InputPageBlockExpandableBlockQuote** *(inputPageBlockExpandableBlockQuote)* - child of InputPageBlock
   ///
   /// An expandable block quote.
   ///
-  /// * [text]: Quote text.
+  /// * [blocks]: Quote blocks.
   /// * [credit]: Quote credit; pass null if none *(optional)*.
   const InputPageBlockExpandableBlockQuote({
-    required this.text,
+    required this.blocks,
     this.credit,
   });
 
-  /// Quote text
-  final RichText text;
+  /// Quote blocks
+  final List<InputPageBlock> blocks;
 
   /// Quote credit; pass null if none
   final RichText? credit;
@@ -728,7 +728,9 @@ final class InputPageBlockExpandableBlockQuote extends InputPageBlock {
   factory InputPageBlockExpandableBlockQuote.fromJson(
           Map<String, dynamic> json) =>
       InputPageBlockExpandableBlockQuote(
-        text: RichText.fromJson(json['text']),
+        blocks: List<InputPageBlock>.from((json['blocks'] ?? [])
+            .map((item) => InputPageBlock.fromJson(item))
+            .toList()),
         credit:
             json['credit'] == null ? null : RichText.fromJson(json['credit']),
       );
@@ -738,7 +740,7 @@ final class InputPageBlockExpandableBlockQuote extends InputPageBlock {
   Map<String, dynamic> toJson() {
     return {
       "@type": defaultObjectId,
-      "text": text.toJson(),
+      "blocks": blocks.map((i) => i.toJson()).toList(),
       "credit": credit?.toJson(),
     };
   }
@@ -746,15 +748,15 @@ final class InputPageBlockExpandableBlockQuote extends InputPageBlock {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [text]: Quote text
+  /// * [blocks]: Quote blocks
   /// * [credit]: Quote credit; pass null if none
   @override
   InputPageBlockExpandableBlockQuote copyWith({
-    RichText? text,
+    List<InputPageBlock>? blocks,
     RichText? credit,
   }) =>
       InputPageBlockExpandableBlockQuote(
-        text: text ?? this.text,
+        blocks: blocks ?? this.blocks,
         credit: credit ?? this.credit,
       );
 

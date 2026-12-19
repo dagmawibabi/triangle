@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Searches for the specified query in the title and username of already known chats. This is an offline method. Returns chats in the order seen in the main chat list.
 ///
 /// * [query]: Query to search for. If the query is empty, returns up to 50 recently found chats.
-/// * [typeFilter]: Additional filter for type of the chats to be returned; pass null to search for chats of all types *(optional)*.
+/// * [typeFilter]: Additional filter for the type of the chats to be returned; pass null to search for chats of all types *(optional)*.
 /// * [limit]: The maximum number of chats to be returned.
 ///
 /// [Chats] is returned on completion.
@@ -15,7 +15,7 @@ final class SearchChats extends TdFunction {
   /// Searches for the specified query in the title and username of already known chats. This is an offline method. Returns chats in the order seen in the main chat list.
   ///
   /// * [query]: Query to search for. If the query is empty, returns up to 50 recently found chats.
-  /// * [typeFilter]: Additional filter for type of the chats to be returned; pass null to search for chats of all types *(optional)*.
+  /// * [typeFilter]: Additional filter for the type of the chats to be returned; pass null to search for chats of all types *(optional)*.
   /// * [limit]: The maximum number of chats to be returned.
   ///
   /// [Chats] is returned on completion.
@@ -28,7 +28,7 @@ final class SearchChats extends TdFunction {
   /// Query to search for. If the query is empty, returns up to 50 recently found chats
   final String query;
 
-  /// Additional filter for type of the chats to be returned; pass null to search for chats of all types
+  /// Additional filter for the type of the chats to be returned; pass null to search for chats of all types
   final SearchChatTypeFilter? typeFilter;
 
   /// The maximum number of chats to be returned
@@ -50,7 +50,7 @@ final class SearchChats extends TdFunction {
   ///
   /// Properties:
   /// * [query]: Query to search for. If the query is empty, returns up to 50 recently found chats
-  /// * [type_filter]: Additional filter for type of the chats to be returned; pass null to search for chats of all types
+  /// * [type_filter]: Additional filter for the type of the chats to be returned; pass null to search for chats of all types
   /// * [limit]: The maximum number of chats to be returned
   SearchChats copyWith({
     String? query,

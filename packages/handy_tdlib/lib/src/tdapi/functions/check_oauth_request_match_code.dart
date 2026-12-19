@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **CheckOauthRequestMatchCode** *(checkOauthRequestMatchCode)* - TDLib function
 ///
-/// Checks a match-code for an OAuth authorization request. If fails, then the authorization request has failed. Otherwise,. authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest.
+/// Checks a match-code for an OAuth authorization request. If it fails, then the authorization request has failed. Otherwise,. an authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest.
 ///
 /// * [url]: URL of the OAuth deep link.
 /// * [matchCode]: The matching code chosen by the user.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class CheckOauthRequestMatchCode extends TdFunction {
   /// **CheckOauthRequestMatchCode** *(checkOauthRequestMatchCode)* - TDLib function
   ///
-  /// Checks a match-code for an OAuth authorization request. If fails, then the authorization request has failed. Otherwise,. authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest.
+  /// Checks a match-code for an OAuth authorization request. If it fails, then the authorization request has failed. Otherwise,. an authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest.
   ///
   /// * [url]: URL of the OAuth deep link.
   /// * [matchCode]: The matching code chosen by the user.

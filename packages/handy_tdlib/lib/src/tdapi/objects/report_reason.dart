@@ -182,11 +182,11 @@ final class ReportReasonPornography extends ReportReason {
 
 /// **ReportReasonChildAbuse** *(reportReasonChildAbuse)* - child of ReportReason
 ///
-/// The chat has child abuse related content.
+/// The chat has content related to child abuse.
 final class ReportReasonChildAbuse extends ReportReason {
   /// **ReportReasonChildAbuse** *(reportReasonChildAbuse)* - child of ReportReason
   ///
-  /// The chat has child abuse related content.
+  /// The chat has content related to child abuse.
   const ReportReasonChildAbuse();
 
   /// Parse from a json
@@ -331,11 +331,11 @@ final class ReportReasonFake extends ReportReason {
 
 /// **ReportReasonIllegalDrugs** *(reportReasonIllegalDrugs)* - child of ReportReason
 ///
-/// The chat has illegal drugs related content.
+/// The chat has content related to illegal drugs.
 final class ReportReasonIllegalDrugs extends ReportReason {
   /// **ReportReasonIllegalDrugs** *(reportReasonIllegalDrugs)* - child of ReportReason
   ///
-  /// The chat has illegal drugs related content.
+  /// The chat has content related to illegal drugs.
   const ReportReasonIllegalDrugs();
 
   /// Parse from a json

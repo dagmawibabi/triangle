@@ -121,8 +121,8 @@ final class PaymentProviderSmartGlocal extends PaymentProvider {
 /// Stripe payment provider.
 ///
 /// * [publishableKey]: Stripe API publishable key.
-/// * [needCountry]: True, if the user country must be provided.
-/// * [needPostalCode]: True, if the user ZIP/postal code must be provided.
+/// * [needCountry]: True, if the user's country must be provided.
+/// * [needPostalCode]: True, if the user's ZIP/postal code must be provided.
 /// * [needCardholderName]: True, if the cardholder name must be provided.
 final class PaymentProviderStripe extends PaymentProvider {
   /// **PaymentProviderStripe** *(paymentProviderStripe)* - child of PaymentProvider
@@ -130,8 +130,8 @@ final class PaymentProviderStripe extends PaymentProvider {
   /// Stripe payment provider.
   ///
   /// * [publishableKey]: Stripe API publishable key.
-  /// * [needCountry]: True, if the user country must be provided.
-  /// * [needPostalCode]: True, if the user ZIP/postal code must be provided.
+  /// * [needCountry]: True, if the user's country must be provided.
+  /// * [needPostalCode]: True, if the user's ZIP/postal code must be provided.
   /// * [needCardholderName]: True, if the cardholder name must be provided.
   const PaymentProviderStripe({
     required this.publishableKey,
@@ -143,10 +143,10 @@ final class PaymentProviderStripe extends PaymentProvider {
   /// Stripe API publishable key
   final String publishableKey;
 
-  /// True, if the user country must be provided
+  /// True, if the user's country must be provided
   final bool needCountry;
 
-  /// True, if the user ZIP/postal code must be provided
+  /// True, if the user's ZIP/postal code must be provided
   final bool needPostalCode;
 
   /// True, if the cardholder name must be provided
@@ -177,8 +177,8 @@ final class PaymentProviderStripe extends PaymentProvider {
   ///
   /// Properties:
   /// * [publishable_key]: Stripe API publishable key
-  /// * [need_country]: True, if the user country must be provided
-  /// * [need_postal_code]: True, if the user ZIP/postal code must be provided
+  /// * [need_country]: True, if the user's country must be provided
+  /// * [need_postal_code]: True, if the user's ZIP/postal code must be provided
   /// * [need_cardholder_name]: True, if the cardholder name must be provided
   @override
   PaymentProviderStripe copyWith({

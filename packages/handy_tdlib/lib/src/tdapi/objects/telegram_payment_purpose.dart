@@ -68,7 +68,7 @@ sealed class TelegramPaymentPurpose extends TdObject {
 /// * [amount]: Paid amount, in the smallest units of the currency.
 /// * [userId]: Identifier of the user who will receive Telegram Premium.
 /// * [monthCount]: Number of months the Telegram Premium subscription will be active for the user.
-/// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
+/// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
 final class TelegramPaymentPurposePremiumGift extends TelegramPaymentPurpose {
   /// **TelegramPaymentPurposePremiumGift** *(telegramPaymentPurposePremiumGift)* - child of TelegramPaymentPurpose
   ///
@@ -78,7 +78,7 @@ final class TelegramPaymentPurposePremiumGift extends TelegramPaymentPurpose {
   /// * [amount]: Paid amount, in the smallest units of the currency.
   /// * [userId]: Identifier of the user who will receive Telegram Premium.
   /// * [monthCount]: Number of months the Telegram Premium subscription will be active for the user.
-  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
+  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
   const TelegramPaymentPurposePremiumGift({
     required this.currency,
     required this.amount,
@@ -99,7 +99,7 @@ final class TelegramPaymentPurposePremiumGift extends TelegramPaymentPurpose {
   /// Number of months the Telegram Premium subscription will be active for the user
   final int monthCount;
 
-  /// Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
+  /// Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
   final FormattedText text;
 
   /// Parse from a json
@@ -133,7 +133,7 @@ final class TelegramPaymentPurposePremiumGift extends TelegramPaymentPurpose {
   /// * [amount]: Paid amount, in the smallest units of the currency
   /// * [user_id]: Identifier of the user who will receive Telegram Premium
   /// * [month_count]: Number of months the Telegram Premium subscription will be active for the user
-  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
+  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
   @override
   TelegramPaymentPurposePremiumGift copyWith({
     String? currency,
@@ -166,7 +166,7 @@ final class TelegramPaymentPurposePremiumGift extends TelegramPaymentPurpose {
 ///
 /// The user boosting a chat by creating Telegram Premium gift codes for other users.
 ///
-/// * [boostedChatId]: Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user.
+/// * [boostedChatId]: Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user.
 /// * [currency]: ISO 4217 currency code of the payment currency.
 /// * [amount]: Paid amount, in the smallest units of the currency.
 /// * [userIds]: Identifiers of the users who can activate the gift codes.
@@ -178,7 +178,7 @@ final class TelegramPaymentPurposePremiumGiftCodes
   ///
   /// The user boosting a chat by creating Telegram Premium gift codes for other users.
   ///
-  /// * [boostedChatId]: Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user.
+  /// * [boostedChatId]: Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user.
   /// * [currency]: ISO 4217 currency code of the payment currency.
   /// * [amount]: Paid amount, in the smallest units of the currency.
   /// * [userIds]: Identifiers of the users who can activate the gift codes.
@@ -193,7 +193,7 @@ final class TelegramPaymentPurposePremiumGiftCodes
     required this.text,
   });
 
-  /// Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user
+  /// Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user
   final int boostedChatId;
 
   /// ISO 4217 currency code of the payment currency
@@ -241,7 +241,7 @@ final class TelegramPaymentPurposePremiumGiftCodes
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user
+  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user
   /// * [currency]: ISO 4217 currency code of the payment currency
   /// * [amount]: Paid amount, in the smallest units of the currency
   /// * [user_ids]: Identifiers of the users who can activate the gift codes
@@ -475,7 +475,7 @@ final class TelegramPaymentPurposeStars extends TelegramPaymentPurpose {
 ///
 /// The user buying Telegram Stars for other users.
 ///
-/// * [userId]: Identifier of the user to which Telegram Stars are gifted.
+/// * [userId]: Identifier of the user to whom Telegram Stars are gifted.
 /// * [currency]: ISO 4217 currency code of the payment currency.
 /// * [amount]: Paid amount, in the smallest units of the currency.
 /// * [starCount]: Number of bought Telegram Stars.
@@ -484,7 +484,7 @@ final class TelegramPaymentPurposeGiftedStars extends TelegramPaymentPurpose {
   ///
   /// The user buying Telegram Stars for other users.
   ///
-  /// * [userId]: Identifier of the user to which Telegram Stars are gifted.
+  /// * [userId]: Identifier of the user to whom Telegram Stars are gifted.
   /// * [currency]: ISO 4217 currency code of the payment currency.
   /// * [amount]: Paid amount, in the smallest units of the currency.
   /// * [starCount]: Number of bought Telegram Stars.
@@ -495,7 +495,7 @@ final class TelegramPaymentPurposeGiftedStars extends TelegramPaymentPurpose {
     required this.starCount,
   });
 
-  /// Identifier of the user to which Telegram Stars are gifted
+  /// Identifier of the user to whom Telegram Stars are gifted
   final int userId;
 
   /// ISO 4217 currency code of the payment currency
@@ -532,7 +532,7 @@ final class TelegramPaymentPurposeGiftedStars extends TelegramPaymentPurpose {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [user_id]: Identifier of the user to which Telegram Stars are gifted
+  /// * [user_id]: Identifier of the user to whom Telegram Stars are gifted
   /// * [currency]: ISO 4217 currency code of the payment currency
   /// * [amount]: Paid amount, in the smallest units of the currency
   /// * [star_count]: Number of bought Telegram Stars

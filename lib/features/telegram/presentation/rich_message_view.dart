@@ -216,7 +216,10 @@ class _RichMessageViewState extends ConsumerState<RichMessageView> {
       Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _blocks(context, blocks)),
       credit: credit,
     ),
-    td.PageBlockExpandableBlockQuote(:final text, :final credit) => _quote(_ExpandableText(child: _text(text)), credit: credit),
+    td.PageBlockExpandableBlockQuote(:final blocks, :final credit) => _quote(
+      _ExpandableText(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _blocks(context, blocks))),
+      credit: credit,
+    ),
     td.PageBlockPullQuote(:final text, :final credit) => _quote(
       _text(text, style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 16), align: TextAlign.center),
       credit: credit,

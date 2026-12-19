@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleChatHasProtectedContent** *(toggleChatHasProtectedContent)* - TDLib function
 ///
-/// Changes the ability of users to save, forward, or copy chat content. Requires owner privileges in basic groups, supergroups and channels.. Requires Telegram Premium to enable protected content in private chats. Not available in Saved Messages and private chats with bots or support accounts.
+/// Changes the ability of users to save, forward, or copy chat content. Requires owner privileges in basic groups, supergroups, and channels.. Requires Telegram Premium to enable protected content in private chats. Not available in Saved Messages and private chats with bots or support accounts.
 ///
 /// * [chatId]: Chat identifier.
 /// * [hasProtectedContent]: New value of has_protected_content.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ToggleChatHasProtectedContent extends TdFunction {
   /// **ToggleChatHasProtectedContent** *(toggleChatHasProtectedContent)* - TDLib function
   ///
-  /// Changes the ability of users to save, forward, or copy chat content. Requires owner privileges in basic groups, supergroups and channels.. Requires Telegram Premium to enable protected content in private chats. Not available in Saved Messages and private chats with bots or support accounts.
+  /// Changes the ability of users to save, forward, or copy chat content. Requires owner privileges in basic groups, supergroups, and channels.. Requires Telegram Premium to enable protected content in private chats. Not available in Saved Messages and private chats with bots or support accounts.
   ///
   /// * [chatId]: Chat identifier.
   /// * [hasProtectedContent]: New value of has_protected_content.

@@ -287,14 +287,14 @@ final class PassportElementErrorSourceSelfie
 
 /// **PassportElementErrorSourceTranslationFile** *(passportElementErrorSourceTranslationFile)* - child of PassportElementErrorSource
 ///
-/// One of files with the translation of the document contains an error. The error will be considered resolved when the file changes.
+/// One of the files with the translation of the document contains an error. The error will be considered resolved when the file changes.
 ///
 /// * [fileIndex]: Index of a file with the error.
 final class PassportElementErrorSourceTranslationFile
     extends PassportElementErrorSource {
   /// **PassportElementErrorSourceTranslationFile** *(passportElementErrorSourceTranslationFile)* - child of PassportElementErrorSource
   ///
-  /// One of files with the translation of the document contains an error. The error will be considered resolved when the file changes.
+  /// One of the files with the translation of the document contains an error. The error will be considered resolved when the file changes.
   ///
   /// * [fileIndex]: Index of a file with the error.
   const PassportElementErrorSourceTranslationFile({

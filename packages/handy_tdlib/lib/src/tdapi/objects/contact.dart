@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [phoneNumber]: Phone number of the user.
 /// * [firstName]: First name of the user; 1-64 characters.
 /// * [lastName]: Last name of the user; 0-64 characters.
-/// * [vcard]: Additional data about the user in a form of vCard; 0-2048 bytes in length.
+/// * [vcard]: Additional data about the user in the form of a vCard; 0-2048 bytes in length.
 /// * [userId]: Identifier of the user, if known; 0 otherwise.
 final class Contact extends TdObject {
   /// **Contact** *(contact)* - basic class
@@ -17,7 +17,7 @@ final class Contact extends TdObject {
   /// * [phoneNumber]: Phone number of the user.
   /// * [firstName]: First name of the user; 1-64 characters.
   /// * [lastName]: Last name of the user; 0-64 characters.
-  /// * [vcard]: Additional data about the user in a form of vCard; 0-2048 bytes in length.
+  /// * [vcard]: Additional data about the user in the form of a vCard; 0-2048 bytes in length.
   /// * [userId]: Identifier of the user, if known; 0 otherwise.
   const Contact({
     required this.phoneNumber,
@@ -36,7 +36,7 @@ final class Contact extends TdObject {
   /// Last name of the user; 0-64 characters
   final String lastName;
 
-  /// Additional data about the user in a form of vCard; 0-2048 bytes in length
+  /// Additional data about the user in the form of a vCard; 0-2048 bytes in length
   final String vcard;
 
   /// Identifier of the user, if known; 0 otherwise
@@ -70,7 +70,7 @@ final class Contact extends TdObject {
   /// * [phone_number]: Phone number of the user
   /// * [first_name]: First name of the user; 1-64 characters
   /// * [last_name]: Last name of the user; 0-64 characters
-  /// * [vcard]: Additional data about the user in a form of vCard; 0-2048 bytes in length
+  /// * [vcard]: Additional data about the user in the form of a vCard; 0-2048 bytes in length
   /// * [user_id]: Identifier of the user, if known; 0 otherwise
   Contact copyWith({
     String? phoneNumber,

@@ -293,26 +293,38 @@ class BriefStore extends Notifier<BriefState> {
             ),
             onStart: (c) => state = state.copyWith(live: c),
             accounts: accounts.hasSeveral ? prefs.accountIds : null,
+            // The brief's own model, then its backups in order; an empty
+            // answer counts as a failure, so the next one writes it.
+            models: [
+              prefs.model.trim().isEmpty ? ref.read(settingsProvider).model : prefs.model,
+              ...prefs.backupModels,
+            ],
           );
       final answer = c.entries.whereType<AssistantEntry>().lastOrNull;
+      final written = (answer?.steps ?? const <ModelStep>[]).map((s) => s.text).join().trim();
       final b = Brief(
         id: '${now.millisecondsSinceEpoch}',
         kind: kind,
         at: now,
         since: since,
         conversation: c,
-        error: answer?.error,
+        // Never "ready" without a brief: no text is a failure too.
+        error: answer?.error ?? (written.isEmpty ? 'No brief was written: the model answered with nothing.' : null),
       );
       await File('${(await _dir()).path}/${b.id}.json').writeAsString(jsonEncode(b.toJson()));
       state = state.copyWith(briefs: [b, ...state.briefs], idle: true);
       unawaited(BriefHomeWidget.publish(state.briefs));
       if (settings.notifications && kind != BriefKind.manual) {
         final text = Speaker.clean(b.text);
+        final failed = b.error != null;
         await ref
             .read(appNotifierProvider)
             .show(
-              '${kind.emoji} ${kind.label}',
-              text.isEmpty ? 'Your brief is ready.' : (text.length > 400 ? '${text.substring(0, 400)}…' : text),
+              failed ? '${kind.label} failed' : '${kind.emoji} ${kind.label}',
+              failed
+                  ? '${b.error} Tap to see what happened, or set backup models in Brief settings.'
+                  : (text.length > 400 ? '${text.substring(0, 400)}…' : text),
+              conversationId: 'brief:${b.id}',
             );
       }
       return b;

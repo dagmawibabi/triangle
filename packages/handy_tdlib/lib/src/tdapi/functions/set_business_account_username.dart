@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Changes the editable username of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 /// * [username]: The new value of the username.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class SetBusinessAccountUsername extends TdFunction {
   ///
   /// Changes the editable username of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   /// * [username]: The new value of the username.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetBusinessAccountUsername extends TdFunction {
     required this.username,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// The new value of the username
@@ -42,7 +42,7 @@ final class SetBusinessAccountUsername extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   /// * [username]: The new value of the username
   SetBusinessAccountUsername copyWith({
     String? businessConnectionId,

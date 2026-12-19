@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetPassportElementErrors** *(setPassportElementErrors)* - TDLib function
 ///
-/// Informs the user that some of the elements in their Telegram Passport contain errors; for bots only. The user will not be able to resend the elements, until the errors are fixed.
+/// Informs the user that some of the elements in their Telegram Passport contain errors; for bots only. The user will not be able to resend the elements until the errors are fixed.
 ///
 /// * [userId]: User identifier.
 /// * [errors]: The errors.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetPassportElementErrors extends TdFunction {
   /// **SetPassportElementErrors** *(setPassportElementErrors)* - TDLib function
   ///
-  /// Informs the user that some of the elements in their Telegram Passport contain errors; for bots only. The user will not be able to resend the elements, until the errors are fixed.
+  /// Informs the user that some of the elements in their Telegram Passport contain errors; for bots only. The user will not be able to resend the elements until the errors are fixed.
   ///
   /// * [userId]: User identifier.
   /// * [errors]: The errors.

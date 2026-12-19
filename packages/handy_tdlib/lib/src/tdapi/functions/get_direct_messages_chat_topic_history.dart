@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **GetDirectMessagesChatTopicHistory** *(getDirectMessagesChatTopicHistory)* - TDLib function
 ///
-/// Returns messages in the topic in a channel direct messages chat administered by the current user. The messages are returned in reverse chronological order (i.e., in order of decreasing message_id).
+/// Returns messages in the topic in a channel direct messages chat administered by the current user.. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id).
 ///
 /// * [chatId]: Chat identifier of the channel direct messages chat.
-/// * [topicId]: Identifier of the topic which messages will be fetched.
+/// * [topicId]: Identifier of the topic whose messages will be fetched.
 /// * [fromMessageId]: Identifier of the message starting from which messages must be fetched; use 0 to get results from the last message.
 /// * [offset]: Specify 0 to get results from exactly the message from_message_id or a negative number from -99 to -1 to get additionally -offset newer messages.
 /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -14,10 +14,10 @@ part of '../tdapi.dart';
 final class GetDirectMessagesChatTopicHistory extends TdFunction {
   /// **GetDirectMessagesChatTopicHistory** *(getDirectMessagesChatTopicHistory)* - TDLib function
   ///
-  /// Returns messages in the topic in a channel direct messages chat administered by the current user. The messages are returned in reverse chronological order (i.e., in order of decreasing message_id).
+  /// Returns messages in the topic in a channel direct messages chat administered by the current user.. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id).
   ///
   /// * [chatId]: Chat identifier of the channel direct messages chat.
-  /// * [topicId]: Identifier of the topic which messages will be fetched.
+  /// * [topicId]: Identifier of the topic whose messages will be fetched.
   /// * [fromMessageId]: Identifier of the message starting from which messages must be fetched; use 0 to get results from the last message.
   /// * [offset]: Specify 0 to get results from exactly the message from_message_id or a negative number from -99 to -1 to get additionally -offset newer messages.
   /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -34,7 +34,7 @@ final class GetDirectMessagesChatTopicHistory extends TdFunction {
   /// Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// Identifier of the topic which messages will be fetched
+  /// Identifier of the topic whose messages will be fetched
   final int topicId;
 
   /// Identifier of the message starting from which messages must be fetched; use 0 to get results from the last message
@@ -64,7 +64,7 @@ final class GetDirectMessagesChatTopicHistory extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier of the channel direct messages chat
-  /// * [topic_id]: Identifier of the topic which messages will be fetched
+  /// * [topic_id]: Identifier of the topic whose messages will be fetched
   /// * [from_message_id]: Identifier of the message starting from which messages must be fetched; use 0 to get results from the last message
   /// * [offset]: Specify 0 to get results from exactly the message from_message_id or a negative number from -99 to -1 to get additionally -offset newer messages
   /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit

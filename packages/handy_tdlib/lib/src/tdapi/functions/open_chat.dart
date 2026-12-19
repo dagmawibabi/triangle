@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **OpenChat** *(openChat)* - TDLib function
 ///
-/// Informs TDLib that the chat is opened by the user. Many useful activities depend on the chat being opened or closed (e.g., in supergroups and channels all updates are received only for opened chats).
+/// Informs TDLib that the chat is opened by the user.. Many useful activities depend on the chat being opened or closed (e.g., in supergroups and channels, all updates are received only for opened chats).
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class OpenChat extends TdFunction {
   /// **OpenChat** *(openChat)* - TDLib function
   ///
-  /// Informs TDLib that the chat is opened by the user. Many useful activities depend on the chat being opened or closed (e.g., in supergroups and channels all updates are received only for opened chats).
+  /// Informs TDLib that the chat is opened by the user.. Many useful activities depend on the chat being opened or closed (e.g., in supergroups and channels, all updates are received only for opened chats).
   ///
   /// * [chatId]: Chat identifier.
   ///

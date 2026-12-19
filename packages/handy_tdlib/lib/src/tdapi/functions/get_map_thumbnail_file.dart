@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetMapThumbnailFile** *(getMapThumbnailFile)* - TDLib function
 ///
-/// Returns information about a file with a map thumbnail in PNG format. Only map thumbnail files with size less than 1MB can be downloaded.
+/// Returns information about a file with a map thumbnail in PNG format. Only map thumbnail files with a size of less than 1 MB can be downloaded.
 ///
 /// * [location]: Location of the map center.
 /// * [zoom]: Map zoom level; 13-20.
@@ -15,7 +15,7 @@ part of '../tdapi.dart';
 final class GetMapThumbnailFile extends TdFunction {
   /// **GetMapThumbnailFile** *(getMapThumbnailFile)* - TDLib function
   ///
-  /// Returns information about a file with a map thumbnail in PNG format. Only map thumbnail files with size less than 1MB can be downloaded.
+  /// Returns information about a file with a map thumbnail in PNG format. Only map thumbnail files with a size of less than 1 MB can be downloaded.
   ///
   /// * [location]: Location of the map center.
   /// * [zoom]: Map zoom level; 13-20.

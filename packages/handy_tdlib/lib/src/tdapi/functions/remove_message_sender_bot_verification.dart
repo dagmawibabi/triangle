@@ -4,8 +4,8 @@ part of '../tdapi.dart';
 ///
 /// Removes the verification status of a user or a chat by an owned bot.
 ///
-/// * [botUserId]: Identifier of the owned bot, which verified the user or the chat.
-/// * [verifiedId]: Identifier of the user or the supergroup or channel chat, which verification is removed.
+/// * [botUserId]: Identifier of the owned bot that verified the user or the chat.
+/// * [verifiedId]: Identifier of the user or the supergroup or channel chat whose verification is removed.
 ///
 /// [Ok] is returned on completion.
 final class RemoveMessageSenderBotVerification extends TdFunction {
@@ -13,8 +13,8 @@ final class RemoveMessageSenderBotVerification extends TdFunction {
   ///
   /// Removes the verification status of a user or a chat by an owned bot.
   ///
-  /// * [botUserId]: Identifier of the owned bot, which verified the user or the chat.
-  /// * [verifiedId]: Identifier of the user or the supergroup or channel chat, which verification is removed.
+  /// * [botUserId]: Identifier of the owned bot that verified the user or the chat.
+  /// * [verifiedId]: Identifier of the user or the supergroup or channel chat whose verification is removed.
   ///
   /// [Ok] is returned on completion.
   const RemoveMessageSenderBotVerification({
@@ -22,10 +22,10 @@ final class RemoveMessageSenderBotVerification extends TdFunction {
     required this.verifiedId,
   });
 
-  /// Identifier of the owned bot, which verified the user or the chat
+  /// Identifier of the owned bot that verified the user or the chat
   final int botUserId;
 
-  /// Identifier of the user or the supergroup or channel chat, which verification is removed
+  /// Identifier of the user or the supergroup or channel chat whose verification is removed
   final MessageSender verifiedId;
 
   /// Convert model to TDLib JSON format
@@ -42,8 +42,8 @@ final class RemoveMessageSenderBotVerification extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [bot_user_id]: Identifier of the owned bot, which verified the user or the chat
-  /// * [verified_id]: Identifier of the user or the supergroup or channel chat, which verification is removed
+  /// * [bot_user_id]: Identifier of the owned bot that verified the user or the chat
+  /// * [verified_id]: Identifier of the user or the supergroup or channel chat whose verification is removed
   RemoveMessageSenderBotVerification copyWith({
     int? botUserId,
     MessageSender? verifiedId,

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Changes settings for gift receiving of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 /// * [settings]: The new settings.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class SetBusinessAccountGiftSettings extends TdFunction {
   ///
   /// Changes settings for gift receiving of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   /// * [settings]: The new settings.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetBusinessAccountGiftSettings extends TdFunction {
     required this.settings,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// The new settings
@@ -42,7 +42,7 @@ final class SetBusinessAccountGiftSettings extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   /// * [settings]: The new settings
   SetBusinessAccountGiftSettings copyWith({
     String? businessConnectionId,

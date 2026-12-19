@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetVideoChatRtmpUrl** *(getVideoChatRtmpUrl)* - TDLib function
 ///
-/// Returns RTMP URL for streaming to the video chat of a chat; requires can_manage_video_chats administrator right.
+/// Returns the RTMP URL for streaming to the video chat of a chat; requires can_manage_video_chats administrator right.
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetVideoChatRtmpUrl extends TdFunction {
   /// **GetVideoChatRtmpUrl** *(getVideoChatRtmpUrl)* - TDLib function
   ///
-  /// Returns RTMP URL for streaming to the video chat of a chat; requires can_manage_video_chats administrator right.
+  /// Returns the RTMP URL for streaming to the video chat of a chat; requires can_manage_video_chats administrator right.
   ///
   /// * [chatId]: Chat identifier.
   ///

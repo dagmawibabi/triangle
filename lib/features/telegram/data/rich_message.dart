@@ -455,10 +455,10 @@ String _block(td.PageBlock b, String indent) {
           return '$indent$mark $inner';
         }(),
     ].join('\n'),
-    td.PageBlockBlockQuote(:final blocks, :final credit) => quote(
+    td.PageBlockBlockQuote(:final blocks, :final credit) ||
+    td.PageBlockExpandableBlockQuote(:final blocks, :final credit) => quote(
       [pageBlocksMarkdown(blocks), if (richTextMarkdown(credit).isNotEmpty) '— ${richTextMarkdown(credit)}'].join('\n'),
     ),
-    td.PageBlockExpandableBlockQuote(:final text, :final credit) ||
     td.PageBlockPullQuote(:final text, :final credit) => quote(
       [richTextMarkdown(text), if (richTextMarkdown(credit).isNotEmpty) '— ${richTextMarkdown(credit)}'].join('\n'),
     ),

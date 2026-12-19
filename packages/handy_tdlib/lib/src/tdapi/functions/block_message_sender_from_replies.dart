@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **BlockMessageSenderFromReplies** *(blockMessageSenderFromReplies)* - TDLib function
 ///
-/// Blocks an original sender of a message in the Replies chat.
+/// Blocks the original sender of a message in the Replies chat.
 ///
 /// * [messageId]: The identifier of an incoming message in the Replies chat.
 /// * [deleteMessage]: Pass true to delete the message.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class BlockMessageSenderFromReplies extends TdFunction {
   /// **BlockMessageSenderFromReplies** *(blockMessageSenderFromReplies)* - TDLib function
   ///
-  /// Blocks an original sender of a message in the Replies chat.
+  /// Blocks the original sender of a message in the Replies chat.
   ///
   /// * [messageId]: The identifier of an incoming message in the Replies chat.
   /// * [deleteMessage]: Pass true to delete the message.

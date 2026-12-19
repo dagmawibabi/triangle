@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetBusinessConnectedBot** *(setBusinessConnectedBot)* - TDLib function
 ///
-/// Adds or changes business bot that is connected to the current user account.
+/// Adds or changes the business bot that is connected to the current user account.
 ///
 /// * [bot]: Connection settings for the bot.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetBusinessConnectedBot extends TdFunction {
   /// **SetBusinessConnectedBot** *(setBusinessConnectedBot)* - TDLib function
   ///
-  /// Adds or changes business bot that is connected to the current user account.
+  /// Adds or changes the business bot that is connected to the current user account.
   ///
   /// * [bot]: Connection settings for the bot.
   ///

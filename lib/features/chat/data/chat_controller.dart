@@ -344,6 +344,7 @@ class ChatController extends Notifier<ChatState> {
     String prompt, {
     void Function(Conversation c)? onStart,
     List<String>? accounts,
+    List<String>? models,
   }) async {
     final settings = ref.read(settingsProvider);
     final c = Conversation(id: _uuid.v4(), title: title);
@@ -357,7 +358,7 @@ class ChatController extends Notifier<ChatState> {
     }
     final started = DateTime.now();
     try {
-      await _withAccounts(c, accounts, null, () => _runTurn(c, reply));
+      await _withAccounts(c, accounts, null, () => _runTurn(c, reply, models: models));
     } finally {
       reply.done = true;
       _observed.remove(c.id);
@@ -474,6 +475,32 @@ class ChatController extends Notifier<ChatState> {
           .update(watch.id, (w) => w.copyWith(conversationId: made.id));
     }
     return c;
+  }
+
+  /// Gives [watch] a new conversation, so its next runs start with a clean
+  /// context. The old chat stays in the history with everything it said.
+  /// Returns the new conversation's id.
+  Future<String> moveWatchToNewChat(Watch watch) async {
+    final old = watch.conversationId;
+    final c = Conversation(id: _uuid.v4(), title: 'Watch · ${watch.name}');
+    c.entries.add(
+      AssistantEntry(
+        id: _uuid.v4(),
+        model: 'watch',
+        done: true,
+        steps: [
+          ModelStep(
+            text: '**${watch.name}** writes here from now on, starting with a clean context.'
+                '${old == null ? '' : ' Its earlier updates stay in its previous chat.'}',
+          ),
+        ],
+      ),
+    );
+    await _persist(c);
+    await ref.read(watchStoreProvider.notifier).update(watch.id, (w) => w.copyWith(conversationId: c.id));
+    // Tool groups the old chat loaded don't follow it.
+    if (old != null) _loadedCategories.remove(old);
+    return c.id;
   }
 
   bool _seen(Conversation c) => _screenVisible && _onScreen(c);
@@ -747,6 +774,44 @@ class ChatController extends Notifier<ChatState> {
       _compacting.remove(c.id);
       _touch(c);
     }
+  }
+
+  /// Clears what the assistant remembers of [c] (the chat on screen by
+  /// default): from the next message on it starts with an empty context.
+  /// With [deleteMessages], the messages are deleted too; otherwise they stay
+  /// on screen above a "context cleared" line. False while an answer runs.
+  Future<bool> clearContext({Conversation? conversation, bool deleteMessages = false}) async {
+    final c = conversation ?? state.conversation;
+    if (c.entries.isEmpty || _runs.containsKey(c.id) || _compacting.contains(c.id)) return false;
+    if (deleteMessages) {
+      c.entries.clear();
+      c.posts.clear();
+      c
+        ..summary = null
+        ..summaryUntil = null
+        ..compactedAt = null
+        ..unread = 0;
+    } else {
+      // Everything up to the last entry is "covered", with no summary in its
+      // place: the model reads nothing from before here.
+      c
+        ..summary = null
+        ..summaryUntil = c.entries.last.id
+        ..compactedAt = DateTime.now();
+    }
+    // Tool groups loaded with load_tools and the outside-text hold belong
+    // to the old context too.
+    _loadedCategories.remove(c.id);
+    _tainted.remove(c.id);
+    _touch(c);
+    if (deleteMessages) {
+      // An empty chat isn't saved; the old file goes so it doesn't come back.
+      await _repo.save(c);
+      if (ref.mounted) state = state.copyWith(history: await _repo.list());
+    } else {
+      await _persist(c);
+    }
+    return true;
   }
 
   /// Why the last compaction failed, in words.
@@ -1073,14 +1138,25 @@ class ChatController extends Notifier<ChatState> {
     Conversation c,
     AssistantEntry reply, {
     Watch? watch,
+    List<String>? models,
   }) async {
     final settings = ref.read(settingsProvider);
     final ai = ref.read(aiProvider);
     await ref.read(decisionSettingsProvider.notifier).ready;
+    // [models] (a brief's model and its backups, in order) with a key; the
+    // first runs and the rest take over one by one when it fails.
+    final chain = [
+      for (final m in models ?? const <String>[])
+        if (m.trim().isNotEmpty && _keyedModel(ai, m)) canonicalModelId(m),
+    ].toSet().toList();
     // Watches and routines run on their own (usually cheaper) model; one
     // that fails on it is retried on the chat's model.
-    final model = watch == null ? canonicalModelId(settings.model) : automationModel(ai, settings, watch.model);
-    if (watch != null) reply.model = model;
+    final model = chain.isNotEmpty
+        ? chain.first
+        : watch == null
+        ? canonicalModelId(settings.model)
+        : automationModel(ai, settings, watch.model);
+    if (watch != null || chain.isNotEmpty) reply.model = model;
     _stopping.remove(c.id);
     final runner = ref.read(toolRunnerProvider);
     final asked = c.entries.whereType<UserEntry>().lastOrNull?.text ?? '';
@@ -1230,25 +1306,57 @@ class ChatController extends Notifier<ChatState> {
       }
     }
 
+    // With a model chain (briefs), an answer with no text counts as a
+    // failure too, so the next model writes it.
+    Future<void> run(String m) async {
+      await attempt(m);
+      if (models != null && !stopped() && _answerText(reply).isEmpty) throw const _EmptyAnswer();
+    }
+
     try {
       try {
-        await attempt(model);
+        await run(model);
       } catch (e) {
         // The chosen model failed before doing anything that can't be
-        // repeated: the fallback answers instead.
+        // repeated: the fallbacks answer instead, in order.
         final main = canonicalModelId(settings.model);
-        final fallback = stopped() || !worthFallback(e) || _acted(reply)
-            ? null
+        final fallbacks = stopped() || !(e is _EmptyAnswer || worthFallback(e)) || _acted(reply)
+            ? <String>[]
+            : chain.length > 1
+            ? chain.skip(1).toList()
             // A watch on a cheaper model moves up to the chat's model.
-            : (watch != null && model != main ? main : fallbackChatModel(ai, settings, model));
-        if (fallback == null) rethrow;
-        debugPrint('[Chat] $model failed ($e); trying $fallback');
-        reply.steps.clear();
-        s = null;
-        reply.model = fallback;
-        reply.notice = '${modelLabel(model)} failed (${aiErrorText(e)}), so ${modelLabel(fallback)} answered instead.';
-        _touch(c);
-        await attempt(fallback);
+            : [?(watch != null && model != main ? main : fallbackChatModel(ai, settings, model))];
+        if (fallbacks.isEmpty) rethrow;
+        var failed = model;
+        Object error = e;
+        var answered = false;
+        for (final fallback in fallbacks) {
+          if (stopped() || _acted(reply)) break;
+          debugPrint('[Chat] $failed failed ($error); trying $fallback');
+          reply.steps.clear();
+          s = null;
+          reply.model = fallback;
+          reply.notice = '${modelLabel(failed)} failed (${error is _EmptyAnswer ? error.message : aiErrorText(error)}), '
+              'so ${modelLabel(fallback)} answered instead.';
+          _touch(c);
+          try {
+            await run(fallback);
+            answered = true;
+            break;
+          } catch (e2) {
+            if (!(e2 is _EmptyAnswer || worthFallback(e2))) rethrow;
+            failed = fallback;
+            error = e2;
+          }
+        }
+        if (!answered) {
+          reply.notice = null;
+          if (error is _EmptyAnswer) {
+            reply.error = fallbacks.isEmpty ? error.message : 'Every model tried (${[model, ...fallbacks].map(modelLabel).join(', ')}) answered with nothing.';
+            throw error;
+          }
+          throw error;
+        }
       }
       // The run used up what the limits left: say why it stopped.
       final why = limits.any
@@ -1268,6 +1376,8 @@ class ChatController extends Notifier<ChatState> {
     } catch (e) {
       reply.error = stopped()
           ? 'Stopped.'
+          : e is _EmptyAnswer
+          ? (reply.error ?? e.message)
           : (e is omni.AiException
                 ? aiErrorText(e)
                 : 'Something went wrong: $e');
@@ -2649,6 +2759,13 @@ class ChatController extends Notifier<ChatState> {
         }
       }
       return ref.read(toolRunnerFamily(runAccount)).run(part.name, withoutAccount(part.args));
+    }
+
+    // The browser starts clean in each chat (Settings → Apps & web): a chat
+    // that wasn't the last to use it gets no pages, cookies or sign-ins
+    // from another one.
+    if (part.name.startsWith('browser_') && settings.freshBrowserPerChat) {
+      await ref.read(toolRunnerFamily(runAccount)).claimBrowser(c.id);
     }
 
     // A tool can be stopped while it runs (Stop on its card or sheet, or
@@ -4453,4 +4570,23 @@ String _exactValues(String text) {
   }..removeWhere((v) => v.isEmpty);
   if (found.isEmpty) return '';
   return '\n\n[Exact values in this message, copy them character for character: ${found.map((v) => '`$v`').join(', ')}]';
+}
+
+
+/// A model that finished without writing anything, in a run that needs an
+/// answer (a brief).
+class _EmptyAnswer implements Exception {
+  const _EmptyAnswer();
+  String get message => 'The model answered with nothing.';
+  @override
+  String toString() => message;
+}
+
+/// The text of [reply], all steps joined.
+String _answerText(AssistantEntry reply) => reply.steps.map((s) => s.text).where((t) => t.trim().isNotEmpty).join('\n').trim();
+
+/// Whether [id]'s service has a key here.
+bool _keyedModel(omni.OmniAI ai, String id) {
+  final r = AiRouter.of(canonicalModelId(id));
+  return r != null && ai.provider(r.providerId).isConfigured;
 }

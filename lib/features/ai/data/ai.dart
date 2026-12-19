@@ -37,6 +37,18 @@ final aiProvider = Provider<OmniAI>((ref) {
     ai.setApiKey('lmstudio', s.lmStudioUrl, persist: false);
     ai.setApiKey('elevenlabs', s.elevenKey, persist: false);
     ai.setApiKey('addis', s.addisKey, persist: false);
+    // The providers added in omni_ai 0.10–0.12. Ollama's "key" is its
+    // address; it stays off (no address) until one is given, or omni_ai
+    // would count a localhost server that isn't there as set up.
+    for (final m in moreProviders) {
+      if (m.keyIsAddress) {
+        ai.setApiKey(m.id, s.providerEndpoints[m.id] ?? '', persist: false);
+        continue;
+      }
+      ai.setApiKey(m.id, s.providerKeys[m.id] ?? '', persist: false);
+      final endpoint = s.providerEndpoints[m.id];
+      if (m.endpointLabel != null && endpoint != null) unawaited(ai.setEndpoint(m.id, endpoint, persist: false));
+    }
   }
 
   // Models and voice engines follow the keys: when they load and whenever
@@ -109,7 +121,22 @@ enum AiRouter {
   openRouter('openrouter', 'OpenRouter', 'OpenRouter'),
   gemini('google', 'Gemini', 'Google AI Studio'),
   openCode('opencode', 'OpenCode', 'OpenCode Zen'),
-  lmStudio('lmstudio', 'LM Studio', 'LM Studio');
+  lmStudio('lmstudio', 'LM Studio', 'LM Studio'),
+  openAI('openai', 'OpenAI', 'OpenAI'),
+  anthropic('anthropic', 'Anthropic', 'Anthropic'),
+  groq('groq', 'Groq', 'Groq'),
+  xai('xai', 'xAI', 'xAI (Grok)'),
+  deepSeek('deepseek', 'DeepSeek', 'DeepSeek'),
+  mistral('mistral', 'Mistral', 'Mistral AI'),
+  together('together', 'Together', 'Together AI'),
+  fireworks('fireworks', 'Fireworks', 'Fireworks AI'),
+  cerebras('cerebras', 'Cerebras', 'Cerebras'),
+  perplexity('perplexity', 'Perplexity', 'Perplexity'),
+  cohere('cohere', 'Cohere', 'Cohere'),
+  azure('azure', 'Azure', 'Azure OpenAI'),
+  bedrock('bedrock', 'Bedrock', 'Amazon Bedrock'),
+  vertex('vertex', 'Vertex', 'Google Vertex AI'),
+  ollama('ollama', 'Ollama', 'Ollama');
 
   const AiRouter(this.providerId, this.short, this.title);
   final String providerId;
@@ -125,7 +152,10 @@ enum AiRouter {
   static String nameOf(String modelId) => of(modelId)?.title ?? canonicalModelId(modelId).split(':').first;
 }
 
-const _providerPrefixes = ['gateway:', 'openrouter:', 'opencode:', 'google:', 'lmstudio:', 'elevenlabs:', 'addis:'];
+final _providerPrefixes = [
+  'gateway:', 'openrouter:', 'opencode:', 'google:', 'lmstudio:', 'elevenlabs:', 'addis:',
+  for (final m in moreProviders) '${m.id}:',
+];
 
 /// An omni_ai model id (`gateway:openai/gpt-5`) for one saved by earlier
 /// versions of the app: `or:` meant OpenRouter, `g:` Google AI Studio, and
@@ -181,7 +211,9 @@ bool keysChanged(AppSettings a, AppSettings b) =>
     a.geminiKey != b.geminiKey ||
     a.lmStudioUrl != b.lmStudioUrl ||
     a.elevenKey != b.elevenKey ||
-    a.addisKey != b.addisKey;
+    a.addisKey != b.addisKey ||
+    !mapEquals(a.providerKeys, b.providerKeys) ||
+    !mapEquals(a.providerEndpoints, b.providerEndpoints);
 
 /// [id] when its service has a key; otherwise the default [type] model of
 /// the first service the person added a key for (Vercel AI Gateway,
@@ -317,7 +349,10 @@ String aiErrorText(Object e) => switch (e) {
       'google' => 'a Google AI Studio Gemini',
       'elevenlabs' => 'an ElevenLabs',
       'addis' => 'an Addis AI',
-      _ => 'an API',
+      final id => switch (moreProviders.where((m) => m.id == id).firstOrNull) {
+        final MoreProvider m => 'a${'aeiou'.contains(m.title[0].toLowerCase()) ? 'n' : ''} ${m.title}',
+        null => 'an API',
+      },
     }} key in Settings to use this model.',
   AiCancelledException() => 'Stopped.',
   AiException(:final message) => message,
@@ -467,3 +502,74 @@ class ModelCatalogNotifier extends Notifier<CatalogState> {
 }
 
 final modelCatalogProvider = NotifierProvider<ModelCatalogNotifier, CatalogState>(ModelCatalogNotifier.new);
+
+
+/// A provider omni_ai added in 0.10–0.12, as Settings lists it.
+@immutable
+class MoreProvider {
+  const MoreProvider(
+    this.id,
+    this.title,
+    this.where, {
+    required this.help,
+    this.does = 'Chat',
+    this.endpointLabel,
+    this.endpointHint,
+    this.keyIsAddress = false,
+    this.balance = false,
+  });
+
+  /// omni_ai's provider id.
+  final String id;
+  final String title;
+
+  /// Where the key is made.
+  final String where;
+  final String help;
+
+  /// What it is used for here: "Chat", "Voice", "Images"…
+  final String does;
+
+  /// The extra field some need: Azure's endpoint, Bedrock's region,
+  /// Vertex's project, Ollama's address.
+  final String? endpointLabel;
+  final String? endpointHint;
+
+  /// Ollama needs no key; its address is everything.
+  final bool keyIsAddress;
+
+  /// Whether omni_ai can read the account's balance (`ai.credits`).
+  final bool balance;
+}
+
+/// Every provider Settings → AI → More providers offers, in that order.
+const moreProviders = <MoreProvider>[
+  MoreProvider('openai', 'OpenAI', 'platform.openai.com → API keys', help: 'https://platform.openai.com/api-keys', does: 'Chat, images, voice'),
+  MoreProvider('anthropic', 'Anthropic', 'console.anthropic.com → API keys', help: 'https://console.anthropic.com/settings/keys'),
+  MoreProvider('groq', 'Groq', 'console.groq.com → API keys. Very fast open models.', help: 'https://console.groq.com/keys', does: 'Chat, voice'),
+  MoreProvider('xai', 'xAI (Grok)', 'console.x.ai → API keys', help: 'https://console.x.ai', does: 'Chat, images'),
+  MoreProvider('deepseek', 'DeepSeek', 'platform.deepseek.com → API keys', help: 'https://platform.deepseek.com/api_keys', balance: true),
+  MoreProvider('mistral', 'Mistral AI', 'console.mistral.ai → API keys', help: 'https://console.mistral.ai/api-keys', does: 'Chat, voice'),
+  MoreProvider('together', 'Together AI', 'api.together.ai → Settings → API keys', help: 'https://api.together.ai/settings/api-keys'),
+  MoreProvider('fireworks', 'Fireworks AI', 'fireworks.ai → Account → API keys', help: 'https://fireworks.ai/account/api-keys'),
+  MoreProvider('cerebras', 'Cerebras', 'cloud.cerebras.ai → API keys', help: 'https://cloud.cerebras.ai'),
+  MoreProvider('perplexity', 'Perplexity', 'perplexity.ai → Settings → API. Answers with web sources.', help: 'https://www.perplexity.ai/settings/api'),
+  MoreProvider('cohere', 'Cohere', 'dashboard.cohere.com → API keys', help: 'https://dashboard.cohere.com/api-keys'),
+  MoreProvider('azure', 'Azure OpenAI', 'Azure portal → your OpenAI resource → Keys and Endpoint', help: 'https://portal.azure.com',
+      endpointLabel: 'Endpoint', endpointHint: 'https://my-resource.openai.azure.com'),
+  MoreProvider('bedrock', 'Amazon Bedrock', 'AWS console → Bedrock → API keys', help: 'https://console.aws.amazon.com/bedrock',
+      endpointLabel: 'Region', endpointHint: 'us-east-1'),
+  MoreProvider('vertex', 'Google Vertex AI', 'Google Cloud console → Vertex AI → API key', help: 'https://console.cloud.google.com/vertex-ai',
+      endpointLabel: 'Project', endpointHint: 'my-gcp-project'),
+  MoreProvider('ollama', 'Ollama', 'Models running on your computer: run `ollama serve` with OLLAMA_HOST=0.0.0.0 and use its address.',
+      help: 'https://ollama.com', endpointLabel: 'Address', endpointHint: '192.168.1.20:11434', keyIsAddress: true),
+  MoreProvider('deepgram', 'Deepgram', 'console.deepgram.com → API keys', help: 'https://console.deepgram.com', does: 'Voice, dictation'),
+  MoreProvider('assemblyai', 'AssemblyAI', 'assemblyai.com → Dashboard → API keys', help: 'https://www.assemblyai.com/dashboard', does: 'Dictation'),
+  MoreProvider('cartesia', 'Cartesia', 'play.cartesia.ai → API keys', help: 'https://play.cartesia.ai/keys', does: 'Voice'),
+  MoreProvider('fal', 'fal', 'fal.ai → Dashboard → Keys', help: 'https://fal.ai/dashboard/keys', does: 'Images, video'),
+  MoreProvider('replicate', 'Replicate', 'replicate.com → Account → API tokens', help: 'https://replicate.com/account/api-tokens', does: 'Images, video'),
+  MoreProvider('voyage', 'Voyage AI', 'dashboard.voyageai.com → API keys', help: 'https://dashboard.voyageai.com', does: 'Search ranking'),
+];
+
+/// Providers whose remaining balance omni_ai can read with `ai.credits`.
+const balanceProviders = {'gateway', 'openrouter', 'deepseek'};

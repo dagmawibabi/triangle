@@ -4,21 +4,21 @@ part of '../tdapi.dart';
 ///
 /// Describes subscription plan paid in Telegram Stars.
 ///
-/// * [period]: The number of seconds between consecutive Telegram Star debiting.
+/// * [period]: The number of seconds between consecutive Telegram Star debits.
 /// * [starCount]: The Telegram Star amount that must be paid for each period.
 final class StarSubscriptionPricing extends TdObject {
   /// **StarSubscriptionPricing** *(starSubscriptionPricing)* - basic class
   ///
   /// Describes subscription plan paid in Telegram Stars.
   ///
-  /// * [period]: The number of seconds between consecutive Telegram Star debiting.
+  /// * [period]: The number of seconds between consecutive Telegram Star debits.
   /// * [starCount]: The Telegram Star amount that must be paid for each period.
   const StarSubscriptionPricing({
     required this.period,
     required this.starCount,
   });
 
-  /// The number of seconds between consecutive Telegram Star debiting
+  /// The number of seconds between consecutive Telegram Star debits
   final int period;
 
   /// The Telegram Star amount that must be paid for each period
@@ -44,7 +44,7 @@ final class StarSubscriptionPricing extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [period]: The number of seconds between consecutive Telegram Star debiting
+  /// * [period]: The number of seconds between consecutive Telegram Star debits
   /// * [star_count]: The Telegram Star amount that must be paid for each period
   StarSubscriptionPricing copyWith({
     int? period,

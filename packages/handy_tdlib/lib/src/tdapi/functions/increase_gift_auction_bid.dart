@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **IncreaseGiftAuctionBid** *(increaseGiftAuctionBid)* - TDLib function
 ///
-/// Increases a bid for an auction gift without changing gift text and receiver.
+/// Increases a bid for an auction gift without changing the gift text and receiver.
 ///
 /// * [giftId]: Identifier of the gift to put the bid on.
 /// * [starCount]: The number of Telegram Stars to put in the bid.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class IncreaseGiftAuctionBid extends TdFunction {
   /// **IncreaseGiftAuctionBid** *(increaseGiftAuctionBid)* - TDLib function
   ///
-  /// Increases a bid for an auction gift without changing gift text and receiver.
+  /// Increases a bid for an auction gift without changing the gift text and receiver.
   ///
   /// * [giftId]: Identifier of the gift to put the bid on.
   /// * [starCount]: The number of Telegram Stars to put in the bid.

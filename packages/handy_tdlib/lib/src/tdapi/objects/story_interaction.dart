@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **StoryInteraction** *(storyInteraction)* - basic class
 ///
-/// Represents interaction with a story.
+/// Represents an interaction with a story.
 ///
 /// * [actorId]: Identifier of the user or chat that made the interaction.
 /// * [interactionDate]: Approximate point in time (Unix timestamp) when the interaction happened.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class StoryInteraction extends TdObject {
   /// **StoryInteraction** *(storyInteraction)* - basic class
   ///
-  /// Represents interaction with a story.
+  /// Represents an interaction with a story.
   ///
   /// * [actorId]: Identifier of the user or chat that made the interaction.
   /// * [interactionDate]: Approximate point in time (Unix timestamp) when the interaction happened.

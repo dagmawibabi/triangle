@@ -108,14 +108,14 @@ final class ReportStoryResultOk extends ReportStoryResult {
 
 /// **ReportStoryResultOptionRequired** *(reportStoryResultOptionRequired)* - child of ReportStoryResult
 ///
-/// The user must choose an option to report the story and repeat request with the chosen option.
+/// The user must choose an option to report the story and repeat the request with the chosen option.
 ///
 /// * [title]: Title for the option choice.
 /// * [options]: List of available options.
 final class ReportStoryResultOptionRequired extends ReportStoryResult {
   /// **ReportStoryResultOptionRequired** *(reportStoryResultOptionRequired)* - child of ReportStoryResult
   ///
-  /// The user must choose an option to report the story and repeat request with the chosen option.
+  /// The user must choose an option to report the story and repeat the request with the chosen option.
   ///
   /// * [title]: Title for the option choice.
   /// * [options]: List of available options.

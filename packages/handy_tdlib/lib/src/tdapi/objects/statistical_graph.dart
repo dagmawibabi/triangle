@@ -50,17 +50,17 @@ sealed class StatisticalGraph extends TdObject {
 
 /// **StatisticalGraphData** *(statisticalGraphData)* - child of StatisticalGraph
 ///
-/// A graph data.
+/// Graph data.
 ///
 /// * [jsonData]: Graph data in JSON format.
-/// * [zoomToken]: If non-empty, a token which can be used to receive a zoomed in graph.
+/// * [zoomToken]: If non-empty, a token that can be used to receive a zoomed-in graph.
 final class StatisticalGraphData extends StatisticalGraph {
   /// **StatisticalGraphData** *(statisticalGraphData)* - child of StatisticalGraph
   ///
-  /// A graph data.
+  /// Graph data.
   ///
   /// * [jsonData]: Graph data in JSON format.
-  /// * [zoomToken]: If non-empty, a token which can be used to receive a zoomed in graph.
+  /// * [zoomToken]: If non-empty, a token that can be used to receive a zoomed-in graph.
   const StatisticalGraphData({
     required this.jsonData,
     required this.zoomToken,
@@ -71,7 +71,7 @@ final class StatisticalGraphData extends StatisticalGraph {
   /// Graph data in JSON format
   final String jsonData;
 
-  /// If non-empty, a token which can be used to receive a zoomed in graph
+  /// If non-empty, a token that can be used to receive a zoomed-in graph
   final String zoomToken;
 
   /// [extra] callback sign
@@ -105,7 +105,7 @@ final class StatisticalGraphData extends StatisticalGraph {
   ///
   /// Properties:
   /// * [json_data]: Graph data in JSON format
-  /// * [zoom_token]: If non-empty, a token which can be used to receive a zoomed in graph
+  /// * [zoom_token]: If non-empty, a token that can be used to receive a zoomed-in graph
   @override
   StatisticalGraphData copyWith({
     String? jsonData,

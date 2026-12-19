@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **SetMenuButton** *(setMenuButton)* - TDLib function
 ///
-/// Sets menu button for the given user or for all users; for bots only.
+/// Sets the menu button for the given user or for all users; for bots only.
 ///
-/// * [userId]: Identifier of the user or 0 to set menu button for all users.
+/// * [userId]: Identifier of the user or 0 to set the menu button for all users.
 /// * [menuButton]: New menu button.
 ///
 /// [Ok] is returned on completion.
 final class SetMenuButton extends TdFunction {
   /// **SetMenuButton** *(setMenuButton)* - TDLib function
   ///
-  /// Sets menu button for the given user or for all users; for bots only.
+  /// Sets the menu button for the given user or for all users; for bots only.
   ///
-  /// * [userId]: Identifier of the user or 0 to set menu button for all users.
+  /// * [userId]: Identifier of the user or 0 to set the menu button for all users.
   /// * [menuButton]: New menu button.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetMenuButton extends TdFunction {
     required this.menuButton,
   });
 
-  /// Identifier of the user or 0 to set menu button for all users
+  /// Identifier of the user or 0 to set the menu button for all users
   final int userId;
 
   /// New menu button
@@ -42,7 +42,7 @@ final class SetMenuButton extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [user_id]: Identifier of the user or 0 to set menu button for all users
+  /// * [user_id]: Identifier of the user or 0 to set the menu button for all users
   /// * [menu_button]: New menu button
   SetMenuButton copyWith({
     int? userId,

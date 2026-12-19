@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **SetProfileAccentColor** *(setProfileAccentColor)* - TDLib function
 ///
-/// Changes accent color and background custom emoji for profile of the current user; for Telegram Premium users only.
+/// Changes the accent color and background custom emoji for the profile of the current user; for Telegram Premium users only.
 ///
-/// * [profileAccentColorId]: Identifier of the accent color to use for profile; pass -1 if none.
+/// * [profileAccentColorId]: Identifier of the accent color to use for the profile; pass -1 if none.
 /// * [profileBackgroundCustomEmojiId]: Identifier of a custom emoji to be shown on the user's profile photo background; 0 if none.
 ///
 /// [Ok] is returned on completion.
 final class SetProfileAccentColor extends TdFunction {
   /// **SetProfileAccentColor** *(setProfileAccentColor)* - TDLib function
   ///
-  /// Changes accent color and background custom emoji for profile of the current user; for Telegram Premium users only.
+  /// Changes the accent color and background custom emoji for the profile of the current user; for Telegram Premium users only.
   ///
-  /// * [profileAccentColorId]: Identifier of the accent color to use for profile; pass -1 if none.
+  /// * [profileAccentColorId]: Identifier of the accent color to use for the profile; pass -1 if none.
   /// * [profileBackgroundCustomEmojiId]: Identifier of a custom emoji to be shown on the user's profile photo background; 0 if none.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetProfileAccentColor extends TdFunction {
     required this.profileBackgroundCustomEmojiId,
   });
 
-  /// Identifier of the accent color to use for profile; pass -1 if none
+  /// Identifier of the accent color to use for the profile; pass -1 if none
   final int profileAccentColorId;
 
   /// Identifier of a custom emoji to be shown on the user's profile photo background; 0 if none
@@ -42,7 +42,7 @@ final class SetProfileAccentColor extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [profile_accent_color_id]: Identifier of the accent color to use for profile; pass -1 if none
+  /// * [profile_accent_color_id]: Identifier of the accent color to use for the profile; pass -1 if none
   /// * [profile_background_custom_emoji_id]: Identifier of a custom emoji to be shown on the user's profile photo background; 0 if none
   SetProfileAccentColor copyWith({
     int? profileAccentColorId,

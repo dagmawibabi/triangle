@@ -2,20 +2,20 @@ part of '../tdapi.dart';
 
 /// **SaveApplicationLogEvent** *(saveApplicationLogEvent)* - TDLib function
 ///
-/// Saves application log event on the server. Can be called before authorization.
+/// Saves an application log event on the server. Can be called before authorization.
 ///
 /// * [type]: Event type.
-/// * [chatId]: Optional chat identifier, associated with the event.
+/// * [chatId]: Optional chat identifier associated with the event.
 /// * [data]: The log event data.
 ///
 /// [Ok] is returned on completion.
 final class SaveApplicationLogEvent extends TdFunction {
   /// **SaveApplicationLogEvent** *(saveApplicationLogEvent)* - TDLib function
   ///
-  /// Saves application log event on the server. Can be called before authorization.
+  /// Saves an application log event on the server. Can be called before authorization.
   ///
   /// * [type]: Event type.
-  /// * [chatId]: Optional chat identifier, associated with the event.
+  /// * [chatId]: Optional chat identifier associated with the event.
   /// * [data]: The log event data.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class SaveApplicationLogEvent extends TdFunction {
   /// Event type
   final String type;
 
-  /// Optional chat identifier, associated with the event
+  /// Optional chat identifier associated with the event
   final int chatId;
 
   /// The log event data
@@ -50,7 +50,7 @@ final class SaveApplicationLogEvent extends TdFunction {
   ///
   /// Properties:
   /// * [type]: Event type
-  /// * [chat_id]: Optional chat identifier, associated with the event
+  /// * [chat_id]: Optional chat identifier associated with the event
   /// * [data]: The log event data
   SaveApplicationLogEvent copyWith({
     String? type,

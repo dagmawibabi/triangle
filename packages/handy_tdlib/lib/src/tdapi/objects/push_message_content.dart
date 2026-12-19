@@ -589,21 +589,21 @@ final class PushMessageContentDocument extends PushMessageContent {
 ///
 /// A message with a game.
 ///
-/// * [title]: Game title, empty for pinned game message.
+/// * [title]: Game title; empty for a pinned game message.
 /// * [isPinned]: True, if the message is a pinned message with the specified content.
 final class PushMessageContentGame extends PushMessageContent {
   /// **PushMessageContentGame** *(pushMessageContentGame)* - child of PushMessageContent
   ///
   /// A message with a game.
   ///
-  /// * [title]: Game title, empty for pinned game message.
+  /// * [title]: Game title; empty for a pinned game message.
   /// * [isPinned]: True, if the message is a pinned message with the specified content.
   const PushMessageContentGame({
     required this.title,
     required this.isPinned,
   });
 
-  /// Game title, empty for pinned game message
+  /// Game title; empty for a pinned game message
   final String title;
 
   /// True, if the message is a pinned message with the specified content
@@ -629,7 +629,7 @@ final class PushMessageContentGame extends PushMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [title]: Game title, empty for pinned game message
+  /// * [title]: Game title; empty for a pinned game message
   /// * [is_pinned]: True, if the message is a pinned message with the specified content
   @override
   PushMessageContentGame copyWith({
@@ -657,16 +657,16 @@ final class PushMessageContentGame extends PushMessageContent {
 ///
 /// A new high score was achieved in a game.
 ///
-/// * [title]: Game title, empty for pinned message.
-/// * [score]: New score, 0 for pinned message.
+/// * [title]: Game title; empty for a pinned message.
+/// * [score]: New score; 0 for a pinned message.
 /// * [isPinned]: True, if the message is a pinned message with the specified content.
 final class PushMessageContentGameScore extends PushMessageContent {
   /// **PushMessageContentGameScore** *(pushMessageContentGameScore)* - child of PushMessageContent
   ///
   /// A new high score was achieved in a game.
   ///
-  /// * [title]: Game title, empty for pinned message.
-  /// * [score]: New score, 0 for pinned message.
+  /// * [title]: Game title; empty for a pinned message.
+  /// * [score]: New score; 0 for a pinned message.
   /// * [isPinned]: True, if the message is a pinned message with the specified content.
   const PushMessageContentGameScore({
     required this.title,
@@ -674,10 +674,10 @@ final class PushMessageContentGameScore extends PushMessageContent {
     required this.isPinned,
   });
 
-  /// Game title, empty for pinned message
+  /// Game title; empty for a pinned message
   final String title;
 
-  /// New score, 0 for pinned message
+  /// New score; 0 for a pinned message
   final int score;
 
   /// True, if the message is a pinned message with the specified content
@@ -705,8 +705,8 @@ final class PushMessageContentGameScore extends PushMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [title]: Game title, empty for pinned message
-  /// * [score]: New score, 0 for pinned message
+  /// * [title]: Game title; empty for a pinned message
+  /// * [score]: New score; 0 for a pinned message
   /// * [is_pinned]: True, if the message is a pinned message with the specified content
   @override
   PushMessageContentGameScore copyWith({
@@ -872,21 +872,21 @@ final class PushMessageContentLocation extends PushMessageContent {
 ///
 /// A message with paid media.
 ///
-/// * [starCount]: Number of Telegram Stars needed to buy access to the media in the message; 0 for pinned message.
+/// * [starCount]: Number of Telegram Stars needed to buy access to the media in the message; 0 for a pinned message.
 /// * [isPinned]: True, if the message is a pinned message with the specified content.
 final class PushMessageContentPaidMedia extends PushMessageContent {
   /// **PushMessageContentPaidMedia** *(pushMessageContentPaidMedia)* - child of PushMessageContent
   ///
   /// A message with paid media.
   ///
-  /// * [starCount]: Number of Telegram Stars needed to buy access to the media in the message; 0 for pinned message.
+  /// * [starCount]: Number of Telegram Stars needed to buy access to the media in the message; 0 for a pinned message.
   /// * [isPinned]: True, if the message is a pinned message with the specified content.
   const PushMessageContentPaidMedia({
     required this.starCount,
     required this.isPinned,
   });
 
-  /// Number of Telegram Stars needed to buy access to the media in the message; 0 for pinned message
+  /// Number of Telegram Stars needed to buy access to the media in the message; 0 for a pinned message
   final int starCount;
 
   /// True, if the message is a pinned message with the specified content
@@ -912,7 +912,7 @@ final class PushMessageContentPaidMedia extends PushMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [star_count]: Number of Telegram Stars needed to buy access to the media in the message; 0 for pinned message
+  /// * [star_count]: Number of Telegram Stars needed to buy access to the media in the message; 0 for a pinned message
   /// * [is_pinned]: True, if the message is a pinned message with the specified content
   @override
   PushMessageContentPaidMedia copyWith({
@@ -1167,16 +1167,16 @@ final class PushMessageContentPremiumGiftCode extends PushMessageContent {
 ///
 /// A message with a giveaway.
 ///
-/// * [winnerCount]: Number of users who will receive giveaway prizes; 0 for pinned message.
-/// * [prize]: Prize of the giveaway; may be null for pinned message *(optional)*.
+/// * [winnerCount]: Number of users who will receive giveaway prizes; 0 for a pinned message.
+/// * [prize]: Prize of the giveaway; may be null for a pinned message *(optional)*.
 /// * [isPinned]: True, if the message is a pinned message with the specified content.
 final class PushMessageContentGiveaway extends PushMessageContent {
   /// **PushMessageContentGiveaway** *(pushMessageContentGiveaway)* - child of PushMessageContent
   ///
   /// A message with a giveaway.
   ///
-  /// * [winnerCount]: Number of users who will receive giveaway prizes; 0 for pinned message.
-  /// * [prize]: Prize of the giveaway; may be null for pinned message *(optional)*.
+  /// * [winnerCount]: Number of users who will receive giveaway prizes; 0 for a pinned message.
+  /// * [prize]: Prize of the giveaway; may be null for a pinned message *(optional)*.
   /// * [isPinned]: True, if the message is a pinned message with the specified content.
   const PushMessageContentGiveaway({
     required this.winnerCount,
@@ -1184,10 +1184,10 @@ final class PushMessageContentGiveaway extends PushMessageContent {
     required this.isPinned,
   });
 
-  /// Number of users who will receive giveaway prizes; 0 for pinned message
+  /// Number of users who will receive giveaway prizes; 0 for a pinned message
   final int winnerCount;
 
-  /// Prize of the giveaway; may be null for pinned message
+  /// Prize of the giveaway; may be null for a pinned message
   final GiveawayPrize? prize;
 
   /// True, if the message is a pinned message with the specified content
@@ -1217,8 +1217,8 @@ final class PushMessageContentGiveaway extends PushMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [winner_count]: Number of users who will receive giveaway prizes; 0 for pinned message
-  /// * [prize]: Prize of the giveaway; may be null for pinned message
+  /// * [winner_count]: Number of users who will receive giveaway prizes; 0 for a pinned message
+  /// * [prize]: Prize of the giveaway; may be null for a pinned message
   /// * [is_pinned]: True, if the message is a pinned message with the specified content
   @override
   PushMessageContentGiveaway copyWith({
@@ -1386,24 +1386,24 @@ final class PushMessageContentTonConnectRequest extends PushMessageContent {
 ///
 /// A message with a gift.
 ///
-/// * [starCount]: Number of Telegram Stars that sender paid for the gift.
-/// * [isPrepaidUpgrade]: True, if the message is about prepaid upgrade of the gift by another user instead of actual receiving of a new gift.
+/// * [starCount]: Number of Telegram Stars that the sender paid for the gift.
+/// * [isPrepaidUpgrade]: True, if the message is about a prepaid upgrade of the gift by another user instead of the actual receipt of a new gift.
 final class PushMessageContentGift extends PushMessageContent {
   /// **PushMessageContentGift** *(pushMessageContentGift)* - child of PushMessageContent
   ///
   /// A message with a gift.
   ///
-  /// * [starCount]: Number of Telegram Stars that sender paid for the gift.
-  /// * [isPrepaidUpgrade]: True, if the message is about prepaid upgrade of the gift by another user instead of actual receiving of a new gift.
+  /// * [starCount]: Number of Telegram Stars that the sender paid for the gift.
+  /// * [isPrepaidUpgrade]: True, if the message is about a prepaid upgrade of the gift by another user instead of the actual receipt of a new gift.
   const PushMessageContentGift({
     required this.starCount,
     required this.isPrepaidUpgrade,
   });
 
-  /// Number of Telegram Stars that sender paid for the gift
+  /// Number of Telegram Stars that the sender paid for the gift
   final int starCount;
 
-  /// True, if the message is about prepaid upgrade of the gift by another user instead of actual receiving of a new gift
+  /// True, if the message is about a prepaid upgrade of the gift by another user instead of the actual receipt of a new gift
   final bool isPrepaidUpgrade;
 
   /// Parse from a json
@@ -1426,8 +1426,8 @@ final class PushMessageContentGift extends PushMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [star_count]: Number of Telegram Stars that sender paid for the gift
-  /// * [is_prepaid_upgrade]: True, if the message is about prepaid upgrade of the gift by another user instead of actual receiving of a new gift
+  /// * [star_count]: Number of Telegram Stars that the sender paid for the gift
+  /// * [is_prepaid_upgrade]: True, if the message is about a prepaid upgrade of the gift by another user instead of the actual receipt of a new gift
   @override
   PushMessageContentGift copyWith({
     int? starCount,
@@ -1454,24 +1454,24 @@ final class PushMessageContentGift extends PushMessageContent {
 ///
 /// A message with an upgraded gift.
 ///
-/// * [isUpgrade]: True, if the gift was obtained by upgrading of a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift.
-/// * [isPrepaidUpgrade]: True, if the message is about completion of prepaid upgrade of the gift instead of actual receiving of a new gift.
+/// * [isUpgrade]: True, if the gift was obtained by upgrading a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift.
+/// * [isPrepaidUpgrade]: True, if the message is about the completion of a prepaid upgrade of the gift instead of the actual receipt of a new gift.
 final class PushMessageContentUpgradedGift extends PushMessageContent {
   /// **PushMessageContentUpgradedGift** *(pushMessageContentUpgradedGift)* - child of PushMessageContent
   ///
   /// A message with an upgraded gift.
   ///
-  /// * [isUpgrade]: True, if the gift was obtained by upgrading of a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift.
-  /// * [isPrepaidUpgrade]: True, if the message is about completion of prepaid upgrade of the gift instead of actual receiving of a new gift.
+  /// * [isUpgrade]: True, if the gift was obtained by upgrading a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift.
+  /// * [isPrepaidUpgrade]: True, if the message is about the completion of a prepaid upgrade of the gift instead of the actual receipt of a new gift.
   const PushMessageContentUpgradedGift({
     required this.isUpgrade,
     required this.isPrepaidUpgrade,
   });
 
-  /// True, if the gift was obtained by upgrading of a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift
+  /// True, if the gift was obtained by upgrading a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift
   final bool isUpgrade;
 
-  /// True, if the message is about completion of prepaid upgrade of the gift instead of actual receiving of a new gift
+  /// True, if the message is about the completion of a prepaid upgrade of the gift instead of the actual receipt of a new gift
   final bool isPrepaidUpgrade;
 
   /// Parse from a json
@@ -1494,8 +1494,8 @@ final class PushMessageContentUpgradedGift extends PushMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [is_upgrade]: True, if the gift was obtained by upgrading of a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift
-  /// * [is_prepaid_upgrade]: True, if the message is about completion of prepaid upgrade of the gift instead of actual receiving of a new gift
+  /// * [is_upgrade]: True, if the gift was obtained by upgrading a previously received gift; otherwise, if is_prepaid_upgrade == false, then this is a transferred or resold gift
+  /// * [is_prepaid_upgrade]: True, if the message is about the completion of a prepaid upgrade of the gift instead of the actual receipt of a new gift
   @override
   PushMessageContentUpgradedGift copyWith({
     bool? isUpgrade,
@@ -2837,14 +2837,14 @@ final class PushMessageContentSuggestBirthdate extends PushMessageContent {
 
 /// **PushMessageContentProximityAlertTriggered** *(pushMessageContentProximityAlertTriggered)* - child of PushMessageContent
 ///
-/// A user in the chat came within proximity alert range from the current user.
+/// A user in the chat came within the proximity alert range from the current user.
 ///
 /// * [distance]: The distance to the user.
 final class PushMessageContentProximityAlertTriggered
     extends PushMessageContent {
   /// **PushMessageContentProximityAlertTriggered** *(pushMessageContentProximityAlertTriggered)* - child of PushMessageContent
   ///
-  /// A user in the chat came within proximity alert range from the current user.
+  /// A user in the chat came within the proximity alert range from the current user.
   ///
   /// * [distance]: The distance to the user.
   const PushMessageContentProximityAlertTriggered({

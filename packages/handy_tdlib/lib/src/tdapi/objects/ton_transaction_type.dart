@@ -389,8 +389,8 @@ final class TonTransactionTypeUpgradedGiftPurchase extends TonTransactionType {
 ///
 /// * [userId]: Identifier of the user who bought the gift.
 /// * [gift]: The gift.
-/// * [commissionPerMille]: The number of Grams received by the Telegram for each 1000 Grams received by the seller of the gift.
-/// * [commissionGramAmount]: The Gram amount that was received by the Telegram; in the smallest units of the currency.
+/// * [commissionPerMille]: The number of Grams received by Telegram for each 1000 Grams received by the seller of the gift.
+/// * [commissionGramAmount]: The Gram amount that was received by Telegram, in the smallest units of the currency.
 /// * [viaOffer]: True, if the gift was sold through a purchase offer.
 final class TonTransactionTypeUpgradedGiftSale extends TonTransactionType {
   /// **TonTransactionTypeUpgradedGiftSale** *(tonTransactionTypeUpgradedGiftSale)* - child of TonTransactionType
@@ -399,8 +399,8 @@ final class TonTransactionTypeUpgradedGiftSale extends TonTransactionType {
   ///
   /// * [userId]: Identifier of the user who bought the gift.
   /// * [gift]: The gift.
-  /// * [commissionPerMille]: The number of Grams received by the Telegram for each 1000 Grams received by the seller of the gift.
-  /// * [commissionGramAmount]: The Gram amount that was received by the Telegram; in the smallest units of the currency.
+  /// * [commissionPerMille]: The number of Grams received by Telegram for each 1000 Grams received by the seller of the gift.
+  /// * [commissionGramAmount]: The Gram amount that was received by Telegram, in the smallest units of the currency.
   /// * [viaOffer]: True, if the gift was sold through a purchase offer.
   const TonTransactionTypeUpgradedGiftSale({
     required this.userId,
@@ -416,10 +416,10 @@ final class TonTransactionTypeUpgradedGiftSale extends TonTransactionType {
   /// The gift
   final UpgradedGift gift;
 
-  /// The number of Grams received by the Telegram for each 1000 Grams received by the seller of the gift
+  /// The number of Grams received by Telegram for each 1000 Grams received by the seller of the gift
   final int commissionPerMille;
 
-  /// The Gram amount that was received by the Telegram; in the smallest units of the currency
+  /// The Gram amount that was received by Telegram, in the smallest units of the currency
   final int commissionGramAmount;
 
   /// True, if the gift was sold through a purchase offer
@@ -454,8 +454,8 @@ final class TonTransactionTypeUpgradedGiftSale extends TonTransactionType {
   /// Properties:
   /// * [user_id]: Identifier of the user who bought the gift
   /// * [gift]: The gift
-  /// * [commission_per_mille]: The number of Grams received by the Telegram for each 1000 Grams received by the seller of the gift
-  /// * [commission_gram_amount]: The Gram amount that was received by the Telegram; in the smallest units of the currency
+  /// * [commission_per_mille]: The number of Grams received by Telegram for each 1000 Grams received by the seller of the gift
+  /// * [commission_gram_amount]: The Gram amount that was received by Telegram, in the smallest units of the currency
   /// * [via_offer]: True, if the gift was sold through a purchase offer
   @override
   TonTransactionTypeUpgradedGiftSale copyWith({
@@ -487,11 +487,11 @@ final class TonTransactionTypeUpgradedGiftSale extends TonTransactionType {
 
 /// **TonTransactionTypeStakeDiceStake** *(tonTransactionTypeStakeDiceStake)* - child of TonTransactionType
 ///
-/// The transaction is a payment for stake dice throw.
+/// The transaction is a payment for a stake dice throw.
 final class TonTransactionTypeStakeDiceStake extends TonTransactionType {
   /// **TonTransactionTypeStakeDiceStake** *(tonTransactionTypeStakeDiceStake)* - child of TonTransactionType
   ///
-  /// The transaction is a payment for stake dice throw.
+  /// The transaction is a payment for a stake dice throw.
   const TonTransactionTypeStakeDiceStake();
 
   /// Parse from a json
@@ -526,11 +526,11 @@ final class TonTransactionTypeStakeDiceStake extends TonTransactionType {
 
 /// **TonTransactionTypeStakeDicePayout** *(tonTransactionTypeStakeDicePayout)* - child of TonTransactionType
 ///
-/// The transaction is a payment for successful stake dice throw.
+/// The transaction is a payment for a successful stake dice throw.
 final class TonTransactionTypeStakeDicePayout extends TonTransactionType {
   /// **TonTransactionTypeStakeDicePayout** *(tonTransactionTypeStakeDicePayout)* - child of TonTransactionType
   ///
-  /// The transaction is a payment for successful stake dice throw.
+  /// The transaction is a payment for a successful stake dice throw.
   const TonTransactionTypeStakeDicePayout();
 
   /// Parse from a json

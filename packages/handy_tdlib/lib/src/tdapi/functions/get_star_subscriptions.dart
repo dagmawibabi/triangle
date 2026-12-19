@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns the list of Telegram Star subscriptions for the current user.
 ///
 /// * [onlyExpiring]: Pass true to receive only expiring subscriptions for which there aren't enough Telegram Stars to extend.
-/// * [offset]: Offset of the first subscription to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first subscription to return as received from the previous request; use an empty string to get the first chunk of results.
 ///
 /// [StarSubscriptions] is returned on completion.
 final class GetStarSubscriptions extends TdFunction {
@@ -14,7 +14,7 @@ final class GetStarSubscriptions extends TdFunction {
   /// Returns the list of Telegram Star subscriptions for the current user.
   ///
   /// * [onlyExpiring]: Pass true to receive only expiring subscriptions for which there aren't enough Telegram Stars to extend.
-  /// * [offset]: Offset of the first subscription to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first subscription to return as received from the previous request; use an empty string to get the first chunk of results.
   ///
   /// [StarSubscriptions] is returned on completion.
   const GetStarSubscriptions({
@@ -25,7 +25,7 @@ final class GetStarSubscriptions extends TdFunction {
   /// Pass true to receive only expiring subscriptions for which there aren't enough Telegram Stars to extend
   final bool onlyExpiring;
 
-  /// Offset of the first subscription to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first subscription to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class GetStarSubscriptions extends TdFunction {
   ///
   /// Properties:
   /// * [only_expiring]: Pass true to receive only expiring subscriptions for which there aren't enough Telegram Stars to extend
-  /// * [offset]: Offset of the first subscription to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first subscription to return as received from the previous request; use an empty string to get the first chunk of results
   GetStarSubscriptions copyWith({
     bool? onlyExpiring,
     String? offset,

@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **SetQuickReplyShortcutName** *(setQuickReplyShortcutName)* - TDLib function
 ///
-/// Changes name of a quick reply shortcut.
+/// Changes the name of a quick reply shortcut.
 ///
 /// * [shortcutId]: Unique identifier of the quick reply shortcut.
-/// * [name]: New name for the shortcut. Use checkQuickReplyShortcutName to check its validness.
+/// * [name]: New name for the shortcut. Use checkQuickReplyShortcutName to check its validity.
 ///
 /// [Ok] is returned on completion.
 final class SetQuickReplyShortcutName extends TdFunction {
   /// **SetQuickReplyShortcutName** *(setQuickReplyShortcutName)* - TDLib function
   ///
-  /// Changes name of a quick reply shortcut.
+  /// Changes the name of a quick reply shortcut.
   ///
   /// * [shortcutId]: Unique identifier of the quick reply shortcut.
-  /// * [name]: New name for the shortcut. Use checkQuickReplyShortcutName to check its validness.
+  /// * [name]: New name for the shortcut. Use checkQuickReplyShortcutName to check its validity.
   ///
   /// [Ok] is returned on completion.
   const SetQuickReplyShortcutName({
@@ -25,7 +25,7 @@ final class SetQuickReplyShortcutName extends TdFunction {
   /// Unique identifier of the quick reply shortcut
   final int shortcutId;
 
-  /// New name for the shortcut. Use checkQuickReplyShortcutName to check its validness
+  /// New name for the shortcut. Use checkQuickReplyShortcutName to check its validity
   final String name;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetQuickReplyShortcutName extends TdFunction {
   ///
   /// Properties:
   /// * [shortcut_id]: Unique identifier of the quick reply shortcut
-  /// * [name]: New name for the shortcut. Use checkQuickReplyShortcutName to check its validness
+  /// * [name]: New name for the shortcut. Use checkQuickReplyShortcutName to check its validity
   SetQuickReplyShortcutName copyWith({
     int? shortcutId,
     String? name,

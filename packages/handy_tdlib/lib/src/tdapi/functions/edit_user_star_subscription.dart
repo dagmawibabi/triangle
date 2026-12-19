@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditUserStarSubscription** *(editUserStarSubscription)* - TDLib function
 ///
-/// Cancels or re-enables Telegram Star subscription for a user; for bots only.
+/// Cancels or re-enables a Telegram Star subscription for a user; for bots only.
 ///
 /// * [userId]: User identifier.
 /// * [telegramPaymentChargeId]: Telegram payment identifier of the subscription.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class EditUserStarSubscription extends TdFunction {
   /// **EditUserStarSubscription** *(editUserStarSubscription)* - TDLib function
   ///
-  /// Cancels or re-enables Telegram Star subscription for a user; for bots only.
+  /// Cancels or re-enables a Telegram Star subscription for a user; for bots only.
   ///
   /// * [userId]: User identifier.
   /// * [telegramPaymentChargeId]: Telegram payment identifier of the subscription.

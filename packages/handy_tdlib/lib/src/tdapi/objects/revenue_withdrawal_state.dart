@@ -50,11 +50,11 @@ sealed class RevenueWithdrawalState extends TdObject {
 
 /// **RevenueWithdrawalStatePending** *(revenueWithdrawalStatePending)* - child of RevenueWithdrawalState
 ///
-/// Withdrawal is pending.
+/// The withdrawal is pending.
 final class RevenueWithdrawalStatePending extends RevenueWithdrawalState {
   /// **RevenueWithdrawalStatePending** *(revenueWithdrawalStatePending)* - child of RevenueWithdrawalState
   ///
-  /// Withdrawal is pending.
+  /// The withdrawal is pending.
   const RevenueWithdrawalStatePending();
 
   /// Parse from a json
@@ -88,14 +88,14 @@ final class RevenueWithdrawalStatePending extends RevenueWithdrawalState {
 
 /// **RevenueWithdrawalStateSucceeded** *(revenueWithdrawalStateSucceeded)* - child of RevenueWithdrawalState
 ///
-/// Withdrawal succeeded.
+/// The withdrawal succeeded.
 ///
 /// * [date]: Point in time (Unix timestamp) when the withdrawal was completed.
 /// * [url]: The URL where the withdrawal transaction can be viewed.
 final class RevenueWithdrawalStateSucceeded extends RevenueWithdrawalState {
   /// **RevenueWithdrawalStateSucceeded** *(revenueWithdrawalStateSucceeded)* - child of RevenueWithdrawalState
   ///
-  /// Withdrawal succeeded.
+  /// The withdrawal succeeded.
   ///
   /// * [date]: Point in time (Unix timestamp) when the withdrawal was completed.
   /// * [url]: The URL where the withdrawal transaction can be viewed.
@@ -156,11 +156,11 @@ final class RevenueWithdrawalStateSucceeded extends RevenueWithdrawalState {
 
 /// **RevenueWithdrawalStateFailed** *(revenueWithdrawalStateFailed)* - child of RevenueWithdrawalState
 ///
-/// Withdrawal failed.
+/// The withdrawal failed.
 final class RevenueWithdrawalStateFailed extends RevenueWithdrawalState {
   /// **RevenueWithdrawalStateFailed** *(revenueWithdrawalStateFailed)* - child of RevenueWithdrawalState
   ///
-  /// Withdrawal failed.
+  /// The withdrawal failed.
   const RevenueWithdrawalStateFailed();
 
   /// Parse from a json

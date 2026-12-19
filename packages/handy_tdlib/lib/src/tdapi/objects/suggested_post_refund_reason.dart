@@ -47,12 +47,12 @@ sealed class SuggestedPostRefundReason extends TdObject {
 
 /// **SuggestedPostRefundReasonPostDeleted** *(suggestedPostRefundReasonPostDeleted)* - child of SuggestedPostRefundReason
 ///
-/// The post was refunded, because it was deleted by channel administrators in less than getOption("suggested_post_lifetime_min") seconds.
+/// The post was refunded because it was deleted by channel administrators in less than getOption("suggested_post_lifetime_min") seconds.
 final class SuggestedPostRefundReasonPostDeleted
     extends SuggestedPostRefundReason {
   /// **SuggestedPostRefundReasonPostDeleted** *(suggestedPostRefundReasonPostDeleted)* - child of SuggestedPostRefundReason
   ///
-  /// The post was refunded, because it was deleted by channel administrators in less than getOption("suggested_post_lifetime_min") seconds.
+  /// The post was refunded because it was deleted by channel administrators in less than getOption("suggested_post_lifetime_min") seconds.
   const SuggestedPostRefundReasonPostDeleted();
 
   /// Parse from a json
@@ -87,12 +87,12 @@ final class SuggestedPostRefundReasonPostDeleted
 
 /// **SuggestedPostRefundReasonPaymentRefunded** *(suggestedPostRefundReasonPaymentRefunded)* - child of SuggestedPostRefundReason
 ///
-/// The post was refunded, because the payment for the post was refunded.
+/// The post was refunded because the payment for the post was refunded.
 final class SuggestedPostRefundReasonPaymentRefunded
     extends SuggestedPostRefundReason {
   /// **SuggestedPostRefundReasonPaymentRefunded** *(suggestedPostRefundReasonPaymentRefunded)* - child of SuggestedPostRefundReason
   ///
-  /// The post was refunded, because the payment for the post was refunded.
+  /// The post was refunded because the payment for the post was refunded.
   const SuggestedPostRefundReasonPaymentRefunded();
 
   /// Parse from a json

@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetDefaultChatPhotoCustomEmojiStickers** *(getDefaultChatPhotoCustomEmojiStickers)* - TDLib function
 ///
-/// Returns default list of custom emoji stickers for placing on a chat photo.
+/// Returns the default list of custom emoji stickers for placing on a chat photo.
 ///
 /// [Stickers] is returned on completion.
 final class GetDefaultChatPhotoCustomEmojiStickers extends TdFunction {
   /// **GetDefaultChatPhotoCustomEmojiStickers** *(getDefaultChatPhotoCustomEmojiStickers)* - TDLib function
   ///
-  /// Returns default list of custom emoji stickers for placing on a chat photo.
+  /// Returns the default list of custom emoji stickers for placing on a chat photo.
   ///
   /// [Stickers] is returned on completion.
   const GetDefaultChatPhotoCustomEmojiStickers();

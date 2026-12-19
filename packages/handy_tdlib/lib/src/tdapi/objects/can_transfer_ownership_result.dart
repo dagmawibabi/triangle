@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **CanTransferOwnershipResult** *(canTransferOwnershipResult)* - parent
 ///
-/// Represents result of checking whether the current session can be used to transfer a chat ownership to another user.
+/// Represents result of checking whether the current session can be used to transfer chat ownership to another user.
 sealed class CanTransferOwnershipResult extends TdObject {
   /// **CanTransferOwnershipResult** *(canTransferOwnershipResult)* - parent
   ///
-  /// Represents result of checking whether the current session can be used to transfer a chat ownership to another user.
+  /// Represents result of checking whether the current session can be used to transfer chat ownership to another user.
   const CanTransferOwnershipResult();
 
   /// a CanTransferOwnershipResult return type can be :
@@ -172,14 +172,14 @@ final class CanTransferOwnershipResultPasswordNeeded
 
 /// **CanTransferOwnershipResultPasswordTooFresh** *(canTransferOwnershipResultPasswordTooFresh)* - child of CanTransferOwnershipResult
 ///
-/// The 2-step verification was enabled recently, user needs to wait.
+/// The 2-step verification was enabled recently; the user needs to wait.
 ///
 /// * [retryAfter]: Time left before the session can be used to transfer ownership of a chat, in seconds.
 final class CanTransferOwnershipResultPasswordTooFresh
     extends CanTransferOwnershipResult {
   /// **CanTransferOwnershipResultPasswordTooFresh** *(canTransferOwnershipResultPasswordTooFresh)* - child of CanTransferOwnershipResult
   ///
-  /// The 2-step verification was enabled recently, user needs to wait.
+  /// The 2-step verification was enabled recently; the user needs to wait.
   ///
   /// * [retryAfter]: Time left before the session can be used to transfer ownership of a chat, in seconds.
   const CanTransferOwnershipResultPasswordTooFresh({
@@ -248,14 +248,14 @@ final class CanTransferOwnershipResultPasswordTooFresh
 
 /// **CanTransferOwnershipResultSessionTooFresh** *(canTransferOwnershipResultSessionTooFresh)* - child of CanTransferOwnershipResult
 ///
-/// The session was created recently, user needs to wait.
+/// The session was created recently; the user needs to wait.
 ///
 /// * [retryAfter]: Time left before the session can be used to transfer ownership of a chat, in seconds.
 final class CanTransferOwnershipResultSessionTooFresh
     extends CanTransferOwnershipResult {
   /// **CanTransferOwnershipResultSessionTooFresh** *(canTransferOwnershipResultSessionTooFresh)* - child of CanTransferOwnershipResult
   ///
-  /// The session was created recently, user needs to wait.
+  /// The session was created recently; the user needs to wait.
   ///
   /// * [retryAfter]: Time left before the session can be used to transfer ownership of a chat, in seconds.
   const CanTransferOwnershipResultSessionTooFresh({

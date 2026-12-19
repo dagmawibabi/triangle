@@ -64,24 +64,24 @@ sealed class StorePaymentPurpose extends TdObject {
 ///
 /// The user subscribing to Telegram Premium.
 ///
-/// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for App Store.
-/// * [isUpgrade]: Pass true if this is an upgrade from a monthly subscription to early subscription; only for App Store.
+/// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for the App Store.
+/// * [isUpgrade]: Pass true if this is an upgrade from a monthly subscription to a yearly subscription; only for the App Store.
 final class StorePaymentPurposePremiumSubscription extends StorePaymentPurpose {
   /// **StorePaymentPurposePremiumSubscription** *(storePaymentPurposePremiumSubscription)* - child of StorePaymentPurpose
   ///
   /// The user subscribing to Telegram Premium.
   ///
-  /// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for App Store.
-  /// * [isUpgrade]: Pass true if this is an upgrade from a monthly subscription to early subscription; only for App Store.
+  /// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for the App Store.
+  /// * [isUpgrade]: Pass true if this is an upgrade from a monthly subscription to a yearly subscription; only for the App Store.
   const StorePaymentPurposePremiumSubscription({
     required this.isRestore,
     required this.isUpgrade,
   });
 
-  /// Pass true if this is a restore of a Telegram Premium purchase; only for App Store
+  /// Pass true if this is a restore of a Telegram Premium purchase; only for the App Store
   final bool isRestore;
 
-  /// Pass true if this is an upgrade from a monthly subscription to early subscription; only for App Store
+  /// Pass true if this is an upgrade from a monthly subscription to a yearly subscription; only for the App Store
   final bool isUpgrade;
 
   /// Parse from a json
@@ -105,8 +105,8 @@ final class StorePaymentPurposePremiumSubscription extends StorePaymentPurpose {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [is_restore]: Pass true if this is a restore of a Telegram Premium purchase; only for App Store
-  /// * [is_upgrade]: Pass true if this is an upgrade from a monthly subscription to early subscription; only for App Store
+  /// * [is_restore]: Pass true if this is a restore of a Telegram Premium purchase; only for the App Store
+  /// * [is_upgrade]: Pass true if this is an upgrade from a monthly subscription to a yearly subscription; only for the App Store
   @override
   StorePaymentPurposePremiumSubscription copyWith({
     bool? isRestore,
@@ -224,7 +224,7 @@ final class StorePaymentPurposePremiumGift extends StorePaymentPurpose {
 ///
 /// The user boosting a chat by creating Telegram Premium gift codes for other users.
 ///
-/// * [boostedChatId]: Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user.
+/// * [boostedChatId]: Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user.
 /// * [currency]: ISO 4217 currency code of the payment currency.
 /// * [amount]: Paid amount, in the smallest units of the currency.
 /// * [userIds]: Identifiers of the users who can activate the gift codes.
@@ -234,7 +234,7 @@ final class StorePaymentPurposePremiumGiftCodes extends StorePaymentPurpose {
   ///
   /// The user boosting a chat by creating Telegram Premium gift codes for other users.
   ///
-  /// * [boostedChatId]: Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user.
+  /// * [boostedChatId]: Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user.
   /// * [currency]: ISO 4217 currency code of the payment currency.
   /// * [amount]: Paid amount, in the smallest units of the currency.
   /// * [userIds]: Identifiers of the users who can activate the gift codes.
@@ -247,7 +247,7 @@ final class StorePaymentPurposePremiumGiftCodes extends StorePaymentPurpose {
     required this.text,
   });
 
-  /// Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user
+  /// Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user
   final int boostedChatId;
 
   /// ISO 4217 currency code of the payment currency
@@ -290,7 +290,7 @@ final class StorePaymentPurposePremiumGiftCodes extends StorePaymentPurpose {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user
+  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user
   /// * [currency]: ISO 4217 currency code of the payment currency
   /// * [amount]: Paid amount, in the smallest units of the currency
   /// * [user_ids]: Identifiers of the users who can activate the gift codes
@@ -598,7 +598,7 @@ final class StorePaymentPurposeStars extends StorePaymentPurpose {
 ///
 /// The user buying Telegram Stars for other users.
 ///
-/// * [userId]: Identifier of the user to which Telegram Stars are gifted.
+/// * [userId]: Identifier of the user to whom Telegram Stars are gifted.
 /// * [currency]: ISO 4217 currency code of the payment currency.
 /// * [amount]: Paid amount, in the smallest units of the currency.
 /// * [starCount]: Number of bought Telegram Stars.
@@ -607,7 +607,7 @@ final class StorePaymentPurposeGiftedStars extends StorePaymentPurpose {
   ///
   /// The user buying Telegram Stars for other users.
   ///
-  /// * [userId]: Identifier of the user to which Telegram Stars are gifted.
+  /// * [userId]: Identifier of the user to whom Telegram Stars are gifted.
   /// * [currency]: ISO 4217 currency code of the payment currency.
   /// * [amount]: Paid amount, in the smallest units of the currency.
   /// * [starCount]: Number of bought Telegram Stars.
@@ -618,7 +618,7 @@ final class StorePaymentPurposeGiftedStars extends StorePaymentPurpose {
     required this.starCount,
   });
 
-  /// Identifier of the user to which Telegram Stars are gifted
+  /// Identifier of the user to whom Telegram Stars are gifted
   final int userId;
 
   /// ISO 4217 currency code of the payment currency
@@ -654,7 +654,7 @@ final class StorePaymentPurposeGiftedStars extends StorePaymentPurpose {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [user_id]: Identifier of the user to which Telegram Stars are gifted
+  /// * [user_id]: Identifier of the user to whom Telegram Stars are gifted
   /// * [currency]: ISO 4217 currency code of the payment currency
   /// * [amount]: Paid amount, in the smallest units of the currency
   /// * [star_count]: Number of bought Telegram Stars

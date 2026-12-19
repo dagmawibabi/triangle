@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetFileGenerationProgress** *(setFileGenerationProgress)* - TDLib function
 ///
-/// Informs TDLib on a file generation progress.
+/// Informs TDLib about file generation progress.
 ///
 /// * [generationId]: The identifier of the generation process.
 /// * [expectedSize]: Expected size of the generated file, in bytes; 0 if unknown.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetFileGenerationProgress extends TdFunction {
   /// **SetFileGenerationProgress** *(setFileGenerationProgress)* - TDLib function
   ///
-  /// Informs TDLib on a file generation progress.
+  /// Informs TDLib about file generation progress.
   ///
   /// * [generationId]: The identifier of the generation process.
   /// * [expectedSize]: Expected size of the generated file, in bytes; 0 if unknown.

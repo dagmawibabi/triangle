@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Searches for public channel posts using the given query. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// * [query]: Query to search for.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
 /// * [starCount]: The Telegram Star amount the user agreed to pay for the search; pass 0 for free searches.
 ///
@@ -16,7 +16,7 @@ final class SearchPublicPosts extends TdFunction {
   /// Searches for public channel posts using the given query. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// * [query]: Query to search for.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
   /// * [starCount]: The Telegram Star amount the user agreed to pay for the search; pass 0 for free searches.
   ///
@@ -31,7 +31,7 @@ final class SearchPublicPosts extends TdFunction {
   /// Query to search for
   final String query;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
@@ -57,7 +57,7 @@ final class SearchPublicPosts extends TdFunction {
   ///
   /// Properties:
   /// * [query]: Query to search for
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
   /// * [star_count]: The Telegram Star amount the user agreed to pay for the search; pass 0 for free searches
   SearchPublicPosts copyWith({

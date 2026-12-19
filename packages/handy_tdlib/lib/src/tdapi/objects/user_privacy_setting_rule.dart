@@ -189,12 +189,12 @@ final class UserPrivacySettingRuleAllowBots extends UserPrivacySettingRule {
 
 /// **UserPrivacySettingRuleAllowPremiumUsers** *(userPrivacySettingRuleAllowPremiumUsers)* - child of UserPrivacySettingRule
 ///
-/// A rule to allow all Premium Users to do something; currently, allowed only for userPrivacySettingAllowChatInvites.
+/// A rule to allow all Premium users to do something; currently, allowed only for userPrivacySettingAllowChatInvites.
 final class UserPrivacySettingRuleAllowPremiumUsers
     extends UserPrivacySettingRule {
   /// **UserPrivacySettingRuleAllowPremiumUsers** *(userPrivacySettingRuleAllowPremiumUsers)* - child of UserPrivacySettingRule
   ///
-  /// A rule to allow all Premium Users to do something; currently, allowed only for userPrivacySettingAllowChatInvites.
+  /// A rule to allow all Premium users to do something; currently, allowed only for userPrivacySettingAllowChatInvites.
   const UserPrivacySettingRuleAllowPremiumUsers();
 
   /// Parse from a json
@@ -232,18 +232,18 @@ final class UserPrivacySettingRuleAllowPremiumUsers
 ///
 /// A rule to allow certain specified users to do something.
 ///
-/// * [userIds]: The user identifiers, total number of users in all rules must not exceed 1000.
+/// * [userIds]: The user identifiers; the total number of users in all rules must not exceed 1000.
 final class UserPrivacySettingRuleAllowUsers extends UserPrivacySettingRule {
   /// **UserPrivacySettingRuleAllowUsers** *(userPrivacySettingRuleAllowUsers)* - child of UserPrivacySettingRule
   ///
   /// A rule to allow certain specified users to do something.
   ///
-  /// * [userIds]: The user identifiers, total number of users in all rules must not exceed 1000.
+  /// * [userIds]: The user identifiers; the total number of users in all rules must not exceed 1000.
   const UserPrivacySettingRuleAllowUsers({
     required this.userIds,
   });
 
-  /// The user identifiers, total number of users in all rules must not exceed 1000
+  /// The user identifiers; the total number of users in all rules must not exceed 1000
   final List<int> userIds;
 
   /// Parse from a json
@@ -266,7 +266,7 @@ final class UserPrivacySettingRuleAllowUsers extends UserPrivacySettingRule {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [user_ids]: The user identifiers, total number of users in all rules must not exceed 1000
+  /// * [user_ids]: The user identifiers; the total number of users in all rules must not exceed 1000
   @override
   UserPrivacySettingRuleAllowUsers copyWith({
     List<int>? userIds,
@@ -291,19 +291,19 @@ final class UserPrivacySettingRuleAllowUsers extends UserPrivacySettingRule {
 ///
 /// A rule to allow all members of certain specified basic groups and supergroups to do something.
 ///
-/// * [chatIds]: The chat identifiers, total number of chats in all rules must not exceed 20.
+/// * [chatIds]: The chat identifiers; the total number of chats in all rules must not exceed 20.
 final class UserPrivacySettingRuleAllowChatMembers
     extends UserPrivacySettingRule {
   /// **UserPrivacySettingRuleAllowChatMembers** *(userPrivacySettingRuleAllowChatMembers)* - child of UserPrivacySettingRule
   ///
   /// A rule to allow all members of certain specified basic groups and supergroups to do something.
   ///
-  /// * [chatIds]: The chat identifiers, total number of chats in all rules must not exceed 20.
+  /// * [chatIds]: The chat identifiers; the total number of chats in all rules must not exceed 20.
   const UserPrivacySettingRuleAllowChatMembers({
     required this.chatIds,
   });
 
-  /// The chat identifiers, total number of chats in all rules must not exceed 20
+  /// The chat identifiers; the total number of chats in all rules must not exceed 20
   final List<int> chatIds;
 
   /// Parse from a json
@@ -326,7 +326,7 @@ final class UserPrivacySettingRuleAllowChatMembers
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_ids]: The chat identifiers, total number of chats in all rules must not exceed 20
+  /// * [chat_ids]: The chat identifiers; the total number of chats in all rules must not exceed 20
   @override
   UserPrivacySettingRuleAllowChatMembers copyWith({
     List<int>? chatIds,
@@ -471,18 +471,18 @@ final class UserPrivacySettingRuleRestrictBots extends UserPrivacySettingRule {
 ///
 /// A rule to restrict all specified users from doing something.
 ///
-/// * [userIds]: The user identifiers, total number of users in all rules must not exceed 1000.
+/// * [userIds]: The user identifiers; the total number of users in all rules must not exceed 1000.
 final class UserPrivacySettingRuleRestrictUsers extends UserPrivacySettingRule {
   /// **UserPrivacySettingRuleRestrictUsers** *(userPrivacySettingRuleRestrictUsers)* - child of UserPrivacySettingRule
   ///
   /// A rule to restrict all specified users from doing something.
   ///
-  /// * [userIds]: The user identifiers, total number of users in all rules must not exceed 1000.
+  /// * [userIds]: The user identifiers; the total number of users in all rules must not exceed 1000.
   const UserPrivacySettingRuleRestrictUsers({
     required this.userIds,
   });
 
-  /// The user identifiers, total number of users in all rules must not exceed 1000
+  /// The user identifiers; the total number of users in all rules must not exceed 1000
   final List<int> userIds;
 
   /// Parse from a json
@@ -505,7 +505,7 @@ final class UserPrivacySettingRuleRestrictUsers extends UserPrivacySettingRule {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [user_ids]: The user identifiers, total number of users in all rules must not exceed 1000
+  /// * [user_ids]: The user identifiers; the total number of users in all rules must not exceed 1000
   @override
   UserPrivacySettingRuleRestrictUsers copyWith({
     List<int>? userIds,
@@ -530,19 +530,19 @@ final class UserPrivacySettingRuleRestrictUsers extends UserPrivacySettingRule {
 ///
 /// A rule to restrict all members of specified basic groups and supergroups from doing something.
 ///
-/// * [chatIds]: The chat identifiers, total number of chats in all rules must not exceed 20.
+/// * [chatIds]: The chat identifiers; the total number of chats in all rules must not exceed 20.
 final class UserPrivacySettingRuleRestrictChatMembers
     extends UserPrivacySettingRule {
   /// **UserPrivacySettingRuleRestrictChatMembers** *(userPrivacySettingRuleRestrictChatMembers)* - child of UserPrivacySettingRule
   ///
   /// A rule to restrict all members of specified basic groups and supergroups from doing something.
   ///
-  /// * [chatIds]: The chat identifiers, total number of chats in all rules must not exceed 20.
+  /// * [chatIds]: The chat identifiers; the total number of chats in all rules must not exceed 20.
   const UserPrivacySettingRuleRestrictChatMembers({
     required this.chatIds,
   });
 
-  /// The chat identifiers, total number of chats in all rules must not exceed 20
+  /// The chat identifiers; the total number of chats in all rules must not exceed 20
   final List<int> chatIds;
 
   /// Parse from a json
@@ -565,7 +565,7 @@ final class UserPrivacySettingRuleRestrictChatMembers
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_ids]: The chat identifiers, total number of chats in all rules must not exceed 20
+  /// * [chat_ids]: The chat identifiers; the total number of chats in all rules must not exceed 20
   @override
   UserPrivacySettingRuleRestrictChatMembers copyWith({
     List<int>? chatIds,

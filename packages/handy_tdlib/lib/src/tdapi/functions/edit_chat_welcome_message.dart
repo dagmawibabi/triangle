@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: The identifier of the chat.
 /// * [welcomeMessageId]: The identifier of the welcome message.
-/// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote.
+/// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote.
 ///
 /// [Ok] is returned on completion.
 final class EditChatWelcomeMessage extends TdFunction {
@@ -16,7 +16,7 @@ final class EditChatWelcomeMessage extends TdFunction {
   ///
   /// * [chatId]: The identifier of the chat.
   /// * [welcomeMessageId]: The identifier of the welcome message.
-  /// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote.
+  /// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote.
   ///
   /// [Ok] is returned on completion.
   const EditChatWelcomeMessage({
@@ -31,7 +31,7 @@ final class EditChatWelcomeMessage extends TdFunction {
   /// The identifier of the welcome message
   final int welcomeMessageId;
 
-  /// New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+  /// New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class EditChatWelcomeMessage extends TdFunction {
   /// Properties:
   /// * [chat_id]: The identifier of the chat
   /// * [welcome_message_id]: The identifier of the welcome message
-  /// * [input_message_content]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+  /// * [input_message_content]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote
   EditChatWelcomeMessage copyWith({
     int? chatId,
     int? welcomeMessageId,

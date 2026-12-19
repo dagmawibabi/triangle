@@ -130,13 +130,13 @@ final class AuthenticationCodeTypeTelegramMessage
 
 /// **AuthenticationCodeTypeSms** *(authenticationCodeTypeSms)* - child of AuthenticationCodeType
 ///
-/// A digit-only authentication code is delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code.
+/// A digit-only authentication code is delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code.
 ///
 /// * [length]: Length of the code.
 final class AuthenticationCodeTypeSms extends AuthenticationCodeType {
   /// **AuthenticationCodeTypeSms** *(authenticationCodeTypeSms)* - child of AuthenticationCodeType
   ///
-  /// A digit-only authentication code is delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code.
+  /// A digit-only authentication code is delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code.
   ///
   /// * [length]: Length of the code.
   const AuthenticationCodeTypeSms({
@@ -187,13 +187,13 @@ final class AuthenticationCodeTypeSms extends AuthenticationCodeType {
 
 /// **AuthenticationCodeTypeSmsWord** *(authenticationCodeTypeSmsWord)* - child of AuthenticationCodeType
 ///
-/// An authentication code is a word delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code.
+/// An authentication code is a word delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code.
 ///
 /// * [firstLetter]: The first letters of the word if known.
 final class AuthenticationCodeTypeSmsWord extends AuthenticationCodeType {
   /// **AuthenticationCodeTypeSmsWord** *(authenticationCodeTypeSmsWord)* - child of AuthenticationCodeType
   ///
-  /// An authentication code is a word delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code.
+  /// An authentication code is a word delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code.
   ///
   /// * [firstLetter]: The first letters of the word if known.
   const AuthenticationCodeTypeSmsWord({
@@ -244,13 +244,13 @@ final class AuthenticationCodeTypeSmsWord extends AuthenticationCodeType {
 
 /// **AuthenticationCodeTypeSmsPhrase** *(authenticationCodeTypeSmsPhrase)* - child of AuthenticationCodeType
 ///
-/// An authentication code is a phrase from multiple words delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code.
+/// An authentication code is a phrase of multiple words delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code.
 ///
 /// * [firstWord]: The first word of the phrase if known.
 final class AuthenticationCodeTypeSmsPhrase extends AuthenticationCodeType {
   /// **AuthenticationCodeTypeSmsPhrase** *(authenticationCodeTypeSmsPhrase)* - child of AuthenticationCodeType
   ///
-  /// An authentication code is a phrase from multiple words delivered via an SMS message to the specified phone number; non-official applications may not receive this type of code.
+  /// An authentication code is a phrase of multiple words delivered via an SMS message to the specified phone number; unofficial applications may not receive this type of code.
   ///
   /// * [firstWord]: The first word of the phrase if known.
   const AuthenticationCodeTypeSmsPhrase({
@@ -415,14 +415,14 @@ final class AuthenticationCodeTypeFlashCall extends AuthenticationCodeType {
 
 /// **AuthenticationCodeTypeMissedCall** *(authenticationCodeTypeMissedCall)* - child of AuthenticationCodeType
 ///
-/// An authentication code is delivered by an immediately canceled call to the specified phone number. The last digits of the phone number that calls are the code that must be entered manually by the user.
+/// An authentication code is delivered by an immediately canceled call to the specified phone number.. The last digits of the phone number that calls are the code that must be entered manually by the user.
 ///
 /// * [phoneNumberPrefix]: Prefix of the phone number from which the call will be made.
 /// * [length]: Number of digits in the code, excluding the prefix.
 final class AuthenticationCodeTypeMissedCall extends AuthenticationCodeType {
   /// **AuthenticationCodeTypeMissedCall** *(authenticationCodeTypeMissedCall)* - child of AuthenticationCodeType
   ///
-  /// An authentication code is delivered by an immediately canceled call to the specified phone number. The last digits of the phone number that calls are the code that must be entered manually by the user.
+  /// An authentication code is delivered by an immediately canceled call to the specified phone number.. The last digits of the phone number that calls are the code that must be entered manually by the user.
   ///
   /// * [phoneNumberPrefix]: Prefix of the phone number from which the call will be made.
   /// * [length]: Number of digits in the code, excluding the prefix.
@@ -627,16 +627,16 @@ final class AuthenticationCodeTypeFirebaseAndroid
 ///
 /// A digit-only authentication code is delivered via Firebase Authentication to the official iOS application.
 ///
-/// * [receipt]: Receipt of successful application token validation to compare with receipt from push notification.
-/// * [pushTimeout]: Time after the next authentication method is expected to be used if verification push notification isn't received, in seconds.
+/// * [receipt]: Receipt of successful application token validation to compare with the receipt from a push notification.
+/// * [pushTimeout]: Time after which the next authentication method is expected to be used if the verification push notification isn't received, in seconds.
 /// * [length]: Length of the code.
 final class AuthenticationCodeTypeFirebaseIos extends AuthenticationCodeType {
   /// **AuthenticationCodeTypeFirebaseIos** *(authenticationCodeTypeFirebaseIos)* - child of AuthenticationCodeType
   ///
   /// A digit-only authentication code is delivered via Firebase Authentication to the official iOS application.
   ///
-  /// * [receipt]: Receipt of successful application token validation to compare with receipt from push notification.
-  /// * [pushTimeout]: Time after the next authentication method is expected to be used if verification push notification isn't received, in seconds.
+  /// * [receipt]: Receipt of successful application token validation to compare with the receipt from a push notification.
+  /// * [pushTimeout]: Time after which the next authentication method is expected to be used if the verification push notification isn't received, in seconds.
   /// * [length]: Length of the code.
   const AuthenticationCodeTypeFirebaseIos({
     required this.receipt,
@@ -644,10 +644,10 @@ final class AuthenticationCodeTypeFirebaseIos extends AuthenticationCodeType {
     required this.length,
   });
 
-  /// Receipt of successful application token validation to compare with receipt from push notification
+  /// Receipt of successful application token validation to compare with the receipt from a push notification
   final String receipt;
 
-  /// Time after the next authentication method is expected to be used if verification push notification isn't received, in seconds
+  /// Time after which the next authentication method is expected to be used if the verification push notification isn't received, in seconds
   final int pushTimeout;
 
   /// Length of the code
@@ -676,8 +676,8 @@ final class AuthenticationCodeTypeFirebaseIos extends AuthenticationCodeType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [receipt]: Receipt of successful application token validation to compare with receipt from push notification
-  /// * [push_timeout]: Time after the next authentication method is expected to be used if verification push notification isn't received, in seconds
+  /// * [receipt]: Receipt of successful application token validation to compare with the receipt from a push notification
+  /// * [push_timeout]: Time after which the next authentication method is expected to be used if the verification push notification isn't received, in seconds
   /// * [length]: Length of the code
   @override
   AuthenticationCodeTypeFirebaseIos copyWith({

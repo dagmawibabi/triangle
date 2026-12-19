@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetMessageLink** *(getMessageLink)* - TDLib function
 ///
-/// Returns an HTTPS link to a message in a chat. Available only if messageProperties.can_get_link, or if messageProperties.can_get_media_timestamp_links and a media timestamp link is generated. This is an offline method.
+/// Returns an HTTPS link to a message in a chat.. Available only if messageProperties.can_get_link, or if messageProperties.can_get_media_timestamp_links and a media timestamp link is generated. This is an offline method.
 ///
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
@@ -16,7 +16,7 @@ part of '../tdapi.dart';
 final class GetMessageLink extends TdFunction {
   /// **GetMessageLink** *(getMessageLink)* - TDLib function
   ///
-  /// Returns an HTTPS link to a message in a chat. Available only if messageProperties.can_get_link, or if messageProperties.can_get_media_timestamp_links and a media timestamp link is generated. This is an offline method.
+  /// Returns an HTTPS link to a message in a chat.. Available only if messageProperties.can_get_link, or if messageProperties.can_get_media_timestamp_links and a media timestamp link is generated. This is an offline method.
   ///
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.

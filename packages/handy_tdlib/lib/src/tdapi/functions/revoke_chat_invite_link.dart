@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **RevokeChatInviteLink** *(revokeChatInviteLink)* - TDLib function
 ///
-/// Revokes invite link for a chat. Available in basic groups, supergroups, and channels. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.. If a primary link is revoked, then additionally to the revoked link returns new primary link.
+/// Revokes an invite link for a chat. Available in basic groups, supergroups, and channels.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.. If a primary link is revoked, then, in addition to the revoked link, the new primary link is returned.
 ///
 /// * [chatId]: Chat identifier.
 /// * [inviteLink]: Invite link to be revoked.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class RevokeChatInviteLink extends TdFunction {
   /// **RevokeChatInviteLink** *(revokeChatInviteLink)* - TDLib function
   ///
-  /// Revokes invite link for a chat. Available in basic groups, supergroups, and channels. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.. If a primary link is revoked, then additionally to the revoked link returns new primary link.
+  /// Revokes an invite link for a chat. Available in basic groups, supergroups, and channels.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.. If a primary link is revoked, then, in addition to the revoked link, the new primary link is returned.
   ///
   /// * [chatId]: Chat identifier.
   /// * [inviteLink]: Invite link to be revoked.

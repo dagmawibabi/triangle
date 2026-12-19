@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleAllDownloadsArePaused** *(toggleAllDownloadsArePaused)* - TDLib function
 ///
-/// Changes pause state of all files in the file download list.
+/// Changes the pause state of all files in the file download list.
 ///
 /// * [arePaused]: Pass true to pause all downloads; pass false to unpause them.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ToggleAllDownloadsArePaused extends TdFunction {
   /// **ToggleAllDownloadsArePaused** *(toggleAllDownloadsArePaused)* - TDLib function
   ///
-  /// Changes pause state of all files in the file download list.
+  /// Changes the pause state of all files in the file download list.
   ///
   /// * [arePaused]: Pass true to pause all downloads; pass false to unpause them.
   ///

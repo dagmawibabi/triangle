@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [tag]: The tag.
 /// * [label]: Label of the tag; 0-12 characters. Always empty if the tag is returned for a Saved Messages topic.
-/// * [count]: Number of times the tag was used; may be 0 if the tag has non-empty label.
+/// * [count]: Number of times the tag was used; may be 0 if the tag has a non-empty label.
 final class SavedMessagesTag extends TdObject {
   /// **SavedMessagesTag** *(savedMessagesTag)* - basic class
   ///
@@ -14,7 +14,7 @@ final class SavedMessagesTag extends TdObject {
   ///
   /// * [tag]: The tag.
   /// * [label]: Label of the tag; 0-12 characters. Always empty if the tag is returned for a Saved Messages topic.
-  /// * [count]: Number of times the tag was used; may be 0 if the tag has non-empty label.
+  /// * [count]: Number of times the tag was used; may be 0 if the tag has a non-empty label.
   const SavedMessagesTag({
     required this.tag,
     required this.label,
@@ -27,7 +27,7 @@ final class SavedMessagesTag extends TdObject {
   /// Label of the tag; 0-12 characters. Always empty if the tag is returned for a Saved Messages topic
   final String label;
 
-  /// Number of times the tag was used; may be 0 if the tag has non-empty label
+  /// Number of times the tag was used; may be 0 if the tag has a non-empty label
   final int count;
 
   /// Parse from a json
@@ -54,7 +54,7 @@ final class SavedMessagesTag extends TdObject {
   /// Properties:
   /// * [tag]: The tag
   /// * [label]: Label of the tag; 0-12 characters. Always empty if the tag is returned for a Saved Messages topic
-  /// * [count]: Number of times the tag was used; may be 0 if the tag has non-empty label
+  /// * [count]: Number of times the tag was used; may be 0 if the tag has a non-empty label
   SavedMessagesTag copyWith({
     ReactionType? tag,
     String? label,

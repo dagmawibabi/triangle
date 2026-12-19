@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AssignStoreTransaction** *(assignStoreTransaction)* - TDLib function
 ///
-/// Informs server about an in-store purchase. For official applications only.
+/// Informs the server about an in-store purchase. For official applications only.
 ///
 /// * [transaction]: Information about the transaction.
 /// * [purpose]: Transaction purpose.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class AssignStoreTransaction extends TdFunction {
   /// **AssignStoreTransaction** *(assignStoreTransaction)* - TDLib function
   ///
-  /// Informs server about an in-store purchase. For official applications only.
+  /// Informs the server about an in-store purchase. For official applications only.
   ///
   /// * [transaction]: Information about the transaction.
   /// * [purpose]: Transaction purpose.

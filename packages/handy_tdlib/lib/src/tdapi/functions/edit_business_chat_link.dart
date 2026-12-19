@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditBusinessChatLink** *(editBusinessChatLink)* - TDLib function
 ///
-/// Edits a business chat link of the current account. Requires Telegram Business subscription. Returns the edited link.
+/// Edits a business chat link of the current account. Requires a Telegram Business subscription. Returns the edited link.
 ///
 /// * [link]: The link to edit.
 /// * [linkInfo]: New description of the link.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class EditBusinessChatLink extends TdFunction {
   /// **EditBusinessChatLink** *(editBusinessChatLink)* - TDLib function
   ///
-  /// Edits a business chat link of the current account. Requires Telegram Business subscription. Returns the edited link.
+  /// Edits a business chat link of the current account. Requires a Telegram Business subscription. Returns the edited link.
   ///
   /// * [link]: The link to edit.
   /// * [linkInfo]: New description of the link.

@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **ChatStatistics** *(chatStatistics)* - parent
 ///
-/// Contains a detailed statistics about a chat.
+/// Contains detailed statistics about a chat.
 sealed class ChatStatistics extends TdObject {
   /// **ChatStatistics** *(chatStatistics)* - parent
   ///
-  /// Contains a detailed statistics about a chat.
+  /// Contains detailed statistics about a chat.
   const ChatStatistics();
 
   /// a ChatStatistics return type can be :
@@ -47,45 +47,45 @@ sealed class ChatStatistics extends TdObject {
 
 /// **ChatStatisticsSupergroup** *(chatStatisticsSupergroup)* - child of ChatStatistics
 ///
-/// A detailed statistics about a supergroup chat.
+/// Detailed statistics about a supergroup chat.
 ///
-/// * [period]: A period to which the statistics applies.
+/// * [period]: A period to which the statistics apply.
 /// * [memberCount]: Number of members in the chat.
 /// * [messageCount]: Number of messages sent to the chat.
 /// * [viewerCount]: Number of users who viewed messages in the chat.
 /// * [senderCount]: Number of users who sent messages to the chat.
-/// * [memberCountGraph]: A graph containing number of members in the chat.
-/// * [joinGraph]: A graph containing number of members joined and left the chat.
-/// * [joinBySourceGraph]: A graph containing number of new member joins per source.
-/// * [languageGraph]: A graph containing distribution of active users per language.
-/// * [messageContentGraph]: A graph containing distribution of sent messages by content type.
-/// * [actionGraph]: A graph containing number of different actions in the chat.
-/// * [dayGraph]: A graph containing distribution of message views per hour.
-/// * [weekGraph]: A graph containing distribution of message views per day of week.
-/// * [topSenders]: List of users sent most messages in the last week.
-/// * [topAdministrators]: List of most active administrators in the last week.
-/// * [topInviters]: List of most active inviters of new members in the last week.
+/// * [memberCountGraph]: A graph containing the number of members in the chat.
+/// * [joinGraph]: A graph containing the number of members who joined and left the chat.
+/// * [joinBySourceGraph]: A graph containing the number of new member joins per source.
+/// * [languageGraph]: A graph containing the distribution of active users per language.
+/// * [messageContentGraph]: A graph containing the distribution of sent messages by content type.
+/// * [actionGraph]: A graph containing the number of different actions in the chat.
+/// * [dayGraph]: A graph containing the distribution of message views per hour.
+/// * [weekGraph]: A graph containing the distribution of message views per day of the week.
+/// * [topSenders]: List of users who sent the most messages in the last week.
+/// * [topAdministrators]: List of the most active administrators in the last week.
+/// * [topInviters]: List of the most active inviters of new members in the last week.
 final class ChatStatisticsSupergroup extends ChatStatistics {
   /// **ChatStatisticsSupergroup** *(chatStatisticsSupergroup)* - child of ChatStatistics
   ///
-  /// A detailed statistics about a supergroup chat.
+  /// Detailed statistics about a supergroup chat.
   ///
-  /// * [period]: A period to which the statistics applies.
+  /// * [period]: A period to which the statistics apply.
   /// * [memberCount]: Number of members in the chat.
   /// * [messageCount]: Number of messages sent to the chat.
   /// * [viewerCount]: Number of users who viewed messages in the chat.
   /// * [senderCount]: Number of users who sent messages to the chat.
-  /// * [memberCountGraph]: A graph containing number of members in the chat.
-  /// * [joinGraph]: A graph containing number of members joined and left the chat.
-  /// * [joinBySourceGraph]: A graph containing number of new member joins per source.
-  /// * [languageGraph]: A graph containing distribution of active users per language.
-  /// * [messageContentGraph]: A graph containing distribution of sent messages by content type.
-  /// * [actionGraph]: A graph containing number of different actions in the chat.
-  /// * [dayGraph]: A graph containing distribution of message views per hour.
-  /// * [weekGraph]: A graph containing distribution of message views per day of week.
-  /// * [topSenders]: List of users sent most messages in the last week.
-  /// * [topAdministrators]: List of most active administrators in the last week.
-  /// * [topInviters]: List of most active inviters of new members in the last week.
+  /// * [memberCountGraph]: A graph containing the number of members in the chat.
+  /// * [joinGraph]: A graph containing the number of members who joined and left the chat.
+  /// * [joinBySourceGraph]: A graph containing the number of new member joins per source.
+  /// * [languageGraph]: A graph containing the distribution of active users per language.
+  /// * [messageContentGraph]: A graph containing the distribution of sent messages by content type.
+  /// * [actionGraph]: A graph containing the number of different actions in the chat.
+  /// * [dayGraph]: A graph containing the distribution of message views per hour.
+  /// * [weekGraph]: A graph containing the distribution of message views per day of the week.
+  /// * [topSenders]: List of users who sent the most messages in the last week.
+  /// * [topAdministrators]: List of the most active administrators in the last week.
+  /// * [topInviters]: List of the most active inviters of new members in the last week.
   const ChatStatisticsSupergroup({
     required this.period,
     required this.memberCount,
@@ -107,7 +107,7 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
     this.clientId,
   });
 
-  /// A period to which the statistics applies
+  /// A period to which the statistics apply
   final DateRange period;
 
   /// Number of members in the chat
@@ -122,37 +122,37 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
   /// Number of users who sent messages to the chat
   final StatisticalValue senderCount;
 
-  /// A graph containing number of members in the chat
+  /// A graph containing the number of members in the chat
   final StatisticalGraph memberCountGraph;
 
-  /// A graph containing number of members joined and left the chat
+  /// A graph containing the number of members who joined and left the chat
   final StatisticalGraph joinGraph;
 
-  /// A graph containing number of new member joins per source
+  /// A graph containing the number of new member joins per source
   final StatisticalGraph joinBySourceGraph;
 
-  /// A graph containing distribution of active users per language
+  /// A graph containing the distribution of active users per language
   final StatisticalGraph languageGraph;
 
-  /// A graph containing distribution of sent messages by content type
+  /// A graph containing the distribution of sent messages by content type
   final StatisticalGraph messageContentGraph;
 
-  /// A graph containing number of different actions in the chat
+  /// A graph containing the number of different actions in the chat
   final StatisticalGraph actionGraph;
 
-  /// A graph containing distribution of message views per hour
+  /// A graph containing the distribution of message views per hour
   final StatisticalGraph dayGraph;
 
-  /// A graph containing distribution of message views per day of week
+  /// A graph containing the distribution of message views per day of the week
   final StatisticalGraph weekGraph;
 
-  /// List of users sent most messages in the last week
+  /// List of users who sent the most messages in the last week
   final List<ChatStatisticsMessageSenderInfo> topSenders;
 
-  /// List of most active administrators in the last week
+  /// List of the most active administrators in the last week
   final List<ChatStatisticsAdministratorActionsInfo> topAdministrators;
 
-  /// List of most active inviters of new members in the last week
+  /// List of the most active inviters of new members in the last week
   final List<ChatStatisticsInviterInfo> topInviters;
 
   /// [extra] callback sign
@@ -225,22 +225,22 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [period]: A period to which the statistics applies
+  /// * [period]: A period to which the statistics apply
   /// * [member_count]: Number of members in the chat
   /// * [message_count]: Number of messages sent to the chat
   /// * [viewer_count]: Number of users who viewed messages in the chat
   /// * [sender_count]: Number of users who sent messages to the chat
-  /// * [member_count_graph]: A graph containing number of members in the chat
-  /// * [join_graph]: A graph containing number of members joined and left the chat
-  /// * [join_by_source_graph]: A graph containing number of new member joins per source
-  /// * [language_graph]: A graph containing distribution of active users per language
-  /// * [message_content_graph]: A graph containing distribution of sent messages by content type
-  /// * [action_graph]: A graph containing number of different actions in the chat
-  /// * [day_graph]: A graph containing distribution of message views per hour
-  /// * [week_graph]: A graph containing distribution of message views per day of week
-  /// * [top_senders]: List of users sent most messages in the last week
-  /// * [top_administrators]: List of most active administrators in the last week
-  /// * [top_inviters]: List of most active inviters of new members in the last week
+  /// * [member_count_graph]: A graph containing the number of members in the chat
+  /// * [join_graph]: A graph containing the number of members who joined and left the chat
+  /// * [join_by_source_graph]: A graph containing the number of new member joins per source
+  /// * [language_graph]: A graph containing the distribution of active users per language
+  /// * [message_content_graph]: A graph containing the distribution of sent messages by content type
+  /// * [action_graph]: A graph containing the number of different actions in the chat
+  /// * [day_graph]: A graph containing the distribution of message views per hour
+  /// * [week_graph]: A graph containing the distribution of message views per day of the week
+  /// * [top_senders]: List of users who sent the most messages in the last week
+  /// * [top_administrators]: List of the most active administrators in the last week
+  /// * [top_inviters]: List of the most active inviters of new members in the last week
   @override
   ChatStatisticsSupergroup copyWith({
     DateRange? period,
@@ -297,9 +297,9 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
 
 /// **ChatStatisticsChannel** *(chatStatisticsChannel)* - child of ChatStatistics
 ///
-/// A detailed statistics about a channel chat.
+/// Detailed statistics about a channel chat.
 ///
-/// * [period]: A period to which the statistics applies.
+/// * [period]: A period to which the statistics apply.
 /// * [memberCount]: Number of members in the chat.
 /// * [meanMessageViewCount]: Mean number of times the recently sent messages were viewed.
 /// * [meanMessageShareCount]: Mean number of times the recently sent messages were shared.
@@ -308,25 +308,25 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
 /// * [meanStoryShareCount]: Mean number of times the recently posted stories were shared.
 /// * [meanStoryReactionCount]: Mean number of times reactions were added to the recently posted stories.
 /// * [enabledNotificationsPercentage]: A percentage of users with enabled notifications for the chat; 0-100.
-/// * [memberCountGraph]: A graph containing number of members in the chat.
-/// * [joinGraph]: A graph containing number of members joined and left the chat.
-/// * [muteGraph]: A graph containing number of members muted and unmuted the chat.
-/// * [viewCountByHourGraph]: A graph containing number of message views in a given hour in the last two weeks.
-/// * [viewCountBySourceGraph]: A graph containing number of message views per source.
-/// * [joinBySourceGraph]: A graph containing number of new member joins per source.
-/// * [languageGraph]: A graph containing number of users viewed chat messages per language.
-/// * [messageInteractionGraph]: A graph containing number of chat message views and shares.
-/// * [messageReactionGraph]: A graph containing number of reactions on messages.
-/// * [storyInteractionGraph]: A graph containing number of story views and shares.
-/// * [storyReactionGraph]: A graph containing number of reactions on stories.
-/// * [instantViewInteractionGraph]: A graph containing number of views of associated with the chat instant views.
-/// * [recentInteractions]: Detailed statistics about number of views and shares of recently sent messages and posted stories.
+/// * [memberCountGraph]: A graph containing the number of members in the chat.
+/// * [joinGraph]: A graph containing the number of members who joined and left the chat.
+/// * [muteGraph]: A graph containing the number of members who muted and unmuted the chat.
+/// * [viewCountByHourGraph]: A graph containing the number of message views in a given hour in the last two weeks.
+/// * [viewCountBySourceGraph]: A graph containing the number of message views per source.
+/// * [joinBySourceGraph]: A graph containing the number of new member joins per source.
+/// * [languageGraph]: A graph containing the number of users who viewed chat messages per language.
+/// * [messageInteractionGraph]: A graph containing the number of chat message views and shares.
+/// * [messageReactionGraph]: A graph containing the number of reactions on messages.
+/// * [storyInteractionGraph]: A graph containing the number of story views and shares.
+/// * [storyReactionGraph]: A graph containing the number of reactions on stories.
+/// * [instantViewInteractionGraph]: A graph containing the number of views of instant views associated with the chat.
+/// * [recentInteractions]: Detailed statistics about the number of views and shares of recently sent messages and posted stories.
 final class ChatStatisticsChannel extends ChatStatistics {
   /// **ChatStatisticsChannel** *(chatStatisticsChannel)* - child of ChatStatistics
   ///
-  /// A detailed statistics about a channel chat.
+  /// Detailed statistics about a channel chat.
   ///
-  /// * [period]: A period to which the statistics applies.
+  /// * [period]: A period to which the statistics apply.
   /// * [memberCount]: Number of members in the chat.
   /// * [meanMessageViewCount]: Mean number of times the recently sent messages were viewed.
   /// * [meanMessageShareCount]: Mean number of times the recently sent messages were shared.
@@ -335,19 +335,19 @@ final class ChatStatisticsChannel extends ChatStatistics {
   /// * [meanStoryShareCount]: Mean number of times the recently posted stories were shared.
   /// * [meanStoryReactionCount]: Mean number of times reactions were added to the recently posted stories.
   /// * [enabledNotificationsPercentage]: A percentage of users with enabled notifications for the chat; 0-100.
-  /// * [memberCountGraph]: A graph containing number of members in the chat.
-  /// * [joinGraph]: A graph containing number of members joined and left the chat.
-  /// * [muteGraph]: A graph containing number of members muted and unmuted the chat.
-  /// * [viewCountByHourGraph]: A graph containing number of message views in a given hour in the last two weeks.
-  /// * [viewCountBySourceGraph]: A graph containing number of message views per source.
-  /// * [joinBySourceGraph]: A graph containing number of new member joins per source.
-  /// * [languageGraph]: A graph containing number of users viewed chat messages per language.
-  /// * [messageInteractionGraph]: A graph containing number of chat message views and shares.
-  /// * [messageReactionGraph]: A graph containing number of reactions on messages.
-  /// * [storyInteractionGraph]: A graph containing number of story views and shares.
-  /// * [storyReactionGraph]: A graph containing number of reactions on stories.
-  /// * [instantViewInteractionGraph]: A graph containing number of views of associated with the chat instant views.
-  /// * [recentInteractions]: Detailed statistics about number of views and shares of recently sent messages and posted stories.
+  /// * [memberCountGraph]: A graph containing the number of members in the chat.
+  /// * [joinGraph]: A graph containing the number of members who joined and left the chat.
+  /// * [muteGraph]: A graph containing the number of members who muted and unmuted the chat.
+  /// * [viewCountByHourGraph]: A graph containing the number of message views in a given hour in the last two weeks.
+  /// * [viewCountBySourceGraph]: A graph containing the number of message views per source.
+  /// * [joinBySourceGraph]: A graph containing the number of new member joins per source.
+  /// * [languageGraph]: A graph containing the number of users who viewed chat messages per language.
+  /// * [messageInteractionGraph]: A graph containing the number of chat message views and shares.
+  /// * [messageReactionGraph]: A graph containing the number of reactions on messages.
+  /// * [storyInteractionGraph]: A graph containing the number of story views and shares.
+  /// * [storyReactionGraph]: A graph containing the number of reactions on stories.
+  /// * [instantViewInteractionGraph]: A graph containing the number of views of instant views associated with the chat.
+  /// * [recentInteractions]: Detailed statistics about the number of views and shares of recently sent messages and posted stories.
   const ChatStatisticsChannel({
     required this.period,
     required this.memberCount,
@@ -375,7 +375,7 @@ final class ChatStatisticsChannel extends ChatStatistics {
     this.clientId,
   });
 
-  /// A period to which the statistics applies
+  /// A period to which the statistics apply
   final DateRange period;
 
   /// Number of members in the chat
@@ -402,43 +402,43 @@ final class ChatStatisticsChannel extends ChatStatistics {
   /// A percentage of users with enabled notifications for the chat; 0-100
   final double enabledNotificationsPercentage;
 
-  /// A graph containing number of members in the chat
+  /// A graph containing the number of members in the chat
   final StatisticalGraph memberCountGraph;
 
-  /// A graph containing number of members joined and left the chat
+  /// A graph containing the number of members who joined and left the chat
   final StatisticalGraph joinGraph;
 
-  /// A graph containing number of members muted and unmuted the chat
+  /// A graph containing the number of members who muted and unmuted the chat
   final StatisticalGraph muteGraph;
 
-  /// A graph containing number of message views in a given hour in the last two weeks
+  /// A graph containing the number of message views in a given hour in the last two weeks
   final StatisticalGraph viewCountByHourGraph;
 
-  /// A graph containing number of message views per source
+  /// A graph containing the number of message views per source
   final StatisticalGraph viewCountBySourceGraph;
 
-  /// A graph containing number of new member joins per source
+  /// A graph containing the number of new member joins per source
   final StatisticalGraph joinBySourceGraph;
 
-  /// A graph containing number of users viewed chat messages per language
+  /// A graph containing the number of users who viewed chat messages per language
   final StatisticalGraph languageGraph;
 
-  /// A graph containing number of chat message views and shares
+  /// A graph containing the number of chat message views and shares
   final StatisticalGraph messageInteractionGraph;
 
-  /// A graph containing number of reactions on messages
+  /// A graph containing the number of reactions on messages
   final StatisticalGraph messageReactionGraph;
 
-  /// A graph containing number of story views and shares
+  /// A graph containing the number of story views and shares
   final StatisticalGraph storyInteractionGraph;
 
-  /// A graph containing number of reactions on stories
+  /// A graph containing the number of reactions on stories
   final StatisticalGraph storyReactionGraph;
 
-  /// A graph containing number of views of associated with the chat instant views
+  /// A graph containing the number of views of instant views associated with the chat
   final StatisticalGraph instantViewInteractionGraph;
 
-  /// Detailed statistics about number of views and shares of recently sent messages and posted stories
+  /// Detailed statistics about the number of views and shares of recently sent messages and posted stories
   final List<ChatStatisticsInteractionInfo> recentInteractions;
 
   /// [extra] callback sign
@@ -529,7 +529,7 @@ final class ChatStatisticsChannel extends ChatStatistics {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [period]: A period to which the statistics applies
+  /// * [period]: A period to which the statistics apply
   /// * [member_count]: Number of members in the chat
   /// * [mean_message_view_count]: Mean number of times the recently sent messages were viewed
   /// * [mean_message_share_count]: Mean number of times the recently sent messages were shared
@@ -538,19 +538,19 @@ final class ChatStatisticsChannel extends ChatStatistics {
   /// * [mean_story_share_count]: Mean number of times the recently posted stories were shared
   /// * [mean_story_reaction_count]: Mean number of times reactions were added to the recently posted stories
   /// * [enabled_notifications_percentage]: A percentage of users with enabled notifications for the chat; 0-100
-  /// * [member_count_graph]: A graph containing number of members in the chat
-  /// * [join_graph]: A graph containing number of members joined and left the chat
-  /// * [mute_graph]: A graph containing number of members muted and unmuted the chat
-  /// * [view_count_by_hour_graph]: A graph containing number of message views in a given hour in the last two weeks
-  /// * [view_count_by_source_graph]: A graph containing number of message views per source
-  /// * [join_by_source_graph]: A graph containing number of new member joins per source
-  /// * [language_graph]: A graph containing number of users viewed chat messages per language
-  /// * [message_interaction_graph]: A graph containing number of chat message views and shares
-  /// * [message_reaction_graph]: A graph containing number of reactions on messages
-  /// * [story_interaction_graph]: A graph containing number of story views and shares
-  /// * [story_reaction_graph]: A graph containing number of reactions on stories
-  /// * [instant_view_interaction_graph]: A graph containing number of views of associated with the chat instant views
-  /// * [recent_interactions]: Detailed statistics about number of views and shares of recently sent messages and posted stories
+  /// * [member_count_graph]: A graph containing the number of members in the chat
+  /// * [join_graph]: A graph containing the number of members who joined and left the chat
+  /// * [mute_graph]: A graph containing the number of members who muted and unmuted the chat
+  /// * [view_count_by_hour_graph]: A graph containing the number of message views in a given hour in the last two weeks
+  /// * [view_count_by_source_graph]: A graph containing the number of message views per source
+  /// * [join_by_source_graph]: A graph containing the number of new member joins per source
+  /// * [language_graph]: A graph containing the number of users who viewed chat messages per language
+  /// * [message_interaction_graph]: A graph containing the number of chat message views and shares
+  /// * [message_reaction_graph]: A graph containing the number of reactions on messages
+  /// * [story_interaction_graph]: A graph containing the number of story views and shares
+  /// * [story_reaction_graph]: A graph containing the number of reactions on stories
+  /// * [instant_view_interaction_graph]: A graph containing the number of views of instant views associated with the chat
+  /// * [recent_interactions]: Detailed statistics about the number of views and shares of recently sent messages and posted stories
   @override
   ChatStatisticsChannel copyWith({
     DateRange? period,

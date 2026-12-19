@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Sends data received from a keyboardButtonTypeWebApp Web App to a bot.
 ///
 /// * [botUserId]: Identifier of the target bot.
-/// * [buttonText]: Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+/// * [buttonText]: Text of the keyboardButtonTypeWebApp button that opened the Web App.
 /// * [data]: The data.
 ///
 /// [Ok] is returned on completion.
@@ -15,7 +15,7 @@ final class SendWebAppData extends TdFunction {
   /// Sends data received from a keyboardButtonTypeWebApp Web App to a bot.
   ///
   /// * [botUserId]: Identifier of the target bot.
-  /// * [buttonText]: Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+  /// * [buttonText]: Text of the keyboardButtonTypeWebApp button that opened the Web App.
   /// * [data]: The data.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class SendWebAppData extends TdFunction {
   /// Identifier of the target bot
   final int botUserId;
 
-  /// Text of the keyboardButtonTypeWebApp button, which opened the Web App
+  /// Text of the keyboardButtonTypeWebApp button that opened the Web App
   final String buttonText;
 
   /// The data
@@ -50,7 +50,7 @@ final class SendWebAppData extends TdFunction {
   ///
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot
-  /// * [button_text]: Text of the keyboardButtonTypeWebApp button, which opened the Web App
+  /// * [button_text]: Text of the keyboardButtonTypeWebApp button that opened the Web App
   /// * [data]: The data
   SendWebAppData copyWith({
     int? botUserId,

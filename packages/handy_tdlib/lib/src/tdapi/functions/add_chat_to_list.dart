@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AddChatToList** *(addChatToList)* - TDLib function
 ///
-/// Adds a chat to a chat list. A chat can't be simultaneously in Main and Archive chat lists, so it is automatically removed from another one if needed.
+/// Adds a chat to a chat list. A chat can't be simultaneously in the Main and Archive chat lists, so it is automatically removed from the other one if needed.
 ///
 /// * [chatId]: Chat identifier.
 /// * [chatList]: The chat list. Use getChatListsToAddChat to get suitable chat lists.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class AddChatToList extends TdFunction {
   /// **AddChatToList** *(addChatToList)* - TDLib function
   ///
-  /// Adds a chat to a chat list. A chat can't be simultaneously in Main and Archive chat lists, so it is automatically removed from another one if needed.
+  /// Adds a chat to a chat list. A chat can't be simultaneously in the Main and Archive chat lists, so it is automatically removed from the other one if needed.
   ///
   /// * [chatId]: Chat identifier.
   /// * [chatList]: The chat list. Use getChatListsToAddChat to get suitable chat lists.

@@ -90,11 +90,11 @@ final class EmojiCategoryTypeDefault extends EmojiCategoryType {
 
 /// **EmojiCategoryTypeRegularStickers** *(emojiCategoryTypeRegularStickers)* - child of EmojiCategoryType
 ///
-/// The category must be used by default for regular sticker selection. It may contain greeting emoji category and premium stickers.
+/// The category must be used by default for regular sticker selection. It may contain the greeting emoji category and premium stickers.
 final class EmojiCategoryTypeRegularStickers extends EmojiCategoryType {
   /// **EmojiCategoryTypeRegularStickers** *(emojiCategoryTypeRegularStickers)* - child of EmojiCategoryType
   ///
-  /// The category must be used by default for regular sticker selection. It may contain greeting emoji category and premium stickers.
+  /// The category must be used by default for regular sticker selection. It may contain the greeting emoji category and premium stickers.
   const EmojiCategoryTypeRegularStickers();
 
   /// Parse from a json

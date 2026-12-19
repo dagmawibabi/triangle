@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns the last message sent in a Saved Messages topic no later than the specified date.
 ///
-/// * [savedMessagesTopicId]: Identifier of Saved Messages topic which message will be returned.
+/// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose message will be returned.
 /// * [date]: Point in time (Unix timestamp) relative to which to search for messages.
 ///
 /// [Message] is returned on completion.
@@ -13,7 +13,7 @@ final class GetSavedMessagesTopicMessageByDate extends TdFunction {
   ///
   /// Returns the last message sent in a Saved Messages topic no later than the specified date.
   ///
-  /// * [savedMessagesTopicId]: Identifier of Saved Messages topic which message will be returned.
+  /// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose message will be returned.
   /// * [date]: Point in time (Unix timestamp) relative to which to search for messages.
   ///
   /// [Message] is returned on completion.
@@ -22,7 +22,7 @@ final class GetSavedMessagesTopicMessageByDate extends TdFunction {
     required this.date,
   });
 
-  /// Identifier of Saved Messages topic which message will be returned
+  /// Identifier of the Saved Messages topic whose message will be returned
   final int savedMessagesTopicId;
 
   /// Point in time (Unix timestamp) relative to which to search for messages
@@ -42,7 +42,7 @@ final class GetSavedMessagesTopicMessageByDate extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [saved_messages_topic_id]: Identifier of Saved Messages topic which message will be returned
+  /// * [saved_messages_topic_id]: Identifier of the Saved Messages topic whose message will be returned
   /// * [date]: Point in time (Unix timestamp) relative to which to search for messages
   GetSavedMessagesTopicMessageByDate copyWith({
     int? savedMessagesTopicId,

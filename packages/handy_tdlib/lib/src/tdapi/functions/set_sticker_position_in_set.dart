@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes the position of a sticker in the set to which it belongs. The sticker set must be owned by the current user.
 ///
 /// * [sticker]: Sticker.
-/// * [position]: New position of the sticker in the set, 0-based.
+/// * [position]: New position of the sticker in the set; 0-based.
 ///
 /// [Ok] is returned on completion.
 final class SetStickerPositionInSet extends TdFunction {
@@ -14,7 +14,7 @@ final class SetStickerPositionInSet extends TdFunction {
   /// Changes the position of a sticker in the set to which it belongs. The sticker set must be owned by the current user.
   ///
   /// * [sticker]: Sticker.
-  /// * [position]: New position of the sticker in the set, 0-based.
+  /// * [position]: New position of the sticker in the set; 0-based.
   ///
   /// [Ok] is returned on completion.
   const SetStickerPositionInSet({
@@ -25,7 +25,7 @@ final class SetStickerPositionInSet extends TdFunction {
   /// Sticker
   final InputFile sticker;
 
-  /// New position of the sticker in the set, 0-based
+  /// New position of the sticker in the set; 0-based
   final int position;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetStickerPositionInSet extends TdFunction {
   ///
   /// Properties:
   /// * [sticker]: Sticker
-  /// * [position]: New position of the sticker in the set, 0-based
+  /// * [position]: New position of the sticker in the set; 0-based
   SetStickerPositionInSet copyWith({
     InputFile? sticker,
     int? position,

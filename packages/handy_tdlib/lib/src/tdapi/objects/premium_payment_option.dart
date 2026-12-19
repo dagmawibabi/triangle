@@ -2,25 +2,25 @@ part of '../tdapi.dart';
 
 /// **PremiumPaymentOption** *(premiumPaymentOption)* - basic class
 ///
-/// Describes an option for buying Telegram Premium to a user.
+/// Describes an option for buying Telegram Premium for a user.
 ///
 /// * [currency]: ISO 4217 currency code for Telegram Premium subscription payment.
 /// * [amount]: The amount to pay, in the smallest units of the currency.
 /// * [discountPercentage]: The discount associated with this option, as a percentage.
 /// * [monthCount]: Number of months the Telegram Premium subscription will be active. Use getPremiumInfoSticker to get the sticker to be used as representation of the Telegram Premium subscription.
 /// * [storeProductId]: Identifier of the store product associated with the option.
-/// * [paymentLink]: An internal link to be opened for buying Telegram Premium to the user if store payment isn't possible; may be null if direct payment isn't available *(optional)*.
+/// * [paymentLink]: An internal link to be opened for buying Telegram Premium for the user if store payment isn't possible; may be null if direct payment isn't available *(optional)*.
 final class PremiumPaymentOption extends TdObject {
   /// **PremiumPaymentOption** *(premiumPaymentOption)* - basic class
   ///
-  /// Describes an option for buying Telegram Premium to a user.
+  /// Describes an option for buying Telegram Premium for a user.
   ///
   /// * [currency]: ISO 4217 currency code for Telegram Premium subscription payment.
   /// * [amount]: The amount to pay, in the smallest units of the currency.
   /// * [discountPercentage]: The discount associated with this option, as a percentage.
   /// * [monthCount]: Number of months the Telegram Premium subscription will be active. Use getPremiumInfoSticker to get the sticker to be used as representation of the Telegram Premium subscription.
   /// * [storeProductId]: Identifier of the store product associated with the option.
-  /// * [paymentLink]: An internal link to be opened for buying Telegram Premium to the user if store payment isn't possible; may be null if direct payment isn't available *(optional)*.
+  /// * [paymentLink]: An internal link to be opened for buying Telegram Premium for the user if store payment isn't possible; may be null if direct payment isn't available *(optional)*.
   const PremiumPaymentOption({
     required this.currency,
     required this.amount,
@@ -45,7 +45,7 @@ final class PremiumPaymentOption extends TdObject {
   /// Identifier of the store product associated with the option
   final String storeProductId;
 
-  /// An internal link to be opened for buying Telegram Premium to the user if store payment isn't possible; may be null if direct payment isn't available
+  /// An internal link to be opened for buying Telegram Premium for the user if store payment isn't possible; may be null if direct payment isn't available
   final InternalLinkType? paymentLink;
 
   /// Parse from a json
@@ -83,7 +83,7 @@ final class PremiumPaymentOption extends TdObject {
   /// * [discount_percentage]: The discount associated with this option, as a percentage
   /// * [month_count]: Number of months the Telegram Premium subscription will be active. Use getPremiumInfoSticker to get the sticker to be used as representation of the Telegram Premium subscription
   /// * [store_product_id]: Identifier of the store product associated with the option
-  /// * [payment_link]: An internal link to be opened for buying Telegram Premium to the user if store payment isn't possible; may be null if direct payment isn't available
+  /// * [payment_link]: An internal link to be opened for buying Telegram Premium for the user if store payment isn't possible; may be null if direct payment isn't available
   PremiumPaymentOption copyWith({
     String? currency,
     int? amount,

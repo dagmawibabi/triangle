@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Removes all pinned messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires can_pin_messages member right in the supergroup.
 ///
 /// * [chatId]: Identifier of the chat.
-/// * [forumTopicId]: Forum topic identifier in which messages will be unpinned.
+/// * [forumTopicId]: Identifier of the forum topic in which messages will be unpinned.
 ///
 /// [Ok] is returned on completion.
 final class UnpinAllForumTopicMessages extends TdFunction {
@@ -14,7 +14,7 @@ final class UnpinAllForumTopicMessages extends TdFunction {
   /// Removes all pinned messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires can_pin_messages member right in the supergroup.
   ///
   /// * [chatId]: Identifier of the chat.
-  /// * [forumTopicId]: Forum topic identifier in which messages will be unpinned.
+  /// * [forumTopicId]: Identifier of the forum topic in which messages will be unpinned.
   ///
   /// [Ok] is returned on completion.
   const UnpinAllForumTopicMessages({
@@ -25,7 +25,7 @@ final class UnpinAllForumTopicMessages extends TdFunction {
   /// Identifier of the chat
   final int chatId;
 
-  /// Forum topic identifier in which messages will be unpinned
+  /// Identifier of the forum topic in which messages will be unpinned
   final int forumTopicId;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class UnpinAllForumTopicMessages extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the chat
-  /// * [forum_topic_id]: Forum topic identifier in which messages will be unpinned
+  /// * [forum_topic_id]: Identifier of the forum topic in which messages will be unpinned
   UnpinAllForumTopicMessages copyWith({
     int? chatId,
     int? forumTopicId,

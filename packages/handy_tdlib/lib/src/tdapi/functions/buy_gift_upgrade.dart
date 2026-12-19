@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **BuyGiftUpgrade** *(buyGiftUpgrade)* - TDLib function
 ///
-/// Pays for upgrade of a regular gift that is owned by another user or channel chat.
+/// Pays for the upgrade of a regular gift that is owned by another user or channel chat.
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that owns the gift.
 /// * [prepaidUpgradeHash]: Prepaid upgrade hash as received along with the gift.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class BuyGiftUpgrade extends TdFunction {
   /// **BuyGiftUpgrade** *(buyGiftUpgrade)* - TDLib function
   ///
-  /// Pays for upgrade of a regular gift that is owned by another user or channel chat.
+  /// Pays for the upgrade of a regular gift that is owned by another user or channel chat.
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that owns the gift.
   /// * [prepaidUpgradeHash]: Prepaid upgrade hash as received along with the gift.

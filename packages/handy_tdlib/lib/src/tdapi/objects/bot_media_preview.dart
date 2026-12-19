@@ -4,14 +4,14 @@ part of '../tdapi.dart';
 ///
 /// Describes media previews of a bot.
 ///
-/// * [date]: Point in time (Unix timestamp) when the preview was added or changed last time.
+/// * [date]: Point in time (Unix timestamp) when the preview was last added or changed.
 /// * [content]: Content of the preview; may only be of the types storyContentPhoto, storyContentVideo, or storyContentUnsupported.
 final class BotMediaPreview extends TdObject {
   /// **BotMediaPreview** *(botMediaPreview)* - basic class
   ///
   /// Describes media previews of a bot.
   ///
-  /// * [date]: Point in time (Unix timestamp) when the preview was added or changed last time.
+  /// * [date]: Point in time (Unix timestamp) when the preview was last added or changed.
   /// * [content]: Content of the preview; may only be of the types storyContentPhoto, storyContentVideo, or storyContentUnsupported.
   const BotMediaPreview({
     required this.date,
@@ -20,7 +20,7 @@ final class BotMediaPreview extends TdObject {
     this.clientId,
   });
 
-  /// Point in time (Unix timestamp) when the preview was added or changed last time
+  /// Point in time (Unix timestamp) when the preview was last added or changed
   final int date;
 
   /// Content of the preview; may only be of the types storyContentPhoto, storyContentVideo, or storyContentUnsupported
@@ -56,7 +56,7 @@ final class BotMediaPreview extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [date]: Point in time (Unix timestamp) when the preview was added or changed last time
+  /// * [date]: Point in time (Unix timestamp) when the preview was last added or changed
   /// * [content]: Content of the preview; may only be of the types storyContentPhoto, storyContentVideo, or storyContentUnsupported
   BotMediaPreview copyWith({
     int? date,

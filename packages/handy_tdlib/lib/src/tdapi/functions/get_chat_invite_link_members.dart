@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **GetChatInviteLinkMembers** *(getChatInviteLinkMembers)* - TDLib function
 ///
-/// Returns chat members joined a chat via an invite link. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+/// Returns chat members who joined a chat via an invite link. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
 ///
 /// * [chatId]: Chat identifier.
 /// * [inviteLink]: Invite link for which to return chat members.
-/// * [onlyWithExpiredSubscription]: Pass true if the link is a subscription link and only members with expired subscription must be returned.
+/// * [onlyWithExpiredSubscription]: Pass true if the link is a subscription link and only members with an expired subscription must be returned.
 /// * [offsetMember]: A chat member from which to return next chat members; pass null to get results from the beginning *(optional)*.
 /// * [limit]: The maximum number of chat members to return; up to 100.
 ///
@@ -14,11 +14,11 @@ part of '../tdapi.dart';
 final class GetChatInviteLinkMembers extends TdFunction {
   /// **GetChatInviteLinkMembers** *(getChatInviteLinkMembers)* - TDLib function
   ///
-  /// Returns chat members joined a chat via an invite link. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+  /// Returns chat members who joined a chat via an invite link. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
   ///
   /// * [chatId]: Chat identifier.
   /// * [inviteLink]: Invite link for which to return chat members.
-  /// * [onlyWithExpiredSubscription]: Pass true if the link is a subscription link and only members with expired subscription must be returned.
+  /// * [onlyWithExpiredSubscription]: Pass true if the link is a subscription link and only members with an expired subscription must be returned.
   /// * [offsetMember]: A chat member from which to return next chat members; pass null to get results from the beginning *(optional)*.
   /// * [limit]: The maximum number of chat members to return; up to 100.
   ///
@@ -37,7 +37,7 @@ final class GetChatInviteLinkMembers extends TdFunction {
   /// Invite link for which to return chat members
   final String inviteLink;
 
-  /// Pass true if the link is a subscription link and only members with expired subscription must be returned
+  /// Pass true if the link is a subscription link and only members with an expired subscription must be returned
   final bool onlyWithExpiredSubscription;
 
   /// A chat member from which to return next chat members; pass null to get results from the beginning
@@ -65,7 +65,7 @@ final class GetChatInviteLinkMembers extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [invite_link]: Invite link for which to return chat members
-  /// * [only_with_expired_subscription]: Pass true if the link is a subscription link and only members with expired subscription must be returned
+  /// * [only_with_expired_subscription]: Pass true if the link is a subscription link and only members with an expired subscription must be returned
   /// * [offset_member]: A chat member from which to return next chat members; pass null to get results from the beginning
   /// * [limit]: The maximum number of chat members to return; up to 100
   GetChatInviteLinkMembers copyWith({

@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **SetChatPaidMessageStarCount** *(setChatPaidMessageStarCount)* - TDLib function
 ///
-/// Changes the Telegram Star amount that must be paid to send a message to a supergroup chat; requires can_restrict_members administrator right and supergroupFullInfo.can_enable_paid_messages.
+/// Changes the Telegram Star amount that must be paid to send a message to a supergroup chat;. requires can_restrict_members administrator right and supergroupFullInfo.can_enable_paid_messages.
 ///
 /// * [chatId]: Identifier of the supergroup chat.
-/// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.
+/// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat. unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.
 ///
 /// [Ok] is returned on completion.
 final class SetChatPaidMessageStarCount extends TdFunction {
   /// **SetChatPaidMessageStarCount** *(setChatPaidMessageStarCount)* - TDLib function
   ///
-  /// Changes the Telegram Star amount that must be paid to send a message to a supergroup chat; requires can_restrict_members administrator right and supergroupFullInfo.can_enable_paid_messages.
+  /// Changes the Telegram Star amount that must be paid to send a message to a supergroup chat;. requires can_restrict_members administrator right and supergroupFullInfo.can_enable_paid_messages.
   ///
   /// * [chatId]: Identifier of the supergroup chat.
-  /// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.
+  /// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat. unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.
   ///
   /// [Ok] is returned on completion.
   const SetChatPaidMessageStarCount({
@@ -25,7 +25,7 @@ final class SetChatPaidMessageStarCount extends TdFunction {
   /// Identifier of the supergroup chat
   final int chatId;
 
-  /// The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending
+  /// The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat. unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending
   final int paidMessageStarCount;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetChatPaidMessageStarCount extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the supergroup chat
-  /// * [paid_message_star_count]: The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending
+  /// * [paid_message_star_count]: The new number of Telegram Stars that must be paid for each message that is sent to the supergroup chat. unless the sender is an administrator of the chat; 0-getOption("paid_message_star_count_max").. The supergroup will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending
   SetChatPaidMessageStarCount copyWith({
     int? chatId,
     int? paidMessageStarCount,

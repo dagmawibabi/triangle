@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **SetPassword** *(setPassword)* - TDLib function
 ///
-/// Changes the 2-step verification password for the current user. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed.
+/// Changes the 2-step verification password for the current user.. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed.
 ///
 /// * [oldPassword]: Previous 2-step verification password of the user.
 /// * [newPassword]: New 2-step verification password of the user; may be empty to remove the password.
 /// * [newHint]: New password hint; may be empty.
-/// * [setRecoveryEmailAddress]: Pass true to change also the recovery email address.
+/// * [setRecoveryEmailAddress]: Pass true to also change the recovery email address.
 /// * [newRecoveryEmailAddress]: New recovery email address; may be empty.
 ///
 /// [PasswordState] is returned on completion.
 final class SetPassword extends TdFunction {
   /// **SetPassword** *(setPassword)* - TDLib function
   ///
-  /// Changes the 2-step verification password for the current user. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed.
+  /// Changes the 2-step verification password for the current user.. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed.
   ///
   /// * [oldPassword]: Previous 2-step verification password of the user.
   /// * [newPassword]: New 2-step verification password of the user; may be empty to remove the password.
   /// * [newHint]: New password hint; may be empty.
-  /// * [setRecoveryEmailAddress]: Pass true to change also the recovery email address.
+  /// * [setRecoveryEmailAddress]: Pass true to also change the recovery email address.
   /// * [newRecoveryEmailAddress]: New recovery email address; may be empty.
   ///
   /// [PasswordState] is returned on completion.
@@ -40,7 +40,7 @@ final class SetPassword extends TdFunction {
   /// New password hint; may be empty
   final String newHint;
 
-  /// Pass true to change also the recovery email address
+  /// Pass true to also change the recovery email address
   final bool setRecoveryEmailAddress;
 
   /// New recovery email address; may be empty
@@ -66,7 +66,7 @@ final class SetPassword extends TdFunction {
   /// * [old_password]: Previous 2-step verification password of the user
   /// * [new_password]: New 2-step verification password of the user; may be empty to remove the password
   /// * [new_hint]: New password hint; may be empty
-  /// * [set_recovery_email_address]: Pass true to change also the recovery email address
+  /// * [set_recovery_email_address]: Pass true to also change the recovery email address
   /// * [new_recovery_email_address]: New recovery email address; may be empty
   SetPassword copyWith({
     String? oldPassword,

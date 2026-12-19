@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **SetAuthenticationPremiumPurchaseTransaction** *(setAuthenticationPremiumPurchaseTransaction)* - TDLib function
 ///
-/// Informs server about an in-store purchase of Telegram Premium before authorization. Works only when the current authorization state is authorizationStateWaitPremiumPurchase.
+/// Informs the server about an in-store purchase of Telegram Premium before authorization. Works only when the current authorization state is authorizationStateWaitPremiumPurchase.
 ///
 /// * [transaction]: Information about the transaction.
-/// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for App Store.
+/// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for the App Store.
 /// * [premiumDayCount]: The number of days for which the Telegram Premium subscription will be granted.
 /// * [currency]: ISO 4217 currency code of the payment currency.
 /// * [amount]: Paid amount, in the smallest units of the currency.
@@ -14,10 +14,10 @@ part of '../tdapi.dart';
 final class SetAuthenticationPremiumPurchaseTransaction extends TdFunction {
   /// **SetAuthenticationPremiumPurchaseTransaction** *(setAuthenticationPremiumPurchaseTransaction)* - TDLib function
   ///
-  /// Informs server about an in-store purchase of Telegram Premium before authorization. Works only when the current authorization state is authorizationStateWaitPremiumPurchase.
+  /// Informs the server about an in-store purchase of Telegram Premium before authorization. Works only when the current authorization state is authorizationStateWaitPremiumPurchase.
   ///
   /// * [transaction]: Information about the transaction.
-  /// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for App Store.
+  /// * [isRestore]: Pass true if this is a restore of a Telegram Premium purchase; only for the App Store.
   /// * [premiumDayCount]: The number of days for which the Telegram Premium subscription will be granted.
   /// * [currency]: ISO 4217 currency code of the payment currency.
   /// * [amount]: Paid amount, in the smallest units of the currency.
@@ -34,7 +34,7 @@ final class SetAuthenticationPremiumPurchaseTransaction extends TdFunction {
   /// Information about the transaction
   final StoreTransaction transaction;
 
-  /// Pass true if this is a restore of a Telegram Premium purchase; only for App Store
+  /// Pass true if this is a restore of a Telegram Premium purchase; only for the App Store
   final bool isRestore;
 
   /// The number of days for which the Telegram Premium subscription will be granted
@@ -64,7 +64,7 @@ final class SetAuthenticationPremiumPurchaseTransaction extends TdFunction {
   ///
   /// Properties:
   /// * [transaction]: Information about the transaction
-  /// * [is_restore]: Pass true if this is a restore of a Telegram Premium purchase; only for App Store
+  /// * [is_restore]: Pass true if this is a restore of a Telegram Premium purchase; only for the App Store
   /// * [premium_day_count]: The number of days for which the Telegram Premium subscription will be granted
   /// * [currency]: ISO 4217 currency code of the payment currency
   /// * [amount]: Paid amount, in the smallest units of the currency

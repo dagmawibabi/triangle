@@ -501,19 +501,19 @@ final class InputPassportElementErrorSourceTranslationFiles
 ///
 /// The file contains an error. The error is considered resolved when the file changes.
 ///
-/// * [fileHash]: Current hash of the file which has the error.
+/// * [fileHash]: Current hash of the file that has the error.
 final class InputPassportElementErrorSourceFile
     extends InputPassportElementErrorSource {
   /// **InputPassportElementErrorSourceFile** *(inputPassportElementErrorSourceFile)* - child of InputPassportElementErrorSource
   ///
   /// The file contains an error. The error is considered resolved when the file changes.
   ///
-  /// * [fileHash]: Current hash of the file which has the error.
+  /// * [fileHash]: Current hash of the file that has the error.
   const InputPassportElementErrorSourceFile({
     required this.fileHash,
   });
 
-  /// Current hash of the file which has the error
+  /// Current hash of the file that has the error
   final String fileHash;
 
   /// Parse from a json
@@ -535,7 +535,7 @@ final class InputPassportElementErrorSourceFile
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [file_hash]: Current hash of the file which has the error
+  /// * [file_hash]: Current hash of the file that has the error
   @override
   InputPassportElementErrorSourceFile copyWith({
     String? fileHash,

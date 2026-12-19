@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **StartGroupCallScreenSharing** *(startGroupCallScreenSharing)* - TDLib function
 ///
-/// Starts screen sharing in a joined group call; not supported in live stories. Returns join response payload for tgcalls.
+/// Starts screen sharing in a joined group call; not supported in live stories. Returns the join response payload for tgcalls.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [audioSourceId]: Screen sharing audio channel synchronization source identifier; received from tgcalls.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class StartGroupCallScreenSharing extends TdFunction {
   /// **StartGroupCallScreenSharing** *(startGroupCallScreenSharing)* - TDLib function
   ///
-  /// Starts screen sharing in a joined group call; not supported in live stories. Returns join response payload for tgcalls.
+  /// Starts screen sharing in a joined group call; not supported in live stories. Returns the join response payload for tgcalls.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [audioSourceId]: Screen sharing audio channel synchronization source identifier; received from tgcalls.

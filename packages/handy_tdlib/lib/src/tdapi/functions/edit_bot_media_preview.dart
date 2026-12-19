@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditBotMediaPreview** *(editBotMediaPreview)* - TDLib function
 ///
-/// Replaces media preview in the list of media previews of a bot. Returns the new preview after edit is completed server-side.
+/// Replaces a media preview in the list of media previews of a bot. Returns the new preview after the edit is completed server-side.
 ///
 /// * [botUserId]: Identifier of the target bot. The bot must be owned and must have the main Web App.
 /// * [languageCode]: Language code of the media preview to edit.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class EditBotMediaPreview extends TdFunction {
   /// **EditBotMediaPreview** *(editBotMediaPreview)* - TDLib function
   ///
-  /// Replaces media preview in the list of media previews of a bot. Returns the new preview after edit is completed server-side.
+  /// Replaces a media preview in the list of media previews of a bot. Returns the new preview after the edit is completed server-side.
   ///
   /// * [botUserId]: Identifier of the target bot. The bot must be owned and must have the main Web App.
   /// * [languageCode]: Language code of the media preview to edit.

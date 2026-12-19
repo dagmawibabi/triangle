@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **InputPaidMedia** *(inputPaidMedia)* - basic class
 ///
-/// Describes a paid media to be sent.
+/// Describes paid media to be sent.
 ///
 /// * [type]: Type of the media.
 /// * [media]: Photo or video to be sent.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class InputPaidMedia extends TdObject {
   /// **InputPaidMedia** *(inputPaidMedia)* - basic class
   ///
-  /// Describes a paid media to be sent.
+  /// Describes paid media to be sent.
   ///
   /// * [type]: Type of the media.
   /// * [media]: Photo or video to be sent.

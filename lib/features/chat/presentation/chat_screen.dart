@@ -13,6 +13,8 @@ import '../../../core/widgets/side_scroll.dart';
 import 'package:flutter/gestures.dart' show DeviceGestureSettings;
 import '../../ai/data/ai.dart';
 import '../../assistant/notifications.dart';
+import '../../brief/brief_screen.dart';
+import '../../brief/brief_store.dart';
 import '../../assistant/watch_engine.dart';
 import '../../auth/data/auth_controller.dart';
 import '../../settings/data/settings.dart';
@@ -148,21 +150,40 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     _playerTaps = ref.read(appNotifierProvider).mediaTaps.stream.listen((_) {
       if (mounted && ref.read(audioCenterProvider).current != null) showAudioPlayer(context);
     });
-    _taps = ref.read(appNotifierProvider).taps.stream.listen((id) {
-      if (!mounted) return;
-      Navigator.of(context).popUntil((r) => r.isFirst);
-      // A mention opens the Telegram chat it happened in.
-      // "chat:<id>@<account>": a mention or alert from that account, which
-      // is switched to first so the chat opens in it.
-      final chat = RegExp(r'^chat:(-?\d+)(?:@(.+))?$').firstMatch(id);
-      if (chat != null) {
-        openChatInAccount(context, int.parse(chat[1]!), hint: chat[2]);
-        return;
-      }
-      ref.read(chatControllerProvider.notifier).open(id);
-    });
+    final notifier = ref.read(appNotifierProvider);
+    _taps = notifier.taps.stream.listen(_openTapped);
+    // The app's own init asks for the tap that launched it; one that came
+    // before this screen listened waits until now.
+    unawaited(notifier.init().then((_) {
+      final pending = notifier.takePendingTap();
+      if (pending != null && mounted) WidgetsBinding.instance.addPostFrameCallback((_) => _openTapped(pending));
+    }));
     ShareIntake.listen(_onShared);
     DefaultAssistant.listen(_onAssist);
+  }
+
+  /// Opens what a tapped notification is about: a Telegram chat
+  /// (`chat:<id>@<account>`), a brief (`brief:<id>`), or an AI chat.
+  void _openTapped(String id) {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    // A mention opens the Telegram chat it happened in. "chat:<id>@<account>":
+    // a mention or alert from that account, which is switched to first so
+    // the chat opens in it.
+    final chat = RegExp(r'^chat:(-?\d+)(?:@(.+))?$').firstMatch(id);
+    if (chat != null) {
+      openChatInAccount(context, int.parse(chat[1]!), hint: chat[2]);
+      return;
+    }
+    if (id.startsWith('brief:')) {
+      final briefId = id.substring(6);
+      final brief = ref.read(briefStoreProvider).briefs.where((b) => b.id == briefId).firstOrNull;
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => brief == null ? const BriefScreen() : BriefView(brief: brief)),
+      );
+      return;
+    }
+    ref.read(chatControllerProvider.notifier).open(id);
   }
 
   /// Called up as the phone's assistant (long-press home): voice mode or a
@@ -319,6 +340,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
           // The account the assistant's Telegram tools use by default.
           const AccountSwitcherButton(),
           const ContextMeter(),
+          if (entries.isNotEmpty)
+            IconButton(
+              tooltip: 'Clear context',
+              icon: const Icon(Icons.cleaning_services_outlined, size: 21),
+              onPressed: () => confirmClearContext(context, ref),
+            ),
           IconButton(
             tooltip: 'New chat',
             icon: const Icon(Icons.edit_outlined, size: 21),
@@ -590,7 +617,8 @@ class _MessageList extends ConsumerWidget {
                   else if (e.id == conversation.summaryUntil)
                     CompactionDivider(
                       compacting: false,
-                      onTap: () => showCompactionSheet(context, conversation),
+                      cleared: conversation.summary == null,
+                      onTap: conversation.summary == null ? null : () => showCompactionSheet(context, conversation),
                     ),
                 ],
               ),

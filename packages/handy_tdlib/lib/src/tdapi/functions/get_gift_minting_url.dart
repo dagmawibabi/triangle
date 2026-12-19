@@ -1,21 +1,21 @@
 part of '../tdapi.dart';
 
-/// **GetUpgradedGiftWithdrawalUrl** *(getUpgradedGiftWithdrawalUrl)* - TDLib function
+/// **GetGiftMintingUrl** *(getGiftMintingUrl)* - TDLib function
 ///
-/// Returns a URL for upgraded gift withdrawal in the TON blockchain as an NFT; requires owner privileges for gifts owned by a chat.. The user must have a valid temporary password; see createTemporaryPassword.
+/// Returns a URL for minting an upgraded gift as an NFT on the TON blockchain; requires owner privileges for gifts owned by a chat.. The user must have a valid temporary password; see createTemporaryPassword.
 ///
 /// * [receivedGiftId]: Identifier of the gift.
 ///
 /// [HttpUrl] is returned on completion.
-final class GetUpgradedGiftWithdrawalUrl extends TdFunction {
-  /// **GetUpgradedGiftWithdrawalUrl** *(getUpgradedGiftWithdrawalUrl)* - TDLib function
+final class GetGiftMintingUrl extends TdFunction {
+  /// **GetGiftMintingUrl** *(getGiftMintingUrl)* - TDLib function
   ///
-  /// Returns a URL for upgraded gift withdrawal in the TON blockchain as an NFT; requires owner privileges for gifts owned by a chat.. The user must have a valid temporary password; see createTemporaryPassword.
+  /// Returns a URL for minting an upgraded gift as an NFT on the TON blockchain; requires owner privileges for gifts owned by a chat.. The user must have a valid temporary password; see createTemporaryPassword.
   ///
   /// * [receivedGiftId]: Identifier of the gift.
   ///
   /// [HttpUrl] is returned on completion.
-  const GetUpgradedGiftWithdrawalUrl({
+  const GetGiftMintingUrl({
     required this.receivedGiftId,
   });
 
@@ -36,15 +36,15 @@ final class GetUpgradedGiftWithdrawalUrl extends TdFunction {
   ///
   /// Properties:
   /// * [received_gift_id]: Identifier of the gift
-  GetUpgradedGiftWithdrawalUrl copyWith({
+  GetGiftMintingUrl copyWith({
     String? receivedGiftId,
   }) =>
-      GetUpgradedGiftWithdrawalUrl(
+      GetGiftMintingUrl(
         receivedGiftId: receivedGiftId ?? this.receivedGiftId,
       );
 
   /// TDLib object type
-  static const String defaultObjectId = 'getUpgradedGiftWithdrawalUrl';
+  static const String defaultObjectId = 'getGiftMintingUrl';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override

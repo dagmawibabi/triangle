@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChatAvailablePaidMessageReactionSenders** *(getChatAvailablePaidMessageReactionSenders)* - TDLib function
 ///
-/// Returns the list of message sender identifiers, which can be used to send a paid reaction in a chat.
+/// Returns the list of message sender identifiers that can be used to send a paid reaction in a chat.
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetChatAvailablePaidMessageReactionSenders extends TdFunction {
   /// **GetChatAvailablePaidMessageReactionSenders** *(getChatAvailablePaidMessageReactionSenders)* - TDLib function
   ///
-  /// Returns the list of message sender identifiers, which can be used to send a paid reaction in a chat.
+  /// Returns the list of message sender identifiers that can be used to send a paid reaction in a chat.
   ///
   /// * [chatId]: Chat identifier.
   ///

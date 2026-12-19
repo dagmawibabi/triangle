@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditMessageMedia** *(editMessageMedia)* - TDLib function
 ///
-/// Edits the media content of a message, including message caption. If only the caption needs to be edited, use editMessageCaption instead.. The type of message content in an album can't be changed with exception of replacing a photo with a video or vice versa. Returns the edited message after the edit is completed on the server side.
+/// Edits the media content of a message, including the message caption. If only the caption needs to be edited, use editMessageCaption instead.. The type of message content in an album can't be changed with the exception of replacing a photo with a video or vice versa.. Returns the edited message after the edit is completed on the server side.
 ///
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message. Use messageProperties.can_edit_media to check whether the message can be edited.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class EditMessageMedia extends TdFunction {
   /// **EditMessageMedia** *(editMessageMedia)* - TDLib function
   ///
-  /// Edits the media content of a message, including message caption. If only the caption needs to be edited, use editMessageCaption instead.. The type of message content in an album can't be changed with exception of replacing a photo with a video or vice versa. Returns the edited message after the edit is completed on the server side.
+  /// Edits the media content of a message, including the message caption. If only the caption needs to be edited, use editMessageCaption instead.. The type of message content in an album can't be changed with the exception of replacing a photo with a video or vice versa.. Returns the edited message after the edit is completed on the server side.
   ///
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message. Use messageProperties.can_edit_media to check whether the message can be edited.

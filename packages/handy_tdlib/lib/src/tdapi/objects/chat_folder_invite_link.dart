@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [inviteLink]: The chat folder invite link.
 /// * [name]: Name of the link.
-/// * [chatIds]: Identifiers of chats, included in the link.
+/// * [chatIds]: Identifiers of chats included in the link.
 final class ChatFolderInviteLink extends TdObject {
   /// **ChatFolderInviteLink** *(chatFolderInviteLink)* - basic class
   ///
@@ -14,7 +14,7 @@ final class ChatFolderInviteLink extends TdObject {
   ///
   /// * [inviteLink]: The chat folder invite link.
   /// * [name]: Name of the link.
-  /// * [chatIds]: Identifiers of chats, included in the link.
+  /// * [chatIds]: Identifiers of chats included in the link.
   const ChatFolderInviteLink({
     required this.inviteLink,
     required this.name,
@@ -29,7 +29,7 @@ final class ChatFolderInviteLink extends TdObject {
   /// Name of the link
   final String name;
 
-  /// Identifiers of chats, included in the link
+  /// Identifiers of chats included in the link
   final List<int> chatIds;
 
   /// [extra] callback sign
@@ -67,7 +67,7 @@ final class ChatFolderInviteLink extends TdObject {
   /// Properties:
   /// * [invite_link]: The chat folder invite link
   /// * [name]: Name of the link
-  /// * [chat_ids]: Identifiers of chats, included in the link
+  /// * [chat_ids]: Identifiers of chats included in the link
   ChatFolderInviteLink copyWith({
     String? inviteLink,
     String? name,

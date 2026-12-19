@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [shippingQueryId]: Identifier of the shipping query.
 /// * [shippingOptions]: Available shipping options.
-/// * [errorMessage]: An error message, empty on success.
+/// * [errorMessage]: An error message; empty on success.
 ///
 /// [Ok] is returned on completion.
 final class AnswerShippingQuery extends TdFunction {
@@ -16,7 +16,7 @@ final class AnswerShippingQuery extends TdFunction {
   ///
   /// * [shippingQueryId]: Identifier of the shipping query.
   /// * [shippingOptions]: Available shipping options.
-  /// * [errorMessage]: An error message, empty on success.
+  /// * [errorMessage]: An error message; empty on success.
   ///
   /// [Ok] is returned on completion.
   const AnswerShippingQuery({
@@ -31,7 +31,7 @@ final class AnswerShippingQuery extends TdFunction {
   /// Available shipping options
   final List<ShippingOption> shippingOptions;
 
-  /// An error message, empty on success
+  /// An error message; empty on success
   final String errorMessage;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class AnswerShippingQuery extends TdFunction {
   /// Properties:
   /// * [shipping_query_id]: Identifier of the shipping query
   /// * [shipping_options]: Available shipping options
-  /// * [error_message]: An error message, empty on success
+  /// * [error_message]: An error message; empty on success
   AnswerShippingQuery copyWith({
     int? shippingQueryId,
     List<ShippingOption>? shippingOptions,

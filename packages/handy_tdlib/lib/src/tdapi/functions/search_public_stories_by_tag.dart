@@ -2,22 +2,22 @@ part of '../tdapi.dart';
 
 /// **SearchPublicStoriesByTag** *(searchPublicStoriesByTag)* - TDLib function
 ///
-/// Searches for public stories containing the given hashtag or cashtag. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
+/// Searches for public stories containing the given hashtag or cashtag.. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// * [storyPosterChatId]: Identifier of the chat that posted the stories to search for; pass 0 to search stories in all chats.
 /// * [tag]: Hashtag or cashtag to search for.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// [FoundStories] is returned on completion.
 final class SearchPublicStoriesByTag extends TdFunction {
   /// **SearchPublicStoriesByTag** *(searchPublicStoriesByTag)* - TDLib function
   ///
-  /// Searches for public stories containing the given hashtag or cashtag. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
+  /// Searches for public stories containing the given hashtag or cashtag.. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// * [storyPosterChatId]: Identifier of the chat that posted the stories to search for; pass 0 to search stories in all chats.
   /// * [tag]: Hashtag or cashtag to search for.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// [FoundStories] is returned on completion.
@@ -34,7 +34,7 @@ final class SearchPublicStoriesByTag extends TdFunction {
   /// Hashtag or cashtag to search for
   final String tag;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
@@ -58,7 +58,7 @@ final class SearchPublicStoriesByTag extends TdFunction {
   /// Properties:
   /// * [story_poster_chat_id]: Identifier of the chat that posted the stories to search for; pass 0 to search stories in all chats
   /// * [tag]: Hashtag or cashtag to search for
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
   SearchPublicStoriesByTag copyWith({
     int? storyPosterChatId,

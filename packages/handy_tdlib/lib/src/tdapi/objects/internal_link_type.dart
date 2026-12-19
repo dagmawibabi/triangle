@@ -14,6 +14,7 @@ sealed class InternalLinkType extends TdObject {
   /// * [InternalLinkTypeAuthenticationCode]
   /// * [InternalLinkTypeBackground]
   /// * [InternalLinkTypeBotAddToChannel]
+  /// * [InternalLinkTypeBotInvite]
   /// * [InternalLinkTypeBotStart]
   /// * [InternalLinkTypeBotStartInGroup]
   /// * [InternalLinkTypeBusinessChat]
@@ -79,6 +80,8 @@ sealed class InternalLinkType extends TdObject {
         return InternalLinkTypeBackground.fromJson(json);
       case InternalLinkTypeBotAddToChannel.defaultObjectId:
         return InternalLinkTypeBotAddToChannel.fromJson(json);
+      case InternalLinkTypeBotInvite.defaultObjectId:
+        return InternalLinkTypeBotInvite.fromJson(json);
       case InternalLinkTypeBotStart.defaultObjectId:
         return InternalLinkTypeBotStart.fromJson(json);
       case InternalLinkTypeBotStartInGroup.defaultObjectId:
@@ -218,7 +221,7 @@ sealed class InternalLinkType extends TdObject {
 
 /// **InternalLinkTypeAttachmentMenuBot** *(internalLinkTypeAttachmentMenuBot)* - child of InternalLinkType
 ///
-/// The link is a link to an attachment menu bot to be opened in the specified or a chosen chat. Process given target_chat to open the chat.. Then, call searchPublicChat with the given bot username, check that the user is a bot and can be added to attachment menu. Then, use getAttachmentMenuBot to receive information about the bot.. If the bot isn't added to attachment menu, then show a disclaimer about Mini Apps being third-party applications, ask the user to accept their Terms of service and confirm adding the bot to side and attachment menu.. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. If the attachment menu bot can't be used in the opened chat, show an error to the user. If the bot is added to attachment menu and can be used in the chat, then use openWebApp with the given URL.
+/// The link is a link to an attachment menu bot to be opened in the specified or a chosen chat. Process the given target_chat to open the chat.. Then, call searchPublicChat with the given bot username, check that the user is a bot and can be added to the attachment menu. Then, use getAttachmentMenuBot to receive information about the bot.. If the bot isn't added to the attachment menu, then show a disclaimer about Mini Apps being third-party applications,. ask the user to accept their terms of service and confirm adding the bot to the side and attachment menu.. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. If the attachment menu bot can't be used in the opened chat, show an error to the user.. If the bot is added to the attachment menu and can be used in the chat, then use openWebApp with the given URL.
 ///
 /// * [targetChat]: Target chat to be opened.
 /// * [botUsername]: Username of the bot.
@@ -226,7 +229,7 @@ sealed class InternalLinkType extends TdObject {
 final class InternalLinkTypeAttachmentMenuBot extends InternalLinkType {
   /// **InternalLinkTypeAttachmentMenuBot** *(internalLinkTypeAttachmentMenuBot)* - child of InternalLinkType
   ///
-  /// The link is a link to an attachment menu bot to be opened in the specified or a chosen chat. Process given target_chat to open the chat.. Then, call searchPublicChat with the given bot username, check that the user is a bot and can be added to attachment menu. Then, use getAttachmentMenuBot to receive information about the bot.. If the bot isn't added to attachment menu, then show a disclaimer about Mini Apps being third-party applications, ask the user to accept their Terms of service and confirm adding the bot to side and attachment menu.. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. If the attachment menu bot can't be used in the opened chat, show an error to the user. If the bot is added to attachment menu and can be used in the chat, then use openWebApp with the given URL.
+  /// The link is a link to an attachment menu bot to be opened in the specified or a chosen chat. Process the given target_chat to open the chat.. Then, call searchPublicChat with the given bot username, check that the user is a bot and can be added to the attachment menu. Then, use getAttachmentMenuBot to receive information about the bot.. If the bot isn't added to the attachment menu, then show a disclaimer about Mini Apps being third-party applications,. ask the user to accept their terms of service and confirm adding the bot to the side and attachment menu.. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. If the attachment menu bot can't be used in the opened chat, show an error to the user.. If the bot is added to the attachment menu and can be used in the chat, then use openWebApp with the given URL.
   ///
   /// * [targetChat]: Target chat to be opened.
   /// * [botUsername]: Username of the bot.
@@ -388,13 +391,13 @@ final class InternalLinkTypeAuthenticationCode extends InternalLinkType {
 
 /// **InternalLinkTypeBackground** *(internalLinkTypeBackground)* - child of InternalLinkType
 ///
-/// The link is a link to a background. Call searchBackground with the given background name to process the link.. If background is found and the user wants to apply it, then call setDefaultBackground.
+/// The link is a link to a background. Call searchBackground with the given background name to process the link.. If the background is found and the user wants to apply it, then call setDefaultBackground.
 ///
 /// * [backgroundName]: Name of the background.
 final class InternalLinkTypeBackground extends InternalLinkType {
   /// **InternalLinkTypeBackground** *(internalLinkTypeBackground)* - child of InternalLinkType
   ///
-  /// The link is a link to a background. Call searchBackground with the given background name to process the link.. If background is found and the user wants to apply it, then call setDefaultBackground.
+  /// The link is a link to a background. Call searchBackground with the given background name to process the link.. If the background is found and the user wants to apply it, then call setDefaultBackground.
   ///
   /// * [backgroundName]: Name of the background.
   const InternalLinkTypeBackground({
@@ -461,14 +464,14 @@ final class InternalLinkTypeBackground extends InternalLinkType {
 
 /// **InternalLinkTypeBotAddToChannel** *(internalLinkTypeBotAddToChannel)* - child of InternalLinkType
 ///
-/// The link is a link to a Telegram bot, which is expected to be added to a channel chat as an administrator. Call searchPublicChat with the given bot username and check that the user is a bot,. ask the current user to select a channel chat to add the bot to as an administrator. Then, call getChatMember to receive the current bot rights in the chat and if the bot already is an administrator,. check that the current user can edit its administrator rights and combine received rights with the requested administrator rights. Then, show confirmation box to the user, and call setChatMemberStatus with the chosen chat and confirmed rights.
+/// The link is a link to a Telegram bot, which is expected to be added to a channel chat as an administrator.. Call searchPublicChat with the given bot username, check that the user is a bot, and. ask the current user to select a channel chat to add the bot to as an administrator.. Then, call getChatMember to receive the current bot rights in the chat, and if the bot is already an administrator,. check that the current user can edit its administrator rights and combine the received rights with the requested administrator rights.. Then, show a confirmation box to the user and call setChatMemberStatus with the chosen chat and confirmed rights.
 ///
 /// * [botUsername]: Username of the bot.
 /// * [administratorRights]: Expected administrator rights for the bot.
 final class InternalLinkTypeBotAddToChannel extends InternalLinkType {
   /// **InternalLinkTypeBotAddToChannel** *(internalLinkTypeBotAddToChannel)* - child of InternalLinkType
   ///
-  /// The link is a link to a Telegram bot, which is expected to be added to a channel chat as an administrator. Call searchPublicChat with the given bot username and check that the user is a bot,. ask the current user to select a channel chat to add the bot to as an administrator. Then, call getChatMember to receive the current bot rights in the chat and if the bot already is an administrator,. check that the current user can edit its administrator rights and combine received rights with the requested administrator rights. Then, show confirmation box to the user, and call setChatMemberStatus with the chosen chat and confirmed rights.
+  /// The link is a link to a Telegram bot, which is expected to be added to a channel chat as an administrator.. Call searchPublicChat with the given bot username, check that the user is a bot, and. ask the current user to select a channel chat to add the bot to as an administrator.. Then, call getChatMember to receive the current bot rights in the chat, and if the bot is already an administrator,. check that the current user can edit its administrator rights and combine the received rights with the requested administrator rights.. Then, show a confirmation box to the user and call setChatMemberStatus with the chosen chat and confirmed rights.
   ///
   /// * [botUsername]: Username of the bot.
   /// * [administratorRights]: Expected administrator rights for the bot.
@@ -544,9 +547,82 @@ final class InternalLinkTypeBotAddToChannel extends InternalLinkType {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **InternalLinkTypeBotInvite** *(internalLinkTypeBotInvite)* - child of InternalLinkType
+///
+/// The link is a link to invite users to private chats with a bot. Call searchPublicChat with the given bot username.. If the chat is found, the chat is a chat with a bot, and the bot has can_be_edited == true, then ask the current user to select up to 10 users to invite. and call inviteUsersToBot. Otherwise, show an error message.
+///
+/// * [botUsername]: Username of the bot.
+final class InternalLinkTypeBotInvite extends InternalLinkType {
+  /// **InternalLinkTypeBotInvite** *(internalLinkTypeBotInvite)* - child of InternalLinkType
+  ///
+  /// The link is a link to invite users to private chats with a bot. Call searchPublicChat with the given bot username.. If the chat is found, the chat is a chat with a bot, and the bot has can_be_edited == true, then ask the current user to select up to 10 users to invite. and call inviteUsersToBot. Otherwise, show an error message.
+  ///
+  /// * [botUsername]: Username of the bot.
+  const InternalLinkTypeBotInvite({
+    required this.botUsername,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Username of the bot
+  final String botUsername;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory InternalLinkTypeBotInvite.fromJson(Map<String, dynamic> json) =>
+      InternalLinkTypeBotInvite(
+        botUsername: json['bot_username'],
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "bot_username": botUsername,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [bot_username]: Username of the bot
+  @override
+  InternalLinkTypeBotInvite copyWith({
+    String? botUsername,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      InternalLinkTypeBotInvite(
+        botUsername: botUsername ?? this.botUsername,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'internalLinkTypeBotInvite';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **InternalLinkTypeBotStart** *(internalLinkTypeBotStart)* - child of InternalLinkType
 ///
-/// The link is a link to a chat with a Telegram bot. Call searchPublicChat with the given bot username, check that the user is a bot, show START button in the chat with the bot,. and then call sendBotStartMessage with the given start parameter after the button is pressed.
+/// The link is a link to a chat with a Telegram bot. Call searchPublicChat with the given bot username, check that the user is a bot, show the START button in the chat with the bot,. and then call sendBotStartMessage with the given start parameter after the button is pressed.
 ///
 /// * [botUsername]: Username of the bot.
 /// * [startParameter]: The parameter to be passed to sendBotStartMessage.
@@ -554,7 +630,7 @@ final class InternalLinkTypeBotAddToChannel extends InternalLinkType {
 final class InternalLinkTypeBotStart extends InternalLinkType {
   /// **InternalLinkTypeBotStart** *(internalLinkTypeBotStart)* - child of InternalLinkType
   ///
-  /// The link is a link to a chat with a Telegram bot. Call searchPublicChat with the given bot username, check that the user is a bot, show START button in the chat with the bot,. and then call sendBotStartMessage with the given start parameter after the button is pressed.
+  /// The link is a link to a chat with a Telegram bot. Call searchPublicChat with the given bot username, check that the user is a bot, show the START button in the chat with the bot,. and then call sendBotStartMessage with the given start parameter after the button is pressed.
   ///
   /// * [botUsername]: Username of the bot.
   /// * [startParameter]: The parameter to be passed to sendBotStartMessage.
@@ -641,7 +717,7 @@ final class InternalLinkTypeBotStart extends InternalLinkType {
 
 /// **InternalLinkTypeBotStartInGroup** *(internalLinkTypeBotStartInGroup)* - child of InternalLinkType
 ///
-/// The link is a link to a Telegram bot, which is expected to be added to a group chat. Call searchPublicChat with the given bot username, check that the user is a bot and can be added to groups,. ask the current user to select a basic group or a supergroup chat to add the bot to, taking into account that bots can be added to a public supergroup only by administrators of the supergroup.. If administrator rights are provided by the link, call getChatMember to receive the current bot rights in the chat and if the bot already is an administrator,. check that the current user can edit its administrator rights, combine received rights with the requested administrator rights, show confirmation box to the user,. and call setChatMemberStatus with the chosen chat and confirmed administrator rights. Before call to setChatMemberStatus it may be required to upgrade the chosen basic group chat to a supergroup chat.. Then, if start_parameter isn't empty, call sendBotStartMessage with the given start parameter and the chosen chat; otherwise, just send /start message with bot's username added to the chat.
+/// The link is a link to a Telegram bot, which is expected to be added to a group chat.. Call searchPublicChat with the given bot username, check that the user is a bot and can be added to groups,. ask the current user to select a basic group or a supergroup chat to add the bot to, taking into account that bots can be added to a public supergroup only by administrators of the supergroup.. If administrator rights are provided by the link, call getChatMember to receive the current bot rights in the chat, and if the bot is already an administrator,. check that the current user can edit its administrator rights, combine the received rights with the requested administrator rights, show a confirmation box to the user,. and call setChatMemberStatus with the chosen chat and confirmed administrator rights.. Before a call to setChatMemberStatus, it may be required to upgrade the chosen basic group chat to a supergroup chat.. Then, if start_parameter isn't empty, call sendBotStartMessage with the given start parameter and the chosen chat; otherwise, just send the /start message with the bot's username added to the chat.
 ///
 /// * [botUsername]: Username of the bot.
 /// * [startParameter]: The parameter to be passed to sendBotStartMessage.
@@ -649,7 +725,7 @@ final class InternalLinkTypeBotStart extends InternalLinkType {
 final class InternalLinkTypeBotStartInGroup extends InternalLinkType {
   /// **InternalLinkTypeBotStartInGroup** *(internalLinkTypeBotStartInGroup)* - child of InternalLinkType
   ///
-  /// The link is a link to a Telegram bot, which is expected to be added to a group chat. Call searchPublicChat with the given bot username, check that the user is a bot and can be added to groups,. ask the current user to select a basic group or a supergroup chat to add the bot to, taking into account that bots can be added to a public supergroup only by administrators of the supergroup.. If administrator rights are provided by the link, call getChatMember to receive the current bot rights in the chat and if the bot already is an administrator,. check that the current user can edit its administrator rights, combine received rights with the requested administrator rights, show confirmation box to the user,. and call setChatMemberStatus with the chosen chat and confirmed administrator rights. Before call to setChatMemberStatus it may be required to upgrade the chosen basic group chat to a supergroup chat.. Then, if start_parameter isn't empty, call sendBotStartMessage with the given start parameter and the chosen chat; otherwise, just send /start message with bot's username added to the chat.
+  /// The link is a link to a Telegram bot, which is expected to be added to a group chat.. Call searchPublicChat with the given bot username, check that the user is a bot and can be added to groups,. ask the current user to select a basic group or a supergroup chat to add the bot to, taking into account that bots can be added to a public supergroup only by administrators of the supergroup.. If administrator rights are provided by the link, call getChatMember to receive the current bot rights in the chat, and if the bot is already an administrator,. check that the current user can edit its administrator rights, combine the received rights with the requested administrator rights, show a confirmation box to the user,. and call setChatMemberStatus with the chosen chat and confirmed administrator rights.. Before a call to setChatMemberStatus, it may be required to upgrade the chosen basic group chat to a supergroup chat.. Then, if start_parameter isn't empty, call sendBotStartMessage with the given start parameter and the chosen chat; otherwise, just send the /start message with the bot's username added to the chat.
   ///
   /// * [botUsername]: Username of the bot.
   /// * [startParameter]: The parameter to be passed to sendBotStartMessage.
@@ -738,13 +814,13 @@ final class InternalLinkTypeBotStartInGroup extends InternalLinkType {
 
 /// **InternalLinkTypeBusinessChat** *(internalLinkTypeBusinessChat)* - child of InternalLinkType
 ///
-/// The link is a link to a business chat. Use getBusinessChatLinkInfo with the provided link name to get information about the link,. then open received private chat and replace chat draft with the provided text.
+/// The link is a link to a business chat. Use getBusinessChatLinkInfo with the provided link name to get information about the link,. then open the received private chat and replace the chat draft with the provided text.
 ///
 /// * [linkName]: Name of the link.
 final class InternalLinkTypeBusinessChat extends InternalLinkType {
   /// **InternalLinkTypeBusinessChat** *(internalLinkTypeBusinessChat)* - child of InternalLinkType
   ///
-  /// The link is a link to a business chat. Use getBusinessChatLinkInfo with the provided link name to get information about the link,. then open received private chat and replace chat draft with the provided text.
+  /// The link is a link to a business chat. Use getBusinessChatLinkInfo with the provided link name to get information about the link,. then open the received private chat and replace the chat draft with the provided text.
   ///
   /// * [linkName]: Name of the link.
   const InternalLinkTypeBusinessChat({
@@ -1189,11 +1265,11 @@ final class InternalLinkTypeChatInvite extends InternalLinkType {
 
 /// **InternalLinkTypeChatSelection** *(internalLinkTypeChatSelection)* - child of InternalLinkType
 ///
-/// The link is a link that allows to select some chats.
+/// The link is a link that allows selecting some chats.
 final class InternalLinkTypeChatSelection extends InternalLinkType {
   /// **InternalLinkTypeChatSelection** *(internalLinkTypeChatSelection)* - child of InternalLinkType
   ///
-  /// The link is a link that allows to select some chats.
+  /// The link is a link that allows selecting some chats.
   const InternalLinkTypeChatSelection({
     this.extra,
     this.clientId,
@@ -1320,13 +1396,13 @@ final class InternalLinkTypeContactsPage extends InternalLinkType {
 
 /// **InternalLinkTypeDirectMessagesChat** *(internalLinkTypeDirectMessagesChat)* - child of InternalLinkType
 ///
-/// The link is a link to a channel direct messages chat by username of the channel. Call searchPublicChat with the given chat username to process the link.. If the chat is found and is channel, open the direct messages chat of the channel.
+/// The link is a link to a channel direct messages chat by the username of the channel. Call searchPublicChat with the given chat username to process the link.. If the chat is found and is a channel, open the direct messages chat of the channel.
 ///
 /// * [channelUsername]: Username of the channel.
 final class InternalLinkTypeDirectMessagesChat extends InternalLinkType {
   /// **InternalLinkTypeDirectMessagesChat** *(internalLinkTypeDirectMessagesChat)* - child of InternalLinkType
   ///
-  /// The link is a link to a channel direct messages chat by username of the channel. Call searchPublicChat with the given chat username to process the link.. If the chat is found and is channel, open the direct messages chat of the channel.
+  /// The link is a link to a channel direct messages chat by the username of the channel. Call searchPublicChat with the given chat username to process the link.. If the chat is found and is a channel, open the direct messages chat of the channel.
   ///
   /// * [channelUsername]: Username of the channel.
   const InternalLinkTypeDirectMessagesChat({
@@ -1394,14 +1470,14 @@ final class InternalLinkTypeDirectMessagesChat extends InternalLinkType {
 
 /// **InternalLinkTypeGame** *(internalLinkTypeGame)* - child of InternalLinkType
 ///
-/// The link is a link to a game. Call searchPublicChat with the given bot username, check that the user is a bot,. ask the current user to select a chat to send the game, and then call sendMessage with inputMessageGame.
+/// The link is a link to a game. Call searchPublicChat with the given bot username, check that the user is a bot,. ask the current user to select a chat to send the game to, and then call sendMessage with inputMessageGame.
 ///
 /// * [botUsername]: Username of the bot that owns the game.
 /// * [gameShortName]: Short name of the game.
 final class InternalLinkTypeGame extends InternalLinkType {
   /// **InternalLinkTypeGame** *(internalLinkTypeGame)* - child of InternalLinkType
   ///
-  /// The link is a link to a game. Call searchPublicChat with the given bot username, check that the user is a bot,. ask the current user to select a chat to send the game, and then call sendMessage with inputMessageGame.
+  /// The link is a link to a game. Call searchPublicChat with the given bot username, check that the user is a bot,. ask the current user to select a chat to send the game to, and then call sendMessage with inputMessageGame.
   ///
   /// * [botUsername]: Username of the bot that owns the game.
   /// * [gameShortName]: Short name of the game.
@@ -1708,17 +1784,17 @@ final class InternalLinkTypeGroupCall extends InternalLinkType {
 
 /// **InternalLinkTypeInstantView** *(internalLinkTypeInstantView)* - child of InternalLinkType
 ///
-/// The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link.. If Instant View is found, then show it, otherwise, open the fallback URL in an external browser.
+/// The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link.. If Instant View is found, then show it; otherwise, open the fallback URL in an external browser.
 ///
 /// * [url]: URL to be passed to getWebPageInstantView.
-/// * [fallbackUrl]: An URL to open if getWebPageInstantView fails.
+/// * [fallbackUrl]: A URL to open if getWebPageInstantView fails.
 final class InternalLinkTypeInstantView extends InternalLinkType {
   /// **InternalLinkTypeInstantView** *(internalLinkTypeInstantView)* - child of InternalLinkType
   ///
-  /// The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link.. If Instant View is found, then show it, otherwise, open the fallback URL in an external browser.
+  /// The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link.. If Instant View is found, then show it; otherwise, open the fallback URL in an external browser.
   ///
   /// * [url]: URL to be passed to getWebPageInstantView.
-  /// * [fallbackUrl]: An URL to open if getWebPageInstantView fails.
+  /// * [fallbackUrl]: A URL to open if getWebPageInstantView fails.
   const InternalLinkTypeInstantView({
     required this.url,
     required this.fallbackUrl,
@@ -1729,7 +1805,7 @@ final class InternalLinkTypeInstantView extends InternalLinkType {
   /// URL to be passed to getWebPageInstantView
   final String url;
 
-  /// An URL to open if getWebPageInstantView fails
+  /// A URL to open if getWebPageInstantView fails
   final String fallbackUrl;
 
   /// [extra] callback sign
@@ -1763,7 +1839,7 @@ final class InternalLinkTypeInstantView extends InternalLinkType {
   ///
   /// Properties:
   /// * [url]: URL to be passed to getWebPageInstantView
-  /// * [fallback_url]: An URL to open if getWebPageInstantView fails
+  /// * [fallback_url]: A URL to open if getWebPageInstantView fails
   @override
   InternalLinkTypeInstantView copyWith({
     String? url,
@@ -2011,7 +2087,7 @@ final class InternalLinkTypeLiveStory extends InternalLinkType {
 
 /// **InternalLinkTypeMainWebApp** *(internalLinkTypeMainWebApp)* - child of InternalLinkType
 ///
-/// The link is a link to the main Web App of a bot. Call searchPublicChat with the given bot username, check that the user is a bot and has the main Web App.. If the bot can be added to attachment menu, then use getAttachmentMenuBot to receive information about the bot, then if the bot isn't added to side menu,. show a disclaimer about Mini Apps being third-party applications, ask the user to accept their Terms of service and confirm adding the bot to side and attachment menu,. then if the user accepts the terms and confirms adding, use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, use getMainWebApp with the given start parameter and mode and open the returned URL as a Web App.
+/// The link is a link to the main Web App of a bot. Call searchPublicChat with the given bot username, check that the user is a bot and has the main Web App.. If the bot can be added to the attachment menu, then use getAttachmentMenuBot to receive information about the bot, then if the bot isn't added to the side menu,. show a disclaimer about Mini Apps being third-party applications, ask the user to accept their terms of service and confirm adding the bot to the side and attachment menu,. then if the user accepts the terms and confirms adding, use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, use getMainWebApp with the given start parameter and mode and open the returned URL as a Web App.
 ///
 /// * [botUsername]: Username of the bot.
 /// * [startParameter]: Start parameter to be passed to getMainWebApp.
@@ -2019,7 +2095,7 @@ final class InternalLinkTypeLiveStory extends InternalLinkType {
 final class InternalLinkTypeMainWebApp extends InternalLinkType {
   /// **InternalLinkTypeMainWebApp** *(internalLinkTypeMainWebApp)* - child of InternalLinkType
   ///
-  /// The link is a link to the main Web App of a bot. Call searchPublicChat with the given bot username, check that the user is a bot and has the main Web App.. If the bot can be added to attachment menu, then use getAttachmentMenuBot to receive information about the bot, then if the bot isn't added to side menu,. show a disclaimer about Mini Apps being third-party applications, ask the user to accept their Terms of service and confirm adding the bot to side and attachment menu,. then if the user accepts the terms and confirms adding, use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, use getMainWebApp with the given start parameter and mode and open the returned URL as a Web App.
+  /// The link is a link to the main Web App of a bot. Call searchPublicChat with the given bot username, check that the user is a bot and has the main Web App.. If the bot can be added to the attachment menu, then use getAttachmentMenuBot to receive information about the bot, then if the bot isn't added to the side menu,. show a disclaimer about Mini Apps being third-party applications, ask the user to accept their terms of service and confirm adding the bot to the side and attachment menu,. then if the user accepts the terms and confirms adding, use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, use getMainWebApp with the given start parameter and mode and open the returned URL as a Web App.
   ///
   /// * [botUsername]: Username of the bot.
   /// * [startParameter]: Start parameter to be passed to getMainWebApp.
@@ -2106,13 +2182,13 @@ final class InternalLinkTypeMainWebApp extends InternalLinkType {
 
 /// **InternalLinkTypeMessage** *(internalLinkTypeMessage)* - child of InternalLinkType
 ///
-/// The link is a link to a Telegram message or a forum topic. Call getMessageLinkInfo with the given URL to process the link,. and then open received forum topic or chat and show the message there.
+/// The link is a link to a Telegram message or a forum topic. Call getMessageLinkInfo with the given URL to process the link,. and then open the received forum topic or chat and show the message there.
 ///
 /// * [url]: URL to be passed to getMessageLinkInfo.
 final class InternalLinkTypeMessage extends InternalLinkType {
   /// **InternalLinkTypeMessage** *(internalLinkTypeMessage)* - child of InternalLinkType
   ///
-  /// The link is a link to a Telegram message or a forum topic. Call getMessageLinkInfo with the given URL to process the link,. and then open received forum topic or chat and show the message there.
+  /// The link is a link to a Telegram message or a forum topic. Call getMessageLinkInfo with the given URL to process the link,. and then open the received forum topic or chat and show the message there.
   ///
   /// * [url]: URL to be passed to getMessageLinkInfo.
   const InternalLinkTypeMessage({
@@ -2179,14 +2255,14 @@ final class InternalLinkTypeMessage extends InternalLinkType {
 
 /// **InternalLinkTypeMessageDraft** *(internalLinkTypeMessageDraft)* - child of InternalLinkType
 ///
-/// The link contains a message draft text. A share screen needs to be shown to the user, then the chosen chat must be opened and the text is added to the input field.
+/// The link contains a message draft text. A share screen needs to be shown to the user; then the chosen chat must be opened and the text must be added to the input field.
 ///
 /// * [text]: Message draft text.
 /// * [containsLink]: True, if the first line of the text contains a link. If true, the input field needs to be focused and the text after the link must be selected.
 final class InternalLinkTypeMessageDraft extends InternalLinkType {
   /// **InternalLinkTypeMessageDraft** *(internalLinkTypeMessageDraft)* - child of InternalLinkType
   ///
-  /// The link contains a message draft text. A share screen needs to be shown to the user, then the chosen chat must be opened and the text is added to the input field.
+  /// The link contains a message draft text. A share screen needs to be shown to the user; then the chosen chat must be opened and the text must be added to the input field.
   ///
   /// * [text]: Message draft text.
   /// * [containsLink]: True, if the first line of the text contains a link. If true, the input field needs to be focused and the text after the link must be selected.
@@ -2585,13 +2661,13 @@ final class InternalLinkTypeNewStory extends InternalLinkType {
 
 /// **InternalLinkTypeOauth** *(internalLinkTypeOauth)* - child of InternalLinkType
 ///
-/// The link is an OAuth link. Call getOauthLinkInfo with the given URL to process the link if the link was received from outside of the application; otherwise, ignore it.. After getOauthLinkInfo, show the user confirmation dialog and process it with checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest.
+/// The link is an OAuth link. Call getOauthLinkInfo with the given URL to process the link if the link was received from outside of the application; otherwise, ignore it.. After getOauthLinkInfo, show the user a confirmation dialog and process it with checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest.
 ///
 /// * [url]: URL to be passed to getOauthLinkInfo.
 final class InternalLinkTypeOauth extends InternalLinkType {
   /// **InternalLinkTypeOauth** *(internalLinkTypeOauth)* - child of InternalLinkType
   ///
-  /// The link is an OAuth link. Call getOauthLinkInfo with the given URL to process the link if the link was received from outside of the application; otherwise, ignore it.. After getOauthLinkInfo, show the user confirmation dialog and process it with checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest.
+  /// The link is an OAuth link. Call getOauthLinkInfo with the given URL to process the link if the link was received from outside of the application; otherwise, ignore it.. After getOauthLinkInfo, show the user a confirmation dialog and process it with checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest.
   ///
   /// * [url]: URL to be passed to getOauthLinkInfo.
   const InternalLinkTypeOauth({
@@ -2658,23 +2734,23 @@ final class InternalLinkTypeOauth extends InternalLinkType {
 
 /// **InternalLinkTypePassportDataRequest** *(internalLinkTypePassportDataRequest)* - child of InternalLinkType
 ///
-/// The link contains a request of Telegram passport data. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it.
+/// The link contains a request for Telegram Passport data.. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it.
 ///
-/// * [botUserId]: User identifier of the service's bot; the corresponding user may be unknown yet.
+/// * [botUserId]: User identifier of the service's bot; the corresponding user may not be known yet.
 /// * [scope]: Telegram Passport element types requested by the service.
 /// * [publicKey]: Service's public key.
 /// * [nonce]: Unique request identifier provided by the service.
-/// * [callbackUrl]: An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=... respectively.. If empty, then onActivityResult method must be used to return response on Android, or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise.
+/// * [callbackUrl]: An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=..., respectively.. If empty, then the onActivityResult method must be used to return the response on Android,. or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise.
 final class InternalLinkTypePassportDataRequest extends InternalLinkType {
   /// **InternalLinkTypePassportDataRequest** *(internalLinkTypePassportDataRequest)* - child of InternalLinkType
   ///
-  /// The link contains a request of Telegram passport data. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it.
+  /// The link contains a request for Telegram Passport data.. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it.
   ///
-  /// * [botUserId]: User identifier of the service's bot; the corresponding user may be unknown yet.
+  /// * [botUserId]: User identifier of the service's bot; the corresponding user may not be known yet.
   /// * [scope]: Telegram Passport element types requested by the service.
   /// * [publicKey]: Service's public key.
   /// * [nonce]: Unique request identifier provided by the service.
-  /// * [callbackUrl]: An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=... respectively.. If empty, then onActivityResult method must be used to return response on Android, or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise.
+  /// * [callbackUrl]: An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=..., respectively.. If empty, then the onActivityResult method must be used to return the response on Android,. or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise.
   const InternalLinkTypePassportDataRequest({
     required this.botUserId,
     required this.scope,
@@ -2685,7 +2761,7 @@ final class InternalLinkTypePassportDataRequest extends InternalLinkType {
     this.clientId,
   });
 
-  /// User identifier of the service's bot; the corresponding user may be unknown yet
+  /// User identifier of the service's bot; the corresponding user may not be known yet
   final int botUserId;
 
   /// Telegram Passport element types requested by the service
@@ -2697,7 +2773,7 @@ final class InternalLinkTypePassportDataRequest extends InternalLinkType {
   /// Unique request identifier provided by the service
   final String nonce;
 
-  /// An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=... respectively.. If empty, then onActivityResult method must be used to return response on Android, or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise
+  /// An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=..., respectively.. If empty, then the onActivityResult method must be used to return the response on Android,. or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise
   final String callbackUrl;
 
   /// [extra] callback sign
@@ -2737,11 +2813,11 @@ final class InternalLinkTypePassportDataRequest extends InternalLinkType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [bot_user_id]: User identifier of the service's bot; the corresponding user may be unknown yet
+  /// * [bot_user_id]: User identifier of the service's bot; the corresponding user may not be known yet
   /// * [scope]: Telegram Passport element types requested by the service
   /// * [public_key]: Service's public key
   /// * [nonce]: Unique request identifier provided by the service
-  /// * [callback_url]: An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=... respectively.. If empty, then onActivityResult method must be used to return response on Android, or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise
+  /// * [callback_url]: An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg_passport=success, tg_passport=cancel, or tg_passport=error&error=..., respectively.. If empty, then the onActivityResult method must be used to return the response on Android,. or the link tgbot{bot_user_id}://passport/success or tgbot{bot_user_id}://passport/cancel must be opened otherwise
   @override
   InternalLinkTypePassportDataRequest copyWith({
     int? botUserId,
@@ -2776,14 +2852,14 @@ final class InternalLinkTypePassportDataRequest extends InternalLinkType {
 
 /// **InternalLinkTypePhoneNumberConfirmation** *(internalLinkTypePhoneNumberConfirmation)* - child of InternalLinkType
 ///
-/// The link can be used to confirm ownership of a phone number to prevent account deletion. Call sendPhoneNumberCode with the given phone number and with phoneNumberCodeTypeConfirmOwnership with the given hash to process the link.. If succeeded, call checkPhoneNumberCode to check entered by the user code, or resendPhoneNumberCode to resend it.
+/// The link can be used to confirm ownership of a phone number to prevent account deletion.. Call sendPhoneNumberCode with the given phone number and with phoneNumberCodeTypeConfirmOwnership with the given hash to process the link.. If succeeded, call checkPhoneNumberCode to check the code entered by the user, or resendPhoneNumberCode to resend it.
 ///
 /// * [hash]: Hash value from the link.
 /// * [phoneNumber]: Phone number value from the link.
 final class InternalLinkTypePhoneNumberConfirmation extends InternalLinkType {
   /// **InternalLinkTypePhoneNumberConfirmation** *(internalLinkTypePhoneNumberConfirmation)* - child of InternalLinkType
   ///
-  /// The link can be used to confirm ownership of a phone number to prevent account deletion. Call sendPhoneNumberCode with the given phone number and with phoneNumberCodeTypeConfirmOwnership with the given hash to process the link.. If succeeded, call checkPhoneNumberCode to check entered by the user code, or resendPhoneNumberCode to resend it.
+  /// The link can be used to confirm ownership of a phone number to prevent account deletion.. Call sendPhoneNumberCode with the given phone number and with phoneNumberCodeTypeConfirmOwnership with the given hash to process the link.. If succeeded, call checkPhoneNumberCode to check the code entered by the user, or resendPhoneNumberCode to resend it.
   ///
   /// * [hash]: Hash value from the link.
   /// * [phoneNumber]: Phone number value from the link.
@@ -2862,13 +2938,13 @@ final class InternalLinkTypePhoneNumberConfirmation extends InternalLinkType {
 
 /// **InternalLinkTypePremiumFeaturesPage** *(internalLinkTypePremiumFeaturesPage)* - child of InternalLinkType
 ///
-/// The link is a link to the Premium features screen of the application from which the user can subscribe to Telegram Premium. Call getPremiumFeatures with the given referrer to process the link.
+/// The link is a link to the Premium features screen of the application from which the user can subscribe to Telegram Premium.. Call getPremiumFeatures with the given referrer to process the link.
 ///
 /// * [referrer]: Referrer specified in the link.
 final class InternalLinkTypePremiumFeaturesPage extends InternalLinkType {
   /// **InternalLinkTypePremiumFeaturesPage** *(internalLinkTypePremiumFeaturesPage)* - child of InternalLinkType
   ///
-  /// The link is a link to the Premium features screen of the application from which the user can subscribe to Telegram Premium. Call getPremiumFeatures with the given referrer to process the link.
+  /// The link is a link to the Premium features screen of the application from which the user can subscribe to Telegram Premium.. Call getPremiumFeatures with the given referrer to process the link.
   ///
   /// * [referrer]: Referrer specified in the link.
   const InternalLinkTypePremiumFeaturesPage({
@@ -3156,21 +3232,21 @@ final class InternalLinkTypeProxy extends InternalLinkType {
 
 /// **InternalLinkTypePublicChat** *(internalLinkTypePublicChat)* - child of InternalLinkType
 ///
-/// The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link.. If the chat is found, open its profile information screen or the chat itself.. If draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field.
+/// The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link.. If the chat is found, open its profile information screen or the chat itself.. If the draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field.
 ///
 /// * [chatUsername]: Username of the chat.
-/// * [draftText]: Draft text for message to send in the chat.
-/// * [openProfile]: True, if chat profile information screen must be opened; otherwise, the chat itself must be opened.
-/// * [unpaidMessagesToken]: Token, which allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token.
+/// * [draftText]: Draft text for the message to send in the chat.
+/// * [openProfile]: True, if the chat profile information screen must be opened; otherwise, the chat itself must be opened.
+/// * [unpaidMessagesToken]: Token that allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token.
 final class InternalLinkTypePublicChat extends InternalLinkType {
   /// **InternalLinkTypePublicChat** *(internalLinkTypePublicChat)* - child of InternalLinkType
   ///
-  /// The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link.. If the chat is found, open its profile information screen or the chat itself.. If draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field.
+  /// The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link.. If the chat is found, open its profile information screen or the chat itself.. If the draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field.
   ///
   /// * [chatUsername]: Username of the chat.
-  /// * [draftText]: Draft text for message to send in the chat.
-  /// * [openProfile]: True, if chat profile information screen must be opened; otherwise, the chat itself must be opened.
-  /// * [unpaidMessagesToken]: Token, which allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token.
+  /// * [draftText]: Draft text for the message to send in the chat.
+  /// * [openProfile]: True, if the chat profile information screen must be opened; otherwise, the chat itself must be opened.
+  /// * [unpaidMessagesToken]: Token that allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token.
   const InternalLinkTypePublicChat({
     required this.chatUsername,
     required this.draftText,
@@ -3183,13 +3259,13 @@ final class InternalLinkTypePublicChat extends InternalLinkType {
   /// Username of the chat
   final String chatUsername;
 
-  /// Draft text for message to send in the chat
+  /// Draft text for the message to send in the chat
   final String draftText;
 
-  /// True, if chat profile information screen must be opened; otherwise, the chat itself must be opened
+  /// True, if the chat profile information screen must be opened; otherwise, the chat itself must be opened
   final bool openProfile;
 
-  /// Token, which allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token
+  /// Token that allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token
   final String unpaidMessagesToken;
 
   /// [extra] callback sign
@@ -3227,9 +3303,9 @@ final class InternalLinkTypePublicChat extends InternalLinkType {
   ///
   /// Properties:
   /// * [chat_username]: Username of the chat
-  /// * [draft_text]: Draft text for message to send in the chat
-  /// * [open_profile]: True, if chat profile information screen must be opened; otherwise, the chat itself must be opened
-  /// * [unpaid_messages_token]: Token, which allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token
+  /// * [draft_text]: Draft text for the message to send in the chat
+  /// * [open_profile]: True, if the chat profile information screen must be opened; otherwise, the chat itself must be opened
+  /// * [unpaid_messages_token]: Token that allows the current user to send unpaid messages; may be empty if none.. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token
   @override
   InternalLinkTypePublicChat copyWith({
     String? chatUsername,
@@ -3262,11 +3338,11 @@ final class InternalLinkTypePublicChat extends InternalLinkType {
 
 /// **InternalLinkTypeQrCodeAuthentication** *(internalLinkTypeQrCodeAuthentication)* - child of InternalLinkType
 ///
-/// The link can be used to login the current user on another device, but it must be scanned from QR-code using in-app camera. An alert similar to. "This code can be used to allow someone to log in to your Telegram account. To confirm Telegram login, please go to Settings.
+/// The link can be used to log in the current user on another device, but it must be scanned from a QR code using the in-app camera. An alert similar to. "This code can be used to allow someone to log in to your Telegram account. To confirm Telegram login, please go to Settings.
 final class InternalLinkTypeQrCodeAuthentication extends InternalLinkType {
   /// **InternalLinkTypeQrCodeAuthentication** *(internalLinkTypeQrCodeAuthentication)* - child of InternalLinkType
   ///
-  /// The link can be used to login the current user on another device, but it must be scanned from QR-code using in-app camera. An alert similar to. "This code can be used to allow someone to log in to your Telegram account. To confirm Telegram login, please go to Settings.
+  /// The link can be used to log in the current user on another device, but it must be scanned from a QR code using the in-app camera. An alert similar to. "This code can be used to allow someone to log in to your Telegram account. To confirm Telegram login, please go to Settings.
   const InternalLinkTypeQrCodeAuthentication({
     this.extra,
     this.clientId,
@@ -3321,18 +3397,18 @@ final class InternalLinkTypeQrCodeAuthentication extends InternalLinkType {
 
 /// **InternalLinkTypeRequestManagedBot** *(internalLinkTypeRequestManagedBot)* - child of InternalLinkType
 ///
-/// The link is a link to a dialog for creating of a managed bot. Call searchPublicChat with the given manager bot username.. If the chat is found, the chat is a chat with a bot and the bot has can_manage_bots == true, then show bot creation confirmation dialog. with the given suggested_bot_username and suggested_bot_name. If user agrees, call createBot with via_link == true to create the bot.
+/// The link is a link to create a managed bot. Call searchPublicChat with the given manager bot username.. If the chat is found, the chat is a chat with a bot, and the bot has can_manage_bots == true, then show a bot creation confirmation dialog. with the given suggested_bot_username and suggested_bot_name. If the user agrees, call createBot with via_link == true to create the bot.
 ///
-/// * [managerBotUsername]: Username of the bot which will manage the new bot.
-/// * [suggestedBotUsername]: Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes case-insensitive.
+/// * [managerBotUsername]: Username of the bot that will manage the new bot.
+/// * [suggestedBotUsername]: Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive.
 /// * [suggestedBotName]: Suggested name for the bot; may be empty if not specified.
 final class InternalLinkTypeRequestManagedBot extends InternalLinkType {
   /// **InternalLinkTypeRequestManagedBot** *(internalLinkTypeRequestManagedBot)* - child of InternalLinkType
   ///
-  /// The link is a link to a dialog for creating of a managed bot. Call searchPublicChat with the given manager bot username.. If the chat is found, the chat is a chat with a bot and the bot has can_manage_bots == true, then show bot creation confirmation dialog. with the given suggested_bot_username and suggested_bot_name. If user agrees, call createBot with via_link == true to create the bot.
+  /// The link is a link to create a managed bot. Call searchPublicChat with the given manager bot username.. If the chat is found, the chat is a chat with a bot, and the bot has can_manage_bots == true, then show a bot creation confirmation dialog. with the given suggested_bot_username and suggested_bot_name. If the user agrees, call createBot with via_link == true to create the bot.
   ///
-  /// * [managerBotUsername]: Username of the bot which will manage the new bot.
-  /// * [suggestedBotUsername]: Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes case-insensitive.
+  /// * [managerBotUsername]: Username of the bot that will manage the new bot.
+  /// * [suggestedBotUsername]: Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive.
   /// * [suggestedBotName]: Suggested name for the bot; may be empty if not specified.
   const InternalLinkTypeRequestManagedBot({
     required this.managerBotUsername,
@@ -3342,10 +3418,10 @@ final class InternalLinkTypeRequestManagedBot extends InternalLinkType {
     this.clientId,
   });
 
-  /// Username of the bot which will manage the new bot
+  /// Username of the bot that will manage the new bot
   final String managerBotUsername;
 
-  /// Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes case-insensitive
+  /// Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive
   final String suggestedBotUsername;
 
   /// Suggested name for the bot; may be empty if not specified
@@ -3384,8 +3460,8 @@ final class InternalLinkTypeRequestManagedBot extends InternalLinkType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [manager_bot_username]: Username of the bot which will manage the new bot
-  /// * [suggested_bot_username]: Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes case-insensitive
+  /// * [manager_bot_username]: Username of the bot that will manage the new bot
+  /// * [suggested_bot_username]: Suggested username for the bot; always ends with "bot" or a string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive
   /// * [suggested_bot_name]: Suggested name for the bot; may be empty if not specified
   @override
   InternalLinkTypeRequestManagedBot copyWith({
@@ -3417,11 +3493,11 @@ final class InternalLinkTypeRequestManagedBot extends InternalLinkType {
 
 /// **InternalLinkTypeRestorePurchases** *(internalLinkTypeRestorePurchases)* - child of InternalLinkType
 ///
-/// The link forces restore of App Store purchases when opened. For official iOS application only.
+/// The link forces a restore of App Store purchases when opened. For the official iOS application only.
 final class InternalLinkTypeRestorePurchases extends InternalLinkType {
   /// **InternalLinkTypeRestorePurchases** *(internalLinkTypeRestorePurchases)* - child of InternalLinkType
   ///
-  /// The link forces restore of App Store purchases when opened. For official iOS application only.
+  /// The link forces a restore of App Store purchases when opened. For the official iOS application only.
   const InternalLinkTypeRestorePurchases({
     this.extra,
     this.clientId,
@@ -3670,14 +3746,14 @@ final class InternalLinkTypeSettings extends InternalLinkType {
 /// The link is a link to the Telegram Star purchase section of the application.
 ///
 /// * [starCount]: The number of Telegram Stars that must be owned by the user.
-/// * [purpose]: Purpose of Telegram Star purchase. Arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions.
+/// * [purpose]: Purpose of the Telegram Star purchase. An arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions.
 final class InternalLinkTypeStarPurchase extends InternalLinkType {
   /// **InternalLinkTypeStarPurchase** *(internalLinkTypeStarPurchase)* - child of InternalLinkType
   ///
   /// The link is a link to the Telegram Star purchase section of the application.
   ///
   /// * [starCount]: The number of Telegram Stars that must be owned by the user.
-  /// * [purpose]: Purpose of Telegram Star purchase. Arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions.
+  /// * [purpose]: Purpose of the Telegram Star purchase. An arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions.
   const InternalLinkTypeStarPurchase({
     required this.starCount,
     required this.purpose,
@@ -3688,7 +3764,7 @@ final class InternalLinkTypeStarPurchase extends InternalLinkType {
   /// The number of Telegram Stars that must be owned by the user
   final int starCount;
 
-  /// Purpose of Telegram Star purchase. Arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions
+  /// Purpose of the Telegram Star purchase. An arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions
   final String purpose;
 
   /// [extra] callback sign
@@ -3722,7 +3798,7 @@ final class InternalLinkTypeStarPurchase extends InternalLinkType {
   ///
   /// Properties:
   /// * [star_count]: The number of Telegram Stars that must be owned by the user
-  /// * [purpose]: Purpose of Telegram Star purchase. Arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions
+  /// * [purpose]: Purpose of the Telegram Star purchase. An arbitrary string specified by the server, for example, "subs" if the Telegram Stars are required to extend channel subscriptions
   @override
   InternalLinkTypeStarPurchase copyWith({
     int? starCount,
@@ -3835,14 +3911,14 @@ final class InternalLinkTypeStickerSet extends InternalLinkType {
 
 /// **InternalLinkTypeStory** *(internalLinkTypeStory)* - child of InternalLinkType
 ///
-/// The link is a link to a story. Call searchPublicChat with the given poster username, then call getStory with the received chat identifier and the given story identifier, then show the story if received.
+/// The link is a link to a story.. Call searchPublicChat with the given poster username, then call getStory with the received chat identifier and the given story identifier, then show the story if received.
 ///
 /// * [storyPosterUsername]: Username of the poster of the story.
 /// * [storyId]: Story identifier.
 final class InternalLinkTypeStory extends InternalLinkType {
   /// **InternalLinkTypeStory** *(internalLinkTypeStory)* - child of InternalLinkType
   ///
-  /// The link is a link to a story. Call searchPublicChat with the given poster username, then call getStory with the received chat identifier and the given story identifier, then show the story if received.
+  /// The link is a link to a story.. Call searchPublicChat with the given poster username, then call getStory with the received chat identifier and the given story identifier, then show the story if received.
   ///
   /// * [storyPosterUsername]: Username of the poster of the story.
   /// * [storyId]: Story identifier.
@@ -4283,14 +4359,14 @@ final class InternalLinkTypeTonConnect extends InternalLinkType {
 /// The link is a link for sending Grams from the user's TON wallet.
 ///
 /// * [receiver]: Chosen receiver of the transfer; may be null if none *(optional)*.
-/// * [gramAmount]: The pre-filled amount of TON Grams to send; in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The pre-filled amount to send, in the smallest units of TON Grams.
 final class InternalLinkTypeTonWalletTransfer extends InternalLinkType {
   /// **InternalLinkTypeTonWalletTransfer** *(internalLinkTypeTonWalletTransfer)* - child of InternalLinkType
   ///
   /// The link is a link for sending Grams from the user's TON wallet.
   ///
   /// * [receiver]: Chosen receiver of the transfer; may be null if none *(optional)*.
-  /// * [gramAmount]: The pre-filled amount of TON Grams to send; in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The pre-filled amount to send, in the smallest units of TON Grams.
   const InternalLinkTypeTonWalletTransfer({
     this.receiver,
     required this.gramAmount,
@@ -4301,7 +4377,7 @@ final class InternalLinkTypeTonWalletTransfer extends InternalLinkType {
   /// Chosen receiver of the transfer; may be null if none
   final TonWalletTransferReceiver? receiver;
 
-  /// The pre-filled amount of TON Grams to send; in the smallest units of the cryptocurrency
+  /// The pre-filled amount to send, in the smallest units of TON Grams
   final int gramAmount;
 
   /// [extra] callback sign
@@ -4319,7 +4395,9 @@ final class InternalLinkTypeTonWalletTransfer extends InternalLinkType {
         receiver: json['receiver'] == null
             ? null
             : TonWalletTransferReceiver.fromJson(json['receiver']),
-        gramAmount: json['gram_amount'],
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
         extra: json['@extra'],
         clientId: json['@client_id'],
       );
@@ -4338,7 +4416,7 @@ final class InternalLinkTypeTonWalletTransfer extends InternalLinkType {
   ///
   /// Properties:
   /// * [receiver]: Chosen receiver of the transfer; may be null if none
-  /// * [gram_amount]: The pre-filled amount of TON Grams to send; in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The pre-filled amount to send, in the smallest units of TON Grams
   @override
   InternalLinkTypeTonWalletTransfer copyWith({
     TonWalletTransferReceiver? receiver,
@@ -4513,21 +4591,21 @@ final class InternalLinkTypeUpgradedGift extends InternalLinkType {
 
 /// **InternalLinkTypeUserPhoneNumber** *(internalLinkTypeUserPhoneNumber)* - child of InternalLinkType
 ///
-/// The link is a link to a user by its phone number. Call searchUserByPhoneNumber with the given phone number to process the link.. If the user is found, then call createPrivateChat and open user's profile information screen or the chat itself. If draft text isn't empty, then put the draft text in the input field.
+/// The link is a link to a user by their phone number. Call searchUserByPhoneNumber with the given phone number to process the link.. If the user is found, then call createPrivateChat and open the user's profile information screen or the chat itself. If the draft text isn't empty, then put the draft text in the input field.
 ///
 /// * [phoneNumber]: Phone number of the user.
-/// * [draftText]: Draft text for message to send in the chat.
-/// * [openProfile]: True, if user's profile information screen must be opened; otherwise, the chat itself must be opened.
-/// * [unpaidMessagesToken]: Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
+/// * [draftText]: Draft text for the message to send in the chat.
+/// * [openProfile]: True, if the user's profile information screen must be opened; otherwise, the chat itself must be opened.
+/// * [unpaidMessagesToken]: Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
 final class InternalLinkTypeUserPhoneNumber extends InternalLinkType {
   /// **InternalLinkTypeUserPhoneNumber** *(internalLinkTypeUserPhoneNumber)* - child of InternalLinkType
   ///
-  /// The link is a link to a user by its phone number. Call searchUserByPhoneNumber with the given phone number to process the link.. If the user is found, then call createPrivateChat and open user's profile information screen or the chat itself. If draft text isn't empty, then put the draft text in the input field.
+  /// The link is a link to a user by their phone number. Call searchUserByPhoneNumber with the given phone number to process the link.. If the user is found, then call createPrivateChat and open the user's profile information screen or the chat itself. If the draft text isn't empty, then put the draft text in the input field.
   ///
   /// * [phoneNumber]: Phone number of the user.
-  /// * [draftText]: Draft text for message to send in the chat.
-  /// * [openProfile]: True, if user's profile information screen must be opened; otherwise, the chat itself must be opened.
-  /// * [unpaidMessagesToken]: Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
+  /// * [draftText]: Draft text for the message to send in the chat.
+  /// * [openProfile]: True, if the user's profile information screen must be opened; otherwise, the chat itself must be opened.
+  /// * [unpaidMessagesToken]: Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
   const InternalLinkTypeUserPhoneNumber({
     required this.phoneNumber,
     required this.draftText,
@@ -4540,13 +4618,13 @@ final class InternalLinkTypeUserPhoneNumber extends InternalLinkType {
   /// Phone number of the user
   final String phoneNumber;
 
-  /// Draft text for message to send in the chat
+  /// Draft text for the message to send in the chat
   final String draftText;
 
-  /// True, if user's profile information screen must be opened; otherwise, the chat itself must be opened
+  /// True, if the user's profile information screen must be opened; otherwise, the chat itself must be opened
   final bool openProfile;
 
-  /// Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
+  /// Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
   final String unpaidMessagesToken;
 
   /// [extra] callback sign
@@ -4584,9 +4662,9 @@ final class InternalLinkTypeUserPhoneNumber extends InternalLinkType {
   ///
   /// Properties:
   /// * [phone_number]: Phone number of the user
-  /// * [draft_text]: Draft text for message to send in the chat
-  /// * [open_profile]: True, if user's profile information screen must be opened; otherwise, the chat itself must be opened
-  /// * [unpaid_messages_token]: Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
+  /// * [draft_text]: Draft text for the message to send in the chat
+  /// * [open_profile]: True, if the user's profile information screen must be opened; otherwise, the chat itself must be opened
+  /// * [unpaid_messages_token]: Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
   @override
   InternalLinkTypeUserPhoneNumber copyWith({
     String? phoneNumber,
@@ -4622,14 +4700,14 @@ final class InternalLinkTypeUserPhoneNumber extends InternalLinkType {
 /// The link is a link to a user by a temporary token. Call searchUserByToken with the given token to process the link.. If the user is found, then call createPrivateChat and open the chat.
 ///
 /// * [token]: The token.
-/// * [unpaidMessagesToken]: Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
+/// * [unpaidMessagesToken]: Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
 final class InternalLinkTypeUserToken extends InternalLinkType {
   /// **InternalLinkTypeUserToken** *(internalLinkTypeUserToken)* - child of InternalLinkType
   ///
   /// The link is a link to a user by a temporary token. Call searchUserByToken with the given token to process the link.. If the user is found, then call createPrivateChat and open the chat.
   ///
   /// * [token]: The token.
-  /// * [unpaidMessagesToken]: Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
+  /// * [unpaidMessagesToken]: Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
   const InternalLinkTypeUserToken({
     required this.token,
     required this.unpaidMessagesToken,
@@ -4640,7 +4718,7 @@ final class InternalLinkTypeUserToken extends InternalLinkType {
   /// The token
   final String token;
 
-  /// Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
+  /// Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
   final String unpaidMessagesToken;
 
   /// [extra] callback sign
@@ -4674,7 +4752,7 @@ final class InternalLinkTypeUserToken extends InternalLinkType {
   ///
   /// Properties:
   /// * [token]: The token
-  /// * [unpaid_messages_token]: Token, which allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
+  /// * [unpaid_messages_token]: Token that allows the current user to send unpaid messages to the user; may be empty if none.. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token
   @override
   InternalLinkTypeUserToken copyWith({
     String? token,
@@ -4798,7 +4876,7 @@ final class InternalLinkTypeVideoChat extends InternalLinkType {
 
 /// **InternalLinkTypeWebApp** *(internalLinkTypeWebApp)* - child of InternalLinkType
 ///
-/// The link is a link to a Web App. Call searchPublicChat with the given bot username, check that the user is a bot. If the bot is restricted for the current user, then show an error message.. Otherwise, call searchWebApp with the received bot and the given web_app_short_name. Process received foundWebApp by showing a confirmation dialog if needed.. If the bot can be added to attachment or side menu, but isn't added yet, then show a disclaimer about Mini Apps being third-party applications instead of the dialog. and ask the user to accept their Terms of service. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, call getWebAppLinkUrl and open the returned URL as a Web App.
+/// The link is a link to a Web App. Call searchPublicChat with the given bot username and check that the user is a bot.. If the bot is restricted for the current user, then show an error message.. Otherwise, call searchWebApp with the received bot and the given web_app_short_name. Process the received foundWebApp by showing a confirmation dialog if needed.. If the bot can be added to the attachment or side menu, but isn't added yet, then show a disclaimer about Mini Apps being third-party applications instead of the dialog. and ask the user to accept their terms of service. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, call getWebAppLinkUrl and open the returned URL as a Web App.
 ///
 /// * [botUsername]: Username of the bot that owns the Web App.
 /// * [webAppShortName]: Short name of the Web App.
@@ -4807,7 +4885,7 @@ final class InternalLinkTypeVideoChat extends InternalLinkType {
 final class InternalLinkTypeWebApp extends InternalLinkType {
   /// **InternalLinkTypeWebApp** *(internalLinkTypeWebApp)* - child of InternalLinkType
   ///
-  /// The link is a link to a Web App. Call searchPublicChat with the given bot username, check that the user is a bot. If the bot is restricted for the current user, then show an error message.. Otherwise, call searchWebApp with the received bot and the given web_app_short_name. Process received foundWebApp by showing a confirmation dialog if needed.. If the bot can be added to attachment or side menu, but isn't added yet, then show a disclaimer about Mini Apps being third-party applications instead of the dialog. and ask the user to accept their Terms of service. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, call getWebAppLinkUrl and open the returned URL as a Web App.
+  /// The link is a link to a Web App. Call searchPublicChat with the given bot username and check that the user is a bot.. If the bot is restricted for the current user, then show an error message.. Otherwise, call searchWebApp with the received bot and the given web_app_short_name. Process the received foundWebApp by showing a confirmation dialog if needed.. If the bot can be added to the attachment or side menu, but isn't added yet, then show a disclaimer about Mini Apps being third-party applications instead of the dialog. and ask the user to accept their terms of service. If the user accepts the terms and confirms adding, then use toggleBotIsAddedToAttachmentMenu to add the bot.. Then, call getWebAppLinkUrl and open the returned URL as a Web App.
   ///
   /// * [botUsername]: Username of the bot that owns the Web App.
   /// * [webAppShortName]: Short name of the Web App.

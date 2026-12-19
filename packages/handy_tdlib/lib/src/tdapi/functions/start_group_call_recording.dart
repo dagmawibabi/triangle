@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [groupCallId]: Group call identifier.
 /// * [title]: Group call recording title; 0-64 characters.
 /// * [recordVideo]: Pass true to record a video file instead of an audio file.
-/// * [usePortraitOrientation]: Pass true to use portrait orientation for video instead of landscape one.
+/// * [usePortraitOrientation]: Pass true to use portrait orientation for video instead of the landscape one.
 ///
 /// [Ok] is returned on completion.
 final class StartGroupCallRecording extends TdFunction {
@@ -18,7 +18,7 @@ final class StartGroupCallRecording extends TdFunction {
   /// * [groupCallId]: Group call identifier.
   /// * [title]: Group call recording title; 0-64 characters.
   /// * [recordVideo]: Pass true to record a video file instead of an audio file.
-  /// * [usePortraitOrientation]: Pass true to use portrait orientation for video instead of landscape one.
+  /// * [usePortraitOrientation]: Pass true to use portrait orientation for video instead of the landscape one.
   ///
   /// [Ok] is returned on completion.
   const StartGroupCallRecording({
@@ -37,7 +37,7 @@ final class StartGroupCallRecording extends TdFunction {
   /// Pass true to record a video file instead of an audio file
   final bool recordVideo;
 
-  /// Pass true to use portrait orientation for video instead of landscape one
+  /// Pass true to use portrait orientation for video instead of the landscape one
   final bool usePortraitOrientation;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class StartGroupCallRecording extends TdFunction {
   /// * [group_call_id]: Group call identifier
   /// * [title]: Group call recording title; 0-64 characters
   /// * [record_video]: Pass true to record a video file instead of an audio file
-  /// * [use_portrait_orientation]: Pass true to use portrait orientation for video instead of landscape one
+  /// * [use_portrait_orientation]: Pass true to use portrait orientation for video instead of the landscape one
   StartGroupCallRecording copyWith({
     int? groupCallId,
     String? title,

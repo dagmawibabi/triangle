@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns information about participants of a non-joined group call that is not bound to a chat.
 ///
-/// * [inputGroupCall]: The group call which participants will be returned.
+/// * [inputGroupCall]: The group call whose participants will be returned.
 /// * [limit]: The maximum number of participants to return; must be positive.
 ///
 /// [GroupCallParticipants] is returned on completion.
@@ -13,7 +13,7 @@ final class GetGroupCallParticipants extends TdFunction {
   ///
   /// Returns information about participants of a non-joined group call that is not bound to a chat.
   ///
-  /// * [inputGroupCall]: The group call which participants will be returned.
+  /// * [inputGroupCall]: The group call whose participants will be returned.
   /// * [limit]: The maximum number of participants to return; must be positive.
   ///
   /// [GroupCallParticipants] is returned on completion.
@@ -22,7 +22,7 @@ final class GetGroupCallParticipants extends TdFunction {
     required this.limit,
   });
 
-  /// The group call which participants will be returned
+  /// The group call whose participants will be returned
   final InputGroupCall inputGroupCall;
 
   /// The maximum number of participants to return; must be positive
@@ -42,7 +42,7 @@ final class GetGroupCallParticipants extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [input_group_call]: The group call which participants will be returned
+  /// * [input_group_call]: The group call whose participants will be returned
   /// * [limit]: The maximum number of participants to return; must be positive
   GetGroupCallParticipants copyWith({
     InputGroupCall? inputGroupCall,

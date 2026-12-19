@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [receiverUserId]: Identifier of the user who received the message.
 /// * [ephemeralMessageId]: Identifier of the ephemeral message.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-/// * [inputMessageContent]: New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote *(optional)*.
+/// * [inputMessageContent]: New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class EditEphemeralMessage extends TdFunction {
@@ -20,7 +20,7 @@ final class EditEphemeralMessage extends TdFunction {
   /// * [receiverUserId]: Identifier of the user who received the message.
   /// * [ephemeralMessageId]: Identifier of the ephemeral message.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-  /// * [inputMessageContent]: New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote *(optional)*.
+  /// * [inputMessageContent]: New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const EditEphemeralMessage({
@@ -43,7 +43,7 @@ final class EditEphemeralMessage extends TdFunction {
   /// The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+  /// New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote
   final InputMessageContent? inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -67,7 +67,7 @@ final class EditEphemeralMessage extends TdFunction {
   /// * [receiver_user_id]: Identifier of the user who received the message
   /// * [ephemeral_message_id]: Identifier of the ephemeral message
   /// * [reply_markup]: The new message reply markup; pass null if none
-  /// * [input_message_content]: New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+  /// * [input_message_content]: New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote
   EditEphemeralMessage copyWith({
     int? chatId,
     int? receiverUserId,

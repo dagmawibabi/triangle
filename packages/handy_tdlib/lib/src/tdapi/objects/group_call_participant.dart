@@ -7,12 +7,12 @@ part of '../tdapi.dart';
 /// * [participantId]: Identifier of the group call participant.
 /// * [audioSourceId]: User's audio channel synchronization source identifier.
 /// * [screenSharingAudioSourceId]: User's screen sharing audio channel synchronization source identifier.
-/// * [videoInfo]: Information about user's video channel; may be null if there is no active video *(optional)*.
-/// * [screenSharingVideoInfo]: Information about user's screen sharing video channel; may be null if there is no active screen sharing video *(optional)*.
+/// * [videoInfo]: Information about the user's video channel; may be null if there is no active video *(optional)*.
+/// * [screenSharingVideoInfo]: Information about the user's screen sharing video channel; may be null if there is no active screen sharing video *(optional)*.
 /// * [bio]: The participant user's bio or the participant chat's description.
 /// * [isCurrentUser]: True, if the participant is the current user.
 /// * [isSpeaking]: True, if the participant is speaking as set by setGroupCallParticipantIsSpeaking.
-/// * [isHandRaised]: True, if the participant hand is raised.
+/// * [isHandRaised]: True, if the participant's hand is raised.
 /// * [canBeMutedForAllUsers]: True, if the current user can mute the participant for all other group call participants.
 /// * [canBeUnmutedForAllUsers]: True, if the current user can allow the participant to unmute themselves or unmute the participant (if the participant is the current user).
 /// * [canBeMutedForCurrentUser]: True, if the current user can mute the participant only for self.
@@ -20,8 +20,8 @@ part of '../tdapi.dart';
 /// * [isMutedForAllUsers]: True, if the participant is muted for all users.
 /// * [isMutedForCurrentUser]: True, if the participant is muted for the current user.
 /// * [canUnmuteSelf]: True, if the participant is muted for all users, but can unmute themselves.
-/// * [volumeLevel]: Participant's volume level; 1-20000 in hundreds of percents.
-/// * [order]: User's order in the group call participant list. Orders must be compared lexicographically. The bigger is order, the higher is user in the list. If order is empty, the user must be removed from the participant list.
+/// * [volumeLevel]: Participant's volume level; 1-20000 in hundredths of a percent.
+/// * [order]: User's order in the group call participant list. Orders must be compared lexicographically. The greater the order, the higher the user is in the list.. If the order is empty, the user must be removed from the participant list.
 final class GroupCallParticipant extends TdObject {
   /// **GroupCallParticipant** *(groupCallParticipant)* - basic class
   ///
@@ -30,12 +30,12 @@ final class GroupCallParticipant extends TdObject {
   /// * [participantId]: Identifier of the group call participant.
   /// * [audioSourceId]: User's audio channel synchronization source identifier.
   /// * [screenSharingAudioSourceId]: User's screen sharing audio channel synchronization source identifier.
-  /// * [videoInfo]: Information about user's video channel; may be null if there is no active video *(optional)*.
-  /// * [screenSharingVideoInfo]: Information about user's screen sharing video channel; may be null if there is no active screen sharing video *(optional)*.
+  /// * [videoInfo]: Information about the user's video channel; may be null if there is no active video *(optional)*.
+  /// * [screenSharingVideoInfo]: Information about the user's screen sharing video channel; may be null if there is no active screen sharing video *(optional)*.
   /// * [bio]: The participant user's bio or the participant chat's description.
   /// * [isCurrentUser]: True, if the participant is the current user.
   /// * [isSpeaking]: True, if the participant is speaking as set by setGroupCallParticipantIsSpeaking.
-  /// * [isHandRaised]: True, if the participant hand is raised.
+  /// * [isHandRaised]: True, if the participant's hand is raised.
   /// * [canBeMutedForAllUsers]: True, if the current user can mute the participant for all other group call participants.
   /// * [canBeUnmutedForAllUsers]: True, if the current user can allow the participant to unmute themselves or unmute the participant (if the participant is the current user).
   /// * [canBeMutedForCurrentUser]: True, if the current user can mute the participant only for self.
@@ -43,8 +43,8 @@ final class GroupCallParticipant extends TdObject {
   /// * [isMutedForAllUsers]: True, if the participant is muted for all users.
   /// * [isMutedForCurrentUser]: True, if the participant is muted for the current user.
   /// * [canUnmuteSelf]: True, if the participant is muted for all users, but can unmute themselves.
-  /// * [volumeLevel]: Participant's volume level; 1-20000 in hundreds of percents.
-  /// * [order]: User's order in the group call participant list. Orders must be compared lexicographically. The bigger is order, the higher is user in the list. If order is empty, the user must be removed from the participant list.
+  /// * [volumeLevel]: Participant's volume level; 1-20000 in hundredths of a percent.
+  /// * [order]: User's order in the group call participant list. Orders must be compared lexicographically. The greater the order, the higher the user is in the list.. If the order is empty, the user must be removed from the participant list.
   const GroupCallParticipant({
     required this.participantId,
     required this.audioSourceId,
@@ -77,10 +77,10 @@ final class GroupCallParticipant extends TdObject {
   /// User's screen sharing audio channel synchronization source identifier
   final int screenSharingAudioSourceId;
 
-  /// Information about user's video channel; may be null if there is no active video
+  /// Information about the user's video channel; may be null if there is no active video
   final GroupCallParticipantVideoInfo? videoInfo;
 
-  /// Information about user's screen sharing video channel; may be null if there is no active screen sharing video
+  /// Information about the user's screen sharing video channel; may be null if there is no active screen sharing video
   final GroupCallParticipantVideoInfo? screenSharingVideoInfo;
 
   /// The participant user's bio or the participant chat's description
@@ -92,7 +92,7 @@ final class GroupCallParticipant extends TdObject {
   /// True, if the participant is speaking as set by setGroupCallParticipantIsSpeaking
   final bool isSpeaking;
 
-  /// True, if the participant hand is raised
+  /// True, if the participant's hand is raised
   final bool isHandRaised;
 
   /// True, if the current user can mute the participant for all other group call participants
@@ -116,10 +116,10 @@ final class GroupCallParticipant extends TdObject {
   /// True, if the participant is muted for all users, but can unmute themselves
   final bool canUnmuteSelf;
 
-  /// Participant's volume level; 1-20000 in hundreds of percents
+  /// Participant's volume level; 1-20000 in hundredths of a percent
   final int volumeLevel;
 
-  /// User's order in the group call participant list. Orders must be compared lexicographically. The bigger is order, the higher is user in the list. If order is empty, the user must be removed from the participant list
+  /// User's order in the group call participant list. Orders must be compared lexicographically. The greater the order, the higher the user is in the list.. If the order is empty, the user must be removed from the participant list
   final String order;
 
   /// [extra] callback sign
@@ -192,12 +192,12 @@ final class GroupCallParticipant extends TdObject {
   /// * [participant_id]: Identifier of the group call participant
   /// * [audio_source_id]: User's audio channel synchronization source identifier
   /// * [screen_sharing_audio_source_id]: User's screen sharing audio channel synchronization source identifier
-  /// * [video_info]: Information about user's video channel; may be null if there is no active video
-  /// * [screen_sharing_video_info]: Information about user's screen sharing video channel; may be null if there is no active screen sharing video
+  /// * [video_info]: Information about the user's video channel; may be null if there is no active video
+  /// * [screen_sharing_video_info]: Information about the user's screen sharing video channel; may be null if there is no active screen sharing video
   /// * [bio]: The participant user's bio or the participant chat's description
   /// * [is_current_user]: True, if the participant is the current user
   /// * [is_speaking]: True, if the participant is speaking as set by setGroupCallParticipantIsSpeaking
-  /// * [is_hand_raised]: True, if the participant hand is raised
+  /// * [is_hand_raised]: True, if the participant's hand is raised
   /// * [can_be_muted_for_all_users]: True, if the current user can mute the participant for all other group call participants
   /// * [can_be_unmuted_for_all_users]: True, if the current user can allow the participant to unmute themselves or unmute the participant (if the participant is the current user)
   /// * [can_be_muted_for_current_user]: True, if the current user can mute the participant only for self
@@ -205,8 +205,8 @@ final class GroupCallParticipant extends TdObject {
   /// * [is_muted_for_all_users]: True, if the participant is muted for all users
   /// * [is_muted_for_current_user]: True, if the participant is muted for the current user
   /// * [can_unmute_self]: True, if the participant is muted for all users, but can unmute themselves
-  /// * [volume_level]: Participant's volume level; 1-20000 in hundreds of percents
-  /// * [order]: User's order in the group call participant list. Orders must be compared lexicographically. The bigger is order, the higher is user in the list. If order is empty, the user must be removed from the participant list
+  /// * [volume_level]: Participant's volume level; 1-20000 in hundredths of a percent
+  /// * [order]: User's order in the group call participant list. Orders must be compared lexicographically. The greater the order, the higher the user is in the list.. If the order is empty, the user must be removed from the participant list
   GroupCallParticipant copyWith({
     MessageSender? participantId,
     int? audioSourceId,

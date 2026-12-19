@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetLiveStoryAvailableMessageSenders** *(getLiveStoryAvailableMessageSenders)* - TDLib function
 ///
-/// Returns the list of message sender identifiers, on whose behalf messages can be sent to a live story.
+/// Returns the list of message sender identifiers on whose behalf messages can be sent to a live story.
 ///
 /// * [groupCallId]: Group call identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetLiveStoryAvailableMessageSenders extends TdFunction {
   /// **GetLiveStoryAvailableMessageSenders** *(getLiveStoryAvailableMessageSenders)* - TDLib function
   ///
-  /// Returns the list of message sender identifiers, on whose behalf messages can be sent to a live story.
+  /// Returns the list of message sender identifiers on whose behalf messages can be sent to a live story.
   ///
   /// * [groupCallId]: Group call identifier.
   ///

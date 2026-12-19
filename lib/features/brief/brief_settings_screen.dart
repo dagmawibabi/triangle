@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/theme.dart';
+import '../ai/data/ai.dart' show modelLabel;
+import '../settings/presentation/model_picker_screen.dart';
 import '../integrations/app_toolkits.dart';
 import '../auth/data/auth_controller.dart';
 import '../integrations/integrations_store.dart';
@@ -246,6 +248,56 @@ class BriefSettingsScreen extends ConsumerWidget {
                     p.apps,
                     (p, v) => p.copyWith(apps: v),
                     icon: Icons.hub_outlined,
+                  ),
+                ],
+              ),
+              const _Header('Models'),
+              _Card(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.auto_awesome_outlined),
+                    title: const Text('Brief model'),
+                    subtitle: Text(p.model.isEmpty ? 'The chat\'s model (${modelLabel(s.model)})' : modelLabel(p.model)),
+                    trailing: p.model.isEmpty
+                        ? const Icon(Icons.chevron_right_rounded)
+                        : IconButton(
+                            tooltip: 'Use the chat\'s model',
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () => ctl.update((x) => x.copyWith(model: '')),
+                          ),
+                    onTap: () async {
+                      final id = await Navigator.of(context).push<String>(
+                        MaterialPageRoute(builder: (_) => ModelPickerScreen(current: p.model.isEmpty ? s.model : p.model)),
+                      );
+                      if (id != null) await ctl.update((x) => x.copyWith(model: id));
+                    },
+                  ),
+                  for (final (i, m) in p.backupModels.indexed)
+                    ListTile(
+                      leading: CircleAvatar(radius: 12, child: Text('${i + 1}', style: context.text.labelSmall)),
+                      title: Text(modelLabel(m)),
+                      subtitle: Text('Backup ${i + 1}: writes the brief if the ones above fail'),
+                      trailing: IconButton(
+                        tooltip: 'Remove',
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: () => ctl.update((x) => x.copyWith(backupModels: [...x.backupModels]..removeAt(i))),
+                      ),
+                    ),
+                  ListTile(
+                    leading: const Icon(Icons.add_rounded),
+                    title: const Text('Add a backup model'),
+                    subtitle: const Text(
+                      'Tried in order when the brief model fails or answers with nothing. Use a model from another provider, '
+                      'so one provider being down doesn\'t stop the brief.',
+                    ),
+                    onTap: () async {
+                      final id = await Navigator.of(context).push<String>(
+                        MaterialPageRoute(builder: (_) => ModelPickerScreen(current: s.model)),
+                      );
+                      if (id != null && !p.backupModels.contains(id)) {
+                        await ctl.update((x) => x.copyWith(backupModels: [...x.backupModels, id]));
+                      }
+                    },
                   ),
                 ],
               ),

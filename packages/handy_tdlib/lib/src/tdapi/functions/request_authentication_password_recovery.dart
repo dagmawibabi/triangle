@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **RequestAuthenticationPasswordRecovery** *(requestAuthenticationPasswordRecovery)* - TDLib function
 ///
-/// Requests to send a 2-step verification password recovery code to an email address that was previously set up. Works only when the current authorization state is authorizationStateWaitPassword.
+/// Requests to send a 2-step verification password recovery code to an email address that was previously set up.. Works only when the current authorization state is authorizationStateWaitPassword.
 ///
 /// [Ok] is returned on completion.
 final class RequestAuthenticationPasswordRecovery extends TdFunction {
   /// **RequestAuthenticationPasswordRecovery** *(requestAuthenticationPasswordRecovery)* - TDLib function
   ///
-  /// Requests to send a 2-step verification password recovery code to an email address that was previously set up. Works only when the current authorization state is authorizationStateWaitPassword.
+  /// Requests to send a 2-step verification password recovery code to an email address that was previously set up.. Works only when the current authorization state is authorizationStateWaitPassword.
   ///
   /// [Ok] is returned on completion.
   const RequestAuthenticationPasswordRecovery();

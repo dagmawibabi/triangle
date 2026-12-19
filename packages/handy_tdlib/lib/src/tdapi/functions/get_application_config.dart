@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetApplicationConfig** *(getApplicationConfig)* - TDLib function
 ///
-/// Returns application config, provided by the server. Can be called before authorization.
+/// Returns the application config provided by the server. Can be called before authorization.
 ///
 /// [JsonValue] is returned on completion.
 final class GetApplicationConfig extends TdFunction {
   /// **GetApplicationConfig** *(getApplicationConfig)* - TDLib function
   ///
-  /// Returns application config, provided by the server. Can be called before authorization.
+  /// Returns the application config provided by the server. Can be called before authorization.
   ///
   /// [JsonValue] is returned on completion.
   const GetApplicationConfig();

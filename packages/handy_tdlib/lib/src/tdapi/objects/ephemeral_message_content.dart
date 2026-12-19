@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **EphemeralMessageContent** *(ephemeralMessageContent)* - basic class
 ///
-/// Describes an ephemeral content of a regular message, which must be shown instead of the regular content.
+/// Describes ephemeral content of a regular message, which must be shown instead of the regular content.
 ///
-/// * [canBeSaved]: True, if content of the message can be saved locally.
-/// * [hasTimestampedMedia]: True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message.
+/// * [canBeSaved]: True, if the content of the message can be saved locally.
+/// * [hasTimestampedMedia]: True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message.
 /// * [content]: Content of the message.
 /// * [replyMarkup]: Reply markup for the message; may be null if none *(optional)*.
 final class EphemeralMessageContent extends TdObject {
   /// **EphemeralMessageContent** *(ephemeralMessageContent)* - basic class
   ///
-  /// Describes an ephemeral content of a regular message, which must be shown instead of the regular content.
+  /// Describes ephemeral content of a regular message, which must be shown instead of the regular content.
   ///
-  /// * [canBeSaved]: True, if content of the message can be saved locally.
-  /// * [hasTimestampedMedia]: True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message.
+  /// * [canBeSaved]: True, if the content of the message can be saved locally.
+  /// * [hasTimestampedMedia]: True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message.
   /// * [content]: Content of the message.
   /// * [replyMarkup]: Reply markup for the message; may be null if none *(optional)*.
   const EphemeralMessageContent({
@@ -24,10 +24,10 @@ final class EphemeralMessageContent extends TdObject {
     this.replyMarkup,
   });
 
-  /// True, if content of the message can be saved locally
+  /// True, if the content of the message can be saved locally
   final bool canBeSaved;
 
-  /// True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message
+  /// True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message
   final bool hasTimestampedMedia;
 
   /// Content of the message
@@ -62,8 +62,8 @@ final class EphemeralMessageContent extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [can_be_saved]: True, if content of the message can be saved locally
-  /// * [has_timestamped_media]: True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message
+  /// * [can_be_saved]: True, if the content of the message can be saved locally
+  /// * [has_timestamped_media]: True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message
   /// * [content]: Content of the message
   /// * [reply_markup]: Reply markup for the message; may be null if none
   EphemeralMessageContent copyWith({

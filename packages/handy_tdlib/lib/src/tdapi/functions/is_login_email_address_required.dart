@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **IsLoginEmailAddressRequired** *(isLoginEmailAddressRequired)* - TDLib function
 ///
-/// Checks whether the current user is required to set login email address.
+/// Checks whether the current user is required to set a login email address.
 ///
 /// [Ok] is returned on completion.
 final class IsLoginEmailAddressRequired extends TdFunction {
   /// **IsLoginEmailAddressRequired** *(isLoginEmailAddressRequired)* - TDLib function
   ///
-  /// Checks whether the current user is required to set login email address.
+  /// Checks whether the current user is required to set a login email address.
   ///
   /// [Ok] is returned on completion.
   const IsLoginEmailAddressRequired();

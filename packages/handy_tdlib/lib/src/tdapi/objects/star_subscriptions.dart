@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [starAmount]: The amount of owned Telegram Stars.
 /// * [subscriptions]: List of subscriptions for Telegram Stars.
-/// * [requiredStarCount]: The number of Telegram Stars required to buy to extend subscriptions expiring soon.
+/// * [requiredStarCount]: The number of Telegram Stars that must be bought to extend subscriptions expiring soon.
 /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
 final class StarSubscriptions extends TdObject {
   /// **StarSubscriptions** *(starSubscriptions)* - basic class
@@ -15,7 +15,7 @@ final class StarSubscriptions extends TdObject {
   ///
   /// * [starAmount]: The amount of owned Telegram Stars.
   /// * [subscriptions]: List of subscriptions for Telegram Stars.
-  /// * [requiredStarCount]: The number of Telegram Stars required to buy to extend subscriptions expiring soon.
+  /// * [requiredStarCount]: The number of Telegram Stars that must be bought to extend subscriptions expiring soon.
   /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
   const StarSubscriptions({
     required this.starAmount,
@@ -32,7 +32,7 @@ final class StarSubscriptions extends TdObject {
   /// List of subscriptions for Telegram Stars
   final List<StarSubscription> subscriptions;
 
-  /// The number of Telegram Stars required to buy to extend subscriptions expiring soon
+  /// The number of Telegram Stars that must be bought to extend subscriptions expiring soon
   final int requiredStarCount;
 
   /// The offset for the next request. If empty, then there are no more results
@@ -76,7 +76,7 @@ final class StarSubscriptions extends TdObject {
   /// Properties:
   /// * [star_amount]: The amount of owned Telegram Stars
   /// * [subscriptions]: List of subscriptions for Telegram Stars
-  /// * [required_star_count]: The number of Telegram Stars required to buy to extend subscriptions expiring soon
+  /// * [required_star_count]: The number of Telegram Stars that must be bought to extend subscriptions expiring soon
   /// * [next_offset]: The offset for the next request. If empty, then there are no more results
   StarSubscriptions copyWith({
     StarAmount? starAmount,

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns information about a file with messages exported from another application.
 ///
-/// * [messageFileHead]: Beginning of the message file; up to 100 first lines.
+/// * [messageFileHead]: Beginning of the message file; up to the first 100 lines.
 ///
 /// [MessageFileType] is returned on completion.
 final class GetMessageFileType extends TdFunction {
@@ -12,14 +12,14 @@ final class GetMessageFileType extends TdFunction {
   ///
   /// Returns information about a file with messages exported from another application.
   ///
-  /// * [messageFileHead]: Beginning of the message file; up to 100 first lines.
+  /// * [messageFileHead]: Beginning of the message file; up to the first 100 lines.
   ///
   /// [MessageFileType] is returned on completion.
   const GetMessageFileType({
     required this.messageFileHead,
   });
 
-  /// Beginning of the message file; up to 100 first lines
+  /// Beginning of the message file; up to the first 100 lines
   final String messageFileHead;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class GetMessageFileType extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message_file_head]: Beginning of the message file; up to 100 first lines
+  /// * [message_file_head]: Beginning of the message file; up to the first 100 lines
   GetMessageFileType copyWith({
     String? messageFileHead,
   }) =>

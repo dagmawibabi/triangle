@@ -4,31 +4,31 @@ part of '../tdapi.dart';
 ///
 /// Contains result of gift upgrading.
 ///
-/// * [gift]: The upgraded gift.
+/// * [gift]: The upgraded gift; may be null for bots *(optional)*.
 /// * [receivedGiftId]: Unique identifier of the received gift for the current user.
 /// * [isSaved]: True, if the gift is displayed on the user's or the channel's profile page.
 /// * [canBeTransferred]: True, if the gift can be transferred to another owner.
 /// * [transferStarCount]: Number of Telegram Stars that must be paid to transfer the upgraded gift.
-/// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available.
+/// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available.
 /// * [nextTransferDate]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible.
 /// * [nextResaleDate]: Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift.
-/// * [exportDate]: Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past.
+/// * [mintDate]: Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past.
 final class UpgradeGiftResult extends TdObject {
   /// **UpgradeGiftResult** *(upgradeGiftResult)* - basic class
   ///
   /// Contains result of gift upgrading.
   ///
-  /// * [gift]: The upgraded gift.
+  /// * [gift]: The upgraded gift; may be null for bots *(optional)*.
   /// * [receivedGiftId]: Unique identifier of the received gift for the current user.
   /// * [isSaved]: True, if the gift is displayed on the user's or the channel's profile page.
   /// * [canBeTransferred]: True, if the gift can be transferred to another owner.
   /// * [transferStarCount]: Number of Telegram Stars that must be paid to transfer the upgraded gift.
-  /// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available.
+  /// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available.
   /// * [nextTransferDate]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible.
   /// * [nextResaleDate]: Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift.
-  /// * [exportDate]: Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past.
+  /// * [mintDate]: Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past.
   const UpgradeGiftResult({
-    required this.gift,
+    this.gift,
     required this.receivedGiftId,
     required this.isSaved,
     required this.canBeTransferred,
@@ -36,13 +36,13 @@ final class UpgradeGiftResult extends TdObject {
     required this.dropOriginalDetailsStarCount,
     required this.nextTransferDate,
     required this.nextResaleDate,
-    required this.exportDate,
+    required this.mintDate,
     this.extra,
     this.clientId,
   });
 
-  /// The upgraded gift
-  final UpgradedGift gift;
+  /// The upgraded gift; may be null for bots
+  final UpgradedGift? gift;
 
   /// Unique identifier of the received gift for the current user
   final String receivedGiftId;
@@ -56,7 +56,7 @@ final class UpgradeGiftResult extends TdObject {
   /// Number of Telegram Stars that must be paid to transfer the upgraded gift
   final int transferStarCount;
 
-  /// Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available
+  /// Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available
   final int dropOriginalDetailsStarCount;
 
   /// Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible
@@ -65,8 +65,8 @@ final class UpgradeGiftResult extends TdObject {
   /// Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
   final int nextResaleDate;
 
-  /// Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past
-  final int exportDate;
+  /// Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past
+  final int mintDate;
 
   /// [extra] callback sign
   @override
@@ -79,7 +79,7 @@ final class UpgradeGiftResult extends TdObject {
   /// Parse from a json
   factory UpgradeGiftResult.fromJson(Map<String, dynamic> json) =>
       UpgradeGiftResult(
-        gift: UpgradedGift.fromJson(json['gift']),
+        gift: json['gift'] == null ? null : UpgradedGift.fromJson(json['gift']),
         receivedGiftId: json['received_gift_id'],
         isSaved: json['is_saved'],
         canBeTransferred: json['can_be_transferred'],
@@ -87,7 +87,7 @@ final class UpgradeGiftResult extends TdObject {
         dropOriginalDetailsStarCount: json['drop_original_details_star_count'],
         nextTransferDate: json['next_transfer_date'],
         nextResaleDate: json['next_resale_date'],
-        exportDate: json['export_date'],
+        mintDate: json['mint_date'],
         extra: json['@extra'],
         clientId: json['@client_id'],
       );
@@ -97,7 +97,7 @@ final class UpgradeGiftResult extends TdObject {
   Map<String, dynamic> toJson() {
     return {
       "@type": defaultObjectId,
-      "gift": gift.toJson(),
+      "gift": gift?.toJson(),
       "received_gift_id": receivedGiftId,
       "is_saved": isSaved,
       "can_be_transferred": canBeTransferred,
@@ -105,22 +105,22 @@ final class UpgradeGiftResult extends TdObject {
       "drop_original_details_star_count": dropOriginalDetailsStarCount,
       "next_transfer_date": nextTransferDate,
       "next_resale_date": nextResaleDate,
-      "export_date": exportDate,
+      "mint_date": mintDate,
     };
   }
 
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gift]: The upgraded gift
+  /// * [gift]: The upgraded gift; may be null for bots
   /// * [received_gift_id]: Unique identifier of the received gift for the current user
   /// * [is_saved]: True, if the gift is displayed on the user's or the channel's profile page
   /// * [can_be_transferred]: True, if the gift can be transferred to another owner
   /// * [transfer_star_count]: Number of Telegram Stars that must be paid to transfer the upgraded gift
-  /// * [drop_original_details_star_count]: Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available
+  /// * [drop_original_details_star_count]: Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available
   /// * [next_transfer_date]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible
   /// * [next_resale_date]: Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
-  /// * [export_date]: Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past
+  /// * [mint_date]: Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past
   UpgradeGiftResult copyWith({
     UpgradedGift? gift,
     String? receivedGiftId,
@@ -130,7 +130,7 @@ final class UpgradeGiftResult extends TdObject {
     int? dropOriginalDetailsStarCount,
     int? nextTransferDate,
     int? nextResaleDate,
-    int? exportDate,
+    int? mintDate,
     dynamic extra,
     int? clientId,
   }) =>
@@ -144,7 +144,7 @@ final class UpgradeGiftResult extends TdObject {
             dropOriginalDetailsStarCount ?? this.dropOriginalDetailsStarCount,
         nextTransferDate: nextTransferDate ?? this.nextTransferDate,
         nextResaleDate: nextResaleDate ?? this.nextResaleDate,
-        exportDate: exportDate ?? this.exportDate,
+        mintDate: mintDate ?? this.mintDate,
         extra: extra ?? this.extra,
         clientId: clientId ?? this.clientId,
       );

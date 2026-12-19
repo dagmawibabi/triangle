@@ -111,14 +111,14 @@ final class ReportChatResultOk extends ReportChatResult {
 
 /// **ReportChatResultOptionRequired** *(reportChatResultOptionRequired)* - child of ReportChatResult
 ///
-/// The user must choose an option to report the chat and repeat request with the chosen option.
+/// The user must choose an option to report the chat and repeat the request with the chosen option.
 ///
 /// * [title]: Title for the option choice.
 /// * [options]: List of available options.
 final class ReportChatResultOptionRequired extends ReportChatResult {
   /// **ReportChatResultOptionRequired** *(reportChatResultOptionRequired)* - child of ReportChatResult
   ///
-  /// The user must choose an option to report the chat and repeat request with the chosen option.
+  /// The user must choose an option to report the chat and repeat the request with the chosen option.
   ///
   /// * [title]: Title for the option choice.
   /// * [options]: List of available options.

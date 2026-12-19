@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [botUserId]: Identifier of the target bot.
 /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the short description will be shown to all users for whose languages there is no dedicated description.
-/// * [shortDescription]: New bot's short description on the specified language.
+/// * [shortDescription]: New bot's short description in the specified language.
 ///
 /// [Ok] is returned on completion.
 final class SetBotInfoShortDescription extends TdFunction {
@@ -16,7 +16,7 @@ final class SetBotInfoShortDescription extends TdFunction {
   ///
   /// * [botUserId]: Identifier of the target bot.
   /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the short description will be shown to all users for whose languages there is no dedicated description.
-  /// * [shortDescription]: New bot's short description on the specified language.
+  /// * [shortDescription]: New bot's short description in the specified language.
   ///
   /// [Ok] is returned on completion.
   const SetBotInfoShortDescription({
@@ -31,7 +31,7 @@ final class SetBotInfoShortDescription extends TdFunction {
   /// A two-letter ISO 639-1 language code. If empty, the short description will be shown to all users for whose languages there is no dedicated description
   final String languageCode;
 
-  /// New bot's short description on the specified language
+  /// New bot's short description in the specified language
   final String shortDescription;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class SetBotInfoShortDescription extends TdFunction {
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot
   /// * [language_code]: A two-letter ISO 639-1 language code. If empty, the short description will be shown to all users for whose languages there is no dedicated description
-  /// * [short_description]: New bot's short description on the specified language
+  /// * [short_description]: New bot's short description in the specified language
   SetBotInfoShortDescription copyWith({
     int? botUserId,
     String? languageCode,

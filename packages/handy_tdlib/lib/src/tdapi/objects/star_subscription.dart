@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **StarSubscription** *(starSubscription)* - basic class
 ///
-/// Contains information about subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars.
+/// Contains information about a subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars.
 ///
 /// * [id]: Unique identifier of the subscription.
 /// * [chatId]: Identifier of the chat that is subscribed.
@@ -14,7 +14,7 @@ part of '../tdapi.dart';
 final class StarSubscription extends TdObject {
   /// **StarSubscription** *(starSubscription)* - basic class
   ///
-  /// Contains information about subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars.
+  /// Contains information about a subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars.
   ///
   /// * [id]: Unique identifier of the subscription.
   /// * [chatId]: Identifier of the chat that is subscribed.

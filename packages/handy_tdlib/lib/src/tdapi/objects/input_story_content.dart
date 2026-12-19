@@ -123,7 +123,7 @@ final class InputStoryContentPhoto extends InputStoryContent {
 /// * [video]: Video to be sent. The video size must be 720x1280. The video must be streamable and stored in MPEG4 format, after encoding with H.265 codec and key frames added each second.
 /// * [addedStickerFileIds]: File identifiers of the stickers added to the video, if applicable.
 /// * [duration]: Precise duration of the video, in seconds; 0-60.
-/// * [coverFrameTimestamp]: Timestamp of the frame, which will be used as video thumbnail.
+/// * [coverFrameTimestamp]: Timestamp of the frame that will be used as the video thumbnail.
 /// * [isAnimation]: True, if the video has no sound.
 final class InputStoryContentVideo extends InputStoryContent {
   /// **InputStoryContentVideo** *(inputStoryContentVideo)* - child of InputStoryContent
@@ -133,7 +133,7 @@ final class InputStoryContentVideo extends InputStoryContent {
   /// * [video]: Video to be sent. The video size must be 720x1280. The video must be streamable and stored in MPEG4 format, after encoding with H.265 codec and key frames added each second.
   /// * [addedStickerFileIds]: File identifiers of the stickers added to the video, if applicable.
   /// * [duration]: Precise duration of the video, in seconds; 0-60.
-  /// * [coverFrameTimestamp]: Timestamp of the frame, which will be used as video thumbnail.
+  /// * [coverFrameTimestamp]: Timestamp of the frame that will be used as the video thumbnail.
   /// * [isAnimation]: True, if the video has no sound.
   const InputStoryContentVideo({
     required this.video,
@@ -152,7 +152,7 @@ final class InputStoryContentVideo extends InputStoryContent {
   /// Precise duration of the video, in seconds; 0-60
   final double duration;
 
-  /// Timestamp of the frame, which will be used as video thumbnail
+  /// Timestamp of the frame that will be used as the video thumbnail
   final double coverFrameTimestamp;
 
   /// True, if the video has no sound
@@ -190,7 +190,7 @@ final class InputStoryContentVideo extends InputStoryContent {
   /// * [video]: Video to be sent. The video size must be 720x1280. The video must be streamable and stored in MPEG4 format, after encoding with H.265 codec and key frames added each second
   /// * [added_sticker_file_ids]: File identifiers of the stickers added to the video, if applicable
   /// * [duration]: Precise duration of the video, in seconds; 0-60
-  /// * [cover_frame_timestamp]: Timestamp of the frame, which will be used as video thumbnail
+  /// * [cover_frame_timestamp]: Timestamp of the frame that will be used as the video thumbnail
   /// * [is_animation]: True, if the video has no sound
   @override
   InputStoryContentVideo copyWith({

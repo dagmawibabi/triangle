@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Deletes a story posted by the bot on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 /// * [storyId]: Identifier of the story to delete.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class DeleteBusinessStory extends TdFunction {
   ///
   /// Deletes a story posted by the bot on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   /// * [storyId]: Identifier of the story to delete.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class DeleteBusinessStory extends TdFunction {
     required this.storyId,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// Identifier of the story to delete
@@ -42,7 +42,7 @@ final class DeleteBusinessStory extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   /// * [story_id]: Identifier of the story to delete
   DeleteBusinessStory copyWith({
     String? businessConnectionId,

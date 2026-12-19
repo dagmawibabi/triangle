@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetUpgradedGiftColors** *(setUpgradedGiftColors)* - TDLib function
 ///
-/// Changes color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
+/// Changes the color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
 ///
 /// * [upgradedGiftColorsId]: Identifier of the upgradedGiftColors scheme to use.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetUpgradedGiftColors extends TdFunction {
   /// **SetUpgradedGiftColors** *(setUpgradedGiftColors)* - TDLib function
   ///
-  /// Changes color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
+  /// Changes the color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
   ///
   /// * [upgradedGiftColorsId]: Identifier of the upgradedGiftColors scheme to use.
   ///

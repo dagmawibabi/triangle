@@ -6,8 +6,8 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier of the message.
 /// * [messageId]: Message identifier.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
-/// * [limit]: The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
+/// * [limit]: The maximum number of messages and stories to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// [PublicForwards] is returned on completion.
 final class GetMessagePublicForwards extends TdFunction {
@@ -17,8 +17,8 @@ final class GetMessagePublicForwards extends TdFunction {
   ///
   /// * [chatId]: Chat identifier of the message.
   /// * [messageId]: Message identifier.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
-  /// * [limit]: The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
+  /// * [limit]: The maximum number of messages and stories to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// [PublicForwards] is returned on completion.
   const GetMessagePublicForwards({
@@ -34,10 +34,10 @@ final class GetMessagePublicForwards extends TdFunction {
   /// Message identifier
   final int messageId;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
-  /// The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
+  /// The maximum number of messages and stories to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
   final int limit;
 
   /// Convert model to TDLib JSON format
@@ -58,8 +58,8 @@ final class GetMessagePublicForwards extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier of the message
   /// * [message_id]: Message identifier
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
-  /// * [limit]: The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
+  /// * [limit]: The maximum number of messages and stories to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
   GetMessagePublicForwards copyWith({
     int? chatId,
     int? messageId,

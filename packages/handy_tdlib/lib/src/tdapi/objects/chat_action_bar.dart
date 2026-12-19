@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **ChatActionBar** *(chatActionBar)* - parent
 ///
-/// Describes actions which must be possible to do through a chat action bar.
+/// Describes actions that must be possible to do through a chat action bar.
 sealed class ChatActionBar extends TdObject {
   /// **ChatActionBar** *(chatActionBar)* - parent
   ///
-  /// Describes actions which must be possible to do through a chat action bar.
+  /// Describes actions that must be possible to do through a chat action bar.
   const ChatActionBar();
 
   /// a ChatActionBar return type can be :
@@ -16,6 +16,7 @@ sealed class ChatActionBar extends TdObject {
   /// * [ChatActionBarAddContact]
   /// * [ChatActionBarSharePhoneNumber]
   /// * [ChatActionBarJoinRequest]
+  /// * [ChatActionBarBotInvite]
   factory ChatActionBar.fromJson(Map<String, dynamic> json) {
     switch (json["@type"]) {
       case ChatActionBarReportSpam.defaultObjectId:
@@ -30,6 +31,8 @@ sealed class ChatActionBar extends TdObject {
         return ChatActionBarSharePhoneNumber.fromJson(json);
       case ChatActionBarJoinRequest.defaultObjectId:
         return ChatActionBarJoinRequest.fromJson(json);
+      case ChatActionBarBotInvite.defaultObjectId:
+        return ChatActionBarBotInvite.fromJson(json);
       default:
         throw FormatException(
           "Unknown object ${json["@type"]} (expected child of ChatActionBar)",
@@ -59,20 +62,20 @@ sealed class ChatActionBar extends TdObject {
 
 /// **ChatActionBarReportSpam** *(chatActionBarReportSpam)* - child of ChatActionBar
 ///
-/// The chat can be reported as spam using the method reportChat with an empty option_id and message_ids. If the chat is a private chat with a user with an emoji status, then a notice about emoji status usage must be shown.
+/// The chat can be reported as spam using the method reportChat with an empty option_id and message_ids.. If the chat is a private chat with a user with an emoji status, then a notice about emoji status usage must be shown.
 ///
-/// * [canUnarchive]: If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
+/// * [canUnarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
 final class ChatActionBarReportSpam extends ChatActionBar {
   /// **ChatActionBarReportSpam** *(chatActionBarReportSpam)* - child of ChatActionBar
   ///
-  /// The chat can be reported as spam using the method reportChat with an empty option_id and message_ids. If the chat is a private chat with a user with an emoji status, then a notice about emoji status usage must be shown.
+  /// The chat can be reported as spam using the method reportChat with an empty option_id and message_ids.. If the chat is a private chat with a user with an emoji status, then a notice about emoji status usage must be shown.
   ///
-  /// * [canUnarchive]: If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
+  /// * [canUnarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
   const ChatActionBarReportSpam({
     required this.canUnarchive,
   });
 
-  /// If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
+  /// If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
   final bool canUnarchive;
 
   /// Parse from a json
@@ -93,7 +96,7 @@ final class ChatActionBarReportSpam extends ChatActionBar {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [can_unarchive]: If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
+  /// * [can_unarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
   @override
   ChatActionBarReportSpam copyWith({
     bool? canUnarchive,
@@ -155,21 +158,21 @@ final class ChatActionBarInviteMembers extends ChatActionBar {
 ///
 /// The chat is a private or secret chat, which can be reported using the method reportChat, or the other user can be blocked using the method setMessageSenderBlockList,. or the other user can be added to the contact list using the method addContact. If the chat is a private chat with a user with an emoji status, then a notice about emoji status usage must be shown.
 ///
-/// * [canUnarchive]: If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
+/// * [canUnarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
 /// * [accountInfo]: Basic information about the other user in the chat; may be null if unknown *(optional)*.
 final class ChatActionBarReportAddBlock extends ChatActionBar {
   /// **ChatActionBarReportAddBlock** *(chatActionBarReportAddBlock)* - child of ChatActionBar
   ///
   /// The chat is a private or secret chat, which can be reported using the method reportChat, or the other user can be blocked using the method setMessageSenderBlockList,. or the other user can be added to the contact list using the method addContact. If the chat is a private chat with a user with an emoji status, then a notice about emoji status usage must be shown.
   ///
-  /// * [canUnarchive]: If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
+  /// * [canUnarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
   /// * [accountInfo]: Basic information about the other user in the chat; may be null if unknown *(optional)*.
   const ChatActionBarReportAddBlock({
     required this.canUnarchive,
     this.accountInfo,
   });
 
-  /// If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
+  /// If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
   final bool canUnarchive;
 
   /// Basic information about the other user in the chat; may be null if unknown
@@ -197,7 +200,7 @@ final class ChatActionBarReportAddBlock extends ChatActionBar {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [can_unarchive]: If true, the chat was automatically archived and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
+  /// * [can_unarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
   /// * [account_info]: Basic information about the other user in the chat; may be null if unknown
   @override
   ChatActionBarReportAddBlock copyWith({
@@ -298,7 +301,7 @@ final class ChatActionBarSharePhoneNumber extends ChatActionBar {
 
 /// **ChatActionBarJoinRequest** *(chatActionBarJoinRequest)* - child of ChatActionBar
 ///
-/// The chat is a private chat with an administrator of a chat to which the user sent join request.
+/// The chat is a private chat with an administrator of a chat to which the user sent a join request.
 ///
 /// * [title]: Title of the chat to which the join request was sent.
 /// * [isChannel]: True, if the join request was sent to a channel chat.
@@ -306,7 +309,7 @@ final class ChatActionBarSharePhoneNumber extends ChatActionBar {
 final class ChatActionBarJoinRequest extends ChatActionBar {
   /// **ChatActionBarJoinRequest** *(chatActionBarJoinRequest)* - child of ChatActionBar
   ///
-  /// The chat is a private chat with an administrator of a chat to which the user sent join request.
+  /// The chat is a private chat with an administrator of a chat to which the user sent a join request.
   ///
   /// * [title]: Title of the chat to which the join request was sent.
   /// * [isChannel]: True, if the join request was sent to a channel chat.
@@ -365,6 +368,85 @@ final class ChatActionBarJoinRequest extends ChatActionBar {
 
   /// TDLib object type
   static const String defaultObjectId = 'chatActionBarJoinRequest';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **ChatActionBarBotInvite** *(chatActionBarBotInvite)* - child of ChatActionBar
+///
+/// The chat is a private chat with a bot to which the current user was invited by another user. The chat can be reported as spam using the method reportChat. with an empty option_id and message_ids; the user who sent the invitation will be reported. The bot can be blocked using the method setMessageSenderBlockList.
+///
+/// * [canUnarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
+/// * [inviterUserId]: Identifier of the user who invited the current user to the bot.
+/// * [ownerUserId]: Identifier of the current owner of the bot; 0 if unknown.
+final class ChatActionBarBotInvite extends ChatActionBar {
+  /// **ChatActionBarBotInvite** *(chatActionBarBotInvite)* - child of ChatActionBar
+  ///
+  /// The chat is a private chat with a bot to which the current user was invited by another user. The chat can be reported as spam using the method reportChat. with an empty option_id and message_ids; the user who sent the invitation will be reported. The bot can be blocked using the method setMessageSenderBlockList.
+  ///
+  /// * [canUnarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings.
+  /// * [inviterUserId]: Identifier of the user who invited the current user to the bot.
+  /// * [ownerUserId]: Identifier of the current owner of the bot; 0 if unknown.
+  const ChatActionBarBotInvite({
+    required this.canUnarchive,
+    required this.inviterUserId,
+    required this.ownerUserId,
+  });
+
+  /// If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
+  final bool canUnarchive;
+
+  /// Identifier of the user who invited the current user to the bot
+  final int inviterUserId;
+
+  /// Identifier of the current owner of the bot; 0 if unknown
+  final int ownerUserId;
+
+  /// Parse from a json
+  factory ChatActionBarBotInvite.fromJson(Map<String, dynamic> json) =>
+      ChatActionBarBotInvite(
+        canUnarchive: json['can_unarchive'],
+        inviterUserId: json['inviter_user_id'],
+        ownerUserId: json['owner_user_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "can_unarchive": canUnarchive,
+      "inviter_user_id": inviterUserId,
+      "owner_user_id": ownerUserId,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [can_unarchive]: If true, the chat was automatically archived. and can be moved back to the main chat list using addChatToList simultaneously with setting chat notification settings to default using setChatNotificationSettings
+  /// * [inviter_user_id]: Identifier of the user who invited the current user to the bot
+  /// * [owner_user_id]: Identifier of the current owner of the bot; 0 if unknown
+  @override
+  ChatActionBarBotInvite copyWith({
+    bool? canUnarchive,
+    int? inviterUserId,
+    int? ownerUserId,
+  }) =>
+      ChatActionBarBotInvite(
+        canUnarchive: canUnarchive ?? this.canUnarchive,
+        inviterUserId: inviterUserId ?? this.inviterUserId,
+        ownerUserId: ownerUserId ?? this.ownerUserId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'chatActionBarBotInvite';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override

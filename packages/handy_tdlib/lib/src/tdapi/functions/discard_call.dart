@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [callId]: Call identifier.
 /// * [isDisconnected]: Pass true if the user was disconnected.
-/// * [inviteLink]: If the call was upgraded to a group call, pass invite link to the group call.
+/// * [inviteLink]: If the call was upgraded to a group call, pass the invite link to the group call.
 /// * [duration]: The call duration, in seconds.
 /// * [isVideo]: Pass true if the call was a video call.
 /// * [connectionId]: Identifier of the connection used during the call.
@@ -19,7 +19,7 @@ final class DiscardCall extends TdFunction {
   ///
   /// * [callId]: Call identifier.
   /// * [isDisconnected]: Pass true if the user was disconnected.
-  /// * [inviteLink]: If the call was upgraded to a group call, pass invite link to the group call.
+  /// * [inviteLink]: If the call was upgraded to a group call, pass the invite link to the group call.
   /// * [duration]: The call duration, in seconds.
   /// * [isVideo]: Pass true if the call was a video call.
   /// * [connectionId]: Identifier of the connection used during the call.
@@ -40,7 +40,7 @@ final class DiscardCall extends TdFunction {
   /// Pass true if the user was disconnected
   final bool isDisconnected;
 
-  /// If the call was upgraded to a group call, pass invite link to the group call
+  /// If the call was upgraded to a group call, pass the invite link to the group call
   final String inviteLink;
 
   /// The call duration, in seconds
@@ -72,7 +72,7 @@ final class DiscardCall extends TdFunction {
   /// Properties:
   /// * [call_id]: Call identifier
   /// * [is_disconnected]: Pass true if the user was disconnected
-  /// * [invite_link]: If the call was upgraded to a group call, pass invite link to the group call
+  /// * [invite_link]: If the call was upgraded to a group call, pass the invite link to the group call
   /// * [duration]: The call duration, in seconds
   /// * [is_video]: Pass true if the call was a video call
   /// * [connection_id]: Identifier of the connection used during the call

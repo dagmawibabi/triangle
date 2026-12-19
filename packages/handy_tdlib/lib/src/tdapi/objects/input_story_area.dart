@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **InputStoryArea** *(inputStoryArea)* - basic class
 ///
-/// Describes a clickable rectangle area on a story media to be added.
+/// Describes a clickable rectangular area on story media to be added.
 ///
 /// * [position]: Position of the area.
 /// * [type]: Type of the area.
 final class InputStoryArea extends TdObject {
   /// **InputStoryArea** *(inputStoryArea)* - basic class
   ///
-  /// Describes a clickable rectangle area on a story media to be added.
+  /// Describes a clickable rectangular area on story media to be added.
   ///
   /// * [position]: Position of the area.
   /// * [type]: Type of the area.

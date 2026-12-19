@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [stickerType]: Type of the sticker sets to return.
 /// * [offset]: The offset from which to return the sticker sets; must be non-negative.
-/// * [limit]: The maximum number of sticker sets to be returned; up to 100. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached.
+/// * [limit]: The maximum number of sticker sets to be returned; up to 100.. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached.
 ///
 /// [TrendingStickerSets] is returned on completion.
 final class GetTrendingStickerSets extends TdFunction {
@@ -16,7 +16,7 @@ final class GetTrendingStickerSets extends TdFunction {
   ///
   /// * [stickerType]: Type of the sticker sets to return.
   /// * [offset]: The offset from which to return the sticker sets; must be non-negative.
-  /// * [limit]: The maximum number of sticker sets to be returned; up to 100. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached.
+  /// * [limit]: The maximum number of sticker sets to be returned; up to 100.. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached.
   ///
   /// [TrendingStickerSets] is returned on completion.
   const GetTrendingStickerSets({
@@ -31,7 +31,7 @@ final class GetTrendingStickerSets extends TdFunction {
   /// The offset from which to return the sticker sets; must be non-negative
   final int offset;
 
-  /// The maximum number of sticker sets to be returned; up to 100. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached
+  /// The maximum number of sticker sets to be returned; up to 100.. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached
   final int limit;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class GetTrendingStickerSets extends TdFunction {
   /// Properties:
   /// * [sticker_type]: Type of the sticker sets to return
   /// * [offset]: The offset from which to return the sticker sets; must be non-negative
-  /// * [limit]: The maximum number of sticker sets to be returned; up to 100. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached
+  /// * [limit]: The maximum number of sticker sets to be returned; up to 100.. For optimal performance, the number of returned sticker sets is chosen by TDLib and can be smaller than the specified limit, even if the end of the list has not been reached
   GetTrendingStickerSets copyWith({
     StickerType? stickerType,
     int? offset,

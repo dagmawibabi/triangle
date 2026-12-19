@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetLogStream** *(setLogStream)* - TDLib function
 ///
-/// Sets new log stream for internal logging of TDLib. Can be called synchronously.
+/// Sets a new log stream for internal logging of TDLib. Can be called synchronously.
 ///
 /// * [logStream]: New log stream.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetLogStream extends TdFunction {
   /// **SetLogStream** *(setLogStream)* - TDLib function
   ///
-  /// Sets new log stream for internal logging of TDLib. Can be called synchronously.
+  /// Sets a new log stream for internal logging of TDLib. Can be called synchronously.
   ///
   /// * [logStream]: New log stream.
   ///

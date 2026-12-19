@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Contains information about a language pack.
 ///
 /// * [id]: Unique language pack identifier.
-/// * [baseLanguagePackId]: Identifier of a base language pack; may be empty. If a string is missed in the language pack, then it must be fetched from base language pack. Unsupported in custom language packs.
+/// * [baseLanguagePackId]: Identifier of a base language pack; may be empty. If a string is missing in the language pack, then it must be fetched from the base language pack.. Unsupported in custom language packs.
 /// * [name]: Language name.
 /// * [nativeName]: Name of the language in that language.
 /// * [pluralCode]: A language code to be used to apply plural forms. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information.
@@ -16,14 +16,14 @@ part of '../tdapi.dart';
 /// * [totalStringCount]: Total number of non-deleted strings from the language pack.
 /// * [translatedStringCount]: Total number of translated strings from the language pack.
 /// * [localStringCount]: Total number of non-deleted strings from the language pack available locally.
-/// * [translationUrl]: Link to language translation interface; empty for custom local language packs.
+/// * [translationUrl]: Link to the language translation interface; empty for custom local language packs.
 final class LanguagePackInfo extends TdObject {
   /// **LanguagePackInfo** *(languagePackInfo)* - basic class
   ///
   /// Contains information about a language pack.
   ///
   /// * [id]: Unique language pack identifier.
-  /// * [baseLanguagePackId]: Identifier of a base language pack; may be empty. If a string is missed in the language pack, then it must be fetched from base language pack. Unsupported in custom language packs.
+  /// * [baseLanguagePackId]: Identifier of a base language pack; may be empty. If a string is missing in the language pack, then it must be fetched from the base language pack.. Unsupported in custom language packs.
   /// * [name]: Language name.
   /// * [nativeName]: Name of the language in that language.
   /// * [pluralCode]: A language code to be used to apply plural forms. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information.
@@ -34,7 +34,7 @@ final class LanguagePackInfo extends TdObject {
   /// * [totalStringCount]: Total number of non-deleted strings from the language pack.
   /// * [translatedStringCount]: Total number of translated strings from the language pack.
   /// * [localStringCount]: Total number of non-deleted strings from the language pack available locally.
-  /// * [translationUrl]: Link to language translation interface; empty for custom local language packs.
+  /// * [translationUrl]: Link to the language translation interface; empty for custom local language packs.
   const LanguagePackInfo({
     required this.id,
     required this.baseLanguagePackId,
@@ -56,7 +56,7 @@ final class LanguagePackInfo extends TdObject {
   /// Unique language pack identifier
   final String id;
 
-  /// Identifier of a base language pack; may be empty. If a string is missed in the language pack, then it must be fetched from base language pack. Unsupported in custom language packs
+  /// Identifier of a base language pack; may be empty. If a string is missing in the language pack, then it must be fetched from the base language pack.. Unsupported in custom language packs
   final String baseLanguagePackId;
 
   /// Language name
@@ -89,7 +89,7 @@ final class LanguagePackInfo extends TdObject {
   /// Total number of non-deleted strings from the language pack available locally
   final int localStringCount;
 
-  /// Link to language translation interface; empty for custom local language packs
+  /// Link to the language translation interface; empty for custom local language packs
   final String translationUrl;
 
   /// [extra] callback sign
@@ -145,7 +145,7 @@ final class LanguagePackInfo extends TdObject {
   ///
   /// Properties:
   /// * [id]: Unique language pack identifier
-  /// * [base_language_pack_id]: Identifier of a base language pack; may be empty. If a string is missed in the language pack, then it must be fetched from base language pack. Unsupported in custom language packs
+  /// * [base_language_pack_id]: Identifier of a base language pack; may be empty. If a string is missing in the language pack, then it must be fetched from the base language pack.. Unsupported in custom language packs
   /// * [name]: Language name
   /// * [native_name]: Name of the language in that language
   /// * [plural_code]: A language code to be used to apply plural forms. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information
@@ -156,7 +156,7 @@ final class LanguagePackInfo extends TdObject {
   /// * [total_string_count]: Total number of non-deleted strings from the language pack
   /// * [translated_string_count]: Total number of translated strings from the language pack
   /// * [local_string_count]: Total number of non-deleted strings from the language pack available locally
-  /// * [translation_url]: Link to language translation interface; empty for custom local language packs
+  /// * [translation_url]: Link to the language translation interface; empty for custom local language packs
   LanguagePackInfo copyWith({
     String? id,
     String? baseLanguagePackId,

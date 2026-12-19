@@ -6,12 +6,12 @@ part of '../tdapi.dart';
 ///
 /// * [location]: Location of the business; may be null if none *(optional)*.
 /// * [openingHours]: Opening hours of the business; may be null if none. The hours are guaranteed to be valid and have already been split by week days *(optional)*.
-/// * [localOpeningHours]: Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. Local time zone identifier will be empty. An updateUserFullInfo update is not triggered when value of this field changes *(optional)*.
-/// * [nextOpenIn]: Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes.
-/// * [nextCloseIn]: Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes.
-/// * [greetingMessageSettings]: The greeting message; may be null if none or the Business account is not of the current user *(optional)*.
-/// * [awayMessageSettings]: The away message; may be null if none or the Business account is not of the current user *(optional)*.
-/// * [startPage]: Information about start page of the account; may be null if none *(optional)*.
+/// * [localOpeningHours]: Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. The local time zone identifier will be empty. An updateUserFullInfo update is not triggered when the value of this field changes *(optional)*.
+/// * [nextOpenIn]: Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes.
+/// * [nextCloseIn]: Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes.
+/// * [greetingMessageSettings]: The greeting message; may be null if none or the business account doesn't belong to the current user *(optional)*.
+/// * [awayMessageSettings]: The away message; may be null if none or the business account doesn't belong to the current user *(optional)*.
+/// * [startPage]: Information about the start page of the account; may be null if none *(optional)*.
 final class BusinessInfo extends TdObject {
   /// **BusinessInfo** *(businessInfo)* - basic class
   ///
@@ -19,12 +19,12 @@ final class BusinessInfo extends TdObject {
   ///
   /// * [location]: Location of the business; may be null if none *(optional)*.
   /// * [openingHours]: Opening hours of the business; may be null if none. The hours are guaranteed to be valid and have already been split by week days *(optional)*.
-  /// * [localOpeningHours]: Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. Local time zone identifier will be empty. An updateUserFullInfo update is not triggered when value of this field changes *(optional)*.
-  /// * [nextOpenIn]: Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes.
-  /// * [nextCloseIn]: Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes.
-  /// * [greetingMessageSettings]: The greeting message; may be null if none or the Business account is not of the current user *(optional)*.
-  /// * [awayMessageSettings]: The away message; may be null if none or the Business account is not of the current user *(optional)*.
-  /// * [startPage]: Information about start page of the account; may be null if none *(optional)*.
+  /// * [localOpeningHours]: Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. The local time zone identifier will be empty. An updateUserFullInfo update is not triggered when the value of this field changes *(optional)*.
+  /// * [nextOpenIn]: Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes.
+  /// * [nextCloseIn]: Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes.
+  /// * [greetingMessageSettings]: The greeting message; may be null if none or the business account doesn't belong to the current user *(optional)*.
+  /// * [awayMessageSettings]: The away message; may be null if none or the business account doesn't belong to the current user *(optional)*.
+  /// * [startPage]: Information about the start page of the account; may be null if none *(optional)*.
   const BusinessInfo({
     this.location,
     this.openingHours,
@@ -42,22 +42,22 @@ final class BusinessInfo extends TdObject {
   /// Opening hours of the business; may be null if none. The hours are guaranteed to be valid and have already been split by week days
   final BusinessOpeningHours? openingHours;
 
-  /// Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. Local time zone identifier will be empty. An updateUserFullInfo update is not triggered when value of this field changes
+  /// Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. The local time zone identifier will be empty. An updateUserFullInfo update is not triggered when the value of this field changes
   final BusinessOpeningHours? localOpeningHours;
 
-  /// Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes
+  /// Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes
   final int nextOpenIn;
 
-  /// Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes
+  /// Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes
   final int nextCloseIn;
 
-  /// The greeting message; may be null if none or the Business account is not of the current user
+  /// The greeting message; may be null if none or the business account doesn't belong to the current user
   final BusinessGreetingMessageSettings? greetingMessageSettings;
 
-  /// The away message; may be null if none or the Business account is not of the current user
+  /// The away message; may be null if none or the business account doesn't belong to the current user
   final BusinessAwayMessageSettings? awayMessageSettings;
 
-  /// Information about start page of the account; may be null if none
+  /// Information about the start page of the account; may be null if none
   final BusinessStartPage? startPage;
 
   /// Parse from a json
@@ -107,12 +107,12 @@ final class BusinessInfo extends TdObject {
   /// Properties:
   /// * [location]: Location of the business; may be null if none
   /// * [opening_hours]: Opening hours of the business; may be null if none. The hours are guaranteed to be valid and have already been split by week days
-  /// * [local_opening_hours]: Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. Local time zone identifier will be empty. An updateUserFullInfo update is not triggered when value of this field changes
-  /// * [next_open_in]: Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes
-  /// * [next_close_in]: Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes
-  /// * [greeting_message_settings]: The greeting message; may be null if none or the Business account is not of the current user
-  /// * [away_message_settings]: The away message; may be null if none or the Business account is not of the current user
-  /// * [start_page]: Information about start page of the account; may be null if none
+  /// * [local_opening_hours]: Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days.. The local time zone identifier will be empty. An updateUserFullInfo update is not triggered when the value of this field changes
+  /// * [next_open_in]: Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes
+  /// * [next_close_in]: Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes
+  /// * [greeting_message_settings]: The greeting message; may be null if none or the business account doesn't belong to the current user
+  /// * [away_message_settings]: The away message; may be null if none or the business account doesn't belong to the current user
+  /// * [start_page]: Information about the start page of the account; may be null if none
   BusinessInfo copyWith({
     BusinessLocation? location,
     BusinessOpeningHours? openingHours,

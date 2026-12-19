@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **MessageStatistics** *(messageStatistics)* - basic class
 ///
-/// A detailed statistics about a message.
+/// Detailed statistics about a message.
 ///
-/// * [messageInteractionGraph]: A graph containing number of message views and shares.
-/// * [messageReactionGraph]: A graph containing number of message reactions.
+/// * [messageInteractionGraph]: A graph containing the number of message views and shares.
+/// * [messageReactionGraph]: A graph containing the number of message reactions.
 final class MessageStatistics extends TdObject {
   /// **MessageStatistics** *(messageStatistics)* - basic class
   ///
-  /// A detailed statistics about a message.
+  /// Detailed statistics about a message.
   ///
-  /// * [messageInteractionGraph]: A graph containing number of message views and shares.
-  /// * [messageReactionGraph]: A graph containing number of message reactions.
+  /// * [messageInteractionGraph]: A graph containing the number of message views and shares.
+  /// * [messageReactionGraph]: A graph containing the number of message reactions.
   const MessageStatistics({
     required this.messageInteractionGraph,
     required this.messageReactionGraph,
@@ -20,10 +20,10 @@ final class MessageStatistics extends TdObject {
     this.clientId,
   });
 
-  /// A graph containing number of message views and shares
+  /// A graph containing the number of message views and shares
   final StatisticalGraph messageInteractionGraph;
 
-  /// A graph containing number of message reactions
+  /// A graph containing the number of message reactions
   final StatisticalGraph messageReactionGraph;
 
   /// [extra] callback sign
@@ -58,8 +58,8 @@ final class MessageStatistics extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message_interaction_graph]: A graph containing number of message views and shares
-  /// * [message_reaction_graph]: A graph containing number of message reactions
+  /// * [message_interaction_graph]: A graph containing the number of message views and shares
+  /// * [message_reaction_graph]: A graph containing the number of message reactions
   MessageStatistics copyWith({
     StatisticalGraph? messageInteractionGraph,
     StatisticalGraph? messageReactionGraph,

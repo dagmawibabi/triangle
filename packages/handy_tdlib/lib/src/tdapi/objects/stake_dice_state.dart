@@ -5,10 +5,10 @@ part of '../tdapi.dart';
 /// Describes state of the stake dice.
 ///
 /// * [stateHash]: Hash of the state to use for sending the next dice; may be empty if the stake dice can't be sent by the current user.
-/// * [stakeGramAmount]: The amount of TON Grams staked in the previous roll; in the smallest units of the currency.
-/// * [suggestedStakeGramAmounts]: The amounts of Grams that are suggested to be staked; in the smallest units of the currency.
+/// * [stakeGramAmount]: The amount of TON Grams staked in the previous roll, in the smallest units of the currency.
+/// * [suggestedStakeGramAmounts]: The amounts of Grams that are suggested to be staked, in the smallest units of the currency.
 /// * [currentStreak]: The number of rolled sixes towards the streak; 0-2.
-/// * [prizePerMille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 correspondingly; may be empty if the stake dice can't be sent by the current user.
+/// * [prizePerMille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 respectively; may be empty if the stake dice can't be sent by the current user.
 /// * [streakPrizePerMille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 6 three times in a row with the same stake.
 final class StakeDiceState extends TdObject {
   /// **StakeDiceState** *(stakeDiceState)* - basic class
@@ -16,10 +16,10 @@ final class StakeDiceState extends TdObject {
   /// Describes state of the stake dice.
   ///
   /// * [stateHash]: Hash of the state to use for sending the next dice; may be empty if the stake dice can't be sent by the current user.
-  /// * [stakeGramAmount]: The amount of TON Grams staked in the previous roll; in the smallest units of the currency.
-  /// * [suggestedStakeGramAmounts]: The amounts of Grams that are suggested to be staked; in the smallest units of the currency.
+  /// * [stakeGramAmount]: The amount of TON Grams staked in the previous roll, in the smallest units of the currency.
+  /// * [suggestedStakeGramAmounts]: The amounts of Grams that are suggested to be staked, in the smallest units of the currency.
   /// * [currentStreak]: The number of rolled sixes towards the streak; 0-2.
-  /// * [prizePerMille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 correspondingly; may be empty if the stake dice can't be sent by the current user.
+  /// * [prizePerMille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 respectively; may be empty if the stake dice can't be sent by the current user.
   /// * [streakPrizePerMille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 6 three times in a row with the same stake.
   const StakeDiceState({
     required this.stateHash,
@@ -35,16 +35,16 @@ final class StakeDiceState extends TdObject {
   /// Hash of the state to use for sending the next dice; may be empty if the stake dice can't be sent by the current user
   final String stateHash;
 
-  /// The amount of TON Grams staked in the previous roll; in the smallest units of the currency
+  /// The amount of TON Grams staked in the previous roll, in the smallest units of the currency
   final int stakeGramAmount;
 
-  /// The amounts of Grams that are suggested to be staked; in the smallest units of the currency
+  /// The amounts of Grams that are suggested to be staked, in the smallest units of the currency
   final List<int> suggestedStakeGramAmounts;
 
   /// The number of rolled sixes towards the streak; 0-2
   final int currentStreak;
 
-  /// The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 correspondingly; may be empty if the stake dice can't be sent by the current user
+  /// The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 respectively; may be empty if the stake dice can't be sent by the current user
   final List<int> prizePerMille;
 
   /// The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 6 three times in a row with the same stake
@@ -93,10 +93,10 @@ final class StakeDiceState extends TdObject {
   ///
   /// Properties:
   /// * [state_hash]: Hash of the state to use for sending the next dice; may be empty if the stake dice can't be sent by the current user
-  /// * [stake_gram_amount]: The amount of TON Grams staked in the previous roll; in the smallest units of the currency
-  /// * [suggested_stake_gram_amounts]: The amounts of Grams that are suggested to be staked; in the smallest units of the currency
+  /// * [stake_gram_amount]: The amount of TON Grams staked in the previous roll, in the smallest units of the currency
+  /// * [suggested_stake_gram_amounts]: The amounts of Grams that are suggested to be staked, in the smallest units of the currency
   /// * [current_streak]: The number of rolled sixes towards the streak; 0-2
-  /// * [prize_per_mille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 correspondingly; may be empty if the stake dice can't be sent by the current user
+  /// * [prize_per_mille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 respectively; may be empty if the stake dice can't be sent by the current user
   /// * [streak_prize_per_mille]: The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 6 three times in a row with the same stake
   StakeDiceState copyWith({
     String? stateHash,

@@ -5,8 +5,8 @@ part of '../tdapi.dart';
 /// Contains properties of a poll option and describes actions that can be done with the option right now.
 ///
 /// * [canBeDeleted]: True, if the option can be deleted using deletePollOption.
-/// * [canBeReplied]: True, if the poll option can be replied in the same chat and forum topic using inputMessageReplyToMessage.
-/// * [canBeRepliedInAnotherChat]: True, if the poll option can be replied in another chat or forum topic using inputMessageReplyToExternalMessage.
+/// * [canBeReplied]: True, if the poll option can be replied to in the same chat and forum topic using inputMessageReplyToMessage.
+/// * [canBeRepliedInAnotherChat]: True, if the poll option can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage.
 /// * [canGetLink]: True, if a link can be generated for the poll option using getMessageLink.
 final class PollOptionProperties extends TdObject {
   /// **PollOptionProperties** *(pollOptionProperties)* - basic class
@@ -14,8 +14,8 @@ final class PollOptionProperties extends TdObject {
   /// Contains properties of a poll option and describes actions that can be done with the option right now.
   ///
   /// * [canBeDeleted]: True, if the option can be deleted using deletePollOption.
-  /// * [canBeReplied]: True, if the poll option can be replied in the same chat and forum topic using inputMessageReplyToMessage.
-  /// * [canBeRepliedInAnotherChat]: True, if the poll option can be replied in another chat or forum topic using inputMessageReplyToExternalMessage.
+  /// * [canBeReplied]: True, if the poll option can be replied to in the same chat and forum topic using inputMessageReplyToMessage.
+  /// * [canBeRepliedInAnotherChat]: True, if the poll option can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage.
   /// * [canGetLink]: True, if a link can be generated for the poll option using getMessageLink.
   const PollOptionProperties({
     required this.canBeDeleted,
@@ -29,10 +29,10 @@ final class PollOptionProperties extends TdObject {
   /// True, if the option can be deleted using deletePollOption
   final bool canBeDeleted;
 
-  /// True, if the poll option can be replied in the same chat and forum topic using inputMessageReplyToMessage
+  /// True, if the poll option can be replied to in the same chat and forum topic using inputMessageReplyToMessage
   final bool canBeReplied;
 
-  /// True, if the poll option can be replied in another chat or forum topic using inputMessageReplyToExternalMessage
+  /// True, if the poll option can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage
   final bool canBeRepliedInAnotherChat;
 
   /// True, if a link can be generated for the poll option using getMessageLink
@@ -73,8 +73,8 @@ final class PollOptionProperties extends TdObject {
   ///
   /// Properties:
   /// * [can_be_deleted]: True, if the option can be deleted using deletePollOption
-  /// * [can_be_replied]: True, if the poll option can be replied in the same chat and forum topic using inputMessageReplyToMessage
-  /// * [can_be_replied_in_another_chat]: True, if the poll option can be replied in another chat or forum topic using inputMessageReplyToExternalMessage
+  /// * [can_be_replied]: True, if the poll option can be replied to in the same chat and forum topic using inputMessageReplyToMessage
+  /// * [can_be_replied_in_another_chat]: True, if the poll option can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage
   /// * [can_get_link]: True, if a link can be generated for the poll option using getMessageLink
   PollOptionProperties copyWith({
     bool? canBeDeleted,

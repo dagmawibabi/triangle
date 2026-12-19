@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetLanguagePackInfo** *(getLanguagePackInfo)* - TDLib function
 ///
-/// Returns information about a language pack. Returned language pack identifier may be different from a provided one. Can be called before authorization.
+/// Returns information about a language pack. The returned language pack identifier may be different from the provided one. Can be called before authorization.
 ///
 /// * [languagePackId]: Language pack identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetLanguagePackInfo extends TdFunction {
   /// **GetLanguagePackInfo** *(getLanguagePackInfo)* - TDLib function
   ///
-  /// Returns information about a language pack. Returned language pack identifier may be different from a provided one. Can be called before authorization.
+  /// Returns information about a language pack. The returned language pack identifier may be different from the provided one. Can be called before authorization.
   ///
   /// * [languagePackId]: Language pack identifier.
   ///

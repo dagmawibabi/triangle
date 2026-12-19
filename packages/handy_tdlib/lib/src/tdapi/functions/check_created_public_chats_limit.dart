@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Checks whether the maximum number of owned public chats has been reached. Returns corresponding error if the limit was reached.. The limit can be increased with Telegram Premium.
 ///
-/// * [type]: Type of the public chats, for which to check the limit.
+/// * [type]: Type of the public chats for which to check the limit.
 ///
 /// [Ok] is returned on completion.
 final class CheckCreatedPublicChatsLimit extends TdFunction {
@@ -12,14 +12,14 @@ final class CheckCreatedPublicChatsLimit extends TdFunction {
   ///
   /// Checks whether the maximum number of owned public chats has been reached. Returns corresponding error if the limit was reached.. The limit can be increased with Telegram Premium.
   ///
-  /// * [type]: Type of the public chats, for which to check the limit.
+  /// * [type]: Type of the public chats for which to check the limit.
   ///
   /// [Ok] is returned on completion.
   const CheckCreatedPublicChatsLimit({
     required this.type,
   });
 
-  /// Type of the public chats, for which to check the limit
+  /// Type of the public chats for which to check the limit
   final PublicChatType type;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class CheckCreatedPublicChatsLimit extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [type]: Type of the public chats, for which to check the limit
+  /// * [type]: Type of the public chats for which to check the limit
   CheckCreatedPublicChatsLimit copyWith({
     PublicChatType? type,
   }) =>

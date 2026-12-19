@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **ChatPhotoSticker** *(chatPhotoSticker)* - basic class
 ///
-/// Information about the sticker, which was used to create the chat photo. The sticker is shown at the center of the photo and occupies at most 67% of it.
+/// Information about the sticker that was used to create the chat photo. The sticker is shown at the center of the photo and occupies at most 67% of it.
 ///
 /// * [type]: Type of the sticker.
-/// * [backgroundFill]: The fill to be used as background for the sticker; rotation angle in backgroundFillGradient isn't supported.
+/// * [backgroundFill]: The fill to be used as the background for the sticker; rotation angle in backgroundFillGradient isn't supported.
 final class ChatPhotoSticker extends TdObject {
   /// **ChatPhotoSticker** *(chatPhotoSticker)* - basic class
   ///
-  /// Information about the sticker, which was used to create the chat photo. The sticker is shown at the center of the photo and occupies at most 67% of it.
+  /// Information about the sticker that was used to create the chat photo. The sticker is shown at the center of the photo and occupies at most 67% of it.
   ///
   /// * [type]: Type of the sticker.
-  /// * [backgroundFill]: The fill to be used as background for the sticker; rotation angle in backgroundFillGradient isn't supported.
+  /// * [backgroundFill]: The fill to be used as the background for the sticker; rotation angle in backgroundFillGradient isn't supported.
   const ChatPhotoSticker({
     required this.type,
     required this.backgroundFill,
@@ -21,7 +21,7 @@ final class ChatPhotoSticker extends TdObject {
   /// Type of the sticker
   final ChatPhotoStickerType type;
 
-  /// The fill to be used as background for the sticker; rotation angle in backgroundFillGradient isn't supported
+  /// The fill to be used as the background for the sticker; rotation angle in backgroundFillGradient isn't supported
   final BackgroundFill backgroundFill;
 
   /// Parse from a json
@@ -45,7 +45,7 @@ final class ChatPhotoSticker extends TdObject {
   ///
   /// Properties:
   /// * [type]: Type of the sticker
-  /// * [background_fill]: The fill to be used as background for the sticker; rotation angle in backgroundFillGradient isn't supported
+  /// * [background_fill]: The fill to be used as the background for the sticker; rotation angle in backgroundFillGradient isn't supported
   ChatPhotoSticker copyWith({
     ChatPhotoStickerType? type,
     BackgroundFill? backgroundFill,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetBusinessLocation** *(setBusinessLocation)* - TDLib function
 ///
-/// Changes the business location of the current user. Requires Telegram Business subscription.
+/// Changes the business location of the current user. Requires a Telegram Business subscription.
 ///
 /// * [location]: The new location of the business; pass null to remove the location *(optional)*.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetBusinessLocation extends TdFunction {
   /// **SetBusinessLocation** *(setBusinessLocation)* - TDLib function
   ///
-  /// Changes the business location of the current user. Requires Telegram Business subscription.
+  /// Changes the business location of the current user. Requires a Telegram Business subscription.
   ///
   /// * [location]: The new location of the business; pass null to remove the location *(optional)*.
   ///

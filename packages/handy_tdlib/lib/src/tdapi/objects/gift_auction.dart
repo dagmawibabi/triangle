@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GiftAuction** *(giftAuction)* - basic class
 ///
-/// Describes an auction on which a gift can be purchased.
+/// Describes an auction at which a gift can be purchased.
 ///
 /// * [id]: Identifier of the auction.
 /// * [giftsPerRound]: Number of gifts distributed in each round.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GiftAuction extends TdObject {
   /// **GiftAuction** *(giftAuction)* - basic class
   ///
-  /// Describes an auction on which a gift can be purchased.
+  /// Describes an auction at which a gift can be purchased.
   ///
   /// * [id]: Identifier of the auction.
   /// * [giftsPerRound]: Number of gifts distributed in each round.

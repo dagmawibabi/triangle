@@ -2,22 +2,22 @@ part of '../tdapi.dart';
 
 /// **ViewMessages** *(viewMessages)* - TDLib function
 ///
-/// Informs TDLib that messages are being viewed by the user. Sponsored messages must be marked as viewed only when the entire text of the message is shown on the screen (excluding the button).. Many useful activities depend on whether the messages are currently being viewed or not (e.g., marking messages as read, incrementing a view counter, updating a view counter, removing deleted messages in supergroups and channels).
+/// Informs TDLib that messages are being viewed by the user.. Sponsored messages must be marked as viewed only when the entire text of the message is shown on the screen (excluding the button).. Many useful activities depend on whether the messages are currently being viewed or not. (e.g., marking messages as read, incrementing a view counter, updating a view counter, removing deleted messages in supergroups and channels).
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageIds]: The identifiers of the messages being viewed.
-/// * [source]: Source of the message view; pass null to guess the source based on chat open state *(optional)*.
+/// * [source]: Source of the message view; pass null to guess the source based on the chat open state *(optional)*.
 /// * [forceRead]: Pass true to mark as read the specified messages even if the chat is closed.
 ///
 /// [Ok] is returned on completion.
 final class ViewMessages extends TdFunction {
   /// **ViewMessages** *(viewMessages)* - TDLib function
   ///
-  /// Informs TDLib that messages are being viewed by the user. Sponsored messages must be marked as viewed only when the entire text of the message is shown on the screen (excluding the button).. Many useful activities depend on whether the messages are currently being viewed or not (e.g., marking messages as read, incrementing a view counter, updating a view counter, removing deleted messages in supergroups and channels).
+  /// Informs TDLib that messages are being viewed by the user.. Sponsored messages must be marked as viewed only when the entire text of the message is shown on the screen (excluding the button).. Many useful activities depend on whether the messages are currently being viewed or not. (e.g., marking messages as read, incrementing a view counter, updating a view counter, removing deleted messages in supergroups and channels).
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageIds]: The identifiers of the messages being viewed.
-  /// * [source]: Source of the message view; pass null to guess the source based on chat open state *(optional)*.
+  /// * [source]: Source of the message view; pass null to guess the source based on the chat open state *(optional)*.
   /// * [forceRead]: Pass true to mark as read the specified messages even if the chat is closed.
   ///
   /// [Ok] is returned on completion.
@@ -34,7 +34,7 @@ final class ViewMessages extends TdFunction {
   /// The identifiers of the messages being viewed
   final List<int> messageIds;
 
-  /// Source of the message view; pass null to guess the source based on chat open state
+  /// Source of the message view; pass null to guess the source based on the chat open state
   final MessageSource? source;
 
   /// Pass true to mark as read the specified messages even if the chat is closed
@@ -58,7 +58,7 @@ final class ViewMessages extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [message_ids]: The identifiers of the messages being viewed
-  /// * [source]: Source of the message view; pass null to guess the source based on chat open state
+  /// * [source]: Source of the message view; pass null to guess the source based on the chat open state
   /// * [force_read]: Pass true to mark as read the specified messages even if the chat is closed
   ViewMessages copyWith({
     int? chatId,

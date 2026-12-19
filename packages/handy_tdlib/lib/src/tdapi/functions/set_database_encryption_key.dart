@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetDatabaseEncryptionKey** *(setDatabaseEncryptionKey)* - TDLib function
 ///
-/// Changes the database encryption key. Usually the encryption key is never changed and is stored in some OS keychain.
+/// Changes the database encryption key. Usually, the encryption key is never changed and is stored in some OS keychain.
 ///
 /// * [newEncryptionKey]: New encryption key.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetDatabaseEncryptionKey extends TdFunction {
   /// **SetDatabaseEncryptionKey** *(setDatabaseEncryptionKey)* - TDLib function
   ///
-  /// Changes the database encryption key. Usually the encryption key is never changed and is stored in some OS keychain.
+  /// Changes the database encryption key. Usually, the encryption key is never changed and is stored in some OS keychain.
   ///
   /// * [newEncryptionKey]: New encryption key.
   ///

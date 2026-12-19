@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Represents a transaction changing the amount of owned TON Grams.
 ///
 /// * [id]: Unique identifier of the transaction.
-/// * [gramAmount]: The amount of added owned Grams, in the smallest units of the cryptocurrency; negative for outgoing transactions.
+/// * [gramAmount]: The added amount, in the smallest units of TON Grams; negative for outgoing transactions.
 /// * [isRefund]: True, if the transaction is a refund of a previous transaction.
 /// * [date]: Point in time (Unix timestamp) when the transaction was completed.
 /// * [type]: Type of the transaction.
@@ -15,7 +15,7 @@ final class TonTransaction extends TdObject {
   /// Represents a transaction changing the amount of owned TON Grams.
   ///
   /// * [id]: Unique identifier of the transaction.
-  /// * [gramAmount]: The amount of added owned Grams, in the smallest units of the cryptocurrency; negative for outgoing transactions.
+  /// * [gramAmount]: The added amount, in the smallest units of TON Grams; negative for outgoing transactions.
   /// * [isRefund]: True, if the transaction is a refund of a previous transaction.
   /// * [date]: Point in time (Unix timestamp) when the transaction was completed.
   /// * [type]: Type of the transaction.
@@ -30,7 +30,7 @@ final class TonTransaction extends TdObject {
   /// Unique identifier of the transaction
   final String id;
 
-  /// The amount of added owned Grams, in the smallest units of the cryptocurrency; negative for outgoing transactions
+  /// The added amount, in the smallest units of TON Grams; negative for outgoing transactions
   final int gramAmount;
 
   /// True, if the transaction is a refund of a previous transaction
@@ -68,7 +68,7 @@ final class TonTransaction extends TdObject {
   ///
   /// Properties:
   /// * [id]: Unique identifier of the transaction
-  /// * [gram_amount]: The amount of added owned Grams, in the smallest units of the cryptocurrency; negative for outgoing transactions
+  /// * [gram_amount]: The added amount, in the smallest units of TON Grams; negative for outgoing transactions
   /// * [is_refund]: True, if the transaction is a refund of a previous transaction
   /// * [date]: Point in time (Unix timestamp) when the transaction was completed
   /// * [type]: Type of the transaction

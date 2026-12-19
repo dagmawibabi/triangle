@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChatOwnerAfterLeaving** *(getChatOwnerAfterLeaving)* - TDLib function
 ///
-/// Returns the user who will become the owner of the chat after 7 days if the current user does not return to the supergroup or channel during that period or immediately for basic groups;. requires owner privileges in the chat. Available only for basic groups, supergroups, and channel chats.
+/// Returns the user who will become the owner of the chat after 7 days if the current user does not return to the supergroup or channel during that period or immediately for basic groups;. requires owner privileges in the chat. Available only in basic groups, supergroups, and channel chats.
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetChatOwnerAfterLeaving extends TdFunction {
   /// **GetChatOwnerAfterLeaving** *(getChatOwnerAfterLeaving)* - TDLib function
   ///
-  /// Returns the user who will become the owner of the chat after 7 days if the current user does not return to the supergroup or channel during that period or immediately for basic groups;. requires owner privileges in the chat. Available only for basic groups, supergroups, and channel chats.
+  /// Returns the user who will become the owner of the chat after 7 days if the current user does not return to the supergroup or channel during that period or immediately for basic groups;. requires owner privileges in the chat. Available only in basic groups, supergroups, and channel chats.
   ///
   /// * [chatId]: Chat identifier.
   ///

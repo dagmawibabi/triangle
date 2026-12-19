@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetStickerSetName** *(getStickerSetName)* - TDLib function
 ///
-/// Returns name of a sticker set by its identifier.
+/// Returns the name of a sticker set by its identifier.
 ///
 /// * [setId]: Identifier of the sticker set.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetStickerSetName extends TdFunction {
   /// **GetStickerSetName** *(getStickerSetName)* - TDLib function
   ///
-  /// Returns name of a sticker set by its identifier.
+  /// Returns the name of a sticker set by its identifier.
   ///
   /// * [setId]: Identifier of the sticker set.
   ///

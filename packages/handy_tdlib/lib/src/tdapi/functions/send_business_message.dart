@@ -4,9 +4,9 @@ part of '../tdapi.dart';
 ///
 /// Sends a message on behalf of a business account; for bots only. Returns the message after it was sent.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request.
 /// * [chatId]: Target chat.
-/// * [replyTo]: Information about the message to be replied; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message to be replied to; pass null if none *(optional)*.
 /// * [disableNotification]: Pass true to disable notification for the message.
 /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving.
 /// * [effectId]: Identifier of the effect to apply to the message.
@@ -19,9 +19,9 @@ final class SendBusinessMessage extends TdFunction {
   ///
   /// Sends a message on behalf of a business account; for bots only. Returns the message after it was sent.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request.
   /// * [chatId]: Target chat.
-  /// * [replyTo]: Information about the message to be replied; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message to be replied to; pass null if none *(optional)*.
   /// * [disableNotification]: Pass true to disable notification for the message.
   /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving.
   /// * [effectId]: Identifier of the effect to apply to the message.
@@ -40,13 +40,13 @@ final class SendBusinessMessage extends TdFunction {
     required this.inputMessageContent,
   });
 
-  /// Unique identifier of business connection on behalf of which to send the request
+  /// Unique identifier of the business connection on behalf of which to send the request
   final String businessConnectionId;
 
   /// Target chat
   final int chatId;
 
-  /// Information about the message to be replied; pass null if none
+  /// Information about the message to be replied to; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Pass true to disable notification for the message
@@ -84,9 +84,9 @@ final class SendBusinessMessage extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which to send the request
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which to send the request
   /// * [chat_id]: Target chat
-  /// * [reply_to]: Information about the message to be replied; pass null if none
+  /// * [reply_to]: Information about the message to be replied to; pass null if none
   /// * [disable_notification]: Pass true to disable notification for the message
   /// * [protect_content]: Pass true if the content of the message must be protected from forwarding and saving
   /// * [effect_id]: Identifier of the effect to apply to the message

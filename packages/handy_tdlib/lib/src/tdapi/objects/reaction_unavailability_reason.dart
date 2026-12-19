@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **ReactionUnavailabilityReason** *(reactionUnavailabilityReason)* - parent
 ///
-/// Describes why the current user can't add reactions to the message, despite some other users can.
+/// Describes why the current user can't add reactions to the message, even though some other users can.
 sealed class ReactionUnavailabilityReason extends TdObject {
   /// **ReactionUnavailabilityReason** *(reactionUnavailabilityReason)* - parent
   ///
-  /// Describes why the current user can't add reactions to the message, despite some other users can.
+  /// Describes why the current user can't add reactions to the message, even though some other users can.
   const ReactionUnavailabilityReason();
 
   /// a ReactionUnavailabilityReason return type can be :

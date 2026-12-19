@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **FoundFileDownloads** *(foundFileDownloads)* - basic class
 ///
-/// Contains a list of downloaded files, found by a search.
+/// Contains a list of downloaded files found by a search.
 ///
 /// * [totalCounts]: Total number of suitable files, ignoring offset.
 /// * [files]: The list of files.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class FoundFileDownloads extends TdObject {
   /// **FoundFileDownloads** *(foundFileDownloads)* - basic class
   ///
-  /// Contains a list of downloaded files, found by a search.
+  /// Contains a list of downloaded files found by a search.
   ///
   /// * [totalCounts]: Total number of suitable files, ignoring offset.
   /// * [files]: The list of files.

@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **InviteLinkChatType** *(inviteLinkChatType)* - parent
 ///
-/// Describes the type of chat to which points an invite link.
+/// Describes the type of chat to which an invite link points.
 sealed class InviteLinkChatType extends TdObject {
   /// **InviteLinkChatType** *(inviteLinkChatType)* - parent
   ///
-  /// Describes the type of chat to which points an invite link.
+  /// Describes the type of chat to which an invite link points.
   const InviteLinkChatType();
 
   /// a InviteLinkChatType return type can be :

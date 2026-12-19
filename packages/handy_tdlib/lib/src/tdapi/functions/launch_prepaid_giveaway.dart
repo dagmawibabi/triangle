@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [giveawayId]: Unique identifier of the prepaid giveaway.
 /// * [parameters]: Giveaway parameters.
-/// * [winnerCount]: The number of users to receive giveaway prize.
+/// * [winnerCount]: The number of users to receive a giveaway prize.
 /// * [starCount]: The number of Telegram Stars to be distributed through the giveaway; pass 0 for Telegram Premium giveaways.
 ///
 /// [Ok] is returned on completion.
@@ -17,7 +17,7 @@ final class LaunchPrepaidGiveaway extends TdFunction {
   ///
   /// * [giveawayId]: Unique identifier of the prepaid giveaway.
   /// * [parameters]: Giveaway parameters.
-  /// * [winnerCount]: The number of users to receive giveaway prize.
+  /// * [winnerCount]: The number of users to receive a giveaway prize.
   /// * [starCount]: The number of Telegram Stars to be distributed through the giveaway; pass 0 for Telegram Premium giveaways.
   ///
   /// [Ok] is returned on completion.
@@ -34,7 +34,7 @@ final class LaunchPrepaidGiveaway extends TdFunction {
   /// Giveaway parameters
   final GiveawayParameters parameters;
 
-  /// The number of users to receive giveaway prize
+  /// The number of users to receive a giveaway prize
   final int winnerCount;
 
   /// The number of Telegram Stars to be distributed through the giveaway; pass 0 for Telegram Premium giveaways
@@ -58,7 +58,7 @@ final class LaunchPrepaidGiveaway extends TdFunction {
   /// Properties:
   /// * [giveaway_id]: Unique identifier of the prepaid giveaway
   /// * [parameters]: Giveaway parameters
-  /// * [winner_count]: The number of users to receive giveaway prize
+  /// * [winner_count]: The number of users to receive a giveaway prize
   /// * [star_count]: The number of Telegram Stars to be distributed through the giveaway; pass 0 for Telegram Premium giveaways
   LaunchPrepaidGiveaway copyWith({
     int? giveawayId,

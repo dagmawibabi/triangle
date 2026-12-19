@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **SessionDeviceType** *(sessionDeviceType)* - parent
 ///
-/// Represents the type of device from which session was created.
+/// Represents the type of device from which the session was created.
 sealed class SessionDeviceType extends TdObject {
   /// **SessionDeviceType** *(sessionDeviceType)* - parent
   ///
-  /// Represents the type of device from which session was created.
+  /// Represents the type of device from which the session was created.
   const SessionDeviceType();
 
   /// a SessionDeviceType return type can be :

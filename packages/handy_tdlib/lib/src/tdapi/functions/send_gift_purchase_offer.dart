@@ -7,8 +7,8 @@ part of '../tdapi.dart';
 /// * [ownerId]: Identifier of the user or the channel chat that currently owns the gift and will receive the offer.
 /// * [giftName]: Name of the upgraded gift.
 /// * [price]: The price that the user agreed to pay for the gift.
-/// * [duration]: Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if Telegram test environment is used.
-/// * [paidMessageStarCount]: The number of Telegram Stars the user agreed to pay additionally for sending of the offer message to the current gift owner; pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise.
+/// * [duration]: Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if the Telegram test environment is used.
+/// * [paidMessageStarCount]: The number of Telegram Stars the user agreed to pay additionally for sending the offer message to the current gift owner;. pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise.
 ///
 /// [Ok] is returned on completion.
 final class SendGiftPurchaseOffer extends TdFunction {
@@ -19,8 +19,8 @@ final class SendGiftPurchaseOffer extends TdFunction {
   /// * [ownerId]: Identifier of the user or the channel chat that currently owns the gift and will receive the offer.
   /// * [giftName]: Name of the upgraded gift.
   /// * [price]: The price that the user agreed to pay for the gift.
-  /// * [duration]: Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if Telegram test environment is used.
-  /// * [paidMessageStarCount]: The number of Telegram Stars the user agreed to pay additionally for sending of the offer message to the current gift owner; pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise.
+  /// * [duration]: Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if the Telegram test environment is used.
+  /// * [paidMessageStarCount]: The number of Telegram Stars the user agreed to pay additionally for sending the offer message to the current gift owner;. pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise.
   ///
   /// [Ok] is returned on completion.
   const SendGiftPurchaseOffer({
@@ -40,10 +40,10 @@ final class SendGiftPurchaseOffer extends TdFunction {
   /// The price that the user agreed to pay for the gift
   final GiftResalePrice price;
 
-  /// Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if Telegram test environment is used
+  /// Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if the Telegram test environment is used
   final int duration;
 
-  /// The number of Telegram Stars the user agreed to pay additionally for sending of the offer message to the current gift owner; pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise
+  /// The number of Telegram Stars the user agreed to pay additionally for sending the offer message to the current gift owner;. pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise
   final int paidMessageStarCount;
 
   /// Convert model to TDLib JSON format
@@ -66,8 +66,8 @@ final class SendGiftPurchaseOffer extends TdFunction {
   /// * [owner_id]: Identifier of the user or the channel chat that currently owns the gift and will receive the offer
   /// * [gift_name]: Name of the upgraded gift
   /// * [price]: The price that the user agreed to pay for the gift
-  /// * [duration]: Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if Telegram test environment is used
-  /// * [paid_message_star_count]: The number of Telegram Stars the user agreed to pay additionally for sending of the offer message to the current gift owner; pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise
+  /// * [duration]: Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if the Telegram test environment is used
+  /// * [paid_message_star_count]: The number of Telegram Stars the user agreed to pay additionally for sending the offer message to the current gift owner;. pass userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise
   SendGiftPurchaseOffer copyWith({
     MessageSender? ownerId,
     String? giftName,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetGiftResalePrice** *(setGiftResalePrice)* - TDLib function
 ///
-/// Changes resale price of a unique gift owned by the current user.
+/// Changes the resale price of a unique gift owned by the current user; can be used only for gifts for which upgradedGift.uses_on_chain_resale is false.
 ///
 /// * [receivedGiftId]: Identifier of the unique gift.
 /// * [price]: The new price for the unique gift; pass null to disallow gift resale. The current user will receive. getOption("gift_resale_star_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for the gift if the gift price is in Telegram Stars or. getOption("gift_resale_gram_earnings_per_mille") TON Grams for each 1000 Grams paid for the gift if the gift price is in Grams *(optional)*.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetGiftResalePrice extends TdFunction {
   /// **SetGiftResalePrice** *(setGiftResalePrice)* - TDLib function
   ///
-  /// Changes resale price of a unique gift owned by the current user.
+  /// Changes the resale price of a unique gift owned by the current user; can be used only for gifts for which upgradedGift.uses_on_chain_resale is false.
   ///
   /// * [receivedGiftId]: Identifier of the unique gift.
   /// * [price]: The new price for the unique gift; pass null to disallow gift resale. The current user will receive. getOption("gift_resale_star_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for the gift if the gift price is in Telegram Stars or. getOption("gift_resale_gram_earnings_per_mille") TON Grams for each 1000 Grams paid for the gift if the gift price is in Grams *(optional)*.

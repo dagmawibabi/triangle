@@ -111,18 +111,18 @@ final class StoryInteractionTypeView extends StoryInteractionType {
 ///
 /// A forward of the story as a message.
 ///
-/// * [message]: The message with story forward.
+/// * [message]: The message with the story forward.
 final class StoryInteractionTypeForward extends StoryInteractionType {
   /// **StoryInteractionTypeForward** *(storyInteractionTypeForward)* - child of StoryInteractionType
   ///
   /// A forward of the story as a message.
   ///
-  /// * [message]: The message with story forward.
+  /// * [message]: The message with the story forward.
   const StoryInteractionTypeForward({
     required this.message,
   });
 
-  /// The message with story forward
+  /// The message with the story forward
   final Message message;
 
   /// Parse from a json
@@ -143,7 +143,7 @@ final class StoryInteractionTypeForward extends StoryInteractionType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message]: The message with story forward
+  /// * [message]: The message with the story forward
   @override
   StoryInteractionTypeForward copyWith({
     Message? message,

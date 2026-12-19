@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **GiftUpgradePrice** *(giftUpgradePrice)* - basic class
 ///
-/// Describes a price required to pay to upgrade a gift.
+/// Describes a price that must be paid to upgrade a gift.
 ///
 /// * [date]: Point in time (Unix timestamp) when the price will be in effect.
-/// * [starCount]: The Telegram Star amount required to pay to upgrade the gift.
+/// * [starCount]: The Telegram Star amount that must be paid to upgrade the gift.
 final class GiftUpgradePrice extends TdObject {
   /// **GiftUpgradePrice** *(giftUpgradePrice)* - basic class
   ///
-  /// Describes a price required to pay to upgrade a gift.
+  /// Describes a price that must be paid to upgrade a gift.
   ///
   /// * [date]: Point in time (Unix timestamp) when the price will be in effect.
-  /// * [starCount]: The Telegram Star amount required to pay to upgrade the gift.
+  /// * [starCount]: The Telegram Star amount that must be paid to upgrade the gift.
   const GiftUpgradePrice({
     required this.date,
     required this.starCount,
@@ -21,7 +21,7 @@ final class GiftUpgradePrice extends TdObject {
   /// Point in time (Unix timestamp) when the price will be in effect
   final int date;
 
-  /// The Telegram Star amount required to pay to upgrade the gift
+  /// The Telegram Star amount that must be paid to upgrade the gift
   final int starCount;
 
   /// Parse from a json
@@ -45,7 +45,7 @@ final class GiftUpgradePrice extends TdObject {
   ///
   /// Properties:
   /// * [date]: Point in time (Unix timestamp) when the price will be in effect
-  /// * [star_count]: The Telegram Star amount required to pay to upgrade the gift
+  /// * [star_count]: The Telegram Star amount that must be paid to upgrade the gift
   GiftUpgradePrice copyWith({
     int? date,
     int? starCount,

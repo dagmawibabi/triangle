@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ApplyUnpaidMessagesToken** *(applyUnpaidMessagesToken)* - TDLib function
 ///
-/// Allows the current user to send unpaid messages to the given user, which requires payment for incoming messages, using a token from an internal link. of the type internalLinkTypePublicChat, internalLinkTypeUserPhoneNumber, or internalLinkTypeUserToken. The first message sent to the user will be preceded by a messageUnpaidMessagesAllowedByLink message.. Repeated calls and calls for the current user have no effect.
+/// Allows the current user to send unpaid messages to the given user, who requires payment for incoming messages, using a token from an internal link. of the type internalLinkTypePublicChat, internalLinkTypeUserPhoneNumber, or internalLinkTypeUserToken.. The first message sent to the user will be preceded by a messageUnpaidMessagesAllowedByLink message.. Repeated calls and calls for the current user have no effect.
 ///
 /// * [userId]: Identifier of the user.
 /// * [token]: Token from the link.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ApplyUnpaidMessagesToken extends TdFunction {
   /// **ApplyUnpaidMessagesToken** *(applyUnpaidMessagesToken)* - TDLib function
   ///
-  /// Allows the current user to send unpaid messages to the given user, which requires payment for incoming messages, using a token from an internal link. of the type internalLinkTypePublicChat, internalLinkTypeUserPhoneNumber, or internalLinkTypeUserToken. The first message sent to the user will be preceded by a messageUnpaidMessagesAllowedByLink message.. Repeated calls and calls for the current user have no effect.
+  /// Allows the current user to send unpaid messages to the given user, who requires payment for incoming messages, using a token from an internal link. of the type internalLinkTypePublicChat, internalLinkTypeUserPhoneNumber, or internalLinkTypeUserToken.. The first message sent to the user will be preceded by a messageUnpaidMessagesAllowedByLink message.. Repeated calls and calls for the current user have no effect.
   ///
   /// * [userId]: Identifier of the user.
   /// * [token]: Token from the link.

@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Contains information about an unread reaction to a message.
 ///
 /// * [type]: Type of the reaction.
-/// * [senderId]: Identifier of the sender, added the reaction.
+/// * [senderId]: Identifier of the sender who added the reaction.
 /// * [isBig]: True, if the reaction was added with a big animation.
 final class UnreadReaction extends TdObject {
   /// **UnreadReaction** *(unreadReaction)* - basic class
@@ -13,7 +13,7 @@ final class UnreadReaction extends TdObject {
   /// Contains information about an unread reaction to a message.
   ///
   /// * [type]: Type of the reaction.
-  /// * [senderId]: Identifier of the sender, added the reaction.
+  /// * [senderId]: Identifier of the sender who added the reaction.
   /// * [isBig]: True, if the reaction was added with a big animation.
   const UnreadReaction({
     required this.type,
@@ -24,7 +24,7 @@ final class UnreadReaction extends TdObject {
   /// Type of the reaction
   final ReactionType type;
 
-  /// Identifier of the sender, added the reaction
+  /// Identifier of the sender who added the reaction
   final MessageSender senderId;
 
   /// True, if the reaction was added with a big animation
@@ -52,7 +52,7 @@ final class UnreadReaction extends TdObject {
   ///
   /// Properties:
   /// * [type]: Type of the reaction
-  /// * [sender_id]: Identifier of the sender, added the reaction
+  /// * [sender_id]: Identifier of the sender who added the reaction
   /// * [is_big]: True, if the reaction was added with a big animation
   UnreadReaction copyWith({
     ReactionType? type,

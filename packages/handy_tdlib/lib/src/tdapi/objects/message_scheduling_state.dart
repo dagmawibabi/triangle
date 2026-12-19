@@ -53,14 +53,14 @@ sealed class MessageSchedulingState extends TdObject {
 /// The message will be sent at the specified date.
 ///
 /// * [sendDate]: Point in time (Unix timestamp) when the message will be sent. The date must be within 367 days in the future.
-/// * [repeatPeriod]: Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only; may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60, or 300 in the Test DC.
+/// * [repeatPeriod]: Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only;. may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60 or 300 in the Test DC.
 final class MessageSchedulingStateSendAtDate extends MessageSchedulingState {
   /// **MessageSchedulingStateSendAtDate** *(messageSchedulingStateSendAtDate)* - child of MessageSchedulingState
   ///
   /// The message will be sent at the specified date.
   ///
   /// * [sendDate]: Point in time (Unix timestamp) when the message will be sent. The date must be within 367 days in the future.
-  /// * [repeatPeriod]: Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only; may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60, or 300 in the Test DC.
+  /// * [repeatPeriod]: Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only;. may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60 or 300 in the Test DC.
   const MessageSchedulingStateSendAtDate({
     required this.sendDate,
     required this.repeatPeriod,
@@ -69,7 +69,7 @@ final class MessageSchedulingStateSendAtDate extends MessageSchedulingState {
   /// Point in time (Unix timestamp) when the message will be sent. The date must be within 367 days in the future
   final int sendDate;
 
-  /// Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only; may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60, or 300 in the Test DC
+  /// Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only;. may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60 or 300 in the Test DC
   final int repeatPeriod;
 
   /// Parse from a json
@@ -94,7 +94,7 @@ final class MessageSchedulingStateSendAtDate extends MessageSchedulingState {
   ///
   /// Properties:
   /// * [send_date]: Point in time (Unix timestamp) when the message will be sent. The date must be within 367 days in the future
-  /// * [repeat_period]: Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only; may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60, or 300 in the Test DC
+  /// * [repeat_period]: Period after which the message will be sent again; in seconds; 0 if never; for Telegram Premium users only;. may be non-zero only in sendMessage and forwardMessages with one message requests;. must be one of 0, 86400, 7 * 86400, 14 * 86400, 30 * 86400, 91 * 86400, 182 * 86400, 365 * 86400, or additionally 60 or 300 in the Test DC
   @override
   MessageSchedulingStateSendAtDate copyWith({
     int? sendDate,

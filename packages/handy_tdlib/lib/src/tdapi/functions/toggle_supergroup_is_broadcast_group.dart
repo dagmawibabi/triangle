@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleSupergroupIsBroadcastGroup** *(toggleSupergroupIsBroadcastGroup)* - TDLib function
 ///
-/// Upgrades supergroup to a broadcast group; requires owner privileges in the supergroup.
+/// Upgrades a supergroup to a broadcast group; requires owner privileges in the supergroup.
 ///
 /// * [supergroupId]: Identifier of the supergroup.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ToggleSupergroupIsBroadcastGroup extends TdFunction {
   /// **ToggleSupergroupIsBroadcastGroup** *(toggleSupergroupIsBroadcastGroup)* - TDLib function
   ///
-  /// Upgrades supergroup to a broadcast group; requires owner privileges in the supergroup.
+  /// Upgrades a supergroup to a broadcast group; requires owner privileges in the supergroup.
   ///
   /// * [supergroupId]: Identifier of the supergroup.
   ///

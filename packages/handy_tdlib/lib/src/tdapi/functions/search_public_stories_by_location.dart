@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Searches for public stories by the given address location. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// * [address]: Address of the location.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// [FoundStories] is returned on completion.
@@ -15,7 +15,7 @@ final class SearchPublicStoriesByLocation extends TdFunction {
   /// Searches for public stories by the given address location. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// * [address]: Address of the location.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// [FoundStories] is returned on completion.
@@ -28,7 +28,7 @@ final class SearchPublicStoriesByLocation extends TdFunction {
   /// Address of the location
   final LocationAddress address;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
@@ -50,7 +50,7 @@ final class SearchPublicStoriesByLocation extends TdFunction {
   ///
   /// Properties:
   /// * [address]: Address of the location
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit
   SearchPublicStoriesByLocation copyWith({
     LocationAddress? address,

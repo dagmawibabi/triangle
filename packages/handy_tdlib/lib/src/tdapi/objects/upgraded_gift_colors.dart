@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **UpgradedGiftColors** *(upgradedGiftColors)* - basic class
 ///
-/// Contains information about color scheme for user's name, background of empty chat photo, replies to messages and link previews.
+/// Contains information about color scheme for user's name, background of empty chat photo, replies to messages, and link previews.
 ///
 /// * [id]: Unique identifier of the upgraded gift colors.
 /// * [modelCustomEmojiId]: Custom emoji identifier of the model of the upgraded gift.
@@ -14,7 +14,7 @@ part of '../tdapi.dart';
 final class UpgradedGiftColors extends TdObject {
   /// **UpgradedGiftColors** *(upgradedGiftColors)* - basic class
   ///
-  /// Contains information about color scheme for user's name, background of empty chat photo, replies to messages and link previews.
+  /// Contains information about color scheme for user's name, background of empty chat photo, replies to messages, and link previews.
   ///
   /// * [id]: Unique identifier of the upgraded gift colors.
   /// * [modelCustomEmojiId]: Custom emoji identifier of the model of the upgraded gift.

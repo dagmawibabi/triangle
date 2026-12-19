@@ -16,6 +16,7 @@ sealed class LinkPreviewType extends TdObject {
   /// * [LinkPreviewTypeArticle]
   /// * [LinkPreviewTypeAudio]
   /// * [LinkPreviewTypeBackground]
+  /// * [LinkPreviewTypeBotInvite]
   /// * [LinkPreviewTypeChannelBoost]
   /// * [LinkPreviewTypeChat]
   /// * [LinkPreviewTypeDirectMessagesChat]
@@ -64,6 +65,8 @@ sealed class LinkPreviewType extends TdObject {
         return LinkPreviewTypeAudio.fromJson(json);
       case LinkPreviewTypeBackground.defaultObjectId:
         return LinkPreviewTypeBackground.fromJson(json);
+      case LinkPreviewTypeBotInvite.defaultObjectId:
+        return LinkPreviewTypeBotInvite.fromJson(json);
       case LinkPreviewTypeChannelBoost.defaultObjectId:
         return LinkPreviewTypeChannelBoost.fromJson(json);
       case LinkPreviewTypeChat.defaultObjectId:
@@ -288,26 +291,26 @@ final class LinkPreviewTypeAnimation extends LinkPreviewType {
 
 /// **LinkPreviewTypeApp** *(linkPreviewTypeApp)* - child of LinkPreviewType
 ///
-/// The link is a link to an app at App Store or Google Play.
+/// The link is a link to an app in the App Store or on Google Play.
 ///
-/// * [photo]: Photo for the app.
+/// * [photo]: Photo for the app; may be null *(optional)*.
 final class LinkPreviewTypeApp extends LinkPreviewType {
   /// **LinkPreviewTypeApp** *(linkPreviewTypeApp)* - child of LinkPreviewType
   ///
-  /// The link is a link to an app at App Store or Google Play.
+  /// The link is a link to an app in the App Store or on Google Play.
   ///
-  /// * [photo]: Photo for the app.
+  /// * [photo]: Photo for the app; may be null *(optional)*.
   const LinkPreviewTypeApp({
-    required this.photo,
+    this.photo,
   });
 
-  /// Photo for the app
-  final Photo photo;
+  /// Photo for the app; may be null
+  final Photo? photo;
 
   /// Parse from a json
   factory LinkPreviewTypeApp.fromJson(Map<String, dynamic> json) =>
       LinkPreviewTypeApp(
-        photo: Photo.fromJson(json['photo']),
+        photo: json['photo'] == null ? null : Photo.fromJson(json['photo']),
       );
 
   /// Convert model to TDLib JSON format
@@ -315,14 +318,14 @@ final class LinkPreviewTypeApp extends LinkPreviewType {
   Map<String, dynamic> toJson() {
     return {
       "@type": defaultObjectId,
-      "photo": photo.toJson(),
+      "photo": photo?.toJson(),
     };
   }
 
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [photo]: Photo for the app
+  /// * [photo]: Photo for the app; may be null
   @override
   LinkPreviewTypeApp copyWith({
     Photo? photo,
@@ -529,6 +532,43 @@ final class LinkPreviewTypeBackground extends LinkPreviewType {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **LinkPreviewTypeBotInvite** *(linkPreviewTypeBotInvite)* - child of LinkPreviewType
+///
+/// The link is a link to invite users to private chats with a bot.
+final class LinkPreviewTypeBotInvite extends LinkPreviewType {
+  /// **LinkPreviewTypeBotInvite** *(linkPreviewTypeBotInvite)* - child of LinkPreviewType
+  ///
+  /// The link is a link to invite users to private chats with a bot.
+  const LinkPreviewTypeBotInvite();
+
+  /// Parse from a json
+  factory LinkPreviewTypeBotInvite.fromJson(Map<String, dynamic> json) =>
+      const LinkPreviewTypeBotInvite();
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+    };
+  }
+
+  /// Copy instance with no modifications.
+  @override
+  LinkPreviewTypeBotInvite copyWith() => const LinkPreviewTypeBotInvite();
+
+  /// TDLib object type
+  static const String defaultObjectId = 'linkPreviewTypeBotInvite';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **LinkPreviewTypeChannelBoost** *(linkPreviewTypeChannelBoost)* - child of LinkPreviewType
 ///
 /// The link is a link to boost a channel chat.
@@ -592,7 +632,7 @@ final class LinkPreviewTypeChannelBoost extends LinkPreviewType {
 ///
 /// * [type]: Type of the chat.
 /// * [photo]: Photo of the chat; may be null *(optional)*.
-/// * [createsJoinRequest]: True, if the link only creates join request.
+/// * [createsJoinRequest]: True, if the link only creates a join request.
 final class LinkPreviewTypeChat extends LinkPreviewType {
   /// **LinkPreviewTypeChat** *(linkPreviewTypeChat)* - child of LinkPreviewType
   ///
@@ -600,7 +640,7 @@ final class LinkPreviewTypeChat extends LinkPreviewType {
   ///
   /// * [type]: Type of the chat.
   /// * [photo]: Photo of the chat; may be null *(optional)*.
-  /// * [createsJoinRequest]: True, if the link only creates join request.
+  /// * [createsJoinRequest]: True, if the link only creates a join request.
   const LinkPreviewTypeChat({
     required this.type,
     this.photo,
@@ -613,7 +653,7 @@ final class LinkPreviewTypeChat extends LinkPreviewType {
   /// Photo of the chat; may be null
   final ChatPhoto? photo;
 
-  /// True, if the link only creates join request
+  /// True, if the link only creates a join request
   final bool createsJoinRequest;
 
   /// Parse from a json
@@ -640,7 +680,7 @@ final class LinkPreviewTypeChat extends LinkPreviewType {
   /// Properties:
   /// * [type]: Type of the chat
   /// * [photo]: Photo of the chat; may be null
-  /// * [creates_join_request]: True, if the link only creates join request
+  /// * [creates_join_request]: True, if the link only creates a join request
   @override
   LinkPreviewTypeChat copyWith({
     InviteLinkChatType? type,
@@ -1313,14 +1353,14 @@ final class LinkPreviewTypeExternalVideo extends LinkPreviewType {
 /// The link is a link to a gift auction.
 ///
 /// * [gift]: The gift.
-/// * [auctionEndDate]: Point in time (Unix timestamp) when the auction will be ended.
+/// * [auctionEndDate]: Point in time (Unix timestamp) when the auction will end.
 final class LinkPreviewTypeGiftAuction extends LinkPreviewType {
   /// **LinkPreviewTypeGiftAuction** *(linkPreviewTypeGiftAuction)* - child of LinkPreviewType
   ///
   /// The link is a link to a gift auction.
   ///
   /// * [gift]: The gift.
-  /// * [auctionEndDate]: Point in time (Unix timestamp) when the auction will be ended.
+  /// * [auctionEndDate]: Point in time (Unix timestamp) when the auction will end.
   const LinkPreviewTypeGiftAuction({
     required this.gift,
     required this.auctionEndDate,
@@ -1329,7 +1369,7 @@ final class LinkPreviewTypeGiftAuction extends LinkPreviewType {
   /// The gift
   final Gift gift;
 
-  /// Point in time (Unix timestamp) when the auction will be ended
+  /// Point in time (Unix timestamp) when the auction will end
   final int auctionEndDate;
 
   /// Parse from a json
@@ -1353,7 +1393,7 @@ final class LinkPreviewTypeGiftAuction extends LinkPreviewType {
   ///
   /// Properties:
   /// * [gift]: The gift
-  /// * [auction_end_date]: Point in time (Unix timestamp) when the auction will be ended
+  /// * [auction_end_date]: Point in time (Unix timestamp) when the auction will end
   @override
   LinkPreviewTypeGiftAuction copyWith({
     Gift? gift,
@@ -1711,11 +1751,11 @@ final class LinkPreviewTypePremiumGiftCode extends LinkPreviewType {
 
 /// **LinkPreviewTypeRequestManagedBot** *(linkPreviewTypeRequestManagedBot)* - child of LinkPreviewType
 ///
-/// The link is a link to a dialog for creating a managed bot.
+/// The link is a link to create a managed bot.
 final class LinkPreviewTypeRequestManagedBot extends LinkPreviewType {
   /// **LinkPreviewTypeRequestManagedBot** *(linkPreviewTypeRequestManagedBot)* - child of LinkPreviewType
   ///
-  /// The link is a link to a dialog for creating a managed bot.
+  /// The link is a link to create a managed bot.
   const LinkPreviewTypeRequestManagedBot();
 
   /// Parse from a json
@@ -1791,18 +1831,18 @@ final class LinkPreviewTypeShareableChatFolder extends LinkPreviewType {
 ///
 /// The link is a link to a sticker.
 ///
-/// * [sticker]: The sticker. It can be an arbitrary WEBP image and can have dimensions bigger than 512.
+/// * [sticker]: The sticker. It can be an arbitrary WEBP image and can have dimensions larger than 512.
 final class LinkPreviewTypeSticker extends LinkPreviewType {
   /// **LinkPreviewTypeSticker** *(linkPreviewTypeSticker)* - child of LinkPreviewType
   ///
   /// The link is a link to a sticker.
   ///
-  /// * [sticker]: The sticker. It can be an arbitrary WEBP image and can have dimensions bigger than 512.
+  /// * [sticker]: The sticker. It can be an arbitrary WEBP image and can have dimensions larger than 512.
   const LinkPreviewTypeSticker({
     required this.sticker,
   });
 
-  /// The sticker. It can be an arbitrary WEBP image and can have dimensions bigger than 512
+  /// The sticker. It can be an arbitrary WEBP image and can have dimensions larger than 512
   final Sticker sticker;
 
   /// Parse from a json
@@ -1823,7 +1863,7 @@ final class LinkPreviewTypeSticker extends LinkPreviewType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [sticker]: The sticker. It can be an arbitrary WEBP image and can have dimensions bigger than 512
+  /// * [sticker]: The sticker. It can be an arbitrary WEBP image and can have dimensions larger than 512
   @override
   LinkPreviewTypeSticker copyWith({
     Sticker? sticker,
@@ -1905,14 +1945,14 @@ final class LinkPreviewTypeStickerSet extends LinkPreviewType {
 
 /// **LinkPreviewTypeStory** *(linkPreviewTypeStory)* - child of LinkPreviewType
 ///
-/// The link is a link to a story. Link preview description is unavailable.
+/// The link is a link to a story. The link preview description is unavailable.
 ///
 /// * [storyPosterChatId]: The identifier of the chat that posted the story.
 /// * [storyId]: Story identifier.
 final class LinkPreviewTypeStory extends LinkPreviewType {
   /// **LinkPreviewTypeStory** *(linkPreviewTypeStory)* - child of LinkPreviewType
   ///
-  /// The link is a link to a story. Link preview description is unavailable.
+  /// The link is a link to a story. The link preview description is unavailable.
   ///
   /// * [storyPosterChatId]: The identifier of the chat that posted the story.
   /// * [storyId]: Story identifier.
@@ -2164,21 +2204,21 @@ final class LinkPreviewTypeTextCompositionStyle extends LinkPreviewType {
 ///
 /// The link is a link to a cloud theme. TDLib has no theme support yet.
 ///
-/// * [documents]: The list of files with theme description.
+/// * [documents]: The list of files with the theme description.
 /// * [settings]: Settings for the cloud theme; may be null if unknown *(optional)*.
 final class LinkPreviewTypeTheme extends LinkPreviewType {
   /// **LinkPreviewTypeTheme** *(linkPreviewTypeTheme)* - child of LinkPreviewType
   ///
   /// The link is a link to a cloud theme. TDLib has no theme support yet.
   ///
-  /// * [documents]: The list of files with theme description.
+  /// * [documents]: The list of files with the theme description.
   /// * [settings]: Settings for the cloud theme; may be null if unknown *(optional)*.
   const LinkPreviewTypeTheme({
     required this.documents,
     this.settings,
   });
 
-  /// The list of files with theme description
+  /// The list of files with the theme description
   final List<Document> documents;
 
   /// Settings for the cloud theme; may be null if unknown
@@ -2208,7 +2248,7 @@ final class LinkPreviewTypeTheme extends LinkPreviewType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [documents]: The list of files with theme description
+  /// * [documents]: The list of files with the theme description
   /// * [settings]: Settings for the cloud theme; may be null if unknown
   @override
   LinkPreviewTypeTheme copyWith({
@@ -2234,11 +2274,11 @@ final class LinkPreviewTypeTheme extends LinkPreviewType {
 
 /// **LinkPreviewTypeUnsupported** *(linkPreviewTypeUnsupported)* - child of LinkPreviewType
 ///
-/// The link preview type is unsupported yet.
+/// The link preview type isn't supported yet.
 final class LinkPreviewTypeUnsupported extends LinkPreviewType {
   /// **LinkPreviewTypeUnsupported** *(linkPreviewTypeUnsupported)* - child of LinkPreviewType
   ///
-  /// The link preview type is unsupported yet.
+  /// The link preview type isn't supported yet.
   const LinkPreviewTypeUnsupported();
 
   /// Parse from a json

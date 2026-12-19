@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetSupergroupUsername** *(setSupergroupUsername)* - TDLib function
 ///
-/// Changes the editable username of a supergroup or channel, requires owner privileges in the supergroup or channel.
+/// Changes the editable username of a supergroup or channel; requires owner privileges in the supergroup or channel.
 ///
 /// * [supergroupId]: Identifier of the supergroup or channel.
 /// * [username]: New value of the username. Use an empty string to remove the username. The username can't be completely removed if there is another active or disabled username.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetSupergroupUsername extends TdFunction {
   /// **SetSupergroupUsername** *(setSupergroupUsername)* - TDLib function
   ///
-  /// Changes the editable username of a supergroup or channel, requires owner privileges in the supergroup or channel.
+  /// Changes the editable username of a supergroup or channel; requires owner privileges in the supergroup or channel.
   ///
   /// * [supergroupId]: Identifier of the supergroup or channel.
   /// * [username]: New value of the username. Use an empty string to remove the username. The username can't be completely removed if there is another active or disabled username.

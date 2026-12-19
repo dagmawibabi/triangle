@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Informs TDLib that a gift auction was closed by the user.
 ///
-/// * [giftId]: Identifier of the gift, which auction was closed.
+/// * [giftId]: Identifier of the gift whose auction was closed.
 ///
 /// [Ok] is returned on completion.
 final class CloseGiftAuction extends TdFunction {
@@ -12,14 +12,14 @@ final class CloseGiftAuction extends TdFunction {
   ///
   /// Informs TDLib that a gift auction was closed by the user.
   ///
-  /// * [giftId]: Identifier of the gift, which auction was closed.
+  /// * [giftId]: Identifier of the gift whose auction was closed.
   ///
   /// [Ok] is returned on completion.
   const CloseGiftAuction({
     required this.giftId,
   });
 
-  /// Identifier of the gift, which auction was closed
+  /// Identifier of the gift whose auction was closed
   final int giftId;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class CloseGiftAuction extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gift_id]: Identifier of the gift, which auction was closed
+  /// * [gift_id]: Identifier of the gift whose auction was closed
   CloseGiftAuction copyWith({
     int? giftId,
   }) =>

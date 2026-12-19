@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **FileDownload** *(fileDownload)* - basic class
 ///
-/// Describes a file added to file download list.
+/// Describes a file added to the file download list.
 ///
 /// * [fileId]: File identifier.
 /// * [message]: The message with the file.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class FileDownload extends TdObject {
   /// **FileDownload** *(fileDownload)* - basic class
   ///
-  /// Describes a file added to file download list.
+  /// Describes a file added to the file download list.
   ///
   /// * [fileId]: File identifier.
   /// * [message]: The message with the file.

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetPushReceiverId** *(getPushReceiverId)* - TDLib function
 ///
-/// Returns a globally unique push notification subscription identifier for identification of an account, which has received a push notification. Can be called synchronously.
+/// Returns a globally unique push notification subscription identifier for identification of an account that has received a push notification. Can be called synchronously.
 ///
 /// * [payload]: JSON-encoded push notification payload.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetPushReceiverId extends TdFunction {
   /// **GetPushReceiverId** *(getPushReceiverId)* - TDLib function
   ///
-  /// Returns a globally unique push notification subscription identifier for identification of an account, which has received a push notification. Can be called synchronously.
+  /// Returns a globally unique push notification subscription identifier for identification of an account that has received a push notification. Can be called synchronously.
   ///
   /// * [payload]: JSON-encoded push notification payload.
   ///

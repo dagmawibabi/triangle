@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ClearImportedContacts** *(clearImportedContacts)* - TDLib function
 ///
-/// Clears all imported contacts, contact list remains unchanged.
+/// Clears all imported contacts; the contact list remains unchanged.
 ///
 /// [Ok] is returned on completion.
 final class ClearImportedContacts extends TdFunction {
   /// **ClearImportedContacts** *(clearImportedContacts)* - TDLib function
   ///
-  /// Clears all imported contacts, contact list remains unchanged.
+  /// Clears all imported contacts; the contact list remains unchanged.
   ///
   /// [Ok] is returned on completion.
   const ClearImportedContacts();

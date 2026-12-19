@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **DeleteChatBackground** *(deleteChatBackground)* - TDLib function
 ///
-/// Deletes background in a specific chat.
+/// Deletes the background in a specific chat.
 ///
 /// * [chatId]: Chat identifier.
-/// * [restorePrevious]: Pass true to restore previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user.
+/// * [restorePrevious]: Pass true to restore the previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user.
 ///
 /// [Ok] is returned on completion.
 final class DeleteChatBackground extends TdFunction {
   /// **DeleteChatBackground** *(deleteChatBackground)* - TDLib function
   ///
-  /// Deletes background in a specific chat.
+  /// Deletes the background in a specific chat.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [restorePrevious]: Pass true to restore previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user.
+  /// * [restorePrevious]: Pass true to restore the previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user.
   ///
   /// [Ok] is returned on completion.
   const DeleteChatBackground({
@@ -25,7 +25,7 @@ final class DeleteChatBackground extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// Pass true to restore previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user
+  /// Pass true to restore the previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user
   final bool restorePrevious;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class DeleteChatBackground extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [restore_previous]: Pass true to restore previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user
+  /// * [restore_previous]: Pass true to restore the previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.set_chat_background == true.. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user
   DeleteChatBackground copyWith({
     int? chatId,
     bool? restorePrevious,

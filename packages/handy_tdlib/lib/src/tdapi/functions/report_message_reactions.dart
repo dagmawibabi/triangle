@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
-/// * [senderId]: Identifier of the sender, which added the reaction.
+/// * [senderId]: Identifier of the sender who added the reaction.
 ///
 /// [Ok] is returned on completion.
 final class ReportMessageReactions extends TdFunction {
@@ -16,7 +16,7 @@ final class ReportMessageReactions extends TdFunction {
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.
-  /// * [senderId]: Identifier of the sender, which added the reaction.
+  /// * [senderId]: Identifier of the sender who added the reaction.
   ///
   /// [Ok] is returned on completion.
   const ReportMessageReactions({
@@ -31,7 +31,7 @@ final class ReportMessageReactions extends TdFunction {
   /// Message identifier
   final int messageId;
 
-  /// Identifier of the sender, which added the reaction
+  /// Identifier of the sender who added the reaction
   final MessageSender senderId;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class ReportMessageReactions extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [message_id]: Message identifier
-  /// * [sender_id]: Identifier of the sender, which added the reaction
+  /// * [sender_id]: Identifier of the sender who added the reaction
   ReportMessageReactions copyWith({
     int? chatId,
     int? messageId,

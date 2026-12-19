@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ProfileShareThemeBackdrops** *(profileShareThemeBackdrops)* - basic class
 ///
-/// Contains a list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+/// Contains a list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
 ///
 /// * [backdrops]: The list of backdrops.
 final class ProfileShareThemeBackdrops extends TdObject {
   /// **ProfileShareThemeBackdrops** *(profileShareThemeBackdrops)* - basic class
   ///
-  /// Contains a list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+  /// Contains a list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
   ///
   /// * [backdrops]: The list of backdrops.
   const ProfileShareThemeBackdrops({

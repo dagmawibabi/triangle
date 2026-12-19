@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageIds]: Identifiers of the messages to be deleted. Use messageProperties.can_be_deleted_only_for_self and messageProperties.can_be_deleted_for_all_users to get suitable messages.
-/// * [revoke]: Pass true to delete messages for all chat members. Always true for supergroups, channels and secret chats.
+/// * [revoke]: Pass true to delete messages for all chat members. Always true for supergroups, channels, and secret chats.
 ///
 /// [Ok] is returned on completion.
 final class DeleteMessages extends TdFunction {
@@ -16,7 +16,7 @@ final class DeleteMessages extends TdFunction {
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageIds]: Identifiers of the messages to be deleted. Use messageProperties.can_be_deleted_only_for_self and messageProperties.can_be_deleted_for_all_users to get suitable messages.
-  /// * [revoke]: Pass true to delete messages for all chat members. Always true for supergroups, channels and secret chats.
+  /// * [revoke]: Pass true to delete messages for all chat members. Always true for supergroups, channels, and secret chats.
   ///
   /// [Ok] is returned on completion.
   const DeleteMessages({
@@ -31,7 +31,7 @@ final class DeleteMessages extends TdFunction {
   /// Identifiers of the messages to be deleted. Use messageProperties.can_be_deleted_only_for_self and messageProperties.can_be_deleted_for_all_users to get suitable messages
   final List<int> messageIds;
 
-  /// Pass true to delete messages for all chat members. Always true for supergroups, channels and secret chats
+  /// Pass true to delete messages for all chat members. Always true for supergroups, channels, and secret chats
   final bool revoke;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class DeleteMessages extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [message_ids]: Identifiers of the messages to be deleted. Use messageProperties.can_be_deleted_only_for_self and messageProperties.can_be_deleted_for_all_users to get suitable messages
-  /// * [revoke]: Pass true to delete messages for all chat members. Always true for supergroups, channels and secret chats
+  /// * [revoke]: Pass true to delete messages for all chat members. Always true for supergroups, channels, and secret chats
   DeleteMessages copyWith({
     int? chatId,
     List<int>? messageIds,

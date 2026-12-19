@@ -2,22 +2,22 @@ part of '../tdapi.dart';
 
 /// **SummarizeMessage** *(summarizeMessage)* - TDLib function
 ///
-/// Summarizes content of the message with non-empty summary_language_code.
+/// Summarizes the content of the message with a non-empty summary_language_code.
 ///
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
-/// * [translateToLanguageCode]: Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values.
+/// * [translateToLanguageCode]: Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values.
 /// * [tone]: Tone of the summarization; see translateText.tone for the list of supported values.
 ///
 /// [FormattedText] is returned on completion.
 final class SummarizeMessage extends TdFunction {
   /// **SummarizeMessage** *(summarizeMessage)* - TDLib function
   ///
-  /// Summarizes content of the message with non-empty summary_language_code.
+  /// Summarizes the content of the message with a non-empty summary_language_code.
   ///
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.
-  /// * [translateToLanguageCode]: Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values.
+  /// * [translateToLanguageCode]: Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values.
   /// * [tone]: Tone of the summarization; see translateText.tone for the list of supported values.
   ///
   /// [FormattedText] is returned on completion.
@@ -34,7 +34,7 @@ final class SummarizeMessage extends TdFunction {
   /// Identifier of the message
   final int messageId;
 
-  /// Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values
+  /// Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values
   final String translateToLanguageCode;
 
   /// Tone of the summarization; see translateText.tone for the list of supported values
@@ -58,7 +58,7 @@ final class SummarizeMessage extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat to which the message belongs
   /// * [message_id]: Identifier of the message
-  /// * [translate_to_language_code]: Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values
+  /// * [translate_to_language_code]: Pass a language code to which the summary will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values
   /// * [tone]: Tone of the summarization; see translateText.tone for the list of supported values
   SummarizeMessage copyWith({
     int? chatId,

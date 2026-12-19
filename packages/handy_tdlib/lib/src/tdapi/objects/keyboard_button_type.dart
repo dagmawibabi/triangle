@@ -182,24 +182,24 @@ final class KeyboardButtonTypeRequestLocation extends KeyboardButtonType {
 ///
 /// A button that allows the user to create and send a poll when pressed; available only in private chats.
 ///
-/// * [forceRegular]: If true, only regular polls must be allowed to create.
-/// * [forceQuiz]: If true, only polls in quiz mode must be allowed to create.
+/// * [forceRegular]: If true, only regular polls must be allowed to be created.
+/// * [forceQuiz]: If true, only polls in quiz mode must be allowed to be created.
 final class KeyboardButtonTypeRequestPoll extends KeyboardButtonType {
   /// **KeyboardButtonTypeRequestPoll** *(keyboardButtonTypeRequestPoll)* - child of KeyboardButtonType
   ///
   /// A button that allows the user to create and send a poll when pressed; available only in private chats.
   ///
-  /// * [forceRegular]: If true, only regular polls must be allowed to create.
-  /// * [forceQuiz]: If true, only polls in quiz mode must be allowed to create.
+  /// * [forceRegular]: If true, only regular polls must be allowed to be created.
+  /// * [forceQuiz]: If true, only polls in quiz mode must be allowed to be created.
   const KeyboardButtonTypeRequestPoll({
     required this.forceRegular,
     required this.forceQuiz,
   });
 
-  /// If true, only regular polls must be allowed to create
+  /// If true, only regular polls must be allowed to be created
   final bool forceRegular;
 
-  /// If true, only polls in quiz mode must be allowed to create
+  /// If true, only polls in quiz mode must be allowed to be created
   final bool forceQuiz;
 
   /// Parse from a json
@@ -222,8 +222,8 @@ final class KeyboardButtonTypeRequestPoll extends KeyboardButtonType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [force_regular]: If true, only regular polls must be allowed to create
-  /// * [force_quiz]: If true, only polls in quiz mode must be allowed to create
+  /// * [force_regular]: If true, only regular polls must be allowed to be created
+  /// * [force_quiz]: If true, only polls in quiz mode must be allowed to be created
   @override
   KeyboardButtonTypeRequestPoll copyWith({
     bool? forceRegular,
@@ -256,9 +256,9 @@ final class KeyboardButtonTypeRequestPoll extends KeyboardButtonType {
 /// * [restrictUserIsPremium]: True, if the shared users must or must not be Telegram Premium users.
 /// * [userIsPremium]: True, if the shared users must be Telegram Premium users; otherwise, the shared users must not be Telegram Premium users. Ignored if restrict_user_is_premium is false.
 /// * [maxQuantity]: The maximum number of users to share.
-/// * [requestName]: Pass true to request name of the users; bots only.
-/// * [requestUsername]: Pass true to request username of the users; bots only.
-/// * [requestPhoto]: Pass true to request photo of the users; bots only.
+/// * [requestName]: Pass true to request the names of the users; bots only.
+/// * [requestUsername]: Pass true to request the usernames of the users; bots only.
+/// * [requestPhoto]: Pass true to request the photos of the users; bots only.
 final class KeyboardButtonTypeRequestUsers extends KeyboardButtonType {
   /// **KeyboardButtonTypeRequestUsers** *(keyboardButtonTypeRequestUsers)* - child of KeyboardButtonType
   ///
@@ -270,9 +270,9 @@ final class KeyboardButtonTypeRequestUsers extends KeyboardButtonType {
   /// * [restrictUserIsPremium]: True, if the shared users must or must not be Telegram Premium users.
   /// * [userIsPremium]: True, if the shared users must be Telegram Premium users; otherwise, the shared users must not be Telegram Premium users. Ignored if restrict_user_is_premium is false.
   /// * [maxQuantity]: The maximum number of users to share.
-  /// * [requestName]: Pass true to request name of the users; bots only.
-  /// * [requestUsername]: Pass true to request username of the users; bots only.
-  /// * [requestPhoto]: Pass true to request photo of the users; bots only.
+  /// * [requestName]: Pass true to request the names of the users; bots only.
+  /// * [requestUsername]: Pass true to request the usernames of the users; bots only.
+  /// * [requestPhoto]: Pass true to request the photos of the users; bots only.
   const KeyboardButtonTypeRequestUsers({
     required this.id,
     required this.restrictUserIsBot,
@@ -303,13 +303,13 @@ final class KeyboardButtonTypeRequestUsers extends KeyboardButtonType {
   /// The maximum number of users to share
   final int maxQuantity;
 
-  /// Pass true to request name of the users; bots only
+  /// Pass true to request the names of the users; bots only
   final bool requestName;
 
-  /// Pass true to request username of the users; bots only
+  /// Pass true to request the usernames of the users; bots only
   final bool requestUsername;
 
-  /// Pass true to request photo of the users; bots only
+  /// Pass true to request the photos of the users; bots only
   final bool requestPhoto;
 
   /// Parse from a json
@@ -352,9 +352,9 @@ final class KeyboardButtonTypeRequestUsers extends KeyboardButtonType {
   /// * [restrict_user_is_premium]: True, if the shared users must or must not be Telegram Premium users
   /// * [user_is_premium]: True, if the shared users must be Telegram Premium users; otherwise, the shared users must not be Telegram Premium users. Ignored if restrict_user_is_premium is false
   /// * [max_quantity]: The maximum number of users to share
-  /// * [request_name]: Pass true to request name of the users; bots only
-  /// * [request_username]: Pass true to request username of the users; bots only
-  /// * [request_photo]: Pass true to request photo of the users; bots only
+  /// * [request_name]: Pass true to request the names of the users; bots only
+  /// * [request_username]: Pass true to request the usernames of the users; bots only
+  /// * [request_photo]: Pass true to request the photos of the users; bots only
   @override
   KeyboardButtonTypeRequestUsers copyWith({
     int? id,
@@ -406,9 +406,9 @@ final class KeyboardButtonTypeRequestUsers extends KeyboardButtonType {
 /// * [userAdministratorRights]: Expected user administrator rights in the chat; may be null if they aren't restricted *(optional)*.
 /// * [botAdministratorRights]: Expected bot administrator rights in the chat; may be null if they aren't restricted *(optional)*.
 /// * [botIsMember]: True, if the bot must be a member of the chat; for basic group and supergroup chats only.
-/// * [requestTitle]: Pass true to request title of the chat; bots only.
-/// * [requestUsername]: Pass true to request username of the chat; bots only.
-/// * [requestPhoto]: Pass true to request photo of the chat; bots only.
+/// * [requestTitle]: Pass true to request the title of the chat; bots only.
+/// * [requestUsername]: Pass true to request the username of the chat; bots only.
+/// * [requestPhoto]: Pass true to request the photo of the chat; bots only.
 final class KeyboardButtonTypeRequestChat extends KeyboardButtonType {
   /// **KeyboardButtonTypeRequestChat** *(keyboardButtonTypeRequestChat)* - child of KeyboardButtonType
   ///
@@ -424,9 +424,9 @@ final class KeyboardButtonTypeRequestChat extends KeyboardButtonType {
   /// * [userAdministratorRights]: Expected user administrator rights in the chat; may be null if they aren't restricted *(optional)*.
   /// * [botAdministratorRights]: Expected bot administrator rights in the chat; may be null if they aren't restricted *(optional)*.
   /// * [botIsMember]: True, if the bot must be a member of the chat; for basic group and supergroup chats only.
-  /// * [requestTitle]: Pass true to request title of the chat; bots only.
-  /// * [requestUsername]: Pass true to request username of the chat; bots only.
-  /// * [requestPhoto]: Pass true to request photo of the chat; bots only.
+  /// * [requestTitle]: Pass true to request the title of the chat; bots only.
+  /// * [requestUsername]: Pass true to request the username of the chat; bots only.
+  /// * [requestPhoto]: Pass true to request the photo of the chat; bots only.
   const KeyboardButtonTypeRequestChat({
     required this.id,
     required this.chatIsChannel,
@@ -473,13 +473,13 @@ final class KeyboardButtonTypeRequestChat extends KeyboardButtonType {
   /// True, if the bot must be a member of the chat; for basic group and supergroup chats only
   final bool botIsMember;
 
-  /// Pass true to request title of the chat; bots only
+  /// Pass true to request the title of the chat; bots only
   final bool requestTitle;
 
-  /// Pass true to request username of the chat; bots only
+  /// Pass true to request the username of the chat; bots only
   final bool requestUsername;
 
-  /// Pass true to request photo of the chat; bots only
+  /// Pass true to request the photo of the chat; bots only
   final bool requestPhoto;
 
   /// Parse from a json
@@ -540,9 +540,9 @@ final class KeyboardButtonTypeRequestChat extends KeyboardButtonType {
   /// * [user_administrator_rights]: Expected user administrator rights in the chat; may be null if they aren't restricted
   /// * [bot_administrator_rights]: Expected bot administrator rights in the chat; may be null if they aren't restricted
   /// * [bot_is_member]: True, if the bot must be a member of the chat; for basic group and supergroup chats only
-  /// * [request_title]: Pass true to request title of the chat; bots only
-  /// * [request_username]: Pass true to request username of the chat; bots only
-  /// * [request_photo]: Pass true to request photo of the chat; bots only
+  /// * [request_title]: Pass true to request the title of the chat; bots only
+  /// * [request_username]: Pass true to request the username of the chat; bots only
+  /// * [request_photo]: Pass true to request the photo of the chat; bots only
   @override
   KeyboardButtonTypeRequestChat copyWith({
     int? id,

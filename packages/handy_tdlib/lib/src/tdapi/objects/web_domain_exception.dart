@@ -4,19 +4,19 @@ part of '../tdapi.dart';
 ///
 /// Describes an exception for built-in browser usage.
 ///
-/// * [url]: URL for which the exception is done.
+/// * [url]: URL for which the exception is made.
 /// * [domain]: Domain of the URL. All URLs on the domain and subdomains of the domain are subject to the exception.
 /// * [title]: Title of the website.
-/// * [faviconCustomEmojiId]: Identifier of the custom emoji with favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used.
+/// * [faviconCustomEmojiId]: Identifier of the custom emoji with the favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used.
 final class WebDomainException extends TdObject {
   /// **WebDomainException** *(webDomainException)* - basic class
   ///
   /// Describes an exception for built-in browser usage.
   ///
-  /// * [url]: URL for which the exception is done.
+  /// * [url]: URL for which the exception is made.
   /// * [domain]: Domain of the URL. All URLs on the domain and subdomains of the domain are subject to the exception.
   /// * [title]: Title of the website.
-  /// * [faviconCustomEmojiId]: Identifier of the custom emoji with favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used.
+  /// * [faviconCustomEmojiId]: Identifier of the custom emoji with the favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used.
   const WebDomainException({
     required this.url,
     required this.domain,
@@ -24,7 +24,7 @@ final class WebDomainException extends TdObject {
     required this.faviconCustomEmojiId,
   });
 
-  /// URL for which the exception is done
+  /// URL for which the exception is made
   final String url;
 
   /// Domain of the URL. All URLs on the domain and subdomains of the domain are subject to the exception
@@ -33,7 +33,7 @@ final class WebDomainException extends TdObject {
   /// Title of the website
   final String title;
 
-  /// Identifier of the custom emoji with favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used
+  /// Identifier of the custom emoji with the favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used
   final int faviconCustomEmojiId;
 
   /// Parse from a json
@@ -62,10 +62,10 @@ final class WebDomainException extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [url]: URL for which the exception is done
+  /// * [url]: URL for which the exception is made
   /// * [domain]: Domain of the URL. All URLs on the domain and subdomains of the domain are subject to the exception
   /// * [title]: Title of the website
-  /// * [favicon_custom_emoji_id]: Identifier of the custom emoji with favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used
+  /// * [favicon_custom_emoji_id]: Identifier of the custom emoji with the favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used
   WebDomainException copyWith({
     String? url,
     String? domain,

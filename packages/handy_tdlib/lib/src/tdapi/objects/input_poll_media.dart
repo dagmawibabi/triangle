@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **InputPollMedia** *(inputPollMedia)* - parent
 ///
-/// The content of a poll media to send.
+/// The content of poll media to send.
 sealed class InputPollMedia extends TdObject {
   /// **InputPollMedia** *(inputPollMedia)* - parent
   ///
-  /// The content of a poll media to send.
+  /// The content of poll media to send.
   const InputPollMedia();
 
   /// a InputPollMedia return type can be :

@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns the list of TON Gram transactions of the current user.
 ///
 /// * [direction]: Direction of the transactions to receive; pass null to get all transactions *(optional)*.
-/// * [offset]: Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of transactions to return.
 ///
 /// [TonTransactions] is returned on completion.
@@ -15,7 +15,7 @@ final class GetTonTransactions extends TdFunction {
   /// Returns the list of TON Gram transactions of the current user.
   ///
   /// * [direction]: Direction of the transactions to receive; pass null to get all transactions *(optional)*.
-  /// * [offset]: Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of transactions to return.
   ///
   /// [TonTransactions] is returned on completion.
@@ -28,7 +28,7 @@ final class GetTonTransactions extends TdFunction {
   /// Direction of the transactions to receive; pass null to get all transactions
   final TransactionDirection? direction;
 
-  /// Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of transactions to return
@@ -50,7 +50,7 @@ final class GetTonTransactions extends TdFunction {
   ///
   /// Properties:
   /// * [direction]: Direction of the transactions to receive; pass null to get all transactions
-  /// * [offset]: Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of transactions to return
   GetTonTransactions copyWith({
     TransactionDirection? direction,

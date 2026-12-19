@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Stops a poll sent on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message with the poll was sent.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message with the poll was sent.
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message containing the poll.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
@@ -15,7 +15,7 @@ final class StopBusinessPoll extends TdFunction {
   ///
   /// Stops a poll sent on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message with the poll was sent.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message with the poll was sent.
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message containing the poll.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
@@ -28,7 +28,7 @@ final class StopBusinessPoll extends TdFunction {
     this.replyMarkup,
   });
 
-  /// Unique identifier of business connection on behalf of which the message with the poll was sent
+  /// Unique identifier of the business connection on behalf of which the message with the poll was sent
   final String businessConnectionId;
 
   /// The chat the message belongs to
@@ -56,7 +56,7 @@ final class StopBusinessPoll extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which the message with the poll was sent
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which the message with the poll was sent
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message containing the poll
   /// * [reply_markup]: The new message reply markup; pass null if none

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Deletes all messages in a Saved Messages topic.
 ///
-/// * [savedMessagesTopicId]: Identifier of Saved Messages topic which messages will be deleted.
+/// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose messages will be deleted.
 ///
 /// [Ok] is returned on completion.
 final class DeleteSavedMessagesTopicHistory extends TdFunction {
@@ -12,14 +12,14 @@ final class DeleteSavedMessagesTopicHistory extends TdFunction {
   ///
   /// Deletes all messages in a Saved Messages topic.
   ///
-  /// * [savedMessagesTopicId]: Identifier of Saved Messages topic which messages will be deleted.
+  /// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose messages will be deleted.
   ///
   /// [Ok] is returned on completion.
   const DeleteSavedMessagesTopicHistory({
     required this.savedMessagesTopicId,
   });
 
-  /// Identifier of Saved Messages topic which messages will be deleted
+  /// Identifier of the Saved Messages topic whose messages will be deleted
   final int savedMessagesTopicId;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class DeleteSavedMessagesTopicHistory extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [saved_messages_topic_id]: Identifier of Saved Messages topic which messages will be deleted
+  /// * [saved_messages_topic_id]: Identifier of the Saved Messages topic whose messages will be deleted
   DeleteSavedMessagesTopicHistory copyWith({
     int? savedMessagesTopicId,
   }) =>

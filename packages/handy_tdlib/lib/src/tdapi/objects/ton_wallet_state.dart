@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **TonWalletState** *(tonWalletState)* - basic class
 ///
-/// Describes state of the wallet of the current user in the TON blockchain.
+/// Describes state of the wallet of the current user on the TON blockchain.
 ///
 /// * [address]: Address of the wallet; may be empty if none.
 /// * [publicKey]: Public key of the wallet; may be empty if none.
-/// * [gramAmount]: The total amount of owned TON Grams, in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The total owned amount, in the smallest units of TON Grams.
 /// * [isBeingCreated]: True, if the wallet is being created.
 /// * [isBackupEnabled]: True, if backup for the wallet key is enabled.
 /// * [canEnableBackup]: True, if the user can enable backup for the wallet key.
@@ -14,11 +14,11 @@ part of '../tdapi.dart';
 final class TonWalletState extends TdObject {
   /// **TonWalletState** *(tonWalletState)* - basic class
   ///
-  /// Describes state of the wallet of the current user in the TON blockchain.
+  /// Describes state of the wallet of the current user on the TON blockchain.
   ///
   /// * [address]: Address of the wallet; may be empty if none.
   /// * [publicKey]: Public key of the wallet; may be empty if none.
-  /// * [gramAmount]: The total amount of owned TON Grams, in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The total owned amount, in the smallest units of TON Grams.
   /// * [isBeingCreated]: True, if the wallet is being created.
   /// * [isBackupEnabled]: True, if backup for the wallet key is enabled.
   /// * [canEnableBackup]: True, if the user can enable backup for the wallet key.
@@ -39,7 +39,7 @@ final class TonWalletState extends TdObject {
   /// Public key of the wallet; may be empty if none
   final String publicKey;
 
-  /// The total amount of owned TON Grams, in the smallest units of the cryptocurrency
+  /// The total owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// True, if the wallet is being created
@@ -58,7 +58,9 @@ final class TonWalletState extends TdObject {
   factory TonWalletState.fromJson(Map<String, dynamic> json) => TonWalletState(
         address: json['address'],
         publicKey: json['public_key'],
-        gramAmount: json['gram_amount'],
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
         isBeingCreated: json['is_being_created'],
         isBackupEnabled: json['is_backup_enabled'],
         canEnableBackup: json['can_enable_backup'],
@@ -85,7 +87,7 @@ final class TonWalletState extends TdObject {
   /// Properties:
   /// * [address]: Address of the wallet; may be empty if none
   /// * [public_key]: Public key of the wallet; may be empty if none
-  /// * [gram_amount]: The total amount of owned TON Grams, in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The total owned amount, in the smallest units of TON Grams
   /// * [is_being_created]: True, if the wallet is being created
   /// * [is_backup_enabled]: True, if backup for the wallet key is enabled
   /// * [can_enable_backup]: True, if the user can enable backup for the wallet key

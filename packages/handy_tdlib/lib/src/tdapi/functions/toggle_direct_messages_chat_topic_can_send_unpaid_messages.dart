@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleDirectMessagesChatTopicCanSendUnpaidMessages** *(toggleDirectMessagesChatTopicCanSendUnpaidMessages)* - TDLib function
 ///
-/// Allows to send unpaid messages to the given topic of the channel direct messages chat administered by the current user.
+/// Allows sending unpaid messages to the given topic of the channel direct messages chat administered by the current user.
 ///
 /// * [chatId]: Chat identifier.
 /// * [topicId]: Identifier of the topic.
@@ -14,7 +14,7 @@ final class ToggleDirectMessagesChatTopicCanSendUnpaidMessages
     extends TdFunction {
   /// **ToggleDirectMessagesChatTopicCanSendUnpaidMessages** *(toggleDirectMessagesChatTopicCanSendUnpaidMessages)* - TDLib function
   ///
-  /// Allows to send unpaid messages to the given topic of the channel direct messages chat administered by the current user.
+  /// Allows sending unpaid messages to the given topic of the channel direct messages chat administered by the current user.
   ///
   /// * [chatId]: Chat identifier.
   /// * [topicId]: Identifier of the topic.

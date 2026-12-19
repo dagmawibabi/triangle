@@ -6,11 +6,11 @@ part of '../tdapi.dart';
 ///
 /// * [currency]: ISO 4217 currency code.
 /// * [priceParts]: A list of objects used to calculate the total price of the product.
-/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debiting for subscription invoices; 0 if the invoice doesn't create subscription.
+/// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits for subscription invoices; 0 if the invoice doesn't create a subscription.
 /// * [maxTipAmount]: The maximum allowed amount of tip in the smallest units of the currency.
 /// * [suggestedTipAmounts]: Suggested amounts of tip in the smallest units of the currency.
-/// * [recurringPaymentTermsOfServiceUrl]: An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before allowed to pay.
-/// * [termsOfServiceUrl]: An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before allowed to pay.
+/// * [recurringPaymentTermsOfServiceUrl]: An HTTP URL with terms of service for recurring payments.. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before being allowed to pay.
+/// * [termsOfServiceUrl]: An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before being allowed to pay.
 /// * [isTest]: True, if the payment is a test payment.
 /// * [needName]: True, if the user's name is needed for payment.
 /// * [needPhoneNumber]: True, if the user's phone number is needed for payment.
@@ -26,11 +26,11 @@ final class Invoice extends TdObject {
   ///
   /// * [currency]: ISO 4217 currency code.
   /// * [priceParts]: A list of objects used to calculate the total price of the product.
-  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debiting for subscription invoices; 0 if the invoice doesn't create subscription.
+  /// * [subscriptionPeriod]: The number of seconds between consecutive Telegram Star debits for subscription invoices; 0 if the invoice doesn't create a subscription.
   /// * [maxTipAmount]: The maximum allowed amount of tip in the smallest units of the currency.
   /// * [suggestedTipAmounts]: Suggested amounts of tip in the smallest units of the currency.
-  /// * [recurringPaymentTermsOfServiceUrl]: An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before allowed to pay.
-  /// * [termsOfServiceUrl]: An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before allowed to pay.
+  /// * [recurringPaymentTermsOfServiceUrl]: An HTTP URL with terms of service for recurring payments.. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before being allowed to pay.
+  /// * [termsOfServiceUrl]: An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before being allowed to pay.
   /// * [isTest]: True, if the payment is a test payment.
   /// * [needName]: True, if the user's name is needed for payment.
   /// * [needPhoneNumber]: True, if the user's phone number is needed for payment.
@@ -63,7 +63,7 @@ final class Invoice extends TdObject {
   /// A list of objects used to calculate the total price of the product
   final List<LabeledPricePart> priceParts;
 
-  /// The number of seconds between consecutive Telegram Star debiting for subscription invoices; 0 if the invoice doesn't create subscription
+  /// The number of seconds between consecutive Telegram Star debits for subscription invoices; 0 if the invoice doesn't create a subscription
   final int subscriptionPeriod;
 
   /// The maximum allowed amount of tip in the smallest units of the currency
@@ -72,10 +72,10 @@ final class Invoice extends TdObject {
   /// Suggested amounts of tip in the smallest units of the currency
   final List<int> suggestedTipAmounts;
 
-  /// An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before allowed to pay
+  /// An HTTP URL with terms of service for recurring payments.. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before being allowed to pay
   final String recurringPaymentTermsOfServiceUrl;
 
-  /// An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before allowed to pay
+  /// An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before being allowed to pay
   final String termsOfServiceUrl;
 
   /// True, if the payment is a test payment
@@ -154,11 +154,11 @@ final class Invoice extends TdObject {
   /// Properties:
   /// * [currency]: ISO 4217 currency code
   /// * [price_parts]: A list of objects used to calculate the total price of the product
-  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debiting for subscription invoices; 0 if the invoice doesn't create subscription
+  /// * [subscription_period]: The number of seconds between consecutive Telegram Star debits for subscription invoices; 0 if the invoice doesn't create a subscription
   /// * [max_tip_amount]: The maximum allowed amount of tip in the smallest units of the currency
   /// * [suggested_tip_amounts]: Suggested amounts of tip in the smallest units of the currency
-  /// * [recurring_payment_terms_of_service_url]: An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before allowed to pay
-  /// * [terms_of_service_url]: An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before allowed to pay
+  /// * [recurring_payment_terms_of_service_url]: An HTTP URL with terms of service for recurring payments.. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before being allowed to pay
+  /// * [terms_of_service_url]: An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before being allowed to pay
   /// * [is_test]: True, if the payment is a test payment
   /// * [need_name]: True, if the user's name is needed for payment
   /// * [need_phone_number]: True, if the user's phone number is needed for payment

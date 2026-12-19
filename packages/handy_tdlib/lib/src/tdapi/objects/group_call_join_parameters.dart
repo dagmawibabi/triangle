@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [audioSourceId]: Audio channel synchronization source identifier; received from tgcalls.
 /// * [payload]: Group call join payload; received from tgcalls.
-/// * [isMuted]: Pass true to join the call with muted microphone.
+/// * [isMuted]: Pass true to join the call with a muted microphone.
 /// * [isMyVideoEnabled]: Pass true if the user's video is enabled.
 final class GroupCallJoinParameters extends TdObject {
   /// **GroupCallJoinParameters** *(groupCallJoinParameters)* - basic class
@@ -15,7 +15,7 @@ final class GroupCallJoinParameters extends TdObject {
   ///
   /// * [audioSourceId]: Audio channel synchronization source identifier; received from tgcalls.
   /// * [payload]: Group call join payload; received from tgcalls.
-  /// * [isMuted]: Pass true to join the call with muted microphone.
+  /// * [isMuted]: Pass true to join the call with a muted microphone.
   /// * [isMyVideoEnabled]: Pass true if the user's video is enabled.
   const GroupCallJoinParameters({
     required this.audioSourceId,
@@ -30,7 +30,7 @@ final class GroupCallJoinParameters extends TdObject {
   /// Group call join payload; received from tgcalls
   final String payload;
 
-  /// Pass true to join the call with muted microphone
+  /// Pass true to join the call with a muted microphone
   final bool isMuted;
 
   /// Pass true if the user's video is enabled
@@ -62,7 +62,7 @@ final class GroupCallJoinParameters extends TdObject {
   /// Properties:
   /// * [audio_source_id]: Audio channel synchronization source identifier; received from tgcalls
   /// * [payload]: Group call join payload; received from tgcalls
-  /// * [is_muted]: Pass true to join the call with muted microphone
+  /// * [is_muted]: Pass true to join the call with a muted microphone
   /// * [is_my_video_enabled]: Pass true if the user's video is enabled
   GroupCallJoinParameters copyWith({
     int? audioSourceId,

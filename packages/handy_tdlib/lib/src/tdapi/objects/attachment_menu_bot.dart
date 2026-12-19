@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **AttachmentMenuBot** *(attachmentMenuBot)* - basic class
 ///
-/// Represents a bot, which can be added to attachment or side menu.
+/// Represents a bot that can be added to the attachment or side menu.
 ///
 /// * [botUserId]: User identifier of the bot.
-/// * [supportsSelfChat]: True, if the bot supports opening from attachment menu in the chat with the bot.
-/// * [supportsUserChats]: True, if the bot supports opening from attachment menu in private chats with ordinary users.
-/// * [supportsBotChats]: True, if the bot supports opening from attachment menu in private chats with other bots.
-/// * [supportsGroupChats]: True, if the bot supports opening from attachment menu in basic group and supergroup chats.
-/// * [supportsChannelChats]: True, if the bot supports opening from attachment menu in channel chats.
+/// * [supportsSelfChat]: True, if the bot supports opening from the attachment menu in the chat with the bot.
+/// * [supportsUserChats]: True, if the bot supports opening from the attachment menu in private chats with ordinary users.
+/// * [supportsBotChats]: True, if the bot supports opening from the attachment menu in private chats with other bots.
+/// * [supportsGroupChats]: True, if the bot supports opening from the attachment menu in basic group and supergroup chats.
+/// * [supportsChannelChats]: True, if the bot supports opening from the attachment menu in channel chats.
 /// * [requestWriteAccess]: True, if the user must be asked for the permission to send messages to the bot.
-/// * [isAdded]: True, if the bot was explicitly added by the user. If the bot isn't added, then on the first bot launch toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed.
+/// * [isAdded]: True, if the bot was explicitly added by the user.. If the bot isn't added, then, on the first bot launch, toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed.
 /// * [showInAttachmentMenu]: True, if the bot must be shown in the attachment menu.
 /// * [showInSideMenu]: True, if the bot must be shown in the side menu.
-/// * [showDisclaimerInSideMenu]: True, if a disclaimer, why the bot is shown in the side menu, is needed.
-/// * [name]: Name for the bot in attachment menu.
-/// * [nameColor]: Color to highlight selected name of the bot if appropriate; may be null *(optional)*.
+/// * [showDisclaimerInSideMenu]: True, if a disclaimer explaining why the bot is shown in the side menu is needed.
+/// * [name]: Name for the bot in the attachment menu.
+/// * [nameColor]: Color to highlight the selected name of the bot if appropriate; may be null *(optional)*.
 /// * [defaultIcon]: Default icon for the bot in SVG format; may be null *(optional)*.
 /// * [iosStaticIcon]: Icon for the bot in SVG format for the official iOS app; may be null *(optional)*.
 /// * [iosAnimatedIcon]: Icon for the bot in TGS format for the official iOS app; may be null *(optional)*.
@@ -25,26 +25,26 @@ part of '../tdapi.dart';
 /// * [androidSideMenuIcon]: Icon for the bot in SVG format for the official Android app side menu; may be null *(optional)*.
 /// * [macosIcon]: Icon for the bot in TGS format for the official native macOS app; may be null *(optional)*.
 /// * [macosSideMenuIcon]: Icon for the bot in PNG format for the official macOS app side menu; may be null *(optional)*.
-/// * [iconColor]: Color to highlight selected icon of the bot if appropriate; may be null *(optional)*.
+/// * [iconColor]: Color to highlight the selected icon of the bot if appropriate; may be null *(optional)*.
 /// * [webAppPlaceholder]: Default placeholder for opened Web Apps in SVG format; may be null *(optional)*.
 final class AttachmentMenuBot extends TdObject {
   /// **AttachmentMenuBot** *(attachmentMenuBot)* - basic class
   ///
-  /// Represents a bot, which can be added to attachment or side menu.
+  /// Represents a bot that can be added to the attachment or side menu.
   ///
   /// * [botUserId]: User identifier of the bot.
-  /// * [supportsSelfChat]: True, if the bot supports opening from attachment menu in the chat with the bot.
-  /// * [supportsUserChats]: True, if the bot supports opening from attachment menu in private chats with ordinary users.
-  /// * [supportsBotChats]: True, if the bot supports opening from attachment menu in private chats with other bots.
-  /// * [supportsGroupChats]: True, if the bot supports opening from attachment menu in basic group and supergroup chats.
-  /// * [supportsChannelChats]: True, if the bot supports opening from attachment menu in channel chats.
+  /// * [supportsSelfChat]: True, if the bot supports opening from the attachment menu in the chat with the bot.
+  /// * [supportsUserChats]: True, if the bot supports opening from the attachment menu in private chats with ordinary users.
+  /// * [supportsBotChats]: True, if the bot supports opening from the attachment menu in private chats with other bots.
+  /// * [supportsGroupChats]: True, if the bot supports opening from the attachment menu in basic group and supergroup chats.
+  /// * [supportsChannelChats]: True, if the bot supports opening from the attachment menu in channel chats.
   /// * [requestWriteAccess]: True, if the user must be asked for the permission to send messages to the bot.
-  /// * [isAdded]: True, if the bot was explicitly added by the user. If the bot isn't added, then on the first bot launch toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed.
+  /// * [isAdded]: True, if the bot was explicitly added by the user.. If the bot isn't added, then, on the first bot launch, toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed.
   /// * [showInAttachmentMenu]: True, if the bot must be shown in the attachment menu.
   /// * [showInSideMenu]: True, if the bot must be shown in the side menu.
-  /// * [showDisclaimerInSideMenu]: True, if a disclaimer, why the bot is shown in the side menu, is needed.
-  /// * [name]: Name for the bot in attachment menu.
-  /// * [nameColor]: Color to highlight selected name of the bot if appropriate; may be null *(optional)*.
+  /// * [showDisclaimerInSideMenu]: True, if a disclaimer explaining why the bot is shown in the side menu is needed.
+  /// * [name]: Name for the bot in the attachment menu.
+  /// * [nameColor]: Color to highlight the selected name of the bot if appropriate; may be null *(optional)*.
   /// * [defaultIcon]: Default icon for the bot in SVG format; may be null *(optional)*.
   /// * [iosStaticIcon]: Icon for the bot in SVG format for the official iOS app; may be null *(optional)*.
   /// * [iosAnimatedIcon]: Icon for the bot in TGS format for the official iOS app; may be null *(optional)*.
@@ -53,7 +53,7 @@ final class AttachmentMenuBot extends TdObject {
   /// * [androidSideMenuIcon]: Icon for the bot in SVG format for the official Android app side menu; may be null *(optional)*.
   /// * [macosIcon]: Icon for the bot in TGS format for the official native macOS app; may be null *(optional)*.
   /// * [macosSideMenuIcon]: Icon for the bot in PNG format for the official macOS app side menu; may be null *(optional)*.
-  /// * [iconColor]: Color to highlight selected icon of the bot if appropriate; may be null *(optional)*.
+  /// * [iconColor]: Color to highlight the selected icon of the bot if appropriate; may be null *(optional)*.
   /// * [webAppPlaceholder]: Default placeholder for opened Web Apps in SVG format; may be null *(optional)*.
   const AttachmentMenuBot({
     required this.botUserId,
@@ -86,25 +86,25 @@ final class AttachmentMenuBot extends TdObject {
   /// User identifier of the bot
   final int botUserId;
 
-  /// True, if the bot supports opening from attachment menu in the chat with the bot
+  /// True, if the bot supports opening from the attachment menu in the chat with the bot
   final bool supportsSelfChat;
 
-  /// True, if the bot supports opening from attachment menu in private chats with ordinary users
+  /// True, if the bot supports opening from the attachment menu in private chats with ordinary users
   final bool supportsUserChats;
 
-  /// True, if the bot supports opening from attachment menu in private chats with other bots
+  /// True, if the bot supports opening from the attachment menu in private chats with other bots
   final bool supportsBotChats;
 
-  /// True, if the bot supports opening from attachment menu in basic group and supergroup chats
+  /// True, if the bot supports opening from the attachment menu in basic group and supergroup chats
   final bool supportsGroupChats;
 
-  /// True, if the bot supports opening from attachment menu in channel chats
+  /// True, if the bot supports opening from the attachment menu in channel chats
   final bool supportsChannelChats;
 
   /// True, if the user must be asked for the permission to send messages to the bot
   final bool requestWriteAccess;
 
-  /// True, if the bot was explicitly added by the user. If the bot isn't added, then on the first bot launch toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed
+  /// True, if the bot was explicitly added by the user.. If the bot isn't added, then, on the first bot launch, toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed
   final bool isAdded;
 
   /// True, if the bot must be shown in the attachment menu
@@ -113,13 +113,13 @@ final class AttachmentMenuBot extends TdObject {
   /// True, if the bot must be shown in the side menu
   final bool showInSideMenu;
 
-  /// True, if a disclaimer, why the bot is shown in the side menu, is needed
+  /// True, if a disclaimer explaining why the bot is shown in the side menu is needed
   final bool showDisclaimerInSideMenu;
 
-  /// Name for the bot in attachment menu
+  /// Name for the bot in the attachment menu
   final String name;
 
-  /// Color to highlight selected name of the bot if appropriate; may be null
+  /// Color to highlight the selected name of the bot if appropriate; may be null
   final AttachmentMenuBotColor? nameColor;
 
   /// Default icon for the bot in SVG format; may be null
@@ -146,7 +146,7 @@ final class AttachmentMenuBot extends TdObject {
   /// Icon for the bot in PNG format for the official macOS app side menu; may be null
   final File? macosSideMenuIcon;
 
-  /// Color to highlight selected icon of the bot if appropriate; may be null
+  /// Color to highlight the selected icon of the bot if appropriate; may be null
   final AttachmentMenuBotColor? iconColor;
 
   /// Default placeholder for opened Web Apps in SVG format; may be null
@@ -247,18 +247,18 @@ final class AttachmentMenuBot extends TdObject {
   ///
   /// Properties:
   /// * [bot_user_id]: User identifier of the bot
-  /// * [supports_self_chat]: True, if the bot supports opening from attachment menu in the chat with the bot
-  /// * [supports_user_chats]: True, if the bot supports opening from attachment menu in private chats with ordinary users
-  /// * [supports_bot_chats]: True, if the bot supports opening from attachment menu in private chats with other bots
-  /// * [supports_group_chats]: True, if the bot supports opening from attachment menu in basic group and supergroup chats
-  /// * [supports_channel_chats]: True, if the bot supports opening from attachment menu in channel chats
+  /// * [supports_self_chat]: True, if the bot supports opening from the attachment menu in the chat with the bot
+  /// * [supports_user_chats]: True, if the bot supports opening from the attachment menu in private chats with ordinary users
+  /// * [supports_bot_chats]: True, if the bot supports opening from the attachment menu in private chats with other bots
+  /// * [supports_group_chats]: True, if the bot supports opening from the attachment menu in basic group and supergroup chats
+  /// * [supports_channel_chats]: True, if the bot supports opening from the attachment menu in channel chats
   /// * [request_write_access]: True, if the user must be asked for the permission to send messages to the bot
-  /// * [is_added]: True, if the bot was explicitly added by the user. If the bot isn't added, then on the first bot launch toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed
+  /// * [is_added]: True, if the bot was explicitly added by the user.. If the bot isn't added, then, on the first bot launch, toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed
   /// * [show_in_attachment_menu]: True, if the bot must be shown in the attachment menu
   /// * [show_in_side_menu]: True, if the bot must be shown in the side menu
-  /// * [show_disclaimer_in_side_menu]: True, if a disclaimer, why the bot is shown in the side menu, is needed
-  /// * [name]: Name for the bot in attachment menu
-  /// * [name_color]: Color to highlight selected name of the bot if appropriate; may be null
+  /// * [show_disclaimer_in_side_menu]: True, if a disclaimer explaining why the bot is shown in the side menu is needed
+  /// * [name]: Name for the bot in the attachment menu
+  /// * [name_color]: Color to highlight the selected name of the bot if appropriate; may be null
   /// * [default_icon]: Default icon for the bot in SVG format; may be null
   /// * [ios_static_icon]: Icon for the bot in SVG format for the official iOS app; may be null
   /// * [ios_animated_icon]: Icon for the bot in TGS format for the official iOS app; may be null
@@ -267,7 +267,7 @@ final class AttachmentMenuBot extends TdObject {
   /// * [android_side_menu_icon]: Icon for the bot in SVG format for the official Android app side menu; may be null
   /// * [macos_icon]: Icon for the bot in TGS format for the official native macOS app; may be null
   /// * [macos_side_menu_icon]: Icon for the bot in PNG format for the official macOS app side menu; may be null
-  /// * [icon_color]: Color to highlight selected icon of the bot if appropriate; may be null
+  /// * [icon_color]: Color to highlight the selected icon of the bot if appropriate; may be null
   /// * [web_app_placeholder]: Default placeholder for opened Web Apps in SVG format; may be null
   AttachmentMenuBot copyWith({
     int? botUserId,

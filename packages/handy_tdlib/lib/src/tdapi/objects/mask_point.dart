@@ -53,11 +53,11 @@ sealed class MaskPoint extends TdObject {
 
 /// **MaskPointForehead** *(maskPointForehead)* - child of MaskPoint
 ///
-/// The mask is placed relatively to the forehead.
+/// The mask is placed relative to the forehead.
 final class MaskPointForehead extends MaskPoint {
   /// **MaskPointForehead** *(maskPointForehead)* - child of MaskPoint
   ///
-  /// The mask is placed relatively to the forehead.
+  /// The mask is placed relative to the forehead.
   const MaskPointForehead();
 
   /// Parse from a json
@@ -90,11 +90,11 @@ final class MaskPointForehead extends MaskPoint {
 
 /// **MaskPointEyes** *(maskPointEyes)* - child of MaskPoint
 ///
-/// The mask is placed relatively to the eyes.
+/// The mask is placed relative to the eyes.
 final class MaskPointEyes extends MaskPoint {
   /// **MaskPointEyes** *(maskPointEyes)* - child of MaskPoint
   ///
-  /// The mask is placed relatively to the eyes.
+  /// The mask is placed relative to the eyes.
   const MaskPointEyes();
 
   /// Parse from a json
@@ -127,11 +127,11 @@ final class MaskPointEyes extends MaskPoint {
 
 /// **MaskPointMouth** *(maskPointMouth)* - child of MaskPoint
 ///
-/// The mask is placed relatively to the mouth.
+/// The mask is placed relative to the mouth.
 final class MaskPointMouth extends MaskPoint {
   /// **MaskPointMouth** *(maskPointMouth)* - child of MaskPoint
   ///
-  /// The mask is placed relatively to the mouth.
+  /// The mask is placed relative to the mouth.
   const MaskPointMouth();
 
   /// Parse from a json
@@ -164,11 +164,11 @@ final class MaskPointMouth extends MaskPoint {
 
 /// **MaskPointChin** *(maskPointChin)* - child of MaskPoint
 ///
-/// The mask is placed relatively to the chin.
+/// The mask is placed relative to the chin.
 final class MaskPointChin extends MaskPoint {
   /// **MaskPointChin** *(maskPointChin)* - child of MaskPoint
   ///
-  /// The mask is placed relatively to the chin.
+  /// The mask is placed relative to the chin.
   const MaskPointChin();
 
   /// Parse from a json

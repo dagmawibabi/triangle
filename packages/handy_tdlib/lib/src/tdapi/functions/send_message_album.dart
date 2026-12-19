@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **SendMessageAlbum** *(sendMessageAlbum)* - TDLib function
 ///
-/// Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo and video messages can be grouped into an album.. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+/// Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo, and video messages can be grouped into an album.. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
 ///
 /// * [chatId]: Target chat.
 /// * [topicId]: Topic in which the messages will be sent; pass null if none *(optional)*.
-/// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
 /// * [options]: Options to be used to send the messages; pass null to use default options *(optional)*.
 /// * [inputMessageContents]: Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of show_caption_above_media.
 ///
@@ -14,11 +14,11 @@ part of '../tdapi.dart';
 final class SendMessageAlbum extends TdFunction {
   /// **SendMessageAlbum** *(sendMessageAlbum)* - TDLib function
   ///
-  /// Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo and video messages can be grouped into an album.. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+  /// Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo, and video messages can be grouped into an album.. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
   ///
   /// * [chatId]: Target chat.
   /// * [topicId]: Topic in which the messages will be sent; pass null if none *(optional)*.
-  /// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
   /// * [options]: Options to be used to send the messages; pass null to use default options *(optional)*.
   /// * [inputMessageContents]: Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of show_caption_above_media.
   ///
@@ -37,7 +37,7 @@ final class SendMessageAlbum extends TdFunction {
   /// Topic in which the messages will be sent; pass null if none
   final MessageTopic? topicId;
 
-  /// Information about the message or story to be replied; pass null if none
+  /// Information about the message or story to be replied to; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Options to be used to send the messages; pass null to use default options
@@ -66,7 +66,7 @@ final class SendMessageAlbum extends TdFunction {
   /// Properties:
   /// * [chat_id]: Target chat
   /// * [topic_id]: Topic in which the messages will be sent; pass null if none
-  /// * [reply_to]: Information about the message or story to be replied; pass null if none
+  /// * [reply_to]: Information about the message or story to be replied to; pass null if none
   /// * [options]: Options to be used to send the messages; pass null to use default options
   /// * [input_message_contents]: Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of show_caption_above_media
   SendMessageAlbum copyWith({

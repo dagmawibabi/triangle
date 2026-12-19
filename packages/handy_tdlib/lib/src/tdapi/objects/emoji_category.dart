@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Describes an emoji category.
 ///
 /// * [name]: Name of the category.
-/// * [icon]: Custom emoji sticker, which represents icon of the category.
+/// * [icon]: Custom emoji sticker that represents the icon of the category.
 /// * [source]: Source of stickers for the emoji category.
 /// * [isGreeting]: True, if the category must be shown first when choosing a sticker for the start page.
 final class EmojiCategory extends TdObject {
@@ -14,7 +14,7 @@ final class EmojiCategory extends TdObject {
   /// Describes an emoji category.
   ///
   /// * [name]: Name of the category.
-  /// * [icon]: Custom emoji sticker, which represents icon of the category.
+  /// * [icon]: Custom emoji sticker that represents the icon of the category.
   /// * [source]: Source of stickers for the emoji category.
   /// * [isGreeting]: True, if the category must be shown first when choosing a sticker for the start page.
   const EmojiCategory({
@@ -27,7 +27,7 @@ final class EmojiCategory extends TdObject {
   /// Name of the category
   final String name;
 
-  /// Custom emoji sticker, which represents icon of the category
+  /// Custom emoji sticker that represents the icon of the category
   final Sticker icon;
 
   /// Source of stickers for the emoji category
@@ -60,7 +60,7 @@ final class EmojiCategory extends TdObject {
   ///
   /// Properties:
   /// * [name]: Name of the category
-  /// * [icon]: Custom emoji sticker, which represents icon of the category
+  /// * [icon]: Custom emoji sticker that represents the icon of the category
   /// * [source]: Source of stickers for the emoji category
   /// * [is_greeting]: True, if the category must be shown first when choosing a sticker for the start page
   EmojiCategory copyWith({

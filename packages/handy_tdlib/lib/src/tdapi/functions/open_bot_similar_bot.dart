@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Informs TDLib that a bot was opened from the list of similar bots.
 ///
-/// * [botUserId]: Identifier of the original bot, which similar bots were requested.
+/// * [botUserId]: Identifier of the original bot for which similar bots were requested.
 /// * [openedBotUserId]: Identifier of the opened bot.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class OpenBotSimilarBot extends TdFunction {
   ///
   /// Informs TDLib that a bot was opened from the list of similar bots.
   ///
-  /// * [botUserId]: Identifier of the original bot, which similar bots were requested.
+  /// * [botUserId]: Identifier of the original bot for which similar bots were requested.
   /// * [openedBotUserId]: Identifier of the opened bot.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class OpenBotSimilarBot extends TdFunction {
     required this.openedBotUserId,
   });
 
-  /// Identifier of the original bot, which similar bots were requested
+  /// Identifier of the original bot for which similar bots were requested
   final int botUserId;
 
   /// Identifier of the opened bot
@@ -42,7 +42,7 @@ final class OpenBotSimilarBot extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [bot_user_id]: Identifier of the original bot, which similar bots were requested
+  /// * [bot_user_id]: Identifier of the original bot for which similar bots were requested
   /// * [opened_bot_user_id]: Identifier of the opened bot
   OpenBotSimilarBot copyWith({
     int? botUserId,

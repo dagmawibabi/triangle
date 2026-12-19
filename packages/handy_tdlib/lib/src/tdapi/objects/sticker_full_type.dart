@@ -171,14 +171,14 @@ final class StickerFullTypeMask extends StickerFullType {
 /// The sticker is a custom emoji to be used inside message text and caption. Currently, only Telegram Premium users can use custom emoji.
 ///
 /// * [customEmojiId]: Identifier of the custom emoji.
-/// * [needsRepainting]: True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos, or another appropriate color in other places.
+/// * [needsRepainting]: True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos,. or another appropriate color in other places.
 final class StickerFullTypeCustomEmoji extends StickerFullType {
   /// **StickerFullTypeCustomEmoji** *(stickerFullTypeCustomEmoji)* - child of StickerFullType
   ///
   /// The sticker is a custom emoji to be used inside message text and caption. Currently, only Telegram Premium users can use custom emoji.
   ///
   /// * [customEmojiId]: Identifier of the custom emoji.
-  /// * [needsRepainting]: True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos, or another appropriate color in other places.
+  /// * [needsRepainting]: True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos,. or another appropriate color in other places.
   const StickerFullTypeCustomEmoji({
     required this.customEmojiId,
     required this.needsRepainting,
@@ -187,7 +187,7 @@ final class StickerFullTypeCustomEmoji extends StickerFullType {
   /// Identifier of the custom emoji
   final int customEmojiId;
 
-  /// True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos, or another appropriate color in other places
+  /// True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos,. or another appropriate color in other places
   final bool needsRepainting;
 
   /// Parse from a json
@@ -213,7 +213,7 @@ final class StickerFullTypeCustomEmoji extends StickerFullType {
   ///
   /// Properties:
   /// * [custom_emoji_id]: Identifier of the custom emoji
-  /// * [needs_repainting]: True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos, or another appropriate color in other places
+  /// * [needs_repainting]: True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos,. or another appropriate color in other places
   @override
   StickerFullTypeCustomEmoji copyWith({
     int? customEmojiId,

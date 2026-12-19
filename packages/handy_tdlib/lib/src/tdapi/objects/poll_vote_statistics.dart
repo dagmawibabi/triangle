@@ -2,22 +2,22 @@ part of '../tdapi.dart';
 
 /// **PollVoteStatistics** *(pollVoteStatistics)* - basic class
 ///
-/// A detailed statistics about poll votes.
+/// Detailed statistics about poll votes.
 ///
-/// * [voteGraph]: A graph containing distribution of votes in the poll.
+/// * [voteGraph]: A graph containing the distribution of votes in the poll.
 final class PollVoteStatistics extends TdObject {
   /// **PollVoteStatistics** *(pollVoteStatistics)* - basic class
   ///
-  /// A detailed statistics about poll votes.
+  /// Detailed statistics about poll votes.
   ///
-  /// * [voteGraph]: A graph containing distribution of votes in the poll.
+  /// * [voteGraph]: A graph containing the distribution of votes in the poll.
   const PollVoteStatistics({
     required this.voteGraph,
     this.extra,
     this.clientId,
   });
 
-  /// A graph containing distribution of votes in the poll
+  /// A graph containing the distribution of votes in the poll
   final StatisticalGraph voteGraph;
 
   /// [extra] callback sign
@@ -48,7 +48,7 @@ final class PollVoteStatistics extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [vote_graph]: A graph containing distribution of votes in the poll
+  /// * [vote_graph]: A graph containing the distribution of votes in the poll
   PollVoteStatistics copyWith({
     StatisticalGraph? voteGraph,
     dynamic extra,

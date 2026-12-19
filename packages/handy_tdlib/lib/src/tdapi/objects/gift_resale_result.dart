@@ -47,13 +47,13 @@ sealed class GiftResaleResult extends TdObject {
 
 /// **GiftResaleResultOk** *(giftResaleResultOk)* - child of GiftResaleResult
 ///
-/// Operation was successfully completed.
+/// The operation was successfully completed.
 ///
 /// * [receivedGiftId]: Unique identifier of the received gift; only for the gifts sent to the current user.
 final class GiftResaleResultOk extends GiftResaleResult {
   /// **GiftResaleResultOk** *(giftResaleResultOk)* - child of GiftResaleResult
   ///
-  /// Operation was successfully completed.
+  /// The operation was successfully completed.
   ///
   /// * [receivedGiftId]: Unique identifier of the received gift; only for the gifts sent to the current user.
   const GiftResaleResultOk({
@@ -120,13 +120,13 @@ final class GiftResaleResultOk extends GiftResaleResult {
 
 /// **GiftResaleResultPriceIncreased** *(giftResaleResultPriceIncreased)* - child of GiftResaleResult
 ///
-/// Operation has failed, because price has increased. If the price has decreased, then the buying will succeed anyway.
+/// The operation has failed because the price has increased. If the price has decreased, then the buying will succeed anyway.
 ///
 /// * [price]: New price for the gift.
 final class GiftResaleResultPriceIncreased extends GiftResaleResult {
   /// **GiftResaleResultPriceIncreased** *(giftResaleResultPriceIncreased)* - child of GiftResaleResult
   ///
-  /// Operation has failed, because price has increased. If the price has decreased, then the buying will succeed anyway.
+  /// The operation has failed because the price has increased. If the price has decreased, then the buying will succeed anyway.
   ///
   /// * [price]: New price for the gift.
   const GiftResaleResultPriceIncreased({

@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetAuthorizationState** *(getAuthorizationState)* - TDLib function
 ///
-/// Returns the current authorization state. This is an offline method. For informational purposes only. Use updateAuthorizationState instead to maintain the current authorization state. Can be called before initialization.
+/// Returns the current authorization state. This is an offline method. For informational purposes only.. Use updateAuthorizationState instead to maintain the current authorization state. Can be called before initialization.
 ///
 /// [AuthorizationState] is returned on completion.
 final class GetAuthorizationState extends TdFunction {
   /// **GetAuthorizationState** *(getAuthorizationState)* - TDLib function
   ///
-  /// Returns the current authorization state. This is an offline method. For informational purposes only. Use updateAuthorizationState instead to maintain the current authorization state. Can be called before initialization.
+  /// Returns the current authorization state. This is an offline method. For informational purposes only.. Use updateAuthorizationState instead to maintain the current authorization state. Can be called before initialization.
   ///
   /// [AuthorizationState] is returned on completion.
   const GetAuthorizationState();

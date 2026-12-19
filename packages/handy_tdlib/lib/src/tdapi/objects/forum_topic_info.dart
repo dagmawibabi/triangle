@@ -12,8 +12,8 @@ part of '../tdapi.dart';
 /// * [creatorId]: Identifier of the creator of the topic.
 /// * [isGeneral]: True, if the topic is the General topic.
 /// * [isOutgoing]: True, if the topic was created by the current user.
-/// * [isClosed]: True, if the topic is closed. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there.
-/// * [isHidden]: True, if the topic is hidden above the topic list and closed; for General topic only.
+/// * [isClosed]: True, if the topic is closed.. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there.
+/// * [isHidden]: True, if the topic is hidden above the topic list and closed; for the General topic only.
 /// * [isNameImplicit]: True, if the name of the topic wasn't added explicitly.
 final class ForumTopicInfo extends TdObject {
   /// **ForumTopicInfo** *(forumTopicInfo)* - basic class
@@ -28,8 +28,8 @@ final class ForumTopicInfo extends TdObject {
   /// * [creatorId]: Identifier of the creator of the topic.
   /// * [isGeneral]: True, if the topic is the General topic.
   /// * [isOutgoing]: True, if the topic was created by the current user.
-  /// * [isClosed]: True, if the topic is closed. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there.
-  /// * [isHidden]: True, if the topic is hidden above the topic list and closed; for General topic only.
+  /// * [isClosed]: True, if the topic is closed.. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there.
+  /// * [isHidden]: True, if the topic is hidden above the topic list and closed; for the General topic only.
   /// * [isNameImplicit]: True, if the name of the topic wasn't added explicitly.
   const ForumTopicInfo({
     required this.chatId,
@@ -71,10 +71,10 @@ final class ForumTopicInfo extends TdObject {
   /// True, if the topic was created by the current user
   final bool isOutgoing;
 
-  /// True, if the topic is closed. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there
+  /// True, if the topic is closed.. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there
   final bool isClosed;
 
-  /// True, if the topic is hidden above the topic list and closed; for General topic only
+  /// True, if the topic is hidden above the topic list and closed; for the General topic only
   final bool isHidden;
 
   /// True, if the name of the topic wasn't added explicitly
@@ -135,8 +135,8 @@ final class ForumTopicInfo extends TdObject {
   /// * [creator_id]: Identifier of the creator of the topic
   /// * [is_general]: True, if the topic is the General topic
   /// * [is_outgoing]: True, if the topic was created by the current user
-  /// * [is_closed]: True, if the topic is closed. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there
-  /// * [is_hidden]: True, if the topic is hidden above the topic list and closed; for General topic only
+  /// * [is_closed]: True, if the topic is closed.. If the topic is closed, then the user must have can_manage_topics administrator right in the supergroup or must be the creator of the topic to send messages there
+  /// * [is_hidden]: True, if the topic is hidden above the topic list and closed; for the General topic only
   /// * [is_name_implicit]: True, if the name of the topic wasn't added explicitly
   ForumTopicInfo copyWith({
     int? chatId,

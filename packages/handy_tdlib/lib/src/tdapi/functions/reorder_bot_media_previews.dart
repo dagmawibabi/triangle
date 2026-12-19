@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReorderBotMediaPreviews** *(reorderBotMediaPreviews)* - TDLib function
 ///
-/// Changes order of media previews in the list of media previews of a bot.
+/// Changes the order of media previews in the list of media previews of a bot.
 ///
 /// * [botUserId]: Identifier of the target bot. The bot must be owned and must have the main Web App.
 /// * [languageCode]: Language code of the media previews to reorder.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class ReorderBotMediaPreviews extends TdFunction {
   /// **ReorderBotMediaPreviews** *(reorderBotMediaPreviews)* - TDLib function
   ///
-  /// Changes order of media previews in the list of media previews of a bot.
+  /// Changes the order of media previews in the list of media previews of a bot.
   ///
   /// * [botUserId]: Identifier of the target bot. The bot must be owned and must have the main Web App.
   /// * [languageCode]: Language code of the media previews to reorder.

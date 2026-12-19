@@ -18,7 +18,7 @@ part of '../tdapi.dart';
 /// * [deviceModel]: Model of the device the application has been run or is running on, as provided by the application.
 /// * [platform]: Operating system the application has been run or is running on, as provided by the application.
 /// * [systemVersion]: Version of the operating system the application has been run or is running on, as provided by the application.
-/// * [logInDate]: Point in time (Unix timestamp) when the user has logged in.
+/// * [logInDate]: Point in time (Unix timestamp) when the user logged in.
 /// * [lastActiveDate]: Point in time (Unix timestamp) when the session was last used.
 /// * [ipAddress]: IP address from which the session was created, in human-readable format.
 /// * [location]: A human-readable description of the location from which the session was created, based on the IP address.
@@ -41,7 +41,7 @@ final class Session extends TdObject {
   /// * [deviceModel]: Model of the device the application has been run or is running on, as provided by the application.
   /// * [platform]: Operating system the application has been run or is running on, as provided by the application.
   /// * [systemVersion]: Version of the operating system the application has been run or is running on, as provided by the application.
-  /// * [logInDate]: Point in time (Unix timestamp) when the user has logged in.
+  /// * [logInDate]: Point in time (Unix timestamp) when the user logged in.
   /// * [lastActiveDate]: Point in time (Unix timestamp) when the session was last used.
   /// * [ipAddress]: IP address from which the session was created, in human-readable format.
   /// * [location]: A human-readable description of the location from which the session was created, based on the IP address.
@@ -110,7 +110,7 @@ final class Session extends TdObject {
   /// Version of the operating system the application has been run or is running on, as provided by the application
   final String systemVersion;
 
-  /// Point in time (Unix timestamp) when the user has logged in
+  /// Point in time (Unix timestamp) when the user logged in
   final int logInDate;
 
   /// Point in time (Unix timestamp) when the session was last used
@@ -197,7 +197,7 @@ final class Session extends TdObject {
   /// * [device_model]: Model of the device the application has been run or is running on, as provided by the application
   /// * [platform]: Operating system the application has been run or is running on, as provided by the application
   /// * [system_version]: Version of the operating system the application has been run or is running on, as provided by the application
-  /// * [log_in_date]: Point in time (Unix timestamp) when the user has logged in
+  /// * [log_in_date]: Point in time (Unix timestamp) when the user logged in
   /// * [last_active_date]: Point in time (Unix timestamp) when the session was last used
   /// * [ip_address]: IP address from which the session was created, in human-readable format
   /// * [location]: A human-readable description of the location from which the session was created, based on the IP address

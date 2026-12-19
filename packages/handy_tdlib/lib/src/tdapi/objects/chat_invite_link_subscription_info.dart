@@ -2,32 +2,32 @@ part of '../tdapi.dart';
 
 /// **ChatInviteLinkSubscriptionInfo** *(chatInviteLinkSubscriptionInfo)* - basic class
 ///
-/// Contains information about subscription plan that must be paid by the user to use a chat invite link.
+/// Contains information about the subscription plan that must be paid for by the user to use a chat invite link.
 ///
-/// * [pricing]: Information about subscription plan that must be paid by the user to use the link.
+/// * [pricing]: Information about the subscription plan that must be paid for by the user to use the link.
 /// * [canReuse]: True, if the user has already paid for the subscription and can use joinChatByInviteLink to join the subscribed chat again.
-/// * [formId]: Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid.
+/// * [formId]: Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid for.
 final class ChatInviteLinkSubscriptionInfo extends TdObject {
   /// **ChatInviteLinkSubscriptionInfo** *(chatInviteLinkSubscriptionInfo)* - basic class
   ///
-  /// Contains information about subscription plan that must be paid by the user to use a chat invite link.
+  /// Contains information about the subscription plan that must be paid for by the user to use a chat invite link.
   ///
-  /// * [pricing]: Information about subscription plan that must be paid by the user to use the link.
+  /// * [pricing]: Information about the subscription plan that must be paid for by the user to use the link.
   /// * [canReuse]: True, if the user has already paid for the subscription and can use joinChatByInviteLink to join the subscribed chat again.
-  /// * [formId]: Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid.
+  /// * [formId]: Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid for.
   const ChatInviteLinkSubscriptionInfo({
     required this.pricing,
     required this.canReuse,
     required this.formId,
   });
 
-  /// Information about subscription plan that must be paid by the user to use the link
+  /// Information about the subscription plan that must be paid for by the user to use the link
   final StarSubscriptionPricing pricing;
 
   /// True, if the user has already paid for the subscription and can use joinChatByInviteLink to join the subscribed chat again
   final bool canReuse;
 
-  /// Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid
+  /// Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid for
   final int formId;
 
   /// Parse from a json
@@ -54,9 +54,9 @@ final class ChatInviteLinkSubscriptionInfo extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [pricing]: Information about subscription plan that must be paid by the user to use the link
+  /// * [pricing]: Information about the subscription plan that must be paid for by the user to use the link
   /// * [can_reuse]: True, if the user has already paid for the subscription and can use joinChatByInviteLink to join the subscribed chat again
-  /// * [form_id]: Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid
+  /// * [form_id]: Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid for
   ChatInviteLinkSubscriptionInfo copyWith({
     StarSubscriptionPricing? pricing,
     bool? canReuse,

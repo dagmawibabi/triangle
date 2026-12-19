@@ -957,6 +957,19 @@ class ToolDetailScreen extends ConsumerWidget {
                   activeThumbColor: tool.destructive ? AppColors.danger : null,
                   onChanged: switches.editable(tool) ? (v) => switches.set(tool, v) : null,
                 ),
+                if (tool.name.startsWith('browser_')) ...[
+                  const Divider(indent: Space.l, endIndent: Space.l),
+                  SwitchListTile(
+                    title: const Text('Fresh browser for each chat'),
+                    subtitle: Text(
+                      'When a different chat uses the browser, it starts clean: no pages, cookies or sign-ins from '
+                      'the last one. Off, every chat shares one browser.',
+                      style: context.text.bodySmall,
+                    ),
+                    value: ref.watch(settingsProvider).freshBrowserPerChat,
+                    onChanged: ref.read(settingsProvider.notifier).setFreshBrowserPerChat,
+                  ),
+                ],
                 if (needs.isNotEmpty) ...[
                   const Divider(indent: Space.l, endIndent: Space.l),
                   for (final need in needs)

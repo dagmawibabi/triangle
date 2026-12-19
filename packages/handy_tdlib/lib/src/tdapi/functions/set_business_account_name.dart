@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Changes the first and last name of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 /// * [firstName]: The new value of the first name for the business account; 1-64 characters.
 /// * [lastName]: The new value of the optional last name for the business account; 0-64 characters.
 ///
@@ -14,7 +14,7 @@ final class SetBusinessAccountName extends TdFunction {
   ///
   /// Changes the first and last name of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   /// * [firstName]: The new value of the first name for the business account; 1-64 characters.
   /// * [lastName]: The new value of the optional last name for the business account; 0-64 characters.
   ///
@@ -25,7 +25,7 @@ final class SetBusinessAccountName extends TdFunction {
     required this.lastName,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// The new value of the first name for the business account; 1-64 characters
@@ -49,7 +49,7 @@ final class SetBusinessAccountName extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   /// * [first_name]: The new value of the first name for the business account; 1-64 characters
   /// * [last_name]: The new value of the optional last name for the business account; 0-64 characters
   SetBusinessAccountName copyWith({

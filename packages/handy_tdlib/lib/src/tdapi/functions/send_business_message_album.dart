@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **SendBusinessMessageAlbum** *(sendBusinessMessageAlbum)* - TDLib function
 ///
-/// Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only. Currently, only audio, document, photo and video messages can be grouped into an album.. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+/// Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only.. Currently, only audio, document, photo, and video messages can be grouped into an album.. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request.
 /// * [chatId]: Target chat.
-/// * [replyTo]: Information about the message to be replied; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message to be replied to; pass null if none *(optional)*.
 /// * [disableNotification]: Pass true to disable notification for the message.
 /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving.
 /// * [effectId]: Identifier of the effect to apply to the message.
@@ -16,11 +16,11 @@ part of '../tdapi.dart';
 final class SendBusinessMessageAlbum extends TdFunction {
   /// **SendBusinessMessageAlbum** *(sendBusinessMessageAlbum)* - TDLib function
   ///
-  /// Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only. Currently, only audio, document, photo and video messages can be grouped into an album.. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+  /// Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only.. Currently, only audio, document, photo, and video messages can be grouped into an album.. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request.
   /// * [chatId]: Target chat.
-  /// * [replyTo]: Information about the message to be replied; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message to be replied to; pass null if none *(optional)*.
   /// * [disableNotification]: Pass true to disable notification for the message.
   /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving.
   /// * [effectId]: Identifier of the effect to apply to the message.
@@ -37,13 +37,13 @@ final class SendBusinessMessageAlbum extends TdFunction {
     required this.inputMessageContents,
   });
 
-  /// Unique identifier of business connection on behalf of which to send the request
+  /// Unique identifier of the business connection on behalf of which to send the request
   final String businessConnectionId;
 
   /// Target chat
   final int chatId;
 
-  /// Information about the message to be replied; pass null if none
+  /// Information about the message to be replied to; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Pass true to disable notification for the message
@@ -78,9 +78,9 @@ final class SendBusinessMessageAlbum extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which to send the request
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which to send the request
   /// * [chat_id]: Target chat
-  /// * [reply_to]: Information about the message to be replied; pass null if none
+  /// * [reply_to]: Information about the message to be replied to; pass null if none
   /// * [disable_notification]: Pass true to disable notification for the message
   /// * [protect_content]: Pass true if the content of the message must be protected from forwarding and saving
   /// * [effect_id]: Identifier of the effect to apply to the message

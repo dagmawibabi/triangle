@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Represents a reaction applied to a message.
 ///
 /// * [type]: Type of the reaction.
-/// * [senderId]: Identifier of the chat member, applied the reaction.
+/// * [senderId]: Identifier of the chat member who applied the reaction.
 /// * [isOutgoing]: True, if the reaction was added by the current user.
 /// * [date]: Point in time (Unix timestamp) when the reaction was added.
 final class AddedReaction extends TdObject {
@@ -14,7 +14,7 @@ final class AddedReaction extends TdObject {
   /// Represents a reaction applied to a message.
   ///
   /// * [type]: Type of the reaction.
-  /// * [senderId]: Identifier of the chat member, applied the reaction.
+  /// * [senderId]: Identifier of the chat member who applied the reaction.
   /// * [isOutgoing]: True, if the reaction was added by the current user.
   /// * [date]: Point in time (Unix timestamp) when the reaction was added.
   const AddedReaction({
@@ -27,7 +27,7 @@ final class AddedReaction extends TdObject {
   /// Type of the reaction
   final ReactionType type;
 
-  /// Identifier of the chat member, applied the reaction
+  /// Identifier of the chat member who applied the reaction
   final MessageSender senderId;
 
   /// True, if the reaction was added by the current user
@@ -60,7 +60,7 @@ final class AddedReaction extends TdObject {
   ///
   /// Properties:
   /// * [type]: Type of the reaction
-  /// * [sender_id]: Identifier of the chat member, applied the reaction
+  /// * [sender_id]: Identifier of the chat member who applied the reaction
   /// * [is_outgoing]: True, if the reaction was added by the current user
   /// * [date]: Point in time (Unix timestamp) when the reaction was added
   AddedReaction copyWith({

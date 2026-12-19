@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **ToggleSavedMessagesTopicIsPinned** *(toggleSavedMessagesTopicIsPinned)* - TDLib function
 ///
-/// Changes the pinned state of a Saved Messages topic. There can be up to getOption("pinned_saved_messages_topic_count_max") pinned topics. The limit can be increased with Telegram Premium.
+/// Changes the pinned state of a Saved Messages topic. There can be up to getOption("pinned_saved_messages_topic_count_max") pinned topics.. The limit can be increased with Telegram Premium.
 ///
-/// * [savedMessagesTopicId]: Identifier of Saved Messages topic to pin or unpin.
+/// * [savedMessagesTopicId]: Identifier of the Saved Messages topic to pin or unpin.
 /// * [isPinned]: Pass true to pin the topic; pass false to unpin it.
 ///
 /// [Ok] is returned on completion.
 final class ToggleSavedMessagesTopicIsPinned extends TdFunction {
   /// **ToggleSavedMessagesTopicIsPinned** *(toggleSavedMessagesTopicIsPinned)* - TDLib function
   ///
-  /// Changes the pinned state of a Saved Messages topic. There can be up to getOption("pinned_saved_messages_topic_count_max") pinned topics. The limit can be increased with Telegram Premium.
+  /// Changes the pinned state of a Saved Messages topic. There can be up to getOption("pinned_saved_messages_topic_count_max") pinned topics.. The limit can be increased with Telegram Premium.
   ///
-  /// * [savedMessagesTopicId]: Identifier of Saved Messages topic to pin or unpin.
+  /// * [savedMessagesTopicId]: Identifier of the Saved Messages topic to pin or unpin.
   /// * [isPinned]: Pass true to pin the topic; pass false to unpin it.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class ToggleSavedMessagesTopicIsPinned extends TdFunction {
     required this.isPinned,
   });
 
-  /// Identifier of Saved Messages topic to pin or unpin
+  /// Identifier of the Saved Messages topic to pin or unpin
   final int savedMessagesTopicId;
 
   /// Pass true to pin the topic; pass false to unpin it
@@ -42,7 +42,7 @@ final class ToggleSavedMessagesTopicIsPinned extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [saved_messages_topic_id]: Identifier of Saved Messages topic to pin or unpin
+  /// * [saved_messages_topic_id]: Identifier of the Saved Messages topic to pin or unpin
   /// * [is_pinned]: Pass true to pin the topic; pass false to unpin it
   ToggleSavedMessagesTopicIsPinned copyWith({
     int? savedMessagesTopicId,

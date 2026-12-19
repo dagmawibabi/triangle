@@ -10,13 +10,13 @@ part of '../tdapi.dart';
 /// * [memberCount]: Number of members in the supergroup or channel; 0 if unknown.
 /// * [administratorCount]: Number of privileged users in the supergroup or channel; 0 if unknown.
 /// * [restrictedCount]: Number of restricted users in the supergroup; 0 if unknown.
-/// * [bannedCount]: Number of users banned from chat; 0 if unknown.
+/// * [bannedCount]: Number of users banned from the chat; 0 if unknown.
 /// * [linkedChatId]: Chat identifier of a discussion group for the channel, or a channel, for which the supergroup is the designated discussion group; 0 if none or unknown.
 /// * [directMessagesChatId]: Chat identifier of a direct messages group for the channel, or a channel, for which the supergroup is the designated direct messages group; 0 if none.
 /// * [slowModeDelay]: Delay between consecutive sent messages for non-administrator supergroup members, in seconds.
-/// * [slowModeDelayExpiresIn]: Time left before next message can be sent in the supergroup, in seconds. An updateSupergroupFullInfo update is not triggered when value of this field changes, but both new and old values are non-zero.
-/// * [canEnablePaidMessages]: True, if paid messages can be enabled in the supergroup chat; for supergroup only.
-/// * [canEnablePaidReaction]: True, if paid reaction can be enabled in the channel chat; for channels only.
+/// * [slowModeDelayExpiresIn]: Time left before the next message can be sent in the supergroup, in seconds.. An updateSupergroupFullInfo update is not triggered when the value of this field changes, but both new and old values are non-zero.
+/// * [canEnablePaidMessages]: True, if paid messages can be enabled in the supergroup chat; for supergroups only.
+/// * [canEnablePaidReaction]: True, if the paid reaction can be enabled in the channel chat; for channels only.
 /// * [canGetMembers]: True, if members of the chat can be retrieved via getSupergroupMembers or searchChatMembers.
 /// * [hasHiddenMembers]: True, if non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers.
 /// * [canHideMembers]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators.
@@ -32,21 +32,21 @@ part of '../tdapi.dart';
 /// * [hasAggressiveAntiSpamEnabled]: True, if aggressive anti-spam checks are enabled in the supergroup. The value of this field is only available to chat administrators.
 /// * [hasPaidMediaAllowed]: True, if paid media can be sent and forwarded to the channel chat; for channels only.
 /// * [hasPinnedStories]: True, if the supergroup or channel has pinned stories.
-/// * [giftCount]: Number of saved to profile gifts for channels without can_post_messages administrator right, otherwise, the total number of received gifts.
+/// * [giftCount]: Number of gifts saved to the profile for channels without can_post_messages administrator right; otherwise, the total number of received gifts.
 /// * [myBoostCount]: Number of times the current user boosted the supergroup or channel.
 /// * [unrestrictBoostCount]: Number of times the supergroup must be boosted by a user to ignore slow mode and chat permission restrictions; 0 if unspecified.
 /// * [outgoingPaidMessageStarCount]: Number of Telegram Stars that must be paid by the current user for each sent message to the supergroup.
 /// * [stickerSetId]: Identifier of the supergroup sticker set that must be shown before user sticker sets; 0 if none.
-/// * [customEmojiStickerSetId]: Identifier of the custom emoji sticker set that can be used in the supergroup without Telegram Premium subscription; 0 if none.
+/// * [customEmojiStickerSetId]: Identifier of the custom emoji sticker set that can be used in the supergroup without a Telegram Premium subscription; 0 if none.
 /// * [location]: Location to which the supergroup is connected; may be null if none *(optional)*.
 /// * [inviteLink]: Primary invite link for the chat; may be null. For chat administrators with can_invite_users right only *(optional)*.
 /// * [guardBotUserId]: User identifier of the guard bot in the group; for chat administrators only.
 /// * [botCommands]: List of commands of bots in the group.
-/// * [botVerification]: Information about verification status of the supergroup or the channel provided by a bot; may be null if none or unknown *(optional)*.
+/// * [botVerification]: Information about the verification status of the supergroup or the channel provided by a bot; may be null if none or unknown *(optional)*.
 /// * [mainProfileTab]: The main tab chosen by the administrators of the channel; may be null if not chosen manually *(optional)*.
 /// * [shareTheme]: Theme of the screen for sharing a link to the supergroup or the channel; may be null if the default theme is used *(optional)*.
-/// * [upgradedFromBasicGroupId]: Identifier of the basic group from which supergroup was upgraded; 0 if none.
-/// * [upgradedFromMaxMessageId]: Identifier of the last message in the basic group from which supergroup was upgraded; 0 if none.
+/// * [upgradedFromBasicGroupId]: Identifier of the basic group from which the supergroup was upgraded; 0 if none.
+/// * [upgradedFromMaxMessageId]: Identifier of the last message in the basic group from which the supergroup was upgraded; 0 if none.
 final class SupergroupFullInfo extends TdObject {
   /// **SupergroupFullInfo** *(supergroupFullInfo)* - basic class
   ///
@@ -58,13 +58,13 @@ final class SupergroupFullInfo extends TdObject {
   /// * [memberCount]: Number of members in the supergroup or channel; 0 if unknown.
   /// * [administratorCount]: Number of privileged users in the supergroup or channel; 0 if unknown.
   /// * [restrictedCount]: Number of restricted users in the supergroup; 0 if unknown.
-  /// * [bannedCount]: Number of users banned from chat; 0 if unknown.
+  /// * [bannedCount]: Number of users banned from the chat; 0 if unknown.
   /// * [linkedChatId]: Chat identifier of a discussion group for the channel, or a channel, for which the supergroup is the designated discussion group; 0 if none or unknown.
   /// * [directMessagesChatId]: Chat identifier of a direct messages group for the channel, or a channel, for which the supergroup is the designated direct messages group; 0 if none.
   /// * [slowModeDelay]: Delay between consecutive sent messages for non-administrator supergroup members, in seconds.
-  /// * [slowModeDelayExpiresIn]: Time left before next message can be sent in the supergroup, in seconds. An updateSupergroupFullInfo update is not triggered when value of this field changes, but both new and old values are non-zero.
-  /// * [canEnablePaidMessages]: True, if paid messages can be enabled in the supergroup chat; for supergroup only.
-  /// * [canEnablePaidReaction]: True, if paid reaction can be enabled in the channel chat; for channels only.
+  /// * [slowModeDelayExpiresIn]: Time left before the next message can be sent in the supergroup, in seconds.. An updateSupergroupFullInfo update is not triggered when the value of this field changes, but both new and old values are non-zero.
+  /// * [canEnablePaidMessages]: True, if paid messages can be enabled in the supergroup chat; for supergroups only.
+  /// * [canEnablePaidReaction]: True, if the paid reaction can be enabled in the channel chat; for channels only.
   /// * [canGetMembers]: True, if members of the chat can be retrieved via getSupergroupMembers or searchChatMembers.
   /// * [hasHiddenMembers]: True, if non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers.
   /// * [canHideMembers]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators.
@@ -80,21 +80,21 @@ final class SupergroupFullInfo extends TdObject {
   /// * [hasAggressiveAntiSpamEnabled]: True, if aggressive anti-spam checks are enabled in the supergroup. The value of this field is only available to chat administrators.
   /// * [hasPaidMediaAllowed]: True, if paid media can be sent and forwarded to the channel chat; for channels only.
   /// * [hasPinnedStories]: True, if the supergroup or channel has pinned stories.
-  /// * [giftCount]: Number of saved to profile gifts for channels without can_post_messages administrator right, otherwise, the total number of received gifts.
+  /// * [giftCount]: Number of gifts saved to the profile for channels without can_post_messages administrator right; otherwise, the total number of received gifts.
   /// * [myBoostCount]: Number of times the current user boosted the supergroup or channel.
   /// * [unrestrictBoostCount]: Number of times the supergroup must be boosted by a user to ignore slow mode and chat permission restrictions; 0 if unspecified.
   /// * [outgoingPaidMessageStarCount]: Number of Telegram Stars that must be paid by the current user for each sent message to the supergroup.
   /// * [stickerSetId]: Identifier of the supergroup sticker set that must be shown before user sticker sets; 0 if none.
-  /// * [customEmojiStickerSetId]: Identifier of the custom emoji sticker set that can be used in the supergroup without Telegram Premium subscription; 0 if none.
+  /// * [customEmojiStickerSetId]: Identifier of the custom emoji sticker set that can be used in the supergroup without a Telegram Premium subscription; 0 if none.
   /// * [location]: Location to which the supergroup is connected; may be null if none *(optional)*.
   /// * [inviteLink]: Primary invite link for the chat; may be null. For chat administrators with can_invite_users right only *(optional)*.
   /// * [guardBotUserId]: User identifier of the guard bot in the group; for chat administrators only.
   /// * [botCommands]: List of commands of bots in the group.
-  /// * [botVerification]: Information about verification status of the supergroup or the channel provided by a bot; may be null if none or unknown *(optional)*.
+  /// * [botVerification]: Information about the verification status of the supergroup or the channel provided by a bot; may be null if none or unknown *(optional)*.
   /// * [mainProfileTab]: The main tab chosen by the administrators of the channel; may be null if not chosen manually *(optional)*.
   /// * [shareTheme]: Theme of the screen for sharing a link to the supergroup or the channel; may be null if the default theme is used *(optional)*.
-  /// * [upgradedFromBasicGroupId]: Identifier of the basic group from which supergroup was upgraded; 0 if none.
-  /// * [upgradedFromMaxMessageId]: Identifier of the last message in the basic group from which supergroup was upgraded; 0 if none.
+  /// * [upgradedFromBasicGroupId]: Identifier of the basic group from which the supergroup was upgraded; 0 if none.
+  /// * [upgradedFromMaxMessageId]: Identifier of the last message in the basic group from which the supergroup was upgraded; 0 if none.
   const SupergroupFullInfo({
     this.photo,
     required this.communityId,
@@ -161,7 +161,7 @@ final class SupergroupFullInfo extends TdObject {
   /// Number of restricted users in the supergroup; 0 if unknown
   final int restrictedCount;
 
-  /// Number of users banned from chat; 0 if unknown
+  /// Number of users banned from the chat; 0 if unknown
   final int bannedCount;
 
   /// Chat identifier of a discussion group for the channel, or a channel, for which the supergroup is the designated discussion group; 0 if none or unknown
@@ -173,13 +173,13 @@ final class SupergroupFullInfo extends TdObject {
   /// Delay between consecutive sent messages for non-administrator supergroup members, in seconds
   final int slowModeDelay;
 
-  /// Time left before next message can be sent in the supergroup, in seconds. An updateSupergroupFullInfo update is not triggered when value of this field changes, but both new and old values are non-zero
+  /// Time left before the next message can be sent in the supergroup, in seconds.. An updateSupergroupFullInfo update is not triggered when the value of this field changes, but both new and old values are non-zero
   final double slowModeDelayExpiresIn;
 
-  /// True, if paid messages can be enabled in the supergroup chat; for supergroup only
+  /// True, if paid messages can be enabled in the supergroup chat; for supergroups only
   final bool canEnablePaidMessages;
 
-  /// True, if paid reaction can be enabled in the channel chat; for channels only
+  /// True, if the paid reaction can be enabled in the channel chat; for channels only
   final bool canEnablePaidReaction;
 
   /// True, if members of the chat can be retrieved via getSupergroupMembers or searchChatMembers
@@ -227,7 +227,7 @@ final class SupergroupFullInfo extends TdObject {
   /// True, if the supergroup or channel has pinned stories
   final bool hasPinnedStories;
 
-  /// Number of saved to profile gifts for channels without can_post_messages administrator right, otherwise, the total number of received gifts
+  /// Number of gifts saved to the profile for channels without can_post_messages administrator right; otherwise, the total number of received gifts
   final int giftCount;
 
   /// Number of times the current user boosted the supergroup or channel
@@ -242,7 +242,7 @@ final class SupergroupFullInfo extends TdObject {
   /// Identifier of the supergroup sticker set that must be shown before user sticker sets; 0 if none
   final int stickerSetId;
 
-  /// Identifier of the custom emoji sticker set that can be used in the supergroup without Telegram Premium subscription; 0 if none
+  /// Identifier of the custom emoji sticker set that can be used in the supergroup without a Telegram Premium subscription; 0 if none
   final int customEmojiStickerSetId;
 
   /// Location to which the supergroup is connected; may be null if none
@@ -257,7 +257,7 @@ final class SupergroupFullInfo extends TdObject {
   /// List of commands of bots in the group
   final List<BotCommands> botCommands;
 
-  /// Information about verification status of the supergroup or the channel provided by a bot; may be null if none or unknown
+  /// Information about the verification status of the supergroup or the channel provided by a bot; may be null if none or unknown
   final BotVerification? botVerification;
 
   /// The main tab chosen by the administrators of the channel; may be null if not chosen manually
@@ -266,10 +266,10 @@ final class SupergroupFullInfo extends TdObject {
   /// Theme of the screen for sharing a link to the supergroup or the channel; may be null if the default theme is used
   final ProfileShareTheme? shareTheme;
 
-  /// Identifier of the basic group from which supergroup was upgraded; 0 if none
+  /// Identifier of the basic group from which the supergroup was upgraded; 0 if none
   final int upgradedFromBasicGroupId;
 
-  /// Identifier of the last message in the basic group from which supergroup was upgraded; 0 if none
+  /// Identifier of the last message in the basic group from which the supergroup was upgraded; 0 if none
   final int upgradedFromMaxMessageId;
 
   /// [extra] callback sign
@@ -406,13 +406,13 @@ final class SupergroupFullInfo extends TdObject {
   /// * [member_count]: Number of members in the supergroup or channel; 0 if unknown
   /// * [administrator_count]: Number of privileged users in the supergroup or channel; 0 if unknown
   /// * [restricted_count]: Number of restricted users in the supergroup; 0 if unknown
-  /// * [banned_count]: Number of users banned from chat; 0 if unknown
+  /// * [banned_count]: Number of users banned from the chat; 0 if unknown
   /// * [linked_chat_id]: Chat identifier of a discussion group for the channel, or a channel, for which the supergroup is the designated discussion group; 0 if none or unknown
   /// * [direct_messages_chat_id]: Chat identifier of a direct messages group for the channel, or a channel, for which the supergroup is the designated direct messages group; 0 if none
   /// * [slow_mode_delay]: Delay between consecutive sent messages for non-administrator supergroup members, in seconds
-  /// * [slow_mode_delay_expires_in]: Time left before next message can be sent in the supergroup, in seconds. An updateSupergroupFullInfo update is not triggered when value of this field changes, but both new and old values are non-zero
-  /// * [can_enable_paid_messages]: True, if paid messages can be enabled in the supergroup chat; for supergroup only
-  /// * [can_enable_paid_reaction]: True, if paid reaction can be enabled in the channel chat; for channels only
+  /// * [slow_mode_delay_expires_in]: Time left before the next message can be sent in the supergroup, in seconds.. An updateSupergroupFullInfo update is not triggered when the value of this field changes, but both new and old values are non-zero
+  /// * [can_enable_paid_messages]: True, if paid messages can be enabled in the supergroup chat; for supergroups only
+  /// * [can_enable_paid_reaction]: True, if the paid reaction can be enabled in the channel chat; for channels only
   /// * [can_get_members]: True, if members of the chat can be retrieved via getSupergroupMembers or searchChatMembers
   /// * [has_hidden_members]: True, if non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers
   /// * [can_hide_members]: True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators
@@ -428,21 +428,21 @@ final class SupergroupFullInfo extends TdObject {
   /// * [has_aggressive_anti_spam_enabled]: True, if aggressive anti-spam checks are enabled in the supergroup. The value of this field is only available to chat administrators
   /// * [has_paid_media_allowed]: True, if paid media can be sent and forwarded to the channel chat; for channels only
   /// * [has_pinned_stories]: True, if the supergroup or channel has pinned stories
-  /// * [gift_count]: Number of saved to profile gifts for channels without can_post_messages administrator right, otherwise, the total number of received gifts
+  /// * [gift_count]: Number of gifts saved to the profile for channels without can_post_messages administrator right; otherwise, the total number of received gifts
   /// * [my_boost_count]: Number of times the current user boosted the supergroup or channel
   /// * [unrestrict_boost_count]: Number of times the supergroup must be boosted by a user to ignore slow mode and chat permission restrictions; 0 if unspecified
   /// * [outgoing_paid_message_star_count]: Number of Telegram Stars that must be paid by the current user for each sent message to the supergroup
   /// * [sticker_set_id]: Identifier of the supergroup sticker set that must be shown before user sticker sets; 0 if none
-  /// * [custom_emoji_sticker_set_id]: Identifier of the custom emoji sticker set that can be used in the supergroup without Telegram Premium subscription; 0 if none
+  /// * [custom_emoji_sticker_set_id]: Identifier of the custom emoji sticker set that can be used in the supergroup without a Telegram Premium subscription; 0 if none
   /// * [location]: Location to which the supergroup is connected; may be null if none
   /// * [invite_link]: Primary invite link for the chat; may be null. For chat administrators with can_invite_users right only
   /// * [guard_bot_user_id]: User identifier of the guard bot in the group; for chat administrators only
   /// * [bot_commands]: List of commands of bots in the group
-  /// * [bot_verification]: Information about verification status of the supergroup or the channel provided by a bot; may be null if none or unknown
+  /// * [bot_verification]: Information about the verification status of the supergroup or the channel provided by a bot; may be null if none or unknown
   /// * [main_profile_tab]: The main tab chosen by the administrators of the channel; may be null if not chosen manually
   /// * [share_theme]: Theme of the screen for sharing a link to the supergroup or the channel; may be null if the default theme is used
-  /// * [upgraded_from_basic_group_id]: Identifier of the basic group from which supergroup was upgraded; 0 if none
-  /// * [upgraded_from_max_message_id]: Identifier of the last message in the basic group from which supergroup was upgraded; 0 if none
+  /// * [upgraded_from_basic_group_id]: Identifier of the basic group from which the supergroup was upgraded; 0 if none
+  /// * [upgraded_from_max_message_id]: Identifier of the last message in the basic group from which the supergroup was upgraded; 0 if none
   SupergroupFullInfo copyWith({
     ChatPhoto? photo,
     int? communityId,

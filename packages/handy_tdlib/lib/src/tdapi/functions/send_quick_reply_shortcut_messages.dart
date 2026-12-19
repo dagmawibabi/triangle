@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **SendQuickReplyShortcutMessages** *(sendQuickReplyShortcutMessages)* - TDLib function
 ///
-/// Sends messages from a quick reply shortcut. Requires Telegram Business subscription. Can't be used to send paid messages.
+/// Sends messages from a quick reply shortcut. Requires a Telegram Business subscription. Can't be used to send paid messages.
 ///
 /// * [chatId]: Identifier of the chat to which to send messages. The chat must be a private chat with a regular user.
 /// * [shortcutId]: Unique identifier of the quick reply shortcut.
-/// * [sendingId]: Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+/// * [sendingId]: Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
 ///
 /// [Messages] is returned on completion.
 final class SendQuickReplyShortcutMessages extends TdFunction {
   /// **SendQuickReplyShortcutMessages** *(sendQuickReplyShortcutMessages)* - TDLib function
   ///
-  /// Sends messages from a quick reply shortcut. Requires Telegram Business subscription. Can't be used to send paid messages.
+  /// Sends messages from a quick reply shortcut. Requires a Telegram Business subscription. Can't be used to send paid messages.
   ///
   /// * [chatId]: Identifier of the chat to which to send messages. The chat must be a private chat with a regular user.
   /// * [shortcutId]: Unique identifier of the quick reply shortcut.
-  /// * [sendingId]: Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+  /// * [sendingId]: Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
   ///
   /// [Messages] is returned on completion.
   const SendQuickReplyShortcutMessages({
@@ -31,7 +31,7 @@ final class SendQuickReplyShortcutMessages extends TdFunction {
   /// Unique identifier of the quick reply shortcut
   final int shortcutId;
 
-  /// Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
+  /// Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
   final int sendingId;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class SendQuickReplyShortcutMessages extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat to which to send messages. The chat must be a private chat with a regular user
   /// * [shortcut_id]: Unique identifier of the quick reply shortcut
-  /// * [sending_id]: Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
+  /// * [sending_id]: Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates
   SendQuickReplyShortcutMessages copyWith({
     int? chatId,
     int? shortcutId,

@@ -172,14 +172,14 @@ final class ReportSponsoredResultFailed extends ReportSponsoredResult {
 
 /// **ReportSponsoredResultOptionRequired** *(reportSponsoredResultOptionRequired)* - child of ReportSponsoredResult
 ///
-/// The user must choose an option to report the message and repeat request with the chosen option.
+/// The user must choose an option to report the message and repeat the request with the chosen option.
 ///
 /// * [title]: Title for the option choice.
 /// * [options]: List of available options.
 final class ReportSponsoredResultOptionRequired extends ReportSponsoredResult {
   /// **ReportSponsoredResultOptionRequired** *(reportSponsoredResultOptionRequired)* - child of ReportSponsoredResult
   ///
-  /// The user must choose an option to report the message and repeat request with the chosen option.
+  /// The user must choose an option to report the message and repeat the request with the chosen option.
   ///
   /// * [title]: Title for the option choice.
   /// * [options]: List of available options.

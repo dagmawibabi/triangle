@@ -4,19 +4,19 @@ part of '../tdapi.dart';
 ///
 /// Describes a storyboard for a video.
 ///
-/// * [storyboardFile]: A JPEG file that contains tiled previews of video.
+/// * [storyboardFile]: A JPEG file that contains tiled previews of the video.
 /// * [width]: Width of a tile.
 /// * [height]: Height of a tile.
-/// * [mapFile]: File that describes mapping of position in the video to a tile in the JPEG file.
+/// * [mapFile]: File that describes the mapping of a position in the video to a tile in the JPEG file.
 final class VideoStoryboard extends TdObject {
   /// **VideoStoryboard** *(videoStoryboard)* - basic class
   ///
   /// Describes a storyboard for a video.
   ///
-  /// * [storyboardFile]: A JPEG file that contains tiled previews of video.
+  /// * [storyboardFile]: A JPEG file that contains tiled previews of the video.
   /// * [width]: Width of a tile.
   /// * [height]: Height of a tile.
-  /// * [mapFile]: File that describes mapping of position in the video to a tile in the JPEG file.
+  /// * [mapFile]: File that describes the mapping of a position in the video to a tile in the JPEG file.
   const VideoStoryboard({
     required this.storyboardFile,
     required this.width,
@@ -24,7 +24,7 @@ final class VideoStoryboard extends TdObject {
     required this.mapFile,
   });
 
-  /// A JPEG file that contains tiled previews of video
+  /// A JPEG file that contains tiled previews of the video
   final File storyboardFile;
 
   /// Width of a tile
@@ -33,7 +33,7 @@ final class VideoStoryboard extends TdObject {
   /// Height of a tile
   final int height;
 
-  /// File that describes mapping of position in the video to a tile in the JPEG file
+  /// File that describes the mapping of a position in the video to a tile in the JPEG file
   final File mapFile;
 
   /// Parse from a json
@@ -60,10 +60,10 @@ final class VideoStoryboard extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [storyboard_file]: A JPEG file that contains tiled previews of video
+  /// * [storyboard_file]: A JPEG file that contains tiled previews of the video
   /// * [width]: Width of a tile
   /// * [height]: Height of a tile
-  /// * [map_file]: File that describes mapping of position in the video to a tile in the JPEG file
+  /// * [map_file]: File that describes the mapping of a position in the video to a tile in the JPEG file
   VideoStoryboard copyWith({
     File? storyboardFile,
     int? width,

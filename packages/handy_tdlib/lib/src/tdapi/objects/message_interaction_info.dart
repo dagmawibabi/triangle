@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [viewCount]: Number of times the message was viewed.
 /// * [forwardCount]: Number of times the message was forwarded.
-/// * [replyInfo]: Information about direct or indirect replies to the message; may be null. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages, which are not replies itself *(optional)*.
+/// * [replyInfo]: Information about direct or indirect replies to the message; may be null.. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages that are not replies themselves *(optional)*.
 /// * [reactions]: The list of reactions or tags added to the message; may be null *(optional)*.
 final class MessageInteractionInfo extends TdObject {
   /// **MessageInteractionInfo** *(messageInteractionInfo)* - basic class
@@ -15,7 +15,7 @@ final class MessageInteractionInfo extends TdObject {
   ///
   /// * [viewCount]: Number of times the message was viewed.
   /// * [forwardCount]: Number of times the message was forwarded.
-  /// * [replyInfo]: Information about direct or indirect replies to the message; may be null. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages, which are not replies itself *(optional)*.
+  /// * [replyInfo]: Information about direct or indirect replies to the message; may be null.. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages that are not replies themselves *(optional)*.
   /// * [reactions]: The list of reactions or tags added to the message; may be null *(optional)*.
   const MessageInteractionInfo({
     required this.viewCount,
@@ -30,7 +30,7 @@ final class MessageInteractionInfo extends TdObject {
   /// Number of times the message was forwarded
   final int forwardCount;
 
-  /// Information about direct or indirect replies to the message; may be null. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages, which are not replies itself
+  /// Information about direct or indirect replies to the message; may be null.. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages that are not replies themselves
   final MessageReplyInfo? replyInfo;
 
   /// The list of reactions or tags added to the message; may be null
@@ -66,7 +66,7 @@ final class MessageInteractionInfo extends TdObject {
   /// Properties:
   /// * [view_count]: Number of times the message was viewed
   /// * [forward_count]: Number of times the message was forwarded
-  /// * [reply_info]: Information about direct or indirect replies to the message; may be null. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages, which are not replies itself
+  /// * [reply_info]: Information about direct or indirect replies to the message; may be null.. Currently, available only in channels with a discussion supergroup and discussion supergroups for messages that are not replies themselves
   /// * [reactions]: The list of reactions or tags added to the message; may be null
   MessageInteractionInfo copyWith({
     int? viewCount,

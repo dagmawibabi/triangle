@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Marks all reactions in a topic in a forum supergroup chat or a chat with a bot with topics as read.
 ///
 /// * [chatId]: Chat identifier.
-/// * [forumTopicId]: Forum topic identifier in which reactions are marked as read.
+/// * [forumTopicId]: Identifier of the forum topic in which reactions are marked as read.
 ///
 /// [Ok] is returned on completion.
 final class ReadAllForumTopicReactions extends TdFunction {
@@ -14,7 +14,7 @@ final class ReadAllForumTopicReactions extends TdFunction {
   /// Marks all reactions in a topic in a forum supergroup chat or a chat with a bot with topics as read.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [forumTopicId]: Forum topic identifier in which reactions are marked as read.
+  /// * [forumTopicId]: Identifier of the forum topic in which reactions are marked as read.
   ///
   /// [Ok] is returned on completion.
   const ReadAllForumTopicReactions({
@@ -25,7 +25,7 @@ final class ReadAllForumTopicReactions extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// Forum topic identifier in which reactions are marked as read
+  /// Identifier of the forum topic in which reactions are marked as read
   final int forumTopicId;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class ReadAllForumTopicReactions extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [forum_topic_id]: Forum topic identifier in which reactions are marked as read
+  /// * [forum_topic_id]: Identifier of the forum topic in which reactions are marked as read
   ReadAllForumTopicReactions copyWith({
     int? chatId,
     int? forumTopicId,

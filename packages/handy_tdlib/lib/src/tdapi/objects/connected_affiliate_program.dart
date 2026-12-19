@@ -9,7 +9,7 @@ part of '../tdapi.dart';
 /// * [parameters]: The parameters of the affiliate program.
 /// * [connectionDate]: Point in time (Unix timestamp) when the affiliate program was connected.
 /// * [isDisconnected]: True, if the program was canceled by the bot, or disconnected by the chat owner and isn't available anymore.
-/// * [userCount]: The number of users that used the affiliate program.
+/// * [userCount]: The number of users who used the affiliate program.
 /// * [revenueStarCount]: The number of Telegram Stars that were earned by the affiliate program.
 final class ConnectedAffiliateProgram extends TdObject {
   /// **ConnectedAffiliateProgram** *(connectedAffiliateProgram)* - basic class
@@ -21,7 +21,7 @@ final class ConnectedAffiliateProgram extends TdObject {
   /// * [parameters]: The parameters of the affiliate program.
   /// * [connectionDate]: Point in time (Unix timestamp) when the affiliate program was connected.
   /// * [isDisconnected]: True, if the program was canceled by the bot, or disconnected by the chat owner and isn't available anymore.
-  /// * [userCount]: The number of users that used the affiliate program.
+  /// * [userCount]: The number of users who used the affiliate program.
   /// * [revenueStarCount]: The number of Telegram Stars that were earned by the affiliate program.
   const ConnectedAffiliateProgram({
     required this.url,
@@ -50,7 +50,7 @@ final class ConnectedAffiliateProgram extends TdObject {
   /// True, if the program was canceled by the bot, or disconnected by the chat owner and isn't available anymore
   final bool isDisconnected;
 
-  /// The number of users that used the affiliate program
+  /// The number of users who used the affiliate program
   final int userCount;
 
   /// The number of Telegram Stars that were earned by the affiliate program
@@ -103,7 +103,7 @@ final class ConnectedAffiliateProgram extends TdObject {
   /// * [parameters]: The parameters of the affiliate program
   /// * [connection_date]: Point in time (Unix timestamp) when the affiliate program was connected
   /// * [is_disconnected]: True, if the program was canceled by the bot, or disconnected by the chat owner and isn't available anymore
-  /// * [user_count]: The number of users that used the affiliate program
+  /// * [user_count]: The number of users who used the affiliate program
   /// * [revenue_star_count]: The number of Telegram Stars that were earned by the affiliate program
   ConnectedAffiliateProgram copyWith({
     String? url,

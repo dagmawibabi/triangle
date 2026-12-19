@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetMessageFactCheck** *(setMessageFactCheck)* - TDLib function
 ///
-/// Changes the fact-check of a message. Can be only used if messageProperties.can_set_fact_check == true.
+/// Changes the fact-check of a message. Can only be used if messageProperties.can_set_fact_check == true.
 ///
 /// * [chatId]: The channel chat the message belongs to.
 /// * [messageId]: Identifier of the message.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetMessageFactCheck extends TdFunction {
   /// **SetMessageFactCheck** *(setMessageFactCheck)* - TDLib function
   ///
-  /// Changes the fact-check of a message. Can be only used if messageProperties.can_set_fact_check == true.
+  /// Changes the fact-check of a message. Can only be used if messageProperties.can_set_fact_check == true.
   ///
   /// * [chatId]: The channel chat the message belongs to.
   /// * [messageId]: Identifier of the message.

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **Chat** *(chat)* - basic class
 ///
-/// A chat. (Can be a private chat, basic group, supergroup, or secret chat).
+/// A chat; can be a private chat, basic group, supergroup, or secret chat.
 ///
 /// * [id]: Chat unique identifier.
 /// * [type]: Type of the chat.
@@ -16,13 +16,14 @@ part of '../tdapi.dart';
 /// * [permissions]: Actions that non-administrator chat members are allowed to take in the chat.
 /// * [lastMessage]: Last message in the chat; may be null if none or unknown *(optional)*.
 /// * [positions]: Positions of the chat in chat lists.
-/// * [chatLists]: Chat lists to which the chat belongs. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list.
-/// * [messageSenderId]: Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change message sender *(optional)*.
+/// * [chatLists]: Chat lists to which the chat belongs.. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list.
+/// * [messageSenderId]: Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change the message sender *(optional)*.
 /// * [blockList]: Block list to which the chat is added; may be null if none *(optional)*.
 /// * [hasProtectedContent]: True, if chat content can't be saved locally, forwarded, or copied.
 /// * [isTranslatable]: True, if translation of all messages in the chat must be suggested to the user.
 /// * [isMarkedAsUnread]: True, if the chat is marked as unread.
-/// * [viewAsTopics]: True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or Saved Messages chat that must be shown in the "View as chats".
+/// * [isMarkedAsSpam]: True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
+/// * [viewAsTopics]: True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or the Saved Messages chat that must be shown in the "View as chats" mode.
 /// * [hasScheduledMessages]: True, if the chat has scheduled messages.
 /// * [hasWelcomeMessages]: True, if the chat has welcome messages; for chat administrators with can_change_info administrator right only.
 /// * [canBeDeletedOnlyForSelf]: True, if the chat messages can be deleted only for the current user while other users will continue to see the messages.
@@ -36,22 +37,23 @@ part of '../tdapi.dart';
 /// * [unreadReactionCount]: Number of messages with unread reactions in the chat.
 /// * [unreadPollVoteCount]: Number of messages with unread poll votes in the chat.
 /// * [notificationSettings]: Notification settings for the chat.
-/// * [availableReactions]: Types of reaction, available in the chat.
-/// * [messageAutoDeleteTime]: Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. Self-destruct timer in secret chats starts after the message or its content is viewed. Auto-delete timer in other chats starts from the send date.
-/// * [emojiStatus]: Emoji status to be shown along with chat title; may be null *(optional)*.
+/// * [availableReactions]: Types of reaction available in the chat.
+/// * [messageAutoDeleteTime]: Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. The self-destruct timer in secret chats starts after the message or its content is viewed. The auto-delete timer in other chats starts from the send date.
+/// * [emojiStatus]: Emoji status to be shown along with the chat title; may be null *(optional)*.
 /// * [background]: Background set for the chat; may be null if none *(optional)*.
 /// * [theme]: Theme set for the chat; may be null if none *(optional)*.
-/// * [actionBar]: Information about actions which must be possible to do through the chat action bar; may be null if none *(optional)*.
-/// * [businessBotManageBar]: Information about bar for managing a business bot in the chat; may be null if none *(optional)*.
-/// * [videoChat]: Information about video chat of the chat.
+/// * [actionBar]: Information about actions that must be possible to do through the chat action bar; may be null if none *(optional)*.
+/// * [businessBotManageBar]: Information about the bar for managing a business bot in the chat; may be null if none *(optional)*.
+/// * [videoChat]: Information about the video chat of the chat.
 /// * [pendingJoinRequests]: Information about pending join requests; may be null if none *(optional)*.
-/// * [replyMarkupMessageId]: Identifier of the message from which reply markup needs to be used; 0 if there is no reply markup in the chat.
+/// * [replyMarkupMessageId]: Identifier of the message from which the reply markup needs to be used; 0 if there is no reply markup in the chat.
 /// * [draftMessage]: A draft of a message in the chat; may be null if none *(optional)*.
-/// * [clientData]: Application-specific data associated with the chat. (For example, the chat scroll position or local chat notification settings can be stored here.) Persistent if the message database is used.
+/// * [textCompositionParameters]: Default parameters for text composition with AI in the chat; may be null if none *(optional)*.
+/// * [clientData]: Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used.
 final class Chat extends TdObject {
   /// **Chat** *(chat)* - basic class
   ///
-  /// A chat. (Can be a private chat, basic group, supergroup, or secret chat).
+  /// A chat; can be a private chat, basic group, supergroup, or secret chat.
   ///
   /// * [id]: Chat unique identifier.
   /// * [type]: Type of the chat.
@@ -65,13 +67,14 @@ final class Chat extends TdObject {
   /// * [permissions]: Actions that non-administrator chat members are allowed to take in the chat.
   /// * [lastMessage]: Last message in the chat; may be null if none or unknown *(optional)*.
   /// * [positions]: Positions of the chat in chat lists.
-  /// * [chatLists]: Chat lists to which the chat belongs. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list.
-  /// * [messageSenderId]: Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change message sender *(optional)*.
+  /// * [chatLists]: Chat lists to which the chat belongs.. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list.
+  /// * [messageSenderId]: Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change the message sender *(optional)*.
   /// * [blockList]: Block list to which the chat is added; may be null if none *(optional)*.
   /// * [hasProtectedContent]: True, if chat content can't be saved locally, forwarded, or copied.
   /// * [isTranslatable]: True, if translation of all messages in the chat must be suggested to the user.
   /// * [isMarkedAsUnread]: True, if the chat is marked as unread.
-  /// * [viewAsTopics]: True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or Saved Messages chat that must be shown in the "View as chats".
+  /// * [isMarkedAsSpam]: True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
+  /// * [viewAsTopics]: True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or the Saved Messages chat that must be shown in the "View as chats" mode.
   /// * [hasScheduledMessages]: True, if the chat has scheduled messages.
   /// * [hasWelcomeMessages]: True, if the chat has welcome messages; for chat administrators with can_change_info administrator right only.
   /// * [canBeDeletedOnlyForSelf]: True, if the chat messages can be deleted only for the current user while other users will continue to see the messages.
@@ -85,18 +88,19 @@ final class Chat extends TdObject {
   /// * [unreadReactionCount]: Number of messages with unread reactions in the chat.
   /// * [unreadPollVoteCount]: Number of messages with unread poll votes in the chat.
   /// * [notificationSettings]: Notification settings for the chat.
-  /// * [availableReactions]: Types of reaction, available in the chat.
-  /// * [messageAutoDeleteTime]: Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. Self-destruct timer in secret chats starts after the message or its content is viewed. Auto-delete timer in other chats starts from the send date.
-  /// * [emojiStatus]: Emoji status to be shown along with chat title; may be null *(optional)*.
+  /// * [availableReactions]: Types of reaction available in the chat.
+  /// * [messageAutoDeleteTime]: Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. The self-destruct timer in secret chats starts after the message or its content is viewed. The auto-delete timer in other chats starts from the send date.
+  /// * [emojiStatus]: Emoji status to be shown along with the chat title; may be null *(optional)*.
   /// * [background]: Background set for the chat; may be null if none *(optional)*.
   /// * [theme]: Theme set for the chat; may be null if none *(optional)*.
-  /// * [actionBar]: Information about actions which must be possible to do through the chat action bar; may be null if none *(optional)*.
-  /// * [businessBotManageBar]: Information about bar for managing a business bot in the chat; may be null if none *(optional)*.
-  /// * [videoChat]: Information about video chat of the chat.
+  /// * [actionBar]: Information about actions that must be possible to do through the chat action bar; may be null if none *(optional)*.
+  /// * [businessBotManageBar]: Information about the bar for managing a business bot in the chat; may be null if none *(optional)*.
+  /// * [videoChat]: Information about the video chat of the chat.
   /// * [pendingJoinRequests]: Information about pending join requests; may be null if none *(optional)*.
-  /// * [replyMarkupMessageId]: Identifier of the message from which reply markup needs to be used; 0 if there is no reply markup in the chat.
+  /// * [replyMarkupMessageId]: Identifier of the message from which the reply markup needs to be used; 0 if there is no reply markup in the chat.
   /// * [draftMessage]: A draft of a message in the chat; may be null if none *(optional)*.
-  /// * [clientData]: Application-specific data associated with the chat. (For example, the chat scroll position or local chat notification settings can be stored here.) Persistent if the message database is used.
+  /// * [textCompositionParameters]: Default parameters for text composition with AI in the chat; may be null if none *(optional)*.
+  /// * [clientData]: Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used.
   const Chat({
     required this.id,
     required this.type,
@@ -116,6 +120,7 @@ final class Chat extends TdObject {
     required this.hasProtectedContent,
     required this.isTranslatable,
     required this.isMarkedAsUnread,
+    required this.isMarkedAsSpam,
     required this.viewAsTopics,
     required this.hasScheduledMessages,
     required this.hasWelcomeMessages,
@@ -141,6 +146,7 @@ final class Chat extends TdObject {
     this.pendingJoinRequests,
     required this.replyMarkupMessageId,
     this.draftMessage,
+    this.textCompositionParameters,
     required this.clientData,
     this.extra,
     this.clientId,
@@ -182,10 +188,10 @@ final class Chat extends TdObject {
   /// Positions of the chat in chat lists
   final List<ChatPosition> positions;
 
-  /// Chat lists to which the chat belongs. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list
+  /// Chat lists to which the chat belongs.. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list
   final List<ChatList> chatLists;
 
-  /// Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change message sender
+  /// Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change the message sender
   final MessageSender? messageSenderId;
 
   /// Block list to which the chat is added; may be null if none
@@ -200,7 +206,10 @@ final class Chat extends TdObject {
   /// True, if the chat is marked as unread
   final bool isMarkedAsUnread;
 
-  /// True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or Saved Messages chat that must be shown in the "View as chats"
+  /// True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam
+  final bool isMarkedAsSpam;
+
+  /// True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or the Saved Messages chat that must be shown in the "View as chats" mode
   final bool viewAsTopics;
 
   /// True, if the chat has scheduled messages
@@ -242,13 +251,13 @@ final class Chat extends TdObject {
   /// Notification settings for the chat
   final ChatNotificationSettings notificationSettings;
 
-  /// Types of reaction, available in the chat
+  /// Types of reaction available in the chat
   final ChatAvailableReactions availableReactions;
 
-  /// Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. Self-destruct timer in secret chats starts after the message or its content is viewed. Auto-delete timer in other chats starts from the send date
+  /// Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. The self-destruct timer in secret chats starts after the message or its content is viewed. The auto-delete timer in other chats starts from the send date
   final int messageAutoDeleteTime;
 
-  /// Emoji status to be shown along with chat title; may be null
+  /// Emoji status to be shown along with the chat title; may be null
   final EmojiStatus? emojiStatus;
 
   /// Background set for the chat; may be null if none
@@ -257,25 +266,28 @@ final class Chat extends TdObject {
   /// Theme set for the chat; may be null if none
   final ChatTheme? theme;
 
-  /// Information about actions which must be possible to do through the chat action bar; may be null if none
+  /// Information about actions that must be possible to do through the chat action bar; may be null if none
   final ChatActionBar? actionBar;
 
-  /// Information about bar for managing a business bot in the chat; may be null if none
+  /// Information about the bar for managing a business bot in the chat; may be null if none
   final BusinessBotManageBar? businessBotManageBar;
 
-  /// Information about video chat of the chat
+  /// Information about the video chat of the chat
   final VideoChat videoChat;
 
   /// Information about pending join requests; may be null if none
   final ChatJoinRequestsInfo? pendingJoinRequests;
 
-  /// Identifier of the message from which reply markup needs to be used; 0 if there is no reply markup in the chat
+  /// Identifier of the message from which the reply markup needs to be used; 0 if there is no reply markup in the chat
   final int replyMarkupMessageId;
 
   /// A draft of a message in the chat; may be null if none
   final DraftMessage? draftMessage;
 
-  /// Application-specific data associated with the chat. (For example, the chat scroll position or local chat notification settings can be stored here.) Persistent if the message database is used
+  /// Default parameters for text composition with AI in the chat; may be null if none
+  final TextCompositionParameters? textCompositionParameters;
+
+  /// Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used
   final String clientData;
 
   /// [extra] callback sign
@@ -327,6 +339,7 @@ final class Chat extends TdObject {
         hasProtectedContent: json['has_protected_content'],
         isTranslatable: json['is_translatable'],
         isMarkedAsUnread: json['is_marked_as_unread'],
+        isMarkedAsSpam: json['is_marked_as_spam'],
         viewAsTopics: json['view_as_topics'],
         hasScheduledMessages: json['has_scheduled_messages'],
         hasWelcomeMessages: json['has_welcome_messages'],
@@ -366,6 +379,10 @@ final class Chat extends TdObject {
         draftMessage: json['draft_message'] == null
             ? null
             : DraftMessage.fromJson(json['draft_message']),
+        textCompositionParameters: json['text_composition_parameters'] == null
+            ? null
+            : TextCompositionParameters.fromJson(
+                json['text_composition_parameters']),
         clientData: json['client_data'],
         extra: json['@extra'],
         clientId: json['@client_id'],
@@ -394,6 +411,7 @@ final class Chat extends TdObject {
       "has_protected_content": hasProtectedContent,
       "is_translatable": isTranslatable,
       "is_marked_as_unread": isMarkedAsUnread,
+      "is_marked_as_spam": isMarkedAsSpam,
       "view_as_topics": viewAsTopics,
       "has_scheduled_messages": hasScheduledMessages,
       "has_welcome_messages": hasWelcomeMessages,
@@ -419,6 +437,7 @@ final class Chat extends TdObject {
       "pending_join_requests": pendingJoinRequests?.toJson(),
       "reply_markup_message_id": replyMarkupMessageId,
       "draft_message": draftMessage?.toJson(),
+      "text_composition_parameters": textCompositionParameters?.toJson(),
       "client_data": clientData,
     };
   }
@@ -438,13 +457,14 @@ final class Chat extends TdObject {
   /// * [permissions]: Actions that non-administrator chat members are allowed to take in the chat
   /// * [last_message]: Last message in the chat; may be null if none or unknown
   /// * [positions]: Positions of the chat in chat lists
-  /// * [chat_lists]: Chat lists to which the chat belongs. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list
-  /// * [message_sender_id]: Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change message sender
+  /// * [chat_lists]: Chat lists to which the chat belongs.. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list
+  /// * [message_sender_id]: Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change the message sender
   /// * [block_list]: Block list to which the chat is added; may be null if none
   /// * [has_protected_content]: True, if chat content can't be saved locally, forwarded, or copied
   /// * [is_translatable]: True, if translation of all messages in the chat must be suggested to the user
   /// * [is_marked_as_unread]: True, if the chat is marked as unread
-  /// * [view_as_topics]: True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or Saved Messages chat that must be shown in the "View as chats"
+  /// * [is_marked_as_spam]: True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam
+  /// * [view_as_topics]: True, if the chat is a forum supergroup that must be shown in the "View as topics" mode, or the Saved Messages chat that must be shown in the "View as chats" mode
   /// * [has_scheduled_messages]: True, if the chat has scheduled messages
   /// * [has_welcome_messages]: True, if the chat has welcome messages; for chat administrators with can_change_info administrator right only
   /// * [can_be_deleted_only_for_self]: True, if the chat messages can be deleted only for the current user while other users will continue to see the messages
@@ -458,18 +478,19 @@ final class Chat extends TdObject {
   /// * [unread_reaction_count]: Number of messages with unread reactions in the chat
   /// * [unread_poll_vote_count]: Number of messages with unread poll votes in the chat
   /// * [notification_settings]: Notification settings for the chat
-  /// * [available_reactions]: Types of reaction, available in the chat
-  /// * [message_auto_delete_time]: Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. Self-destruct timer in secret chats starts after the message or its content is viewed. Auto-delete timer in other chats starts from the send date
-  /// * [emoji_status]: Emoji status to be shown along with chat title; may be null
+  /// * [available_reactions]: Types of reaction available in the chat
+  /// * [message_auto_delete_time]: Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled.. The self-destruct timer in secret chats starts after the message or its content is viewed. The auto-delete timer in other chats starts from the send date
+  /// * [emoji_status]: Emoji status to be shown along with the chat title; may be null
   /// * [background]: Background set for the chat; may be null if none
   /// * [theme]: Theme set for the chat; may be null if none
-  /// * [action_bar]: Information about actions which must be possible to do through the chat action bar; may be null if none
-  /// * [business_bot_manage_bar]: Information about bar for managing a business bot in the chat; may be null if none
-  /// * [video_chat]: Information about video chat of the chat
+  /// * [action_bar]: Information about actions that must be possible to do through the chat action bar; may be null if none
+  /// * [business_bot_manage_bar]: Information about the bar for managing a business bot in the chat; may be null if none
+  /// * [video_chat]: Information about the video chat of the chat
   /// * [pending_join_requests]: Information about pending join requests; may be null if none
-  /// * [reply_markup_message_id]: Identifier of the message from which reply markup needs to be used; 0 if there is no reply markup in the chat
+  /// * [reply_markup_message_id]: Identifier of the message from which the reply markup needs to be used; 0 if there is no reply markup in the chat
   /// * [draft_message]: A draft of a message in the chat; may be null if none
-  /// * [client_data]: Application-specific data associated with the chat. (For example, the chat scroll position or local chat notification settings can be stored here.) Persistent if the message database is used
+  /// * [text_composition_parameters]: Default parameters for text composition with AI in the chat; may be null if none
+  /// * [client_data]: Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used
   Chat copyWith({
     int? id,
     ChatType? type,
@@ -489,6 +510,7 @@ final class Chat extends TdObject {
     bool? hasProtectedContent,
     bool? isTranslatable,
     bool? isMarkedAsUnread,
+    bool? isMarkedAsSpam,
     bool? viewAsTopics,
     bool? hasScheduledMessages,
     bool? hasWelcomeMessages,
@@ -514,6 +536,7 @@ final class Chat extends TdObject {
     ChatJoinRequestsInfo? pendingJoinRequests,
     int? replyMarkupMessageId,
     DraftMessage? draftMessage,
+    TextCompositionParameters? textCompositionParameters,
     String? clientData,
     dynamic extra,
     int? clientId,
@@ -539,6 +562,7 @@ final class Chat extends TdObject {
         hasProtectedContent: hasProtectedContent ?? this.hasProtectedContent,
         isTranslatable: isTranslatable ?? this.isTranslatable,
         isMarkedAsUnread: isMarkedAsUnread ?? this.isMarkedAsUnread,
+        isMarkedAsSpam: isMarkedAsSpam ?? this.isMarkedAsSpam,
         viewAsTopics: viewAsTopics ?? this.viewAsTopics,
         hasScheduledMessages: hasScheduledMessages ?? this.hasScheduledMessages,
         hasWelcomeMessages: hasWelcomeMessages ?? this.hasWelcomeMessages,
@@ -570,6 +594,8 @@ final class Chat extends TdObject {
         pendingJoinRequests: pendingJoinRequests ?? this.pendingJoinRequests,
         replyMarkupMessageId: replyMarkupMessageId ?? this.replyMarkupMessageId,
         draftMessage: draftMessage ?? this.draftMessage,
+        textCompositionParameters:
+            textCompositionParameters ?? this.textCompositionParameters,
         clientData: clientData ?? this.clientData,
         extra: extra ?? this.extra,
         clientId: clientId ?? this.clientId,

@@ -4,20 +4,20 @@ part of '../tdapi.dart';
 ///
 /// Contains a list of emoji statuses.
 ///
-/// * [emojiStatuses]: The list of emoji statuses identifiers.
+/// * [emojiStatuses]: The list of emoji status identifiers.
 final class EmojiStatuses extends TdObject {
   /// **EmojiStatuses** *(emojiStatuses)* - basic class
   ///
   /// Contains a list of emoji statuses.
   ///
-  /// * [emojiStatuses]: The list of emoji statuses identifiers.
+  /// * [emojiStatuses]: The list of emoji status identifiers.
   const EmojiStatuses({
     required this.emojiStatuses,
     this.extra,
     this.clientId,
   });
 
-  /// The list of emoji statuses identifiers
+  /// The list of emoji status identifiers
   final List<EmojiStatus> emojiStatuses;
 
   /// [extra] callback sign
@@ -49,7 +49,7 @@ final class EmojiStatuses extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [emoji_statuses]: The list of emoji statuses identifiers
+  /// * [emoji_statuses]: The list of emoji status identifiers
   EmojiStatuses copyWith({
     List<EmojiStatus>? emojiStatuses,
     dynamic extra,

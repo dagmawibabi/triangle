@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [userId]: Sticker set owner; ignored for regular users.
 /// * [name]: Sticker set name. The sticker set must be owned by the current user.
 /// * [thumbnail]: Thumbnail to set; pass null to remove the sticker set thumbnail *(optional)*.
-/// * [format]: Format of the thumbnail; pass null if thumbnail is removed *(optional)*.
+/// * [format]: Format of the thumbnail; pass null if the thumbnail is removed *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class SetStickerSetThumbnail extends TdFunction {
@@ -18,7 +18,7 @@ final class SetStickerSetThumbnail extends TdFunction {
   /// * [userId]: Sticker set owner; ignored for regular users.
   /// * [name]: Sticker set name. The sticker set must be owned by the current user.
   /// * [thumbnail]: Thumbnail to set; pass null to remove the sticker set thumbnail *(optional)*.
-  /// * [format]: Format of the thumbnail; pass null if thumbnail is removed *(optional)*.
+  /// * [format]: Format of the thumbnail; pass null if the thumbnail is removed *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const SetStickerSetThumbnail({
@@ -37,7 +37,7 @@ final class SetStickerSetThumbnail extends TdFunction {
   /// Thumbnail to set; pass null to remove the sticker set thumbnail
   final InputFile? thumbnail;
 
-  /// Format of the thumbnail; pass null if thumbnail is removed
+  /// Format of the thumbnail; pass null if the thumbnail is removed
   final StickerFormat? format;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class SetStickerSetThumbnail extends TdFunction {
   /// * [user_id]: Sticker set owner; ignored for regular users
   /// * [name]: Sticker set name. The sticker set must be owned by the current user
   /// * [thumbnail]: Thumbnail to set; pass null to remove the sticker set thumbnail
-  /// * [format]: Format of the thumbnail; pass null if thumbnail is removed
+  /// * [format]: Format of the thumbnail; pass null if the thumbnail is removed
   SetStickerSetThumbnail copyWith({
     int? userId,
     String? name,

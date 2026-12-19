@@ -11,12 +11,12 @@ part of '../tdapi.dart';
 /// * [description]: Description of the content.
 /// * [author]: Author of the content.
 /// * [type]: Type of the link preview.
-/// * [hasLargeMedia]: True, if size of media in the preview can be changed.
-/// * [showLargeMedia]: True, if large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos.
-/// * [showMediaAboveDescription]: True, if media must be shown above link preview description; otherwise, the media must be shown below the description.
-/// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation, when opening the URL from the preview, because the URL is shown in the message text in clear.
-/// * [showAboveText]: True, if the link preview must be shown above message text; otherwise, the link preview must be shown below the message text.
-/// * [instantViewVersion]: Version of instant view (currently, can be 1 or 2) for the web page; 0 if none.
+/// * [hasLargeMedia]: True, if the size of media in the preview can be changed.
+/// * [showLargeMedia]: True, if a large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos.
+/// * [showMediaAboveDescription]: True, if media must be shown above the link preview description; otherwise, the media must be shown below the description.
+/// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation when opening the URL from the preview, because the URL is shown in the message text in clear.
+/// * [showAboveText]: True, if the link preview must be shown above the message text; otherwise, the link preview must be shown below the message text.
+/// * [instantViewVersion]: Version of the instant view (currently, can be 1 or 2) for the web page; 0 if none.
 final class LinkPreview extends TdObject {
   /// **LinkPreview** *(linkPreview)* - basic class
   ///
@@ -29,12 +29,12 @@ final class LinkPreview extends TdObject {
   /// * [description]: Description of the content.
   /// * [author]: Author of the content.
   /// * [type]: Type of the link preview.
-  /// * [hasLargeMedia]: True, if size of media in the preview can be changed.
-  /// * [showLargeMedia]: True, if large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos.
-  /// * [showMediaAboveDescription]: True, if media must be shown above link preview description; otherwise, the media must be shown below the description.
-  /// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation, when opening the URL from the preview, because the URL is shown in the message text in clear.
-  /// * [showAboveText]: True, if the link preview must be shown above message text; otherwise, the link preview must be shown below the message text.
-  /// * [instantViewVersion]: Version of instant view (currently, can be 1 or 2) for the web page; 0 if none.
+  /// * [hasLargeMedia]: True, if the size of media in the preview can be changed.
+  /// * [showLargeMedia]: True, if a large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos.
+  /// * [showMediaAboveDescription]: True, if media must be shown above the link preview description; otherwise, the media must be shown below the description.
+  /// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation when opening the URL from the preview, because the URL is shown in the message text in clear.
+  /// * [showAboveText]: True, if the link preview must be shown above the message text; otherwise, the link preview must be shown below the message text.
+  /// * [instantViewVersion]: Version of the instant view (currently, can be 1 or 2) for the web page; 0 if none.
   const LinkPreview({
     required this.url,
     required this.displayUrl,
@@ -74,22 +74,22 @@ final class LinkPreview extends TdObject {
   /// Type of the link preview
   final LinkPreviewType type;
 
-  /// True, if size of media in the preview can be changed
+  /// True, if the size of media in the preview can be changed
   final bool hasLargeMedia;
 
-  /// True, if large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos
+  /// True, if a large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos
   final bool showLargeMedia;
 
-  /// True, if media must be shown above link preview description; otherwise, the media must be shown below the description
+  /// True, if media must be shown above the link preview description; otherwise, the media must be shown below the description
   final bool showMediaAboveDescription;
 
-  /// True, if there is no need to show an ordinary open URL confirmation, when opening the URL from the preview, because the URL is shown in the message text in clear
+  /// True, if there is no need to show an ordinary open URL confirmation when opening the URL from the preview, because the URL is shown in the message text in clear
   final bool skipConfirmation;
 
-  /// True, if the link preview must be shown above message text; otherwise, the link preview must be shown below the message text
+  /// True, if the link preview must be shown above the message text; otherwise, the link preview must be shown below the message text
   final bool showAboveText;
 
-  /// Version of instant view (currently, can be 1 or 2) for the web page; 0 if none
+  /// Version of the instant view (currently, can be 1 or 2) for the web page; 0 if none
   final int instantViewVersion;
 
   /// [extra] callback sign
@@ -150,12 +150,12 @@ final class LinkPreview extends TdObject {
   /// * [description]: Description of the content
   /// * [author]: Author of the content
   /// * [type]: Type of the link preview
-  /// * [has_large_media]: True, if size of media in the preview can be changed
-  /// * [show_large_media]: True, if large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos
-  /// * [show_media_above_description]: True, if media must be shown above link preview description; otherwise, the media must be shown below the description
-  /// * [skip_confirmation]: True, if there is no need to show an ordinary open URL confirmation, when opening the URL from the preview, because the URL is shown in the message text in clear
-  /// * [show_above_text]: True, if the link preview must be shown above message text; otherwise, the link preview must be shown below the message text
-  /// * [instant_view_version]: Version of instant view (currently, can be 1 or 2) for the web page; 0 if none
+  /// * [has_large_media]: True, if the size of media in the preview can be changed
+  /// * [show_large_media]: True, if a large media preview must be shown; otherwise, the media preview must be shown small and only the first frame must be shown for videos
+  /// * [show_media_above_description]: True, if media must be shown above the link preview description; otherwise, the media must be shown below the description
+  /// * [skip_confirmation]: True, if there is no need to show an ordinary open URL confirmation when opening the URL from the preview, because the URL is shown in the message text in clear
+  /// * [show_above_text]: True, if the link preview must be shown above the message text; otherwise, the link preview must be shown below the message text
+  /// * [instant_view_version]: Version of the instant view (currently, can be 1 or 2) for the web page; 0 if none
   LinkPreview copyWith({
     String? url,
     String? displayUrl,

@@ -4,8 +4,8 @@ part of '../tdapi.dart';
 ///
 /// Deletes messages on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection through which the messages were received.
-/// * [messageIds]: Identifier of the messages.
+/// * [businessConnectionId]: Unique identifier of the business connection through which the messages were received.
+/// * [messageIds]: Identifiers of the messages.
 ///
 /// [Ok] is returned on completion.
 final class DeleteBusinessMessages extends TdFunction {
@@ -13,8 +13,8 @@ final class DeleteBusinessMessages extends TdFunction {
   ///
   /// Deletes messages on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection through which the messages were received.
-  /// * [messageIds]: Identifier of the messages.
+  /// * [businessConnectionId]: Unique identifier of the business connection through which the messages were received.
+  /// * [messageIds]: Identifiers of the messages.
   ///
   /// [Ok] is returned on completion.
   const DeleteBusinessMessages({
@@ -22,10 +22,10 @@ final class DeleteBusinessMessages extends TdFunction {
     required this.messageIds,
   });
 
-  /// Unique identifier of business connection through which the messages were received
+  /// Unique identifier of the business connection through which the messages were received
   final String businessConnectionId;
 
-  /// Identifier of the messages
+  /// Identifiers of the messages
   final List<int> messageIds;
 
   /// Convert model to TDLib JSON format
@@ -42,8 +42,8 @@ final class DeleteBusinessMessages extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection through which the messages were received
-  /// * [message_ids]: Identifier of the messages
+  /// * [business_connection_id]: Unique identifier of the business connection through which the messages were received
+  /// * [message_ids]: Identifiers of the messages
   DeleteBusinessMessages copyWith({
     String? businessConnectionId,
     List<int>? messageIds,

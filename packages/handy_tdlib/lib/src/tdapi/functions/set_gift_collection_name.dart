@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetGiftCollectionName** *(setGiftCollectionName)* - TDLib function
 ///
-/// Changes name of a gift collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
+/// Changes the name of a gift collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat.. Returns the changed collection.
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
 /// * [collectionId]: Identifier of the gift collection.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetGiftCollectionName extends TdFunction {
   /// **SetGiftCollectionName** *(setGiftCollectionName)* - TDLib function
   ///
-  /// Changes name of a gift collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
+  /// Changes the name of a gift collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat.. Returns the changed collection.
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
   /// * [collectionId]: Identifier of the gift collection.

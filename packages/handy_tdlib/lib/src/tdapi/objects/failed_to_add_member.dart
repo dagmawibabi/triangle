@@ -5,16 +5,16 @@ part of '../tdapi.dart';
 /// Contains information about a user who has failed to be added to a chat.
 ///
 /// * [userId]: User identifier.
-/// * [premiumWouldAllowInvite]: True, if subscription to Telegram Premium would have allowed to add the user to the chat.
-/// * [premiumRequiredToSendMessages]: True, if subscription to Telegram Premium is required to send the user chat invite link.
+/// * [premiumWouldAllowInvite]: True, if a subscription to Telegram Premium would have allowed adding the user to the chat.
+/// * [premiumRequiredToSendMessages]: True, if a subscription to Telegram Premium is required to send the user a chat invite link.
 final class FailedToAddMember extends TdObject {
   /// **FailedToAddMember** *(failedToAddMember)* - basic class
   ///
   /// Contains information about a user who has failed to be added to a chat.
   ///
   /// * [userId]: User identifier.
-  /// * [premiumWouldAllowInvite]: True, if subscription to Telegram Premium would have allowed to add the user to the chat.
-  /// * [premiumRequiredToSendMessages]: True, if subscription to Telegram Premium is required to send the user chat invite link.
+  /// * [premiumWouldAllowInvite]: True, if a subscription to Telegram Premium would have allowed adding the user to the chat.
+  /// * [premiumRequiredToSendMessages]: True, if a subscription to Telegram Premium is required to send the user a chat invite link.
   const FailedToAddMember({
     required this.userId,
     required this.premiumWouldAllowInvite,
@@ -24,10 +24,10 @@ final class FailedToAddMember extends TdObject {
   /// User identifier
   final int userId;
 
-  /// True, if subscription to Telegram Premium would have allowed to add the user to the chat
+  /// True, if a subscription to Telegram Premium would have allowed adding the user to the chat
   final bool premiumWouldAllowInvite;
 
-  /// True, if subscription to Telegram Premium is required to send the user chat invite link
+  /// True, if a subscription to Telegram Premium is required to send the user a chat invite link
   final bool premiumRequiredToSendMessages;
 
   /// Parse from a json
@@ -54,8 +54,8 @@ final class FailedToAddMember extends TdObject {
   ///
   /// Properties:
   /// * [user_id]: User identifier
-  /// * [premium_would_allow_invite]: True, if subscription to Telegram Premium would have allowed to add the user to the chat
-  /// * [premium_required_to_send_messages]: True, if subscription to Telegram Premium is required to send the user chat invite link
+  /// * [premium_would_allow_invite]: True, if a subscription to Telegram Premium would have allowed adding the user to the chat
+  /// * [premium_required_to_send_messages]: True, if a subscription to Telegram Premium is required to send the user a chat invite link
   FailedToAddMember copyWith({
     int? userId,
     bool? premiumWouldAllowInvite,

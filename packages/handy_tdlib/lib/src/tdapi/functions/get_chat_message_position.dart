@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **GetChatMessagePosition** *(getChatMessagePosition)* - TDLib function
 ///
-/// Returns approximate 1-based position of a message among messages, which can be found by the specified filter in the chat and topic. Cannot be used in secret chats.
+/// Returns the approximate 1-based position of a message among messages that can be found by the specified filter in the chat and topic. Cannot be used in secret chats.
 ///
-/// * [chatId]: Identifier of the chat in which to find message position.
-/// * [topicId]: Pass topic identifier to get position among messages only in specific topic; pass null to get position among all chat messages; message threads aren't supported *(optional)*.
+/// * [chatId]: Identifier of the chat in which to find the message position.
+/// * [topicId]: Pass a topic identifier to get the position among messages only in a specific topic; pass null to get the position among all chat messages; message threads aren't supported *(optional)*.
 /// * [filter]: Filter for message content; searchMessagesFilterEmpty, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote,. and searchMessagesFilterFailedToSend are unsupported in this function.
 /// * [messageId]: Message identifier.
 ///
@@ -13,10 +13,10 @@ part of '../tdapi.dart';
 final class GetChatMessagePosition extends TdFunction {
   /// **GetChatMessagePosition** *(getChatMessagePosition)* - TDLib function
   ///
-  /// Returns approximate 1-based position of a message among messages, which can be found by the specified filter in the chat and topic. Cannot be used in secret chats.
+  /// Returns the approximate 1-based position of a message among messages that can be found by the specified filter in the chat and topic. Cannot be used in secret chats.
   ///
-  /// * [chatId]: Identifier of the chat in which to find message position.
-  /// * [topicId]: Pass topic identifier to get position among messages only in specific topic; pass null to get position among all chat messages; message threads aren't supported *(optional)*.
+  /// * [chatId]: Identifier of the chat in which to find the message position.
+  /// * [topicId]: Pass a topic identifier to get the position among messages only in a specific topic; pass null to get the position among all chat messages; message threads aren't supported *(optional)*.
   /// * [filter]: Filter for message content; searchMessagesFilterEmpty, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote,. and searchMessagesFilterFailedToSend are unsupported in this function.
   /// * [messageId]: Message identifier.
   ///
@@ -28,10 +28,10 @@ final class GetChatMessagePosition extends TdFunction {
     required this.messageId,
   });
 
-  /// Identifier of the chat in which to find message position
+  /// Identifier of the chat in which to find the message position
   final int chatId;
 
-  /// Pass topic identifier to get position among messages only in specific topic; pass null to get position among all chat messages; message threads aren't supported
+  /// Pass a topic identifier to get the position among messages only in a specific topic; pass null to get the position among all chat messages; message threads aren't supported
   final MessageTopic? topicId;
 
   /// Filter for message content; searchMessagesFilterEmpty, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote,. and searchMessagesFilterFailedToSend are unsupported in this function
@@ -56,8 +56,8 @@ final class GetChatMessagePosition extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the chat in which to find message position
-  /// * [topic_id]: Pass topic identifier to get position among messages only in specific topic; pass null to get position among all chat messages; message threads aren't supported
+  /// * [chat_id]: Identifier of the chat in which to find the message position
+  /// * [topic_id]: Pass a topic identifier to get the position among messages only in a specific topic; pass null to get the position among all chat messages; message threads aren't supported
   /// * [filter]: Filter for message content; searchMessagesFilterEmpty, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote,. and searchMessagesFilterFailedToSend are unsupported in this function
   /// * [message_id]: Message identifier
   GetChatMessagePosition copyWith({

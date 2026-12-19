@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [chatId]: Identifier of the chat to which the topic belongs.
 /// * [id]: Unique topic identifier.
 /// * [senderId]: Identifier of the user or chat that sends the messages to the topic.
-/// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+/// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
 /// * [canSendUnpaidMessages]: True, if the other party can send unpaid messages even if the chat has paid messages enabled.
 /// * [isMarkedAsUnread]: True, if the topic is marked as unread.
 /// * [unreadCount]: Number of unread messages in the chat.
@@ -24,7 +24,7 @@ final class DirectMessagesChatTopic extends TdObject {
   /// * [chatId]: Identifier of the chat to which the topic belongs.
   /// * [id]: Unique topic identifier.
   /// * [senderId]: Identifier of the user or chat that sends the messages to the topic.
-  /// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+  /// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
   /// * [canSendUnpaidMessages]: True, if the other party can send unpaid messages even if the chat has paid messages enabled.
   /// * [isMarkedAsUnread]: True, if the topic is marked as unread.
   /// * [unreadCount]: Number of unread messages in the chat.
@@ -59,7 +59,7 @@ final class DirectMessagesChatTopic extends TdObject {
   /// Identifier of the user or chat that sends the messages to the topic
   final MessageSender senderId;
 
-  /// A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+  /// A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
   final int order;
 
   /// True, if the other party can send unpaid messages even if the chat has paid messages enabled
@@ -143,7 +143,7 @@ final class DirectMessagesChatTopic extends TdObject {
   /// * [chat_id]: Identifier of the chat to which the topic belongs
   /// * [id]: Unique topic identifier
   /// * [sender_id]: Identifier of the user or chat that sends the messages to the topic
-  /// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+  /// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
   /// * [can_send_unpaid_messages]: True, if the other party can send unpaid messages even if the chat has paid messages enabled
   /// * [is_marked_as_unread]: True, if the topic is marked as unread
   /// * [unread_count]: Number of unread messages in the chat

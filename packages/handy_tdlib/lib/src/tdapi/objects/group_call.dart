@@ -7,8 +7,8 @@ part of '../tdapi.dart';
 /// * [id]: Group call identifier.
 /// * [uniqueId]: Persistent unique group call identifier.
 /// * [title]: Group call title; for video chats only.
-/// * [inviteLink]: Invite link for the group call; for group calls that aren't bound to a chat. For video chats call getVideoChatInviteLink to get the link.. For live stories in chats with username call getInternalLink with internalLinkTypeLiveStory.
-/// * [paidMessageStarCount]: The minimum number of Telegram Stars that must be paid by general participant for each sent message to the call; for live stories only.
+/// * [inviteLink]: Invite link for the group call; for group calls that aren't bound to a chat. For video chats, call getVideoChatInviteLink to get the link.. For live stories in chats with a username, call getInternalLink with internalLinkTypeLiveStory.
+/// * [paidMessageStarCount]: The minimum number of Telegram Stars that must be paid by a general participant for each sent message to the call; for live stories only.
 /// * [scheduledStartDate]: Point in time (Unix timestamp) when the group call is expected to be started by an administrator; 0 if it is already active or was ended; for video chats only.
 /// * [enabledStartNotification]: True, if the group call is scheduled and the current user will receive a notification when the group call starts; for video chats only.
 /// * [isActive]: True, if the call is active.
@@ -16,11 +16,11 @@ part of '../tdapi.dart';
 /// * [isLiveStory]: True, if the call is a live story of a chat.
 /// * [isRtmpStream]: True, if the call is an RTMP stream instead of an ordinary video chat; for video chats and live stories only.
 /// * [isJoined]: True, if the call is joined.
-/// * [needRejoin]: True, if user was kicked from the call because of network loss and the call needs to be rejoined.
-/// * [isOwned]: True, if the user is the owner of the call and can end the call, change volume level of other users, or ban users there; for group calls that aren't bound to a chat.
+/// * [needRejoin]: True, if the user was kicked from the call because of network loss and the call needs to be rejoined.
+/// * [isOwned]: True, if the user is the owner of the call and can end the call, change the volume level of other users, or ban users there; for group calls that aren't bound to a chat.
 /// * [canBeManaged]: True, if the current user can manage the group call; for video chats and live stories only.
 /// * [participantCount]: Number of participants in the group call.
-/// * [hasHiddenListeners]: True, if group call participants, which are muted, aren't returned in participant list; for video chats only.
+/// * [hasHiddenListeners]: True, if group call participants who are muted aren't returned in the participant list; for video chats only.
 /// * [loadedAllParticipants]: True, if all group call participants are loaded.
 /// * [messageSenderId]: Message sender chosen to send messages to the group call; for live stories only; may be null if the call isn't a live story *(optional)*.
 /// * [recentSpeakers]: At most 3 recently speaking users in the group call.
@@ -28,12 +28,12 @@ part of '../tdapi.dart';
 /// * [isMyVideoPaused]: True, if the current user's video is paused.
 /// * [canEnableVideo]: True, if the current user can broadcast video or share screen.
 /// * [muteNewParticipants]: True, if only group call administrators can unmute new participants; for video chats only.
-/// * [canToggleMuteNewParticipants]: True, if the current user can enable or disable mute_new_participants setting; for video chats only.
+/// * [canToggleMuteNewParticipants]: True, if the current user can enable or disable the mute_new_participants setting; for video chats only.
 /// * [canSendMessages]: True, if the current user can send messages to the group call.
 /// * [areMessagesAllowed]: True, if sending of messages is allowed in the group call.
 /// * [canToggleAreMessagesAllowed]: True, if the current user can enable or disable sending of messages in the group call.
 /// * [canDeleteMessages]: True, if the user can delete messages in the group call.
-/// * [recordDuration]: Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when value of this field changes, but the same recording goes on.
+/// * [recordDuration]: Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when the value of this field changes, but the same recording goes on.
 /// * [isVideoRecorded]: True, if a video file is being recorded for the call.
 /// * [duration]: Call duration, in seconds; for ended calls only.
 final class GroupCall extends TdObject {
@@ -44,8 +44,8 @@ final class GroupCall extends TdObject {
   /// * [id]: Group call identifier.
   /// * [uniqueId]: Persistent unique group call identifier.
   /// * [title]: Group call title; for video chats only.
-  /// * [inviteLink]: Invite link for the group call; for group calls that aren't bound to a chat. For video chats call getVideoChatInviteLink to get the link.. For live stories in chats with username call getInternalLink with internalLinkTypeLiveStory.
-  /// * [paidMessageStarCount]: The minimum number of Telegram Stars that must be paid by general participant for each sent message to the call; for live stories only.
+  /// * [inviteLink]: Invite link for the group call; for group calls that aren't bound to a chat. For video chats, call getVideoChatInviteLink to get the link.. For live stories in chats with a username, call getInternalLink with internalLinkTypeLiveStory.
+  /// * [paidMessageStarCount]: The minimum number of Telegram Stars that must be paid by a general participant for each sent message to the call; for live stories only.
   /// * [scheduledStartDate]: Point in time (Unix timestamp) when the group call is expected to be started by an administrator; 0 if it is already active or was ended; for video chats only.
   /// * [enabledStartNotification]: True, if the group call is scheduled and the current user will receive a notification when the group call starts; for video chats only.
   /// * [isActive]: True, if the call is active.
@@ -53,11 +53,11 @@ final class GroupCall extends TdObject {
   /// * [isLiveStory]: True, if the call is a live story of a chat.
   /// * [isRtmpStream]: True, if the call is an RTMP stream instead of an ordinary video chat; for video chats and live stories only.
   /// * [isJoined]: True, if the call is joined.
-  /// * [needRejoin]: True, if user was kicked from the call because of network loss and the call needs to be rejoined.
-  /// * [isOwned]: True, if the user is the owner of the call and can end the call, change volume level of other users, or ban users there; for group calls that aren't bound to a chat.
+  /// * [needRejoin]: True, if the user was kicked from the call because of network loss and the call needs to be rejoined.
+  /// * [isOwned]: True, if the user is the owner of the call and can end the call, change the volume level of other users, or ban users there; for group calls that aren't bound to a chat.
   /// * [canBeManaged]: True, if the current user can manage the group call; for video chats and live stories only.
   /// * [participantCount]: Number of participants in the group call.
-  /// * [hasHiddenListeners]: True, if group call participants, which are muted, aren't returned in participant list; for video chats only.
+  /// * [hasHiddenListeners]: True, if group call participants who are muted aren't returned in the participant list; for video chats only.
   /// * [loadedAllParticipants]: True, if all group call participants are loaded.
   /// * [messageSenderId]: Message sender chosen to send messages to the group call; for live stories only; may be null if the call isn't a live story *(optional)*.
   /// * [recentSpeakers]: At most 3 recently speaking users in the group call.
@@ -65,12 +65,12 @@ final class GroupCall extends TdObject {
   /// * [isMyVideoPaused]: True, if the current user's video is paused.
   /// * [canEnableVideo]: True, if the current user can broadcast video or share screen.
   /// * [muteNewParticipants]: True, if only group call administrators can unmute new participants; for video chats only.
-  /// * [canToggleMuteNewParticipants]: True, if the current user can enable or disable mute_new_participants setting; for video chats only.
+  /// * [canToggleMuteNewParticipants]: True, if the current user can enable or disable the mute_new_participants setting; for video chats only.
   /// * [canSendMessages]: True, if the current user can send messages to the group call.
   /// * [areMessagesAllowed]: True, if sending of messages is allowed in the group call.
   /// * [canToggleAreMessagesAllowed]: True, if the current user can enable or disable sending of messages in the group call.
   /// * [canDeleteMessages]: True, if the user can delete messages in the group call.
-  /// * [recordDuration]: Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when value of this field changes, but the same recording goes on.
+  /// * [recordDuration]: Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when the value of this field changes, but the same recording goes on.
   /// * [isVideoRecorded]: True, if a video file is being recorded for the call.
   /// * [duration]: Call duration, in seconds; for ended calls only.
   const GroupCall({
@@ -119,10 +119,10 @@ final class GroupCall extends TdObject {
   /// Group call title; for video chats only
   final String title;
 
-  /// Invite link for the group call; for group calls that aren't bound to a chat. For video chats call getVideoChatInviteLink to get the link.. For live stories in chats with username call getInternalLink with internalLinkTypeLiveStory
+  /// Invite link for the group call; for group calls that aren't bound to a chat. For video chats, call getVideoChatInviteLink to get the link.. For live stories in chats with a username, call getInternalLink with internalLinkTypeLiveStory
   final String inviteLink;
 
-  /// The minimum number of Telegram Stars that must be paid by general participant for each sent message to the call; for live stories only
+  /// The minimum number of Telegram Stars that must be paid by a general participant for each sent message to the call; for live stories only
   final int paidMessageStarCount;
 
   /// Point in time (Unix timestamp) when the group call is expected to be started by an administrator; 0 if it is already active or was ended; for video chats only
@@ -146,10 +146,10 @@ final class GroupCall extends TdObject {
   /// True, if the call is joined
   final bool isJoined;
 
-  /// True, if user was kicked from the call because of network loss and the call needs to be rejoined
+  /// True, if the user was kicked from the call because of network loss and the call needs to be rejoined
   final bool needRejoin;
 
-  /// True, if the user is the owner of the call and can end the call, change volume level of other users, or ban users there; for group calls that aren't bound to a chat
+  /// True, if the user is the owner of the call and can end the call, change the volume level of other users, or ban users there; for group calls that aren't bound to a chat
   final bool isOwned;
 
   /// True, if the current user can manage the group call; for video chats and live stories only
@@ -158,7 +158,7 @@ final class GroupCall extends TdObject {
   /// Number of participants in the group call
   final int participantCount;
 
-  /// True, if group call participants, which are muted, aren't returned in participant list; for video chats only
+  /// True, if group call participants who are muted aren't returned in the participant list; for video chats only
   final bool hasHiddenListeners;
 
   /// True, if all group call participants are loaded
@@ -182,7 +182,7 @@ final class GroupCall extends TdObject {
   /// True, if only group call administrators can unmute new participants; for video chats only
   final bool muteNewParticipants;
 
-  /// True, if the current user can enable or disable mute_new_participants setting; for video chats only
+  /// True, if the current user can enable or disable the mute_new_participants setting; for video chats only
   final bool canToggleMuteNewParticipants;
 
   /// True, if the current user can send messages to the group call
@@ -197,7 +197,7 @@ final class GroupCall extends TdObject {
   /// True, if the user can delete messages in the group call
   final bool canDeleteMessages;
 
-  /// Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when value of this field changes, but the same recording goes on
+  /// Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when the value of this field changes, but the same recording goes on
   final int recordDuration;
 
   /// True, if a video file is being recorded for the call
@@ -305,8 +305,8 @@ final class GroupCall extends TdObject {
   /// * [id]: Group call identifier
   /// * [unique_id]: Persistent unique group call identifier
   /// * [title]: Group call title; for video chats only
-  /// * [invite_link]: Invite link for the group call; for group calls that aren't bound to a chat. For video chats call getVideoChatInviteLink to get the link.. For live stories in chats with username call getInternalLink with internalLinkTypeLiveStory
-  /// * [paid_message_star_count]: The minimum number of Telegram Stars that must be paid by general participant for each sent message to the call; for live stories only
+  /// * [invite_link]: Invite link for the group call; for group calls that aren't bound to a chat. For video chats, call getVideoChatInviteLink to get the link.. For live stories in chats with a username, call getInternalLink with internalLinkTypeLiveStory
+  /// * [paid_message_star_count]: The minimum number of Telegram Stars that must be paid by a general participant for each sent message to the call; for live stories only
   /// * [scheduled_start_date]: Point in time (Unix timestamp) when the group call is expected to be started by an administrator; 0 if it is already active or was ended; for video chats only
   /// * [enabled_start_notification]: True, if the group call is scheduled and the current user will receive a notification when the group call starts; for video chats only
   /// * [is_active]: True, if the call is active
@@ -314,11 +314,11 @@ final class GroupCall extends TdObject {
   /// * [is_live_story]: True, if the call is a live story of a chat
   /// * [is_rtmp_stream]: True, if the call is an RTMP stream instead of an ordinary video chat; for video chats and live stories only
   /// * [is_joined]: True, if the call is joined
-  /// * [need_rejoin]: True, if user was kicked from the call because of network loss and the call needs to be rejoined
-  /// * [is_owned]: True, if the user is the owner of the call and can end the call, change volume level of other users, or ban users there; for group calls that aren't bound to a chat
+  /// * [need_rejoin]: True, if the user was kicked from the call because of network loss and the call needs to be rejoined
+  /// * [is_owned]: True, if the user is the owner of the call and can end the call, change the volume level of other users, or ban users there; for group calls that aren't bound to a chat
   /// * [can_be_managed]: True, if the current user can manage the group call; for video chats and live stories only
   /// * [participant_count]: Number of participants in the group call
-  /// * [has_hidden_listeners]: True, if group call participants, which are muted, aren't returned in participant list; for video chats only
+  /// * [has_hidden_listeners]: True, if group call participants who are muted aren't returned in the participant list; for video chats only
   /// * [loaded_all_participants]: True, if all group call participants are loaded
   /// * [message_sender_id]: Message sender chosen to send messages to the group call; for live stories only; may be null if the call isn't a live story
   /// * [recent_speakers]: At most 3 recently speaking users in the group call
@@ -326,12 +326,12 @@ final class GroupCall extends TdObject {
   /// * [is_my_video_paused]: True, if the current user's video is paused
   /// * [can_enable_video]: True, if the current user can broadcast video or share screen
   /// * [mute_new_participants]: True, if only group call administrators can unmute new participants; for video chats only
-  /// * [can_toggle_mute_new_participants]: True, if the current user can enable or disable mute_new_participants setting; for video chats only
+  /// * [can_toggle_mute_new_participants]: True, if the current user can enable or disable the mute_new_participants setting; for video chats only
   /// * [can_send_messages]: True, if the current user can send messages to the group call
   /// * [are_messages_allowed]: True, if sending of messages is allowed in the group call
   /// * [can_toggle_are_messages_allowed]: True, if the current user can enable or disable sending of messages in the group call
   /// * [can_delete_messages]: True, if the user can delete messages in the group call
-  /// * [record_duration]: Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when value of this field changes, but the same recording goes on
+  /// * [record_duration]: Duration of the ongoing group call recording, in seconds; 0 if none. An updateGroupCall update is not triggered when the value of this field changes, but the same recording goes on
   /// * [is_video_recorded]: True, if a video file is being recorded for the call
   /// * [duration]: Call duration, in seconds; for ended calls only
   GroupCall copyWith({

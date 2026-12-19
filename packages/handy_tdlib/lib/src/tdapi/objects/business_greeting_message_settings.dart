@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **BusinessGreetingMessageSettings** *(businessGreetingMessageSettings)* - basic class
 ///
-/// Describes settings for greeting messages that are automatically sent by a Telegram Business account as response to incoming messages in an inactive private chat.
+/// Describes settings for greeting messages that are automatically sent by a Telegram Business account as a response to incoming messages in an inactive private chat.
 ///
 /// * [shortcutId]: Unique quick reply shortcut identifier for the greeting messages.
 /// * [recipients]: Chosen recipients of the greeting messages.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class BusinessGreetingMessageSettings extends TdObject {
   /// **BusinessGreetingMessageSettings** *(businessGreetingMessageSettings)* - basic class
   ///
-  /// Describes settings for greeting messages that are automatically sent by a Telegram Business account as response to incoming messages in an inactive private chat.
+  /// Describes settings for greeting messages that are automatically sent by a Telegram Business account as a response to incoming messages in an inactive private chat.
   ///
   /// * [shortcutId]: Unique quick reply shortcut identifier for the greeting messages.
   /// * [recipients]: Chosen recipients of the greeting messages.

@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
 /// * [starCount]: Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption("paid_reaction_star_count_max").
-/// * [type]: Type of the paid reaction; pass null if the user didn't choose reaction type explicitly, for example, the reaction is set from the message bubble *(optional)*.
+/// * [type]: Type of the paid reaction; pass null if the user didn't choose the reaction type explicitly, for example, if the reaction is set from the message bubble *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class AddPendingPaidMessageReaction extends TdFunction {
@@ -18,7 +18,7 @@ final class AddPendingPaidMessageReaction extends TdFunction {
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.
   /// * [starCount]: Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption("paid_reaction_star_count_max").
-  /// * [type]: Type of the paid reaction; pass null if the user didn't choose reaction type explicitly, for example, the reaction is set from the message bubble *(optional)*.
+  /// * [type]: Type of the paid reaction; pass null if the user didn't choose the reaction type explicitly, for example, if the reaction is set from the message bubble *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const AddPendingPaidMessageReaction({
@@ -37,7 +37,7 @@ final class AddPendingPaidMessageReaction extends TdFunction {
   /// Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption("paid_reaction_star_count_max")
   final int starCount;
 
-  /// Type of the paid reaction; pass null if the user didn't choose reaction type explicitly, for example, the reaction is set from the message bubble
+  /// Type of the paid reaction; pass null if the user didn't choose the reaction type explicitly, for example, if the reaction is set from the message bubble
   final PaidReactionType? type;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class AddPendingPaidMessageReaction extends TdFunction {
   /// * [chat_id]: Identifier of the chat to which the message belongs
   /// * [message_id]: Identifier of the message
   /// * [star_count]: Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption("paid_reaction_star_count_max")
-  /// * [type]: Type of the paid reaction; pass null if the user didn't choose reaction type explicitly, for example, the reaction is set from the message bubble
+  /// * [type]: Type of the paid reaction; pass null if the user didn't choose the reaction type explicitly, for example, if the reaction is set from the message bubble
   AddPendingPaidMessageReaction copyWith({
     int? chatId,
     int? messageId,

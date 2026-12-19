@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **GetMessageThreadHistory** *(getMessageThreadHistory)* - TDLib function
 ///
-/// Returns messages in a message thread of a message. Can be used only if messageProperties.can_get_message_thread == true. Message thread of a channel message is in the channel's linked supergroup.. The messages are returned in reverse chronological order (i.e., in order of decreasing message_id). For optimal performance, the number of returned messages is chosen by TDLib.
+/// Returns messages in a message thread of a message. Can be used only if messageProperties.can_get_message_thread == true.. The message thread of a channel message is in the channel's linked supergroup.. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
 ///
 /// * [chatId]: Chat identifier.
-/// * [messageId]: Message identifier, which thread history needs to be returned.
+/// * [messageId]: Identifier of the message whose thread history needs to be returned.
 /// * [fromMessageId]: Identifier of the message starting from which history must be fetched; use 0 to get results from the last message.
 /// * [offset]: Specify 0 to get results from exactly the message from_message_id or a negative number from -99 to -1 to get additionally -offset newer messages.
 /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -14,10 +14,10 @@ part of '../tdapi.dart';
 final class GetMessageThreadHistory extends TdFunction {
   /// **GetMessageThreadHistory** *(getMessageThreadHistory)* - TDLib function
   ///
-  /// Returns messages in a message thread of a message. Can be used only if messageProperties.can_get_message_thread == true. Message thread of a channel message is in the channel's linked supergroup.. The messages are returned in reverse chronological order (i.e., in order of decreasing message_id). For optimal performance, the number of returned messages is chosen by TDLib.
+  /// Returns messages in a message thread of a message. Can be used only if messageProperties.can_get_message_thread == true.. The message thread of a channel message is in the channel's linked supergroup.. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [messageId]: Message identifier, which thread history needs to be returned.
+  /// * [messageId]: Identifier of the message whose thread history needs to be returned.
   /// * [fromMessageId]: Identifier of the message starting from which history must be fetched; use 0 to get results from the last message.
   /// * [offset]: Specify 0 to get results from exactly the message from_message_id or a negative number from -99 to -1 to get additionally -offset newer messages.
   /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -34,7 +34,7 @@ final class GetMessageThreadHistory extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// Message identifier, which thread history needs to be returned
+  /// Identifier of the message whose thread history needs to be returned
   final int messageId;
 
   /// Identifier of the message starting from which history must be fetched; use 0 to get results from the last message
@@ -64,7 +64,7 @@ final class GetMessageThreadHistory extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [message_id]: Message identifier, which thread history needs to be returned
+  /// * [message_id]: Identifier of the message whose thread history needs to be returned
   /// * [from_message_id]: Identifier of the message starting from which history must be fetched; use 0 to get results from the last message
   /// * [offset]: Specify 0 to get results from exactly the message from_message_id or a negative number from -99 to -1 to get additionally -offset newer messages
   /// * [limit]: The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset.. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit

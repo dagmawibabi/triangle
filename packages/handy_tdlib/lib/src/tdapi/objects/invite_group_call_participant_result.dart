@@ -240,7 +240,7 @@ final class InviteGroupCallParticipantResultUserWasBanned
 
 /// **InviteGroupCallParticipantResultSuccess** *(inviteGroupCallParticipantResultSuccess)* - child of InviteGroupCallParticipantResult
 ///
-/// The user was invited and a service message of the type messageGroupCall was sent which can be used in declineGroupCallInvitation to cancel the invitation.
+/// The user was invited and a service message of the type messageGroupCall was sent; the message can be used in declineGroupCallInvitation to cancel the invitation.
 ///
 /// * [chatId]: Identifier of the chat with the invitation message.
 /// * [messageId]: Identifier of the message.
@@ -248,7 +248,7 @@ final class InviteGroupCallParticipantResultSuccess
     extends InviteGroupCallParticipantResult {
   /// **InviteGroupCallParticipantResultSuccess** *(inviteGroupCallParticipantResultSuccess)* - child of InviteGroupCallParticipantResult
   ///
-  /// The user was invited and a service message of the type messageGroupCall was sent which can be used in declineGroupCallInvitation to cancel the invitation.
+  /// The user was invited and a service message of the type messageGroupCall was sent; the message can be used in declineGroupCallInvitation to cancel the invitation.
   ///
   /// * [chatId]: Identifier of the chat with the invitation message.
   /// * [messageId]: Identifier of the message.

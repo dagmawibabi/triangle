@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReaddQuickReplyShortcutMessages** *(readdQuickReplyShortcutMessages)* - TDLib function
 ///
-/// Re-adds quick reply messages which failed to add. Can be called only for messages for which messageSendingStateFailed.can_retry is true. and after specified in messageSendingStateFailed.retry_after time passed. If a message is re-added, the corresponding failed to send message is deleted.. Returns the sent messages in the same order as the message identifiers passed in message_ids. If a message can't be re-added, null will be returned instead of the message.
+/// Re-adds quick reply messages that failed to add. Can be called only for messages for which messageSendingStateFailed.can_retry is true. and after the time specified in messageSendingStateFailed.retry_after has passed. If a message is re-added, the corresponding message that failed to send is deleted.. Returns the sent messages in the same order as the message identifiers passed in message_ids. If a message can't be re-added, null will be returned instead of the message.
 ///
 /// * [shortcutName]: Name of the target shortcut.
 /// * [messageIds]: Identifiers of the quick reply messages to re-add. Message identifiers must be in a strictly increasing order.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ReaddQuickReplyShortcutMessages extends TdFunction {
   /// **ReaddQuickReplyShortcutMessages** *(readdQuickReplyShortcutMessages)* - TDLib function
   ///
-  /// Re-adds quick reply messages which failed to add. Can be called only for messages for which messageSendingStateFailed.can_retry is true. and after specified in messageSendingStateFailed.retry_after time passed. If a message is re-added, the corresponding failed to send message is deleted.. Returns the sent messages in the same order as the message identifiers passed in message_ids. If a message can't be re-added, null will be returned instead of the message.
+  /// Re-adds quick reply messages that failed to add. Can be called only for messages for which messageSendingStateFailed.can_retry is true. and after the time specified in messageSendingStateFailed.retry_after has passed. If a message is re-added, the corresponding message that failed to send is deleted.. Returns the sent messages in the same order as the message identifiers passed in message_ids. If a message can't be re-added, null will be returned instead of the message.
   ///
   /// * [shortcutName]: Name of the target shortcut.
   /// * [messageIds]: Identifiers of the quick reply messages to re-add. Message identifiers must be in a strictly increasing order.

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteLanguagePack** *(deleteLanguagePack)* - TDLib function
 ///
-/// Deletes all information about a language pack in the current localization target. The language pack which is currently in use (including base language pack) or is being synchronized can't be deleted.. Can be called before authorization.
+/// Deletes all information about a language pack in the current localization target.. The language pack that is currently in use (including the base language pack) or is being synchronized can't be deleted.. Can be called before authorization.
 ///
 /// * [languagePackId]: Identifier of the language pack to delete.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class DeleteLanguagePack extends TdFunction {
   /// **DeleteLanguagePack** *(deleteLanguagePack)* - TDLib function
   ///
-  /// Deletes all information about a language pack in the current localization target. The language pack which is currently in use (including base language pack) or is being synchronized can't be deleted.. Can be called before authorization.
+  /// Deletes all information about a language pack in the current localization target.. The language pack that is currently in use (including the base language pack) or is being synchronized can't be deleted.. Can be called before authorization.
   ///
   /// * [languagePackId]: Identifier of the language pack to delete.
   ///

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Describes gifts available for resale.
 ///
-/// * [totalCount]: Total number of gifts found.
+/// * [totalCount]: Approximate total number of gifts found.
 /// * [gifts]: The gifts.
 /// * [models]: Available models; for searchGiftsForResale requests without offset and attributes only.
 /// * [symbols]: Available symbols; for searchGiftsForResale requests without offset and attributes only.
@@ -15,7 +15,7 @@ final class GiftsForResale extends TdObject {
   ///
   /// Describes gifts available for resale.
   ///
-  /// * [totalCount]: Total number of gifts found.
+  /// * [totalCount]: Approximate total number of gifts found.
   /// * [gifts]: The gifts.
   /// * [models]: Available models; for searchGiftsForResale requests without offset and attributes only.
   /// * [symbols]: Available symbols; for searchGiftsForResale requests without offset and attributes only.
@@ -32,7 +32,7 @@ final class GiftsForResale extends TdObject {
     this.clientId,
   });
 
-  /// Total number of gifts found
+  /// Approximate total number of gifts found
   final int totalCount;
 
   /// The gifts
@@ -96,7 +96,7 @@ final class GiftsForResale extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [total_count]: Total number of gifts found
+  /// * [total_count]: Approximate total number of gifts found
   /// * [gifts]: The gifts
   /// * [models]: Available models; for searchGiftsForResale requests without offset and attributes only
   /// * [symbols]: Available symbols; for searchGiftsForResale requests without offset and attributes only

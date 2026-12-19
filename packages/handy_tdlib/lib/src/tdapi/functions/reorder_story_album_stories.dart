@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **ReorderStoryAlbumStories** *(reorderStoryAlbumStories)* - TDLib function
 ///
-/// Changes order of stories in an album. If the album is owned by a supergroup or a channel chat, then. requires can_edit_stories administrator right in the chat. Returns the changed album.
+/// Changes the order of stories in an album. If the album is owned by a supergroup or a channel chat, then. requires can_edit_stories administrator right in the chat. Returns the changed album.
 ///
 /// * [chatId]: Identifier of the chat that owns the stories.
 /// * [storyAlbumId]: Identifier of the story album.
-/// * [storyIds]: Identifier of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories.
+/// * [storyIds]: Identifiers of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories.
 ///
 /// [StoryAlbum] is returned on completion.
 final class ReorderStoryAlbumStories extends TdFunction {
   /// **ReorderStoryAlbumStories** *(reorderStoryAlbumStories)* - TDLib function
   ///
-  /// Changes order of stories in an album. If the album is owned by a supergroup or a channel chat, then. requires can_edit_stories administrator right in the chat. Returns the changed album.
+  /// Changes the order of stories in an album. If the album is owned by a supergroup or a channel chat, then. requires can_edit_stories administrator right in the chat. Returns the changed album.
   ///
   /// * [chatId]: Identifier of the chat that owns the stories.
   /// * [storyAlbumId]: Identifier of the story album.
-  /// * [storyIds]: Identifier of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories.
+  /// * [storyIds]: Identifiers of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories.
   ///
   /// [StoryAlbum] is returned on completion.
   const ReorderStoryAlbumStories({
@@ -31,7 +31,7 @@ final class ReorderStoryAlbumStories extends TdFunction {
   /// Identifier of the story album
   final int storyAlbumId;
 
-  /// Identifier of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories
+  /// Identifiers of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories
   final List<int> storyIds;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class ReorderStoryAlbumStories extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat that owns the stories
   /// * [story_album_id]: Identifier of the story album
-  /// * [story_ids]: Identifier of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories
+  /// * [story_ids]: Identifiers of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories
   ReorderStoryAlbumStories copyWith({
     int? chatId,
     int? storyAlbumId,

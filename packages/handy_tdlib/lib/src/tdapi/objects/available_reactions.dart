@@ -9,7 +9,7 @@ part of '../tdapi.dart';
 /// * [popularReactions]: List of popular reactions.
 /// * [allowCustomEmoji]: True, if any custom emoji reaction can be added by Telegram Premium subscribers.
 /// * [areTags]: True, if the reactions will be tags and the message can be found by them.
-/// * [unavailabilityReason]: The reason why the current user can't add reactions to the message, despite some other users can; may be null if none *(optional)*.
+/// * [unavailabilityReason]: The reason why the current user can't add reactions to the message, even though some other users can; may be null if none *(optional)*.
 final class AvailableReactions extends TdObject {
   /// **AvailableReactions** *(availableReactions)* - basic class
   ///
@@ -20,7 +20,7 @@ final class AvailableReactions extends TdObject {
   /// * [popularReactions]: List of popular reactions.
   /// * [allowCustomEmoji]: True, if any custom emoji reaction can be added by Telegram Premium subscribers.
   /// * [areTags]: True, if the reactions will be tags and the message can be found by them.
-  /// * [unavailabilityReason]: The reason why the current user can't add reactions to the message, despite some other users can; may be null if none *(optional)*.
+  /// * [unavailabilityReason]: The reason why the current user can't add reactions to the message, even though some other users can; may be null if none *(optional)*.
   const AvailableReactions({
     required this.topReactions,
     required this.recentReactions,
@@ -47,7 +47,7 @@ final class AvailableReactions extends TdObject {
   /// True, if the reactions will be tags and the message can be found by them
   final bool areTags;
 
-  /// The reason why the current user can't add reactions to the message, despite some other users can; may be null if none
+  /// The reason why the current user can't add reactions to the message, even though some other users can; may be null if none
   final ReactionUnavailabilityReason? unavailabilityReason;
 
   /// [extra] callback sign
@@ -104,7 +104,7 @@ final class AvailableReactions extends TdObject {
   /// * [popular_reactions]: List of popular reactions
   /// * [allow_custom_emoji]: True, if any custom emoji reaction can be added by Telegram Premium subscribers
   /// * [are_tags]: True, if the reactions will be tags and the message can be found by them
-  /// * [unavailability_reason]: The reason why the current user can't add reactions to the message, despite some other users can; may be null if none
+  /// * [unavailability_reason]: The reason why the current user can't add reactions to the message, even though some other users can; may be null if none
   AvailableReactions copyWith({
     List<AvailableReaction>? topReactions,
     List<AvailableReaction>? recentReactions,

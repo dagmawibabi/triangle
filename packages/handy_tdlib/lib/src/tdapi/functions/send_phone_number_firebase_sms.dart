@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **SendPhoneNumberFirebaseSms** *(sendPhoneNumberFirebaseSms)* - TDLib function
 ///
-/// Sends Firebase Authentication SMS to the specified phone number. Works only when received a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
+/// Sends a Firebase Authentication SMS to the specified phone number.. Works only after receiving a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
 ///
-/// * [token]: Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from push notification for the iOS application.
+/// * [token]: Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from a push notification for the iOS application.
 ///
 /// [Ok] is returned on completion.
 final class SendPhoneNumberFirebaseSms extends TdFunction {
   /// **SendPhoneNumberFirebaseSms** *(sendPhoneNumberFirebaseSms)* - TDLib function
   ///
-  /// Sends Firebase Authentication SMS to the specified phone number. Works only when received a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
+  /// Sends a Firebase Authentication SMS to the specified phone number.. Works only after receiving a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
   ///
-  /// * [token]: Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from push notification for the iOS application.
+  /// * [token]: Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from a push notification for the iOS application.
   ///
   /// [Ok] is returned on completion.
   const SendPhoneNumberFirebaseSms({
     required this.token,
   });
 
-  /// Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from push notification for the iOS application
+  /// Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from a push notification for the iOS application
   final String token;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class SendPhoneNumberFirebaseSms extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [token]: Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from push notification for the iOS application
+  /// * [token]: Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from a push notification for the iOS application
   SendPhoneNumberFirebaseSms copyWith({
     String? token,
   }) =>

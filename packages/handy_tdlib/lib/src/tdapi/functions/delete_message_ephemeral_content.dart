@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteMessageEphemeralContent** *(deleteMessageEphemeralContent)* - TDLib function
 ///
-/// Removes message ephemeral content and reverts message state to the original.
+/// Removes the ephemeral content of a message and reverts the message state to the original.
 ///
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class DeleteMessageEphemeralContent extends TdFunction {
   /// **DeleteMessageEphemeralContent** *(deleteMessageEphemeralContent)* - TDLib function
   ///
-  /// Removes message ephemeral content and reverts message state to the original.
+  /// Removes the ephemeral content of a message and reverts the message state to the original.
   ///
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message.

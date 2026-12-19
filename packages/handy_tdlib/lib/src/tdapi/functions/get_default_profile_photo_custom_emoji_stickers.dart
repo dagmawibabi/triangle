@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetDefaultProfilePhotoCustomEmojiStickers** *(getDefaultProfilePhotoCustomEmojiStickers)* - TDLib function
 ///
-/// Returns default list of custom emoji stickers for placing on a profile photo.
+/// Returns the default list of custom emoji stickers for placing on a profile photo.
 ///
 /// [Stickers] is returned on completion.
 final class GetDefaultProfilePhotoCustomEmojiStickers extends TdFunction {
   /// **GetDefaultProfilePhotoCustomEmojiStickers** *(getDefaultProfilePhotoCustomEmojiStickers)* - TDLib function
   ///
-  /// Returns default list of custom emoji stickers for placing on a profile photo.
+  /// Returns the default list of custom emoji stickers for placing on a profile photo.
   ///
   /// [Stickers] is returned on completion.
   const GetDefaultProfilePhotoCustomEmojiStickers();

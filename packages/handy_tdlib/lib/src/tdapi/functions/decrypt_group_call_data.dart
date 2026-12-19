@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Decrypts group call data received by tgcalls.
 ///
 /// * [groupCallId]: Group call identifier. The call must not be a video chat.
-/// * [participantId]: Identifier of the group call participant, which sent the data.
+/// * [participantId]: Identifier of the group call participant who sent the data.
 /// * [dataChannel]: Data channel for which data was encrypted; pass null if unknown *(optional)*.
 /// * [data]: Data to decrypt.
 ///
@@ -16,7 +16,7 @@ final class DecryptGroupCallData extends TdFunction {
   /// Decrypts group call data received by tgcalls.
   ///
   /// * [groupCallId]: Group call identifier. The call must not be a video chat.
-  /// * [participantId]: Identifier of the group call participant, which sent the data.
+  /// * [participantId]: Identifier of the group call participant who sent the data.
   /// * [dataChannel]: Data channel for which data was encrypted; pass null if unknown *(optional)*.
   /// * [data]: Data to decrypt.
   ///
@@ -31,7 +31,7 @@ final class DecryptGroupCallData extends TdFunction {
   /// Group call identifier. The call must not be a video chat
   final int groupCallId;
 
-  /// Identifier of the group call participant, which sent the data
+  /// Identifier of the group call participant who sent the data
   final MessageSender participantId;
 
   /// Data channel for which data was encrypted; pass null if unknown
@@ -57,7 +57,7 @@ final class DecryptGroupCallData extends TdFunction {
   ///
   /// Properties:
   /// * [group_call_id]: Group call identifier. The call must not be a video chat
-  /// * [participant_id]: Identifier of the group call participant, which sent the data
+  /// * [participant_id]: Identifier of the group call participant who sent the data
   /// * [data_channel]: Data channel for which data was encrypted; pass null if unknown
   /// * [data]: Data to decrypt
   DecryptGroupCallData copyWith({

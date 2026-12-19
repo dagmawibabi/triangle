@@ -11,8 +11,8 @@ part of '../tdapi.dart';
 /// * [isAnimation]: True, if the video has no sound.
 /// * [minithumbnail]: Video minithumbnail; may be null *(optional)*.
 /// * [thumbnail]: Video thumbnail in JPEG or MPEG4 format; may be null *(optional)*.
-/// * [preloadPrefixSize]: Size of file prefix, which is expected to be preloaded, in bytes.
-/// * [coverFrameTimestamp]: Timestamp of the frame used as video thumbnail.
+/// * [preloadPrefixSize]: Size of the file prefix, which is expected to be preloaded, in bytes.
+/// * [coverFrameTimestamp]: Timestamp of the frame used as the video thumbnail.
 /// * [video]: File containing the video.
 final class StoryVideo extends TdObject {
   /// **StoryVideo** *(storyVideo)* - basic class
@@ -26,8 +26,8 @@ final class StoryVideo extends TdObject {
   /// * [isAnimation]: True, if the video has no sound.
   /// * [minithumbnail]: Video minithumbnail; may be null *(optional)*.
   /// * [thumbnail]: Video thumbnail in JPEG or MPEG4 format; may be null *(optional)*.
-  /// * [preloadPrefixSize]: Size of file prefix, which is expected to be preloaded, in bytes.
-  /// * [coverFrameTimestamp]: Timestamp of the frame used as video thumbnail.
+  /// * [preloadPrefixSize]: Size of the file prefix, which is expected to be preloaded, in bytes.
+  /// * [coverFrameTimestamp]: Timestamp of the frame used as the video thumbnail.
   /// * [video]: File containing the video.
   const StoryVideo({
     required this.duration,
@@ -63,10 +63,10 @@ final class StoryVideo extends TdObject {
   /// Video thumbnail in JPEG or MPEG4 format; may be null
   final Thumbnail? thumbnail;
 
-  /// Size of file prefix, which is expected to be preloaded, in bytes
+  /// Size of the file prefix, which is expected to be preloaded, in bytes
   final int preloadPrefixSize;
 
-  /// Timestamp of the frame used as video thumbnail
+  /// Timestamp of the frame used as the video thumbnail
   final double coverFrameTimestamp;
 
   /// File containing the video
@@ -118,8 +118,8 @@ final class StoryVideo extends TdObject {
   /// * [is_animation]: True, if the video has no sound
   /// * [minithumbnail]: Video minithumbnail; may be null
   /// * [thumbnail]: Video thumbnail in JPEG or MPEG4 format; may be null
-  /// * [preload_prefix_size]: Size of file prefix, which is expected to be preloaded, in bytes
-  /// * [cover_frame_timestamp]: Timestamp of the frame used as video thumbnail
+  /// * [preload_prefix_size]: Size of the file prefix, which is expected to be preloaded, in bytes
+  /// * [cover_frame_timestamp]: Timestamp of the frame used as the video thumbnail
   /// * [video]: File containing the video
   StoryVideo copyWith({
     double? duration,

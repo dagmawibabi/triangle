@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Represents a proof of TON wallet ownership.
 ///
 /// * [publicKey]: Public key of the wallet.
-/// * [timestamp]: The current UNIX timestamp which was used to create the proof.
+/// * [timestamp]: The current Unix timestamp that was used to create the proof.
 /// * [signature]: The signature proving the ownership.
 final class TonWalletOwnershipProof extends TdObject {
   /// **TonWalletOwnershipProof** *(tonWalletOwnershipProof)* - basic class
@@ -13,7 +13,7 @@ final class TonWalletOwnershipProof extends TdObject {
   /// Represents a proof of TON wallet ownership.
   ///
   /// * [publicKey]: Public key of the wallet.
-  /// * [timestamp]: The current UNIX timestamp which was used to create the proof.
+  /// * [timestamp]: The current Unix timestamp that was used to create the proof.
   /// * [signature]: The signature proving the ownership.
   const TonWalletOwnershipProof({
     required this.publicKey,
@@ -24,7 +24,7 @@ final class TonWalletOwnershipProof extends TdObject {
   /// Public key of the wallet
   final String publicKey;
 
-  /// The current UNIX timestamp which was used to create the proof
+  /// The current Unix timestamp that was used to create the proof
   final int timestamp;
 
   /// The signature proving the ownership
@@ -53,7 +53,7 @@ final class TonWalletOwnershipProof extends TdObject {
   ///
   /// Properties:
   /// * [public_key]: Public key of the wallet
-  /// * [timestamp]: The current UNIX timestamp which was used to create the proof
+  /// * [timestamp]: The current Unix timestamp that was used to create the proof
   /// * [signature]: The signature proving the ownership
   TonWalletOwnershipProof copyWith({
     String? publicKey,

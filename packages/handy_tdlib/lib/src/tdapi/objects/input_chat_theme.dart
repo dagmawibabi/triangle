@@ -106,18 +106,18 @@ final class InputChatThemeEmoji extends InputChatTheme {
 ///
 /// A theme based on an upgraded gift.
 ///
-/// * [name]: Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, theme in the previous chat is reset to default.
+/// * [name]: Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, the theme in the previous chat is reset to the default.
 final class InputChatThemeGift extends InputChatTheme {
   /// **InputChatThemeGift** *(inputChatThemeGift)* - child of InputChatTheme
   ///
   /// A theme based on an upgraded gift.
   ///
-  /// * [name]: Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, theme in the previous chat is reset to default.
+  /// * [name]: Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, the theme in the previous chat is reset to the default.
   const InputChatThemeGift({
     required this.name,
   });
 
-  /// Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, theme in the previous chat is reset to default
+  /// Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, the theme in the previous chat is reset to the default
   final String name;
 
   /// Parse from a json
@@ -138,7 +138,7 @@ final class InputChatThemeGift extends InputChatTheme {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [name]: Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, theme in the previous chat is reset to default
+  /// * [name]: Name of the upgraded gift. A gift can be used only in one chat at a time.. When the same gift is used in another chat, the theme in the previous chat is reset to the default
   @override
   InputChatThemeGift copyWith({
     String? name,

@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **PreliminaryUploadFile** *(preliminaryUploadFile)* - TDLib function
 ///
-/// Preliminarily uploads a file to the cloud before sending it in a message, which can be useful for uploading of being recorded voice and video notes.. In all other cases there is no need to preliminary upload a file. Updates updateFile will be used to notify about upload progress.. The upload will not be completed until the file is sent in a message.
+/// Preliminarily uploads a file to the cloud before sending it in a message, which can be useful for uploading voice and video notes that are being recorded.. In all other cases, there is no need to upload a file in advance. Updates updateFile will be used to notify about upload progress.. The upload will not be completed until the file is sent in a message.
 ///
 /// * [file]: File to upload.
 /// * [fileType]: File type; pass null if unknown *(optional)*.
-/// * [priority]: Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first.
+/// * [priority]: Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded.. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first.
 ///
 /// [File] is returned on completion.
 final class PreliminaryUploadFile extends TdFunction {
   /// **PreliminaryUploadFile** *(preliminaryUploadFile)* - TDLib function
   ///
-  /// Preliminarily uploads a file to the cloud before sending it in a message, which can be useful for uploading of being recorded voice and video notes.. In all other cases there is no need to preliminary upload a file. Updates updateFile will be used to notify about upload progress.. The upload will not be completed until the file is sent in a message.
+  /// Preliminarily uploads a file to the cloud before sending it in a message, which can be useful for uploading voice and video notes that are being recorded.. In all other cases, there is no need to upload a file in advance. Updates updateFile will be used to notify about upload progress.. The upload will not be completed until the file is sent in a message.
   ///
   /// * [file]: File to upload.
   /// * [fileType]: File type; pass null if unknown *(optional)*.
-  /// * [priority]: Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first.
+  /// * [priority]: Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded.. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first.
   ///
   /// [File] is returned on completion.
   const PreliminaryUploadFile({
@@ -31,7 +31,7 @@ final class PreliminaryUploadFile extends TdFunction {
   /// File type; pass null if unknown
   final FileType? fileType;
 
-  /// Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first
+  /// Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded.. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first
   final int priority;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class PreliminaryUploadFile extends TdFunction {
   /// Properties:
   /// * [file]: File to upload
   /// * [file_type]: File type; pass null if unknown
-  /// * [priority]: Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first
+  /// * [priority]: Priority of the upload (1-32). The higher the priority, the earlier the file will be uploaded.. If the priorities of two files are equal, then the first one for which preliminaryUploadFile was called will be uploaded first
   PreliminaryUploadFile copyWith({
     InputFile? file,
     FileType? fileType,

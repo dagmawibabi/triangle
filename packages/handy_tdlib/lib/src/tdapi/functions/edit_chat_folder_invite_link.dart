@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [chatFolderId]: Chat folder identifier.
 /// * [inviteLink]: Invite link to be edited.
 /// * [name]: New name of the link; 0-32 characters.
-/// * [chatIds]: New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link editing.
+/// * [chatIds]: New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link editing.
 ///
 /// [ChatFolderInviteLink] is returned on completion.
 final class EditChatFolderInviteLink extends TdFunction {
@@ -18,7 +18,7 @@ final class EditChatFolderInviteLink extends TdFunction {
   /// * [chatFolderId]: Chat folder identifier.
   /// * [inviteLink]: Invite link to be edited.
   /// * [name]: New name of the link; 0-32 characters.
-  /// * [chatIds]: New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link editing.
+  /// * [chatIds]: New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link editing.
   ///
   /// [ChatFolderInviteLink] is returned on completion.
   const EditChatFolderInviteLink({
@@ -37,7 +37,7 @@ final class EditChatFolderInviteLink extends TdFunction {
   /// New name of the link; 0-32 characters
   final String name;
 
-  /// New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link editing
+  /// New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link editing
   final List<int> chatIds;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class EditChatFolderInviteLink extends TdFunction {
   /// * [chat_folder_id]: Chat folder identifier
   /// * [invite_link]: Invite link to be edited
   /// * [name]: New name of the link; 0-32 characters
-  /// * [chat_ids]: New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link editing
+  /// * [chat_ids]: New identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link editing
   EditChatFolderInviteLink copyWith({
     int? chatFolderId,
     String? inviteLink,

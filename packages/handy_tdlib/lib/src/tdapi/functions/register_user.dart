@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [firstName]: The first name of the user; 1-64 characters.
 /// * [lastName]: The last name of the user; 0-64 characters.
-/// * [disableNotification]: Pass true to disable notification about the current user joining Telegram for other users that added them to contact list.
+/// * [disableNotification]: Pass true to disable notification about the current user joining Telegram for other users who added them to the contact list.
 ///
 /// [Ok] is returned on completion.
 final class RegisterUser extends TdFunction {
@@ -16,7 +16,7 @@ final class RegisterUser extends TdFunction {
   ///
   /// * [firstName]: The first name of the user; 1-64 characters.
   /// * [lastName]: The last name of the user; 0-64 characters.
-  /// * [disableNotification]: Pass true to disable notification about the current user joining Telegram for other users that added them to contact list.
+  /// * [disableNotification]: Pass true to disable notification about the current user joining Telegram for other users who added them to the contact list.
   ///
   /// [Ok] is returned on completion.
   const RegisterUser({
@@ -31,7 +31,7 @@ final class RegisterUser extends TdFunction {
   /// The last name of the user; 0-64 characters
   final String lastName;
 
-  /// Pass true to disable notification about the current user joining Telegram for other users that added them to contact list
+  /// Pass true to disable notification about the current user joining Telegram for other users who added them to the contact list
   final bool disableNotification;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class RegisterUser extends TdFunction {
   /// Properties:
   /// * [first_name]: The first name of the user; 1-64 characters
   /// * [last_name]: The last name of the user; 0-64 characters
-  /// * [disable_notification]: Pass true to disable notification about the current user joining Telegram for other users that added them to contact list
+  /// * [disable_notification]: Pass true to disable notification about the current user joining Telegram for other users who added them to the contact list
   RegisterUser copyWith({
     String? firstName,
     String? lastName,

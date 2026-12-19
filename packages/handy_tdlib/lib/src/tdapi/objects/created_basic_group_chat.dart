@@ -5,14 +5,14 @@ part of '../tdapi.dart';
 /// Contains information about a newly created basic group chat.
 ///
 /// * [chatId]: Chat identifier.
-/// * [failedToAddMembers]: Information about failed to add members.
+/// * [failedToAddMembers]: Information about members who failed to be added.
 final class CreatedBasicGroupChat extends TdObject {
   /// **CreatedBasicGroupChat** *(createdBasicGroupChat)* - basic class
   ///
   /// Contains information about a newly created basic group chat.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [failedToAddMembers]: Information about failed to add members.
+  /// * [failedToAddMembers]: Information about members who failed to be added.
   const CreatedBasicGroupChat({
     required this.chatId,
     required this.failedToAddMembers,
@@ -23,7 +23,7 @@ final class CreatedBasicGroupChat extends TdObject {
   /// Chat identifier
   final int chatId;
 
-  /// Information about failed to add members
+  /// Information about members who failed to be added
   final FailedToAddMembers failedToAddMembers;
 
   /// [extra] callback sign
@@ -58,7 +58,7 @@ final class CreatedBasicGroupChat extends TdObject {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [failed_to_add_members]: Information about failed to add members
+  /// * [failed_to_add_members]: Information about members who failed to be added
   CreatedBasicGroupChat copyWith({
     int? chatId,
     FailedToAddMembers? failedToAddMembers,

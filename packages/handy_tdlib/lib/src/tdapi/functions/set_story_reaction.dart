@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetStoryReaction** *(setStoryReaction)* - TDLib function
 ///
-/// Changes chosen reaction on a story that has already been sent; not supported for live stories.
+/// Changes the chosen reaction on a story that has already been sent; not supported for live stories.
 ///
 /// * [storyPosterChatId]: The identifier of the poster of the story.
 /// * [storyId]: The identifier of the story.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class SetStoryReaction extends TdFunction {
   /// **SetStoryReaction** *(setStoryReaction)* - TDLib function
   ///
-  /// Changes chosen reaction on a story that has already been sent; not supported for live stories.
+  /// Changes the chosen reaction on a story that has already been sent; not supported for live stories.
   ///
   /// * [storyPosterChatId]: The identifier of the poster of the story.
   /// * [storyId]: The identifier of the story.

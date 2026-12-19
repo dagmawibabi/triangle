@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **DeleteGift** *(deleteGift)* - TDLib function
 ///
-/// Deletes a gift without receiving Telegram Stars for it. Use receivedGift.can_be_deleted or messageGift.can_be_deleted to check whether the gift can be deleted.
+/// Deletes a gift without receiving Telegram Stars for it. Use receivedGift.can_be_deleted or messageGift.can_be_deleted to check whether the gift can be deleted.. The gift may be deleted even if it can still be sold using sellGift.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request; for bots only.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request; for bots only.
 /// * [receivedGiftId]: Identifier of the gift.
 ///
 /// [Ok] is returned on completion.
 final class DeleteGift extends TdFunction {
   /// **DeleteGift** *(deleteGift)* - TDLib function
   ///
-  /// Deletes a gift without receiving Telegram Stars for it. Use receivedGift.can_be_deleted or messageGift.can_be_deleted to check whether the gift can be deleted.
+  /// Deletes a gift without receiving Telegram Stars for it. Use receivedGift.can_be_deleted or messageGift.can_be_deleted to check whether the gift can be deleted.. The gift may be deleted even if it can still be sold using sellGift.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request; for bots only.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request; for bots only.
   /// * [receivedGiftId]: Identifier of the gift.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class DeleteGift extends TdFunction {
     required this.receivedGiftId,
   });
 
-  /// Unique identifier of business connection on behalf of which to send the request; for bots only
+  /// Unique identifier of the business connection on behalf of which to send the request; for bots only
   final String businessConnectionId;
 
   /// Identifier of the gift
@@ -42,7 +42,7 @@ final class DeleteGift extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which to send the request; for bots only
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which to send the request; for bots only
   /// * [received_gift_id]: Identifier of the gift
   DeleteGift copyWith({
     String? businessConnectionId,

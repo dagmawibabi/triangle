@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Transfers Telegram Stars from the business account to the business bot; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 /// * [starCount]: Number of Telegram Stars to transfer.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class TransferBusinessAccountStars extends TdFunction {
   ///
   /// Transfers Telegram Stars from the business account to the business bot; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   /// * [starCount]: Number of Telegram Stars to transfer.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class TransferBusinessAccountStars extends TdFunction {
     required this.starCount,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// Number of Telegram Stars to transfer
@@ -42,7 +42,7 @@ final class TransferBusinessAccountStars extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   /// * [star_count]: Number of Telegram Stars to transfer
   TransferBusinessAccountStars copyWith({
     String? businessConnectionId,

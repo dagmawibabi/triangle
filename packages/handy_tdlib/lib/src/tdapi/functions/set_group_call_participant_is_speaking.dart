@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetGroupCallParticipantIsSpeaking** *(setGroupCallParticipantIsSpeaking)* - TDLib function
 ///
-/// Informs TDLib that speaking state of a participant of an active group call has changed. Returns identifier of the participant if it is found.
+/// Informs TDLib that the speaking state of a participant of an active group call has changed. Returns the identifier of the participant if it is found.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [audioSource]: Group call participant's synchronization audio source identifier, or 0 for the current user.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetGroupCallParticipantIsSpeaking extends TdFunction {
   /// **SetGroupCallParticipantIsSpeaking** *(setGroupCallParticipantIsSpeaking)* - TDLib function
   ///
-  /// Informs TDLib that speaking state of a participant of an active group call has changed. Returns identifier of the participant if it is found.
+  /// Informs TDLib that the speaking state of a participant of an active group call has changed. Returns the identifier of the participant if it is found.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [audioSource]: Group call participant's synchronization audio source identifier, or 0 for the current user.

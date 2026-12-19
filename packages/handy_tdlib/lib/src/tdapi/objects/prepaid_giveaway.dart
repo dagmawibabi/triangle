@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Describes a prepaid giveaway.
 ///
 /// * [id]: Unique identifier of the prepaid giveaway.
-/// * [winnerCount]: Number of users who will receive giveaway prize.
+/// * [winnerCount]: Number of users who will receive a giveaway prize.
 /// * [prize]: Prize of the giveaway.
 /// * [boostCount]: The number of boosts received by the chat from the giveaway; for Telegram Star giveaways only.
 /// * [paymentDate]: Point in time (Unix timestamp) when the giveaway was paid.
@@ -15,7 +15,7 @@ final class PrepaidGiveaway extends TdObject {
   /// Describes a prepaid giveaway.
   ///
   /// * [id]: Unique identifier of the prepaid giveaway.
-  /// * [winnerCount]: Number of users who will receive giveaway prize.
+  /// * [winnerCount]: Number of users who will receive a giveaway prize.
   /// * [prize]: Prize of the giveaway.
   /// * [boostCount]: The number of boosts received by the chat from the giveaway; for Telegram Star giveaways only.
   /// * [paymentDate]: Point in time (Unix timestamp) when the giveaway was paid.
@@ -30,7 +30,7 @@ final class PrepaidGiveaway extends TdObject {
   /// Unique identifier of the prepaid giveaway
   final int id;
 
-  /// Number of users who will receive giveaway prize
+  /// Number of users who will receive a giveaway prize
   final int winnerCount;
 
   /// Prize of the giveaway
@@ -69,7 +69,7 @@ final class PrepaidGiveaway extends TdObject {
   ///
   /// Properties:
   /// * [id]: Unique identifier of the prepaid giveaway
-  /// * [winner_count]: Number of users who will receive giveaway prize
+  /// * [winner_count]: Number of users who will receive a giveaway prize
   /// * [prize]: Prize of the giveaway
   /// * [boost_count]: The number of boosts received by the chat from the giveaway; for Telegram Star giveaways only
   /// * [payment_date]: Point in time (Unix timestamp) when the giveaway was paid

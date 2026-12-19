@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **GetTonWalletNfts** *(getTonWalletNfts)* - TDLib function
 ///
-/// Returns NFTs stored on the TON wallet of the user; can be used only if getOption("can_use_ton_wallet").
+/// Returns NFTs stored on the TON wallet of the user; can be used only if getOption("can_use_ton_wallet"). The result also includes NFTs of the user. that are put up for sale using a fixed-price sale contract.
 ///
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of NFTs to be returned; must be positive and can't be greater than 20.
 ///
 /// [TonNfts] is returned on completion.
 final class GetTonWalletNfts extends TdFunction {
   /// **GetTonWalletNfts** *(getTonWalletNfts)* - TDLib function
   ///
-  /// Returns NFTs stored on the TON wallet of the user; can be used only if getOption("can_use_ton_wallet").
+  /// Returns NFTs stored on the TON wallet of the user; can be used only if getOption("can_use_ton_wallet"). The result also includes NFTs of the user. that are put up for sale using a fixed-price sale contract.
   ///
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of NFTs to be returned; must be positive and can't be greater than 20.
   ///
   /// [TonNfts] is returned on completion.
@@ -22,7 +22,7 @@ final class GetTonWalletNfts extends TdFunction {
     required this.limit,
   });
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of NFTs to be returned; must be positive and can't be greater than 20
@@ -42,7 +42,7 @@ final class GetTonWalletNfts extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of NFTs to be returned; must be positive and can't be greater than 20
   GetTonWalletNfts copyWith({
     String? offset,

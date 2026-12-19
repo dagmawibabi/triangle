@@ -4,14 +4,14 @@ part of '../tdapi.dart';
 ///
 /// Describes balance of the current user in the bot https://t.me/walt.
 ///
-/// * [hasBalance]: True, if the user has positive TON Gram balance.
+/// * [hasBalance]: True, if the user has a positive TON Gram balance.
 /// * [url]: The URL to open to launch the bot; may be empty if none.
 final class WalletBotBalance extends TdObject {
   /// **WalletBotBalance** *(walletBotBalance)* - basic class
   ///
   /// Describes balance of the current user in the bot https://t.me/walt.
   ///
-  /// * [hasBalance]: True, if the user has positive TON Gram balance.
+  /// * [hasBalance]: True, if the user has a positive TON Gram balance.
   /// * [url]: The URL to open to launch the bot; may be empty if none.
   const WalletBotBalance({
     required this.hasBalance,
@@ -20,7 +20,7 @@ final class WalletBotBalance extends TdObject {
     this.clientId,
   });
 
-  /// True, if the user has positive TON Gram balance
+  /// True, if the user has a positive TON Gram balance
   final bool hasBalance;
 
   /// The URL to open to launch the bot; may be empty if none
@@ -56,7 +56,7 @@ final class WalletBotBalance extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [has_balance]: True, if the user has positive TON Gram balance
+  /// * [has_balance]: True, if the user has a positive TON Gram balance
   /// * [url]: The URL to open to launch the bot; may be empty if none
   WalletBotBalance copyWith({
     bool? hasBalance,

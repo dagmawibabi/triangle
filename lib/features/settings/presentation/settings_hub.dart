@@ -38,6 +38,7 @@ import '../../telegram/presentation/chat_profile_screen.dart';
 import '../../telegram/presentation/tg_avatar.dart';
 import '../../usage/usage.dart';
 import '../../usage/usage_screen.dart';
+import '../../usage/ai_balance_screen.dart';
 import '../data/settings.dart';
 import 'settings_screen.dart';
 import 'capability_settings.dart';
@@ -513,6 +514,12 @@ class SettingsHub extends ConsumerWidget {
                       ? '${usd(spentToday)} today'
                       : 'Tokens and spend by chat, model and modality',
                   () => _open(context, const UsageScreen()),
+                ),
+                tile(
+                  Icons.account_balance_wallet_outlined,
+                  'AI balance',
+                  'What each AI provider has left, read live',
+                  () => _open(context, const AiBalanceScreen()),
                 ),
                 tile(
                   Icons.savings_outlined,

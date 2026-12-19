@@ -50,13 +50,13 @@ sealed class TonConnectRequestState extends TdObject {
 
 /// **TonConnectRequestStatePending** *(tonConnectRequestStatePending)* - child of TonConnectRequestState
 ///
-/// The request must be accepted or rejected if it isn't expired yet.
+/// The request must be accepted or rejected if it hasn't expired yet.
 ///
 /// * [expirationDate]: Point in time (Unix timestamp) when the request will expire or has expired.
 final class TonConnectRequestStatePending extends TonConnectRequestState {
   /// **TonConnectRequestStatePending** *(tonConnectRequestStatePending)* - child of TonConnectRequestState
   ///
-  /// The request must be accepted or rejected if it isn't expired yet.
+  /// The request must be accepted or rejected if it hasn't expired yet.
   ///
   /// * [expirationDate]: Point in time (Unix timestamp) when the request will expire or has expired.
   const TonConnectRequestStatePending({

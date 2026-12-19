@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **ResendAuthenticationCode** *(resendAuthenticationCode)* - TDLib function
 ///
-/// Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorization_state.code_info.next_type is not null. and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
+/// Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorization_state.code_info.next_type is not null,. and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
 ///
-/// * [reason]: Reason of code resending; pass null if unknown *(optional)*.
+/// * [reason]: Reason for code resending; pass null if unknown *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class ResendAuthenticationCode extends TdFunction {
   /// **ResendAuthenticationCode** *(resendAuthenticationCode)* - TDLib function
   ///
-  /// Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorization_state.code_info.next_type is not null. and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
+  /// Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorization_state.code_info.next_type is not null,. and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
   ///
-  /// * [reason]: Reason of code resending; pass null if unknown *(optional)*.
+  /// * [reason]: Reason for code resending; pass null if unknown *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const ResendAuthenticationCode({
     this.reason,
   });
 
-  /// Reason of code resending; pass null if unknown
+  /// Reason for code resending; pass null if unknown
   final ResendCodeReason? reason;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class ResendAuthenticationCode extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [reason]: Reason of code resending; pass null if unknown
+  /// * [reason]: Reason for code resending; pass null if unknown
   ResendAuthenticationCode copyWith({
     ResendCodeReason? reason,
   }) =>

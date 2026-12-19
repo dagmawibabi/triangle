@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **SearchMessages** *(searchMessages)* - TDLib function
 ///
-/// Searches for messages in all chats except secret chats. Returns the results in reverse chronological order (i.e., in order of decreasing (date, chat_id, message_id)).. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
+/// Searches for messages in all chats except secret chats. Returns the results in reverse chronological order (i.e., in order of decreasing (message.date, message.chat_id, message.id)).. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// * [chatList]: Chat list in which to search messages; pass null to search in all chats regardless of their chat list. Only Main and Archive chat lists are supported *(optional)*.
 /// * [query]: Query to search for.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
 /// * [filter]: Additional filter for messages to search; pass null to search for all messages. Filters searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction,. searchMessagesFilterUnreadPollVote, searchMessagesFilterFailedToSend, and searchMessagesFilterPinned are unsupported in this function *(optional)*.
-/// * [chatTypeFilter]: Additional filter for type of the chat of the searched messages; pass null to search for messages in all chats *(optional)*.
+/// * [chatTypeFilter]: Additional filter for the type of the chat of the searched messages; pass null to search for messages in all chats *(optional)*.
 /// * [minDate]: If not 0, the minimum date of the messages to return.
 /// * [maxDate]: If not 0, the maximum date of the messages to return.
 ///
@@ -17,14 +17,14 @@ part of '../tdapi.dart';
 final class SearchMessages extends TdFunction {
   /// **SearchMessages** *(searchMessages)* - TDLib function
   ///
-  /// Searches for messages in all chats except secret chats. Returns the results in reverse chronological order (i.e., in order of decreasing (date, chat_id, message_id)).. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
+  /// Searches for messages in all chats except secret chats. Returns the results in reverse chronological order (i.e., in order of decreasing (message.date, message.chat_id, message.id)).. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// * [chatList]: Chat list in which to search messages; pass null to search in all chats regardless of their chat list. Only Main and Archive chat lists are supported *(optional)*.
   /// * [query]: Query to search for.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
   /// * [filter]: Additional filter for messages to search; pass null to search for all messages. Filters searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction,. searchMessagesFilterUnreadPollVote, searchMessagesFilterFailedToSend, and searchMessagesFilterPinned are unsupported in this function *(optional)*.
-  /// * [chatTypeFilter]: Additional filter for type of the chat of the searched messages; pass null to search for messages in all chats *(optional)*.
+  /// * [chatTypeFilter]: Additional filter for the type of the chat of the searched messages; pass null to search for messages in all chats *(optional)*.
   /// * [minDate]: If not 0, the minimum date of the messages to return.
   /// * [maxDate]: If not 0, the maximum date of the messages to return.
   ///
@@ -46,7 +46,7 @@ final class SearchMessages extends TdFunction {
   /// Query to search for
   final String query;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
@@ -55,7 +55,7 @@ final class SearchMessages extends TdFunction {
   /// Additional filter for messages to search; pass null to search for all messages. Filters searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction,. searchMessagesFilterUnreadPollVote, searchMessagesFilterFailedToSend, and searchMessagesFilterPinned are unsupported in this function
   final SearchMessagesFilter? filter;
 
-  /// Additional filter for type of the chat of the searched messages; pass null to search for messages in all chats
+  /// Additional filter for the type of the chat of the searched messages; pass null to search for messages in all chats
   final SearchMessagesChatTypeFilter? chatTypeFilter;
 
   /// If not 0, the minimum date of the messages to return
@@ -86,10 +86,10 @@ final class SearchMessages extends TdFunction {
   /// Properties:
   /// * [chat_list]: Chat list in which to search messages; pass null to search in all chats regardless of their chat list. Only Main and Archive chat lists are supported
   /// * [query]: Query to search for
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit
   /// * [filter]: Additional filter for messages to search; pass null to search for all messages. Filters searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction,. searchMessagesFilterUnreadPollVote, searchMessagesFilterFailedToSend, and searchMessagesFilterPinned are unsupported in this function
-  /// * [chat_type_filter]: Additional filter for type of the chat of the searched messages; pass null to search for messages in all chats
+  /// * [chat_type_filter]: Additional filter for the type of the chat of the searched messages; pass null to search for messages in all chats
   /// * [min_date]: If not 0, the minimum date of the messages to return
   /// * [max_date]: If not 0, the maximum date of the messages to return
   SearchMessages copyWith({

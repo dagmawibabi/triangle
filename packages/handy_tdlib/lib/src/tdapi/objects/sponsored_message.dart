@@ -4,10 +4,10 @@ part of '../tdapi.dart';
 ///
 /// Describes a sponsored message.
 ///
-/// * [messageId]: Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages.
+/// * [messageId]: Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages,. or unique among all sponsored messages from the newsfeed.
 /// * [isRecommended]: True, if the message needs to be labeled as "recommended" instead of "sponsored".
-/// * [canBeReported]: True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage.
-/// * [content]: Content of the message. Currently, can be only of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown.
+/// * [canBeReported]: True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage.
+/// * [content]: Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown.
 /// * [sponsor]: Information about the sponsor of the message.
 /// * [title]: Title of the sponsored message.
 /// * [buttonText]: Text for the message action button.
@@ -19,10 +19,10 @@ final class SponsoredMessage extends TdObject {
   ///
   /// Describes a sponsored message.
   ///
-  /// * [messageId]: Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages.
+  /// * [messageId]: Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages,. or unique among all sponsored messages from the newsfeed.
   /// * [isRecommended]: True, if the message needs to be labeled as "recommended" instead of "sponsored".
-  /// * [canBeReported]: True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage.
-  /// * [content]: Content of the message. Currently, can be only of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown.
+  /// * [canBeReported]: True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage.
+  /// * [content]: Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown.
   /// * [sponsor]: Information about the sponsor of the message.
   /// * [title]: Title of the sponsored message.
   /// * [buttonText]: Text for the message action button.
@@ -42,16 +42,16 @@ final class SponsoredMessage extends TdObject {
     required this.additionalInfo,
   });
 
-  /// Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages
+  /// Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages,. or unique among all sponsored messages from the newsfeed
   final int messageId;
 
   /// True, if the message needs to be labeled as "recommended" instead of "sponsored"
   final bool isRecommended;
 
-  /// True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage
+  /// True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage
   final bool canBeReported;
 
-  /// Content of the message. Currently, can be only of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown
+  /// Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown
   final MessageContent content;
 
   /// Information about the sponsor of the message
@@ -110,10 +110,10 @@ final class SponsoredMessage extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message_id]: Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages
+  /// * [message_id]: Message identifier; unique for the chat to which the sponsored message belongs among both ordinary and sponsored messages,. or unique among all sponsored messages from the newsfeed
   /// * [is_recommended]: True, if the message needs to be labeled as "recommended" instead of "sponsored"
-  /// * [can_be_reported]: True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage
-  /// * [content]: Content of the message. Currently, can be only of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown
+  /// * [can_be_reported]: True, if the message can be reported to Telegram moderators through reportChatSponsoredMessage or reportNewsfeedSponsoredMessage
+  /// * [content]: Content of the message. Currently, can only be of the types messageText, messageAnimation, messagePhoto, or messageVideo. Video messages can be viewed fullscreen.. The content must be fully downloaded before the message is shown
   /// * [sponsor]: Information about the sponsor of the message
   /// * [title]: Title of the sponsored message
   /// * [button_text]: Text for the message action button

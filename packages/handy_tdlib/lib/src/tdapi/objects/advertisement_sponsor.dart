@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Information about the sponsor of an advertisement.
 ///
 /// * [url]: URL of the sponsor to be opened when the advertisement is clicked.
-/// * [photo]: Photo of the sponsor; may be null if must not be shown *(optional)*.
+/// * [photo]: Photo of the sponsor; may be null if it must not be shown *(optional)*.
 /// * [info]: Additional optional information about the sponsor to be shown along with the advertisement.
 final class AdvertisementSponsor extends TdObject {
   /// **AdvertisementSponsor** *(advertisementSponsor)* - basic class
@@ -13,7 +13,7 @@ final class AdvertisementSponsor extends TdObject {
   /// Information about the sponsor of an advertisement.
   ///
   /// * [url]: URL of the sponsor to be opened when the advertisement is clicked.
-  /// * [photo]: Photo of the sponsor; may be null if must not be shown *(optional)*.
+  /// * [photo]: Photo of the sponsor; may be null if it must not be shown *(optional)*.
   /// * [info]: Additional optional information about the sponsor to be shown along with the advertisement.
   const AdvertisementSponsor({
     required this.url,
@@ -24,7 +24,7 @@ final class AdvertisementSponsor extends TdObject {
   /// URL of the sponsor to be opened when the advertisement is clicked
   final String url;
 
-  /// Photo of the sponsor; may be null if must not be shown
+  /// Photo of the sponsor; may be null if it must not be shown
   final Photo? photo;
 
   /// Additional optional information about the sponsor to be shown along with the advertisement
@@ -53,7 +53,7 @@ final class AdvertisementSponsor extends TdObject {
   ///
   /// Properties:
   /// * [url]: URL of the sponsor to be opened when the advertisement is clicked
-  /// * [photo]: Photo of the sponsor; may be null if must not be shown
+  /// * [photo]: Photo of the sponsor; may be null if it must not be shown
   /// * [info]: Additional optional information about the sponsor to be shown along with the advertisement
   AdvertisementSponsor copyWith({
     String? url,

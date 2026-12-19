@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **PremiumGiveawayPaymentOptions** *(premiumGiveawayPaymentOptions)* - basic class
 ///
-/// Contains a list of options for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
+/// Contains a list of options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
 ///
 /// * [options]: The list of options.
 final class PremiumGiveawayPaymentOptions extends TdObject {
   /// **PremiumGiveawayPaymentOptions** *(premiumGiveawayPaymentOptions)* - basic class
   ///
-  /// Contains a list of options for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
+  /// Contains a list of options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
   ///
   /// * [options]: The list of options.
   const PremiumGiveawayPaymentOptions({

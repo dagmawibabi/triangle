@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns information about a giveaway.
 ///
-/// * [chatId]: Identifier of the channel chat which started the giveaway.
+/// * [chatId]: Identifier of the channel chat that started the giveaway.
 /// * [messageId]: Identifier of the giveaway or a giveaway winners message in the chat.
 ///
 /// [GiveawayInfo] is returned on completion.
@@ -13,7 +13,7 @@ final class GetGiveawayInfo extends TdFunction {
   ///
   /// Returns information about a giveaway.
   ///
-  /// * [chatId]: Identifier of the channel chat which started the giveaway.
+  /// * [chatId]: Identifier of the channel chat that started the giveaway.
   /// * [messageId]: Identifier of the giveaway or a giveaway winners message in the chat.
   ///
   /// [GiveawayInfo] is returned on completion.
@@ -22,7 +22,7 @@ final class GetGiveawayInfo extends TdFunction {
     required this.messageId,
   });
 
-  /// Identifier of the channel chat which started the giveaway
+  /// Identifier of the channel chat that started the giveaway
   final int chatId;
 
   /// Identifier of the giveaway or a giveaway winners message in the chat
@@ -42,7 +42,7 @@ final class GetGiveawayInfo extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the channel chat which started the giveaway
+  /// * [chat_id]: Identifier of the channel chat that started the giveaway
   /// * [message_id]: Identifier of the giveaway or a giveaway winners message in the chat
   GetGiveawayInfo copyWith({
     int? chatId,

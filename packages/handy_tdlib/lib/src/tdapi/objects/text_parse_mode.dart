@@ -49,18 +49,18 @@ sealed class TextParseMode extends TdObject {
 ///
 /// The text uses Markdown-style formatting.
 ///
-/// * [version]: Version of the parser: 0 or 1 - Telegram Bot API "Markdown" parse mode, 2 - Telegram Bot API "MarkdownV2" parse mode.
+/// * [version]: Version of the parser: 0 or 1 for the Telegram Bot API "Markdown" parse mode; 2 for the Telegram Bot API "MarkdownV2" parse mode.
 final class TextParseModeMarkdown extends TextParseMode {
   /// **TextParseModeMarkdown** *(textParseModeMarkdown)* - child of TextParseMode
   ///
   /// The text uses Markdown-style formatting.
   ///
-  /// * [version]: Version of the parser: 0 or 1 - Telegram Bot API "Markdown" parse mode, 2 - Telegram Bot API "MarkdownV2" parse mode.
+  /// * [version]: Version of the parser: 0 or 1 for the Telegram Bot API "Markdown" parse mode; 2 for the Telegram Bot API "MarkdownV2" parse mode.
   const TextParseModeMarkdown({
     required this.version,
   });
 
-  /// Version of the parser: 0 or 1 - Telegram Bot API "Markdown" parse mode, 2 - Telegram Bot API "MarkdownV2" parse mode
+  /// Version of the parser: 0 or 1 for the Telegram Bot API "Markdown" parse mode; 2 for the Telegram Bot API "MarkdownV2" parse mode
   final int version;
 
   /// Parse from a json
@@ -81,7 +81,7 @@ final class TextParseModeMarkdown extends TextParseMode {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [version]: Version of the parser: 0 or 1 - Telegram Bot API "Markdown" parse mode, 2 - Telegram Bot API "MarkdownV2" parse mode
+  /// * [version]: Version of the parser: 0 or 1 for the Telegram Bot API "Markdown" parse mode; 2 for the Telegram Bot API "MarkdownV2" parse mode
   @override
   TextParseModeMarkdown copyWith({
     int? version,
@@ -104,11 +104,11 @@ final class TextParseModeMarkdown extends TextParseMode {
 
 /// **TextParseModeHTML** *(textParseModeHTML)* - child of TextParseMode
 ///
-/// The text uses HTML-style formatting. The same as Telegram Bot API "HTML" parse mode.
+/// The text uses HTML-style formatting. The same as the Telegram Bot API "HTML" parse mode.
 final class TextParseModeHTML extends TextParseMode {
   /// **TextParseModeHTML** *(textParseModeHTML)* - child of TextParseMode
   ///
-  /// The text uses HTML-style formatting. The same as Telegram Bot API "HTML" parse mode.
+  /// The text uses HTML-style formatting. The same as the Telegram Bot API "HTML" parse mode.
   const TextParseModeHTML();
 
   /// Parse from a json

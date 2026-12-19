@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SendCallLog** *(sendCallLog)* - TDLib function
 ///
-/// Sends log file for a call to Telegram servers.
+/// Sends a log file for a call to Telegram servers.
 ///
 /// * [callId]: Call identifier.
 /// * [logFile]: Call log file. Only inputFileLocal and inputFileGenerated are supported.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SendCallLog extends TdFunction {
   /// **SendCallLog** *(sendCallLog)* - TDLib function
   ///
-  /// Sends log file for a call to Telegram servers.
+  /// Sends a log file for a call to Telegram servers.
   ///
   /// * [callId]: Call identifier.
   /// * [logFile]: Call log file. Only inputFileLocal and inputFileGenerated are supported.

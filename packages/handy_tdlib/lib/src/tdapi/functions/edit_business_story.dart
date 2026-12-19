@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [storyPosterChatId]: Identifier of the chat that posted the story.
 /// * [storyId]: Identifier of the story to edit.
 /// * [content]: New content of the story.
-/// * [areas]: New clickable rectangle areas to be shown on the story media.
+/// * [areas]: New clickable rectangular areas to be shown on the story media.
 /// * [caption]: New story caption.
 /// * [privacySettings]: The new privacy settings for the story.
 ///
@@ -20,7 +20,7 @@ final class EditBusinessStory extends TdFunction {
   /// * [storyPosterChatId]: Identifier of the chat that posted the story.
   /// * [storyId]: Identifier of the story to edit.
   /// * [content]: New content of the story.
-  /// * [areas]: New clickable rectangle areas to be shown on the story media.
+  /// * [areas]: New clickable rectangular areas to be shown on the story media.
   /// * [caption]: New story caption.
   /// * [privacySettings]: The new privacy settings for the story.
   ///
@@ -43,7 +43,7 @@ final class EditBusinessStory extends TdFunction {
   /// New content of the story
   final InputStoryContent content;
 
-  /// New clickable rectangle areas to be shown on the story media
+  /// New clickable rectangular areas to be shown on the story media
   final InputStoryAreas areas;
 
   /// New story caption
@@ -73,7 +73,7 @@ final class EditBusinessStory extends TdFunction {
   /// * [story_poster_chat_id]: Identifier of the chat that posted the story
   /// * [story_id]: Identifier of the story to edit
   /// * [content]: New content of the story
-  /// * [areas]: New clickable rectangle areas to be shown on the story media
+  /// * [areas]: New clickable rectangular areas to be shown on the story media
   /// * [caption]: New story caption
   /// * [privacy_settings]: The new privacy settings for the story
   EditBusinessStory copyWith({

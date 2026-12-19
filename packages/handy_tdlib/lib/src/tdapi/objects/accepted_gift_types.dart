@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [limitedGifts]: True, if limited regular gifts are accepted.
 /// * [upgradedGifts]: True, if upgraded gifts and regular gifts that can be upgraded for free are accepted.
 /// * [giftsFromChannels]: True, if gifts from channels are accepted subject to other restrictions.
-/// * [premiumSubscription]: True, if Telegram Premium subscription is accepted.
+/// * [premiumSubscription]: True, if a Telegram Premium subscription is accepted.
 final class AcceptedGiftTypes extends TdObject {
   /// **AcceptedGiftTypes** *(acceptedGiftTypes)* - basic class
   ///
@@ -18,7 +18,7 @@ final class AcceptedGiftTypes extends TdObject {
   /// * [limitedGifts]: True, if limited regular gifts are accepted.
   /// * [upgradedGifts]: True, if upgraded gifts and regular gifts that can be upgraded for free are accepted.
   /// * [giftsFromChannels]: True, if gifts from channels are accepted subject to other restrictions.
-  /// * [premiumSubscription]: True, if Telegram Premium subscription is accepted.
+  /// * [premiumSubscription]: True, if a Telegram Premium subscription is accepted.
   const AcceptedGiftTypes({
     required this.unlimitedGifts,
     required this.limitedGifts,
@@ -39,7 +39,7 @@ final class AcceptedGiftTypes extends TdObject {
   /// True, if gifts from channels are accepted subject to other restrictions
   final bool giftsFromChannels;
 
-  /// True, if Telegram Premium subscription is accepted
+  /// True, if a Telegram Premium subscription is accepted
   final bool premiumSubscription;
 
   /// Parse from a json
@@ -72,7 +72,7 @@ final class AcceptedGiftTypes extends TdObject {
   /// * [limited_gifts]: True, if limited regular gifts are accepted
   /// * [upgraded_gifts]: True, if upgraded gifts and regular gifts that can be upgraded for free are accepted
   /// * [gifts_from_channels]: True, if gifts from channels are accepted subject to other restrictions
-  /// * [premium_subscription]: True, if Telegram Premium subscription is accepted
+  /// * [premium_subscription]: True, if a Telegram Premium subscription is accepted
   AcceptedGiftTypes copyWith({
     bool? unlimitedGifts,
     bool? limitedGifts,

@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Describes a position of a chat in a chat list.
 ///
 /// * [list]: The chat list.
-/// * [order]: A parameter used to determine order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order.
+/// * [order]: A parameter used to determine the order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order.
 /// * [isPinned]: True, if the chat is pinned in the chat list.
 /// * [source]: Source of the chat in the chat list; may be null *(optional)*.
 final class ChatPosition extends TdObject {
@@ -14,7 +14,7 @@ final class ChatPosition extends TdObject {
   /// Describes a position of a chat in a chat list.
   ///
   /// * [list]: The chat list.
-  /// * [order]: A parameter used to determine order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order.
+  /// * [order]: A parameter used to determine the order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order.
   /// * [isPinned]: True, if the chat is pinned in the chat list.
   /// * [source]: Source of the chat in the chat list; may be null *(optional)*.
   const ChatPosition({
@@ -27,7 +27,7 @@ final class ChatPosition extends TdObject {
   /// The chat list
   final ChatList list;
 
-  /// A parameter used to determine order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order
+  /// A parameter used to determine the order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order
   final int order;
 
   /// True, if the chat is pinned in the chat list
@@ -61,7 +61,7 @@ final class ChatPosition extends TdObject {
   ///
   /// Properties:
   /// * [list]: The chat list
-  /// * [order]: A parameter used to determine order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order
+  /// * [order]: A parameter used to determine the order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order
   /// * [is_pinned]: True, if the chat is pinned in the chat list
   /// * [source]: Source of the chat in the chat list; may be null
   ChatPosition copyWith({

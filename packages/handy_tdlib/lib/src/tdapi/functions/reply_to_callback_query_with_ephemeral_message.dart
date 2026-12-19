@@ -2,27 +2,27 @@ part of '../tdapi.dart';
 
 /// **ReplyToCallbackQueryWithEphemeralMessage** *(replyToCallbackQueryWithEphemeralMessage)* - TDLib function
 ///
-/// Replies to a callback query with an ephemeral message; for bots only.
+/// Replies to a callback query with an ephemeral message; for bots only. Returns the sent message.
 ///
 /// * [callbackQueryId]: Identifier of the callback query.
 /// * [replaceCallbackQueryMessage]: Pass true if the ephemeral message must replace the message from which the callback query originated.
 /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-/// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote.
+/// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact.
 ///
-/// [Ok] is returned on completion.
+/// [Message] is returned on completion.
 final class ReplyToCallbackQueryWithEphemeralMessage extends TdFunction {
   /// **ReplyToCallbackQueryWithEphemeralMessage** *(replyToCallbackQueryWithEphemeralMessage)* - TDLib function
   ///
-  /// Replies to a callback query with an ephemeral message; for bots only.
+  /// Replies to a callback query with an ephemeral message; for bots only. Returns the sent message.
   ///
   /// * [callbackQueryId]: Identifier of the callback query.
   /// * [replaceCallbackQueryMessage]: Pass true if the ephemeral message must replace the message from which the callback query originated.
   /// * [protectContent]: Pass true if the content of the message must be protected from forwarding and saving.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-  /// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote.
+  /// * [inputMessageContent]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact.
   ///
-  /// [Ok] is returned on completion.
+  /// [Message] is returned on completion.
   const ReplyToCallbackQueryWithEphemeralMessage({
     required this.callbackQueryId,
     required this.replaceCallbackQueryMessage,
@@ -43,7 +43,7 @@ final class ReplyToCallbackQueryWithEphemeralMessage extends TdFunction {
   /// The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+  /// New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -67,7 +67,7 @@ final class ReplyToCallbackQueryWithEphemeralMessage extends TdFunction {
   /// * [replace_callback_query_message]: Pass true if the ephemeral message must replace the message from which the callback query originated
   /// * [protect_content]: Pass true if the content of the message must be protected from forwarding and saving
   /// * [reply_markup]: The new message reply markup; pass null if none
-  /// * [input_message_content]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote
+  /// * [input_message_content]: New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact
   ReplyToCallbackQueryWithEphemeralMessage copyWith({
     int? callbackQueryId,
     bool? replaceCallbackQueryMessage,

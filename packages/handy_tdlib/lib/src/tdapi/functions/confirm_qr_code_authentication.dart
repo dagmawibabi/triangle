@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ConfirmQrCodeAuthentication** *(confirmQrCodeAuthentication)* - TDLib function
 ///
-/// Confirms QR code authentication on another device. Returns created session on success.
+/// Confirms QR code authentication on another device. Returns the created session on success.
 ///
 /// * [link]: A link from a QR code. The link must be scanned by the in-app camera.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ConfirmQrCodeAuthentication extends TdFunction {
   /// **ConfirmQrCodeAuthentication** *(confirmQrCodeAuthentication)* - TDLib function
   ///
-  /// Confirms QR code authentication on another device. Returns created session on success.
+  /// Confirms QR code authentication on another device. Returns the created session on success.
   ///
   /// * [link]: A link from a QR code. The link must be scanned by the in-app camera.
   ///

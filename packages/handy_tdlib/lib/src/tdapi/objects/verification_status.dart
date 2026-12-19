@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **VerificationStatus** *(verificationStatus)* - basic class
 ///
-/// Contains information about verification status of a chat or a user.
+/// Contains information about the verification status of a chat or a user.
 ///
 /// * [isVerified]: True, if the chat or the user is verified by Telegram.
 /// * [isScam]: True, if the chat or the user is marked as scam by Telegram.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class VerificationStatus extends TdObject {
   /// **VerificationStatus** *(verificationStatus)* - basic class
   ///
-  /// Contains information about verification status of a chat or a user.
+  /// Contains information about the verification status of a chat or a user.
   ///
   /// * [isVerified]: True, if the chat or the user is verified by Telegram.
   /// * [isScam]: True, if the chat or the user is marked as scam by Telegram.

@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **AddGiftCollectionGifts** *(addGiftCollectionGifts)* - TDLib function
 ///
-/// Adds gifts to the beginning of a previously created collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
+/// Adds gifts to the beginning of a previously created collection.. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
 /// * [collectionId]: Identifier of the gift collection.
-/// * [receivedGiftIds]: Identifier of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection.
+/// * [receivedGiftIds]: Identifiers of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection.
 ///
 /// [GiftCollection] is returned on completion.
 final class AddGiftCollectionGifts extends TdFunction {
   /// **AddGiftCollectionGifts** *(addGiftCollectionGifts)* - TDLib function
   ///
-  /// Adds gifts to the beginning of a previously created collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
+  /// Adds gifts to the beginning of a previously created collection.. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
   /// * [collectionId]: Identifier of the gift collection.
-  /// * [receivedGiftIds]: Identifier of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection.
+  /// * [receivedGiftIds]: Identifiers of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection.
   ///
   /// [GiftCollection] is returned on completion.
   const AddGiftCollectionGifts({
@@ -31,7 +31,7 @@ final class AddGiftCollectionGifts extends TdFunction {
   /// Identifier of the gift collection
   final int collectionId;
 
-  /// Identifier of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection
+  /// Identifiers of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection
   final List<String> receivedGiftIds;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class AddGiftCollectionGifts extends TdFunction {
   /// Properties:
   /// * [owner_id]: Identifier of the user or the channel chat that owns the collection
   /// * [collection_id]: Identifier of the gift collection
-  /// * [received_gift_ids]: Identifier of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection
+  /// * [received_gift_ids]: Identifiers of the gifts to add to the collection; 1-getOption("gift_collection_size_max") identifiers.. If after addition the collection has more than getOption("gift_collection_size_max") gifts, then the last ones are removed from the collection
   AddGiftCollectionGifts copyWith({
     MessageSender? ownerId,
     int? collectionId,

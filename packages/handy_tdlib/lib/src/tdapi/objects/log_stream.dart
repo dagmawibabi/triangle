@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **LogStream** *(logStream)* - parent
 ///
-/// Describes a stream to which TDLib internal log is written.
+/// Describes a stream to which the TDLib internal log is written.
 sealed class LogStream extends TdObject {
   /// **LogStream** *(logStream)* - parent
   ///
-  /// Describes a stream to which TDLib internal log is written.
+  /// Describes a stream to which the TDLib internal log is written.
   const LogStream();
 
   /// a LogStream return type can be :
@@ -50,11 +50,11 @@ sealed class LogStream extends TdObject {
 
 /// **LogStreamDefault** *(logStreamDefault)* - child of LogStream
 ///
-/// The log is written to stderr or an OS specific log.
+/// The log is written to stderr or an OS-specific log.
 final class LogStreamDefault extends LogStream {
   /// **LogStreamDefault** *(logStreamDefault)* - child of LogStream
   ///
-  /// The log is written to stderr or an OS specific log.
+  /// The log is written to stderr or an OS-specific log.
   const LogStreamDefault({
     this.extra,
     this.clientId,
@@ -110,16 +110,16 @@ final class LogStreamDefault extends LogStream {
 ///
 /// The log is written to a file.
 ///
-/// * [path]: Path to the file to where the internal TDLib log will be written.
-/// * [maxFileSize]: The maximum size of the file to where the internal TDLib log is written before the file will automatically be rotated, in bytes.
+/// * [path]: Path to the file to which the internal TDLib log will be written.
+/// * [maxFileSize]: The maximum size of the file to which the internal TDLib log is written before the file will automatically be rotated, in bytes.
 /// * [redirectStderr]: Pass true to additionally redirect stderr to the log file. Ignored on Windows.
 final class LogStreamFile extends LogStream {
   /// **LogStreamFile** *(logStreamFile)* - child of LogStream
   ///
   /// The log is written to a file.
   ///
-  /// * [path]: Path to the file to where the internal TDLib log will be written.
-  /// * [maxFileSize]: The maximum size of the file to where the internal TDLib log is written before the file will automatically be rotated, in bytes.
+  /// * [path]: Path to the file to which the internal TDLib log will be written.
+  /// * [maxFileSize]: The maximum size of the file to which the internal TDLib log is written before the file will automatically be rotated, in bytes.
   /// * [redirectStderr]: Pass true to additionally redirect stderr to the log file. Ignored on Windows.
   const LogStreamFile({
     required this.path,
@@ -129,10 +129,10 @@ final class LogStreamFile extends LogStream {
     this.clientId,
   });
 
-  /// Path to the file to where the internal TDLib log will be written
+  /// Path to the file to which the internal TDLib log will be written
   final String path;
 
-  /// The maximum size of the file to where the internal TDLib log is written before the file will automatically be rotated, in bytes
+  /// The maximum size of the file to which the internal TDLib log is written before the file will automatically be rotated, in bytes
   final int maxFileSize;
 
   /// Pass true to additionally redirect stderr to the log file. Ignored on Windows
@@ -169,8 +169,8 @@ final class LogStreamFile extends LogStream {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [path]: Path to the file to where the internal TDLib log will be written
-  /// * [max_file_size]: The maximum size of the file to where the internal TDLib log is written before the file will automatically be rotated, in bytes
+  /// * [path]: Path to the file to which the internal TDLib log will be written
+  /// * [max_file_size]: The maximum size of the file to which the internal TDLib log is written before the file will automatically be rotated, in bytes
   /// * [redirect_stderr]: Pass true to additionally redirect stderr to the log file. Ignored on Windows
   @override
   LogStreamFile copyWith({

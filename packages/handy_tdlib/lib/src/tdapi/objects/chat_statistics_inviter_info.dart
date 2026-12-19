@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **ChatStatisticsInviterInfo** *(chatStatisticsInviterInfo)* - basic class
 ///
-/// Contains statistics about number of new members invited by a user.
+/// Contains statistics about the number of new members invited by a user.
 ///
 /// * [userId]: User identifier.
 /// * [addedMemberCount]: Number of new members invited by the user.
 final class ChatStatisticsInviterInfo extends TdObject {
   /// **ChatStatisticsInviterInfo** *(chatStatisticsInviterInfo)* - basic class
   ///
-  /// Contains statistics about number of new members invited by a user.
+  /// Contains statistics about the number of new members invited by a user.
   ///
   /// * [userId]: User identifier.
   /// * [addedMemberCount]: Number of new members invited by the user.

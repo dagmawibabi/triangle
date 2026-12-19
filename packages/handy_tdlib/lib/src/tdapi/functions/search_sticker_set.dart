@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Searches for a sticker set by its name.
 ///
 /// * [name]: Name of the sticker set.
-/// * [ignoreCache]: Pass true to ignore local cache of sticker sets and always send a network request.
+/// * [ignoreCache]: Pass true to ignore the local cache of sticker sets and always send a network request.
 ///
 /// [StickerSet] is returned on completion.
 final class SearchStickerSet extends TdFunction {
@@ -14,7 +14,7 @@ final class SearchStickerSet extends TdFunction {
   /// Searches for a sticker set by its name.
   ///
   /// * [name]: Name of the sticker set.
-  /// * [ignoreCache]: Pass true to ignore local cache of sticker sets and always send a network request.
+  /// * [ignoreCache]: Pass true to ignore the local cache of sticker sets and always send a network request.
   ///
   /// [StickerSet] is returned on completion.
   const SearchStickerSet({
@@ -25,7 +25,7 @@ final class SearchStickerSet extends TdFunction {
   /// Name of the sticker set
   final String name;
 
-  /// Pass true to ignore local cache of sticker sets and always send a network request
+  /// Pass true to ignore the local cache of sticker sets and always send a network request
   final bool ignoreCache;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SearchStickerSet extends TdFunction {
   ///
   /// Properties:
   /// * [name]: Name of the sticker set
-  /// * [ignore_cache]: Pass true to ignore local cache of sticker sets and always send a network request
+  /// * [ignore_cache]: Pass true to ignore the local cache of sticker sets and always send a network request
   SearchStickerSet copyWith({
     String? name,
     bool? ignoreCache,

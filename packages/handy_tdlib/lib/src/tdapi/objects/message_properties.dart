@@ -5,90 +5,90 @@ part of '../tdapi.dart';
 /// Contains properties of a message and describes actions that can be done with the message right now.
 ///
 /// * [canAddOffer]: True, if an offer can be added to the message using addOffer.
-/// * [canAddTasks]: True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has Telegram Premium subscription.
+/// * [canAddTasks]: True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has a Telegram Premium subscription.
 /// * [canBeApproved]: True, if the message is a suggested post that can be approved by the user using approveSuggestedPost.
-/// * [canBeCopied]: True, if content of the message can be copied using inputMessageForwarded or forwardMessages with copy options.
-/// * [canBeCopiedToSecretChat]: True, if content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options.
+/// * [canBeCopied]: True, if the content of the message can be copied using inputMessageForwarded or forwardMessages with copy options.
+/// * [canBeCopiedToSecretChat]: True, if the content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options.
 /// * [canBeDeclined]: True, if the message is a suggested post that can be declined by the user using declineSuggestedPost.
 /// * [canBeDeletedOnlyForSelf]: True, if the message can be deleted only for the current user while other users will continue to see it using the method deleteMessages with revoke == false.
 /// * [canBeDeletedForAllUsers]: True, if the message can be deleted for all users using the method deleteMessages with revoke == true.
-/// * [canBeEdited]: True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message.
+/// * [canBeEdited]: True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages, this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message.
 /// * [canBeForwarded]: True, if the message can be forwarded using inputMessageForwarded or forwardMessages without copy options.
-/// * [canBePaid]: True, if the message can be paid using inputInvoiceMessage.
+/// * [canBePaid]: True, if the message can be paid for using inputInvoiceMessage.
 /// * [canBePinned]: True, if the message can be pinned or unpinned in the chat using pinChatMessage or unpinChatMessage.
-/// * [canBeReplied]: True, if the message can be replied in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied only by other ephemeral messages.
-/// * [canBeRepliedInAnotherChat]: True, if the message can be replied in another chat or forum topic using inputMessageReplyToExternalMessage.
-/// * [canBeSaved]: True, if content of the message can be saved locally.
+/// * [canBeReplied]: True, if the message can be replied to in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied to only by other ephemeral messages.
+/// * [canBeRepliedInAnotherChat]: True, if the message can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage.
+/// * [canBeSaved]: True, if the content of the message can be saved locally.
 /// * [canBeSharedInStory]: True, if the message can be shared in a story using inputStoryAreaTypeMessage.
 /// * [canDeleteReactions]: True, if the user can delete reactions of other users in the message using the method deleteMessageReactionsFromSender.
 /// * [canEditMedia]: True, if the message can be edited using the method editMessageMedia.
-/// * [canEditSchedulingState]: True, if scheduling state of the message can be edited.
+/// * [canEditSchedulingState]: True, if the scheduling state of the message can be edited.
 /// * [canEditSuggestedPostInfo]: True, if another price or post send time can be suggested using addOffer.
-/// * [canGetAuthor]: True, if author of the message sent on behalf of a chat can be received through getMessageAuthor.
+/// * [canGetAuthor]: True, if the author of the message sent on behalf of a chat can be received through getMessageAuthor.
 /// * [canGetEmbeddingCode]: True, if code for message embedding can be received using getMessageEmbeddingCode.
 /// * [canGetLink]: True, if a link can be generated for the message using getMessageLink.
 /// * [canGetMediaTimestampLinks]: True, if media timestamp links can be generated for media timestamp entities in the message text, caption, or link preview description using getMessageLink.
 /// * [canGetMessageThread]: True, if information about the message thread is available through getMessageThread and getMessageThreadHistory.
 /// * [canGetPollVoteStatistics]: True, if the message is a poll and vote statistics are available through getPollVoteStatistics.
-/// * [canGetReadDate]: True, if read date of the message can be received through getMessageReadDate.
+/// * [canGetReadDate]: True, if the read date of the message can be received through getMessageReadDate.
 /// * [canGetStatistics]: True, if message statistics are available through getMessageStatistics and message forwards can be received using getMessagePublicForwards.
-/// * [canGetVideoAdvertisements]: True, if advertisements for video of the message can be received through getVideoMessageAdvertisements.
-/// * [canGetViewers]: True, if chat members already viewed the message can be received through getMessageViewers.
-/// * [canMarkTasksAsDone]: True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has Telegram Premium subscription.
+/// * [canGetVideoAdvertisements]: True, if advertisements for the video of the message can be received through getVideoMessageAdvertisements.
+/// * [canGetViewers]: True, if chat members who already viewed the message can be received through getMessageViewers.
+/// * [canMarkTasksAsDone]: True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has a Telegram Premium subscription.
 /// * [canRecognizeSpeech]: True, if speech can be recognized for the message through recognizeSpeech.
 /// * [canReportChat]: True, if the message can be reported using reportChat.
 /// * [canReportReactions]: True, if reactions on the message can be reported through reportMessageReactions.
 /// * [canReportSupergroupSpam]: True, if the message can be reported using reportSupergroupSpam.
-/// * [canSetFactCheck]: True, if fact check for the message can be changed through setMessageFactCheck.
+/// * [canSetFactCheck]: True, if the fact-check for the message can be changed through setMessageFactCheck.
 /// * [customEmojiIds]: Identifiers of custom emoji used in the message.
-/// * [hasProtectedContentByCurrentUser]: True, if content of the message can't be saved locally, because it is protected by the current user; if true, then can_be_saved is false.
-/// * [hasProtectedContentByOtherUser]: True, if content of the message can't be saved locally, because it is protected by the other user; if true, then can_be_saved is false.
-/// * [needShowStatistics]: True, if message statistics must be available from context menu of the message.
+/// * [hasProtectedContentByCurrentUser]: True, if the content of the message can't be saved locally because it is protected by the current user; if true, then can_be_saved is false.
+/// * [hasProtectedContentByOtherUser]: True, if the content of the message can't be saved locally because it is protected by the other user; if true, then can_be_saved is false.
+/// * [needShowStatistics]: True, if message statistics must be available from the context menu of the message.
 final class MessageProperties extends TdObject {
   /// **MessageProperties** *(messageProperties)* - basic class
   ///
   /// Contains properties of a message and describes actions that can be done with the message right now.
   ///
   /// * [canAddOffer]: True, if an offer can be added to the message using addOffer.
-  /// * [canAddTasks]: True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has Telegram Premium subscription.
+  /// * [canAddTasks]: True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has a Telegram Premium subscription.
   /// * [canBeApproved]: True, if the message is a suggested post that can be approved by the user using approveSuggestedPost.
-  /// * [canBeCopied]: True, if content of the message can be copied using inputMessageForwarded or forwardMessages with copy options.
-  /// * [canBeCopiedToSecretChat]: True, if content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options.
+  /// * [canBeCopied]: True, if the content of the message can be copied using inputMessageForwarded or forwardMessages with copy options.
+  /// * [canBeCopiedToSecretChat]: True, if the content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options.
   /// * [canBeDeclined]: True, if the message is a suggested post that can be declined by the user using declineSuggestedPost.
   /// * [canBeDeletedOnlyForSelf]: True, if the message can be deleted only for the current user while other users will continue to see it using the method deleteMessages with revoke == false.
   /// * [canBeDeletedForAllUsers]: True, if the message can be deleted for all users using the method deleteMessages with revoke == true.
-  /// * [canBeEdited]: True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message.
+  /// * [canBeEdited]: True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages, this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message.
   /// * [canBeForwarded]: True, if the message can be forwarded using inputMessageForwarded or forwardMessages without copy options.
-  /// * [canBePaid]: True, if the message can be paid using inputInvoiceMessage.
+  /// * [canBePaid]: True, if the message can be paid for using inputInvoiceMessage.
   /// * [canBePinned]: True, if the message can be pinned or unpinned in the chat using pinChatMessage or unpinChatMessage.
-  /// * [canBeReplied]: True, if the message can be replied in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied only by other ephemeral messages.
-  /// * [canBeRepliedInAnotherChat]: True, if the message can be replied in another chat or forum topic using inputMessageReplyToExternalMessage.
-  /// * [canBeSaved]: True, if content of the message can be saved locally.
+  /// * [canBeReplied]: True, if the message can be replied to in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied to only by other ephemeral messages.
+  /// * [canBeRepliedInAnotherChat]: True, if the message can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage.
+  /// * [canBeSaved]: True, if the content of the message can be saved locally.
   /// * [canBeSharedInStory]: True, if the message can be shared in a story using inputStoryAreaTypeMessage.
   /// * [canDeleteReactions]: True, if the user can delete reactions of other users in the message using the method deleteMessageReactionsFromSender.
   /// * [canEditMedia]: True, if the message can be edited using the method editMessageMedia.
-  /// * [canEditSchedulingState]: True, if scheduling state of the message can be edited.
+  /// * [canEditSchedulingState]: True, if the scheduling state of the message can be edited.
   /// * [canEditSuggestedPostInfo]: True, if another price or post send time can be suggested using addOffer.
-  /// * [canGetAuthor]: True, if author of the message sent on behalf of a chat can be received through getMessageAuthor.
+  /// * [canGetAuthor]: True, if the author of the message sent on behalf of a chat can be received through getMessageAuthor.
   /// * [canGetEmbeddingCode]: True, if code for message embedding can be received using getMessageEmbeddingCode.
   /// * [canGetLink]: True, if a link can be generated for the message using getMessageLink.
   /// * [canGetMediaTimestampLinks]: True, if media timestamp links can be generated for media timestamp entities in the message text, caption, or link preview description using getMessageLink.
   /// * [canGetMessageThread]: True, if information about the message thread is available through getMessageThread and getMessageThreadHistory.
   /// * [canGetPollVoteStatistics]: True, if the message is a poll and vote statistics are available through getPollVoteStatistics.
-  /// * [canGetReadDate]: True, if read date of the message can be received through getMessageReadDate.
+  /// * [canGetReadDate]: True, if the read date of the message can be received through getMessageReadDate.
   /// * [canGetStatistics]: True, if message statistics are available through getMessageStatistics and message forwards can be received using getMessagePublicForwards.
-  /// * [canGetVideoAdvertisements]: True, if advertisements for video of the message can be received through getVideoMessageAdvertisements.
-  /// * [canGetViewers]: True, if chat members already viewed the message can be received through getMessageViewers.
-  /// * [canMarkTasksAsDone]: True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has Telegram Premium subscription.
+  /// * [canGetVideoAdvertisements]: True, if advertisements for the video of the message can be received through getVideoMessageAdvertisements.
+  /// * [canGetViewers]: True, if chat members who already viewed the message can be received through getMessageViewers.
+  /// * [canMarkTasksAsDone]: True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has a Telegram Premium subscription.
   /// * [canRecognizeSpeech]: True, if speech can be recognized for the message through recognizeSpeech.
   /// * [canReportChat]: True, if the message can be reported using reportChat.
   /// * [canReportReactions]: True, if reactions on the message can be reported through reportMessageReactions.
   /// * [canReportSupergroupSpam]: True, if the message can be reported using reportSupergroupSpam.
-  /// * [canSetFactCheck]: True, if fact check for the message can be changed through setMessageFactCheck.
+  /// * [canSetFactCheck]: True, if the fact-check for the message can be changed through setMessageFactCheck.
   /// * [customEmojiIds]: Identifiers of custom emoji used in the message.
-  /// * [hasProtectedContentByCurrentUser]: True, if content of the message can't be saved locally, because it is protected by the current user; if true, then can_be_saved is false.
-  /// * [hasProtectedContentByOtherUser]: True, if content of the message can't be saved locally, because it is protected by the other user; if true, then can_be_saved is false.
-  /// * [needShowStatistics]: True, if message statistics must be available from context menu of the message.
+  /// * [hasProtectedContentByCurrentUser]: True, if the content of the message can't be saved locally because it is protected by the current user; if true, then can_be_saved is false.
+  /// * [hasProtectedContentByOtherUser]: True, if the content of the message can't be saved locally because it is protected by the other user; if true, then can_be_saved is false.
+  /// * [needShowStatistics]: True, if message statistics must be available from the context menu of the message.
   const MessageProperties({
     required this.canAddOffer,
     required this.canAddTasks,
@@ -137,16 +137,16 @@ final class MessageProperties extends TdObject {
   /// True, if an offer can be added to the message using addOffer
   final bool canAddOffer;
 
-  /// True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has Telegram Premium subscription
+  /// True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has a Telegram Premium subscription
   final bool canAddTasks;
 
   /// True, if the message is a suggested post that can be approved by the user using approveSuggestedPost
   final bool canBeApproved;
 
-  /// True, if content of the message can be copied using inputMessageForwarded or forwardMessages with copy options
+  /// True, if the content of the message can be copied using inputMessageForwarded or forwardMessages with copy options
   final bool canBeCopied;
 
-  /// True, if content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options
+  /// True, if the content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options
   final bool canBeCopiedToSecretChat;
 
   /// True, if the message is a suggested post that can be declined by the user using declineSuggestedPost
@@ -158,25 +158,25 @@ final class MessageProperties extends TdObject {
   /// True, if the message can be deleted for all users using the method deleteMessages with revoke == true
   final bool canBeDeletedForAllUsers;
 
-  /// True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message
+  /// True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages, this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message
   final bool canBeEdited;
 
   /// True, if the message can be forwarded using inputMessageForwarded or forwardMessages without copy options
   final bool canBeForwarded;
 
-  /// True, if the message can be paid using inputInvoiceMessage
+  /// True, if the message can be paid for using inputInvoiceMessage
   final bool canBePaid;
 
   /// True, if the message can be pinned or unpinned in the chat using pinChatMessage or unpinChatMessage
   final bool canBePinned;
 
-  /// True, if the message can be replied in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied only by other ephemeral messages
+  /// True, if the message can be replied to in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied to only by other ephemeral messages
   final bool canBeReplied;
 
-  /// True, if the message can be replied in another chat or forum topic using inputMessageReplyToExternalMessage
+  /// True, if the message can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage
   final bool canBeRepliedInAnotherChat;
 
-  /// True, if content of the message can be saved locally
+  /// True, if the content of the message can be saved locally
   final bool canBeSaved;
 
   /// True, if the message can be shared in a story using inputStoryAreaTypeMessage
@@ -188,13 +188,13 @@ final class MessageProperties extends TdObject {
   /// True, if the message can be edited using the method editMessageMedia
   final bool canEditMedia;
 
-  /// True, if scheduling state of the message can be edited
+  /// True, if the scheduling state of the message can be edited
   final bool canEditSchedulingState;
 
   /// True, if another price or post send time can be suggested using addOffer
   final bool canEditSuggestedPostInfo;
 
-  /// True, if author of the message sent on behalf of a chat can be received through getMessageAuthor
+  /// True, if the author of the message sent on behalf of a chat can be received through getMessageAuthor
   final bool canGetAuthor;
 
   /// True, if code for message embedding can be received using getMessageEmbeddingCode
@@ -212,19 +212,19 @@ final class MessageProperties extends TdObject {
   /// True, if the message is a poll and vote statistics are available through getPollVoteStatistics
   final bool canGetPollVoteStatistics;
 
-  /// True, if read date of the message can be received through getMessageReadDate
+  /// True, if the read date of the message can be received through getMessageReadDate
   final bool canGetReadDate;
 
   /// True, if message statistics are available through getMessageStatistics and message forwards can be received using getMessagePublicForwards
   final bool canGetStatistics;
 
-  /// True, if advertisements for video of the message can be received through getVideoMessageAdvertisements
+  /// True, if advertisements for the video of the message can be received through getVideoMessageAdvertisements
   final bool canGetVideoAdvertisements;
 
-  /// True, if chat members already viewed the message can be received through getMessageViewers
+  /// True, if chat members who already viewed the message can be received through getMessageViewers
   final bool canGetViewers;
 
-  /// True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has Telegram Premium subscription
+  /// True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has a Telegram Premium subscription
   final bool canMarkTasksAsDone;
 
   /// True, if speech can be recognized for the message through recognizeSpeech
@@ -239,19 +239,19 @@ final class MessageProperties extends TdObject {
   /// True, if the message can be reported using reportSupergroupSpam
   final bool canReportSupergroupSpam;
 
-  /// True, if fact check for the message can be changed through setMessageFactCheck
+  /// True, if the fact-check for the message can be changed through setMessageFactCheck
   final bool canSetFactCheck;
 
   /// Identifiers of custom emoji used in the message
   final List<int> customEmojiIds;
 
-  /// True, if content of the message can't be saved locally, because it is protected by the current user; if true, then can_be_saved is false
+  /// True, if the content of the message can't be saved locally because it is protected by the current user; if true, then can_be_saved is false
   final bool hasProtectedContentByCurrentUser;
 
-  /// True, if content of the message can't be saved locally, because it is protected by the other user; if true, then can_be_saved is false
+  /// True, if the content of the message can't be saved locally because it is protected by the other user; if true, then can_be_saved is false
   final bool hasProtectedContentByOtherUser;
 
-  /// True, if message statistics must be available from context menu of the message
+  /// True, if message statistics must be available from the context menu of the message
   final bool needShowStatistics;
 
   /// [extra] callback sign
@@ -365,45 +365,45 @@ final class MessageProperties extends TdObject {
   ///
   /// Properties:
   /// * [can_add_offer]: True, if an offer can be added to the message using addOffer
-  /// * [can_add_tasks]: True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has Telegram Premium subscription
+  /// * [can_add_tasks]: True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has a Telegram Premium subscription
   /// * [can_be_approved]: True, if the message is a suggested post that can be approved by the user using approveSuggestedPost
-  /// * [can_be_copied]: True, if content of the message can be copied using inputMessageForwarded or forwardMessages with copy options
-  /// * [can_be_copied_to_secret_chat]: True, if content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options
+  /// * [can_be_copied]: True, if the content of the message can be copied using inputMessageForwarded or forwardMessages with copy options
+  /// * [can_be_copied_to_secret_chat]: True, if the content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options
   /// * [can_be_declined]: True, if the message is a suggested post that can be declined by the user using declineSuggestedPost
   /// * [can_be_deleted_only_for_self]: True, if the message can be deleted only for the current user while other users will continue to see it using the method deleteMessages with revoke == false
   /// * [can_be_deleted_for_all_users]: True, if the message can be deleted for all users using the method deleteMessages with revoke == true
-  /// * [can_be_edited]: True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message
+  /// * [can_be_edited]: True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup.. For live location, poll, and checklist messages, this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message
   /// * [can_be_forwarded]: True, if the message can be forwarded using inputMessageForwarded or forwardMessages without copy options
-  /// * [can_be_paid]: True, if the message can be paid using inputInvoiceMessage
+  /// * [can_be_paid]: True, if the message can be paid for using inputInvoiceMessage
   /// * [can_be_pinned]: True, if the message can be pinned or unpinned in the chat using pinChatMessage or unpinChatMessage
-  /// * [can_be_replied]: True, if the message can be replied in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied only by other ephemeral messages
-  /// * [can_be_replied_in_another_chat]: True, if the message can be replied in another chat or forum topic using inputMessageReplyToExternalMessage
-  /// * [can_be_saved]: True, if content of the message can be saved locally
+  /// * [can_be_replied]: True, if the message can be replied to in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied to only by other ephemeral messages
+  /// * [can_be_replied_in_another_chat]: True, if the message can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage
+  /// * [can_be_saved]: True, if the content of the message can be saved locally
   /// * [can_be_shared_in_story]: True, if the message can be shared in a story using inputStoryAreaTypeMessage
   /// * [can_delete_reactions]: True, if the user can delete reactions of other users in the message using the method deleteMessageReactionsFromSender
   /// * [can_edit_media]: True, if the message can be edited using the method editMessageMedia
-  /// * [can_edit_scheduling_state]: True, if scheduling state of the message can be edited
+  /// * [can_edit_scheduling_state]: True, if the scheduling state of the message can be edited
   /// * [can_edit_suggested_post_info]: True, if another price or post send time can be suggested using addOffer
-  /// * [can_get_author]: True, if author of the message sent on behalf of a chat can be received through getMessageAuthor
+  /// * [can_get_author]: True, if the author of the message sent on behalf of a chat can be received through getMessageAuthor
   /// * [can_get_embedding_code]: True, if code for message embedding can be received using getMessageEmbeddingCode
   /// * [can_get_link]: True, if a link can be generated for the message using getMessageLink
   /// * [can_get_media_timestamp_links]: True, if media timestamp links can be generated for media timestamp entities in the message text, caption, or link preview description using getMessageLink
   /// * [can_get_message_thread]: True, if information about the message thread is available through getMessageThread and getMessageThreadHistory
   /// * [can_get_poll_vote_statistics]: True, if the message is a poll and vote statistics are available through getPollVoteStatistics
-  /// * [can_get_read_date]: True, if read date of the message can be received through getMessageReadDate
+  /// * [can_get_read_date]: True, if the read date of the message can be received through getMessageReadDate
   /// * [can_get_statistics]: True, if message statistics are available through getMessageStatistics and message forwards can be received using getMessagePublicForwards
-  /// * [can_get_video_advertisements]: True, if advertisements for video of the message can be received through getVideoMessageAdvertisements
-  /// * [can_get_viewers]: True, if chat members already viewed the message can be received through getMessageViewers
-  /// * [can_mark_tasks_as_done]: True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has Telegram Premium subscription
+  /// * [can_get_video_advertisements]: True, if advertisements for the video of the message can be received through getVideoMessageAdvertisements
+  /// * [can_get_viewers]: True, if chat members who already viewed the message can be received through getMessageViewers
+  /// * [can_mark_tasks_as_done]: True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has a Telegram Premium subscription
   /// * [can_recognize_speech]: True, if speech can be recognized for the message through recognizeSpeech
   /// * [can_report_chat]: True, if the message can be reported using reportChat
   /// * [can_report_reactions]: True, if reactions on the message can be reported through reportMessageReactions
   /// * [can_report_supergroup_spam]: True, if the message can be reported using reportSupergroupSpam
-  /// * [can_set_fact_check]: True, if fact check for the message can be changed through setMessageFactCheck
+  /// * [can_set_fact_check]: True, if the fact-check for the message can be changed through setMessageFactCheck
   /// * [custom_emoji_ids]: Identifiers of custom emoji used in the message
-  /// * [has_protected_content_by_current_user]: True, if content of the message can't be saved locally, because it is protected by the current user; if true, then can_be_saved is false
-  /// * [has_protected_content_by_other_user]: True, if content of the message can't be saved locally, because it is protected by the other user; if true, then can_be_saved is false
-  /// * [need_show_statistics]: True, if message statistics must be available from context menu of the message
+  /// * [has_protected_content_by_current_user]: True, if the content of the message can't be saved locally because it is protected by the current user; if true, then can_be_saved is false
+  /// * [has_protected_content_by_other_user]: True, if the content of the message can't be saved locally because it is protected by the other user; if true, then can_be_saved is false
+  /// * [need_show_statistics]: True, if message statistics must be available from the context menu of the message
   MessageProperties copyWith({
     bool? canAddOffer,
     bool? canAddTasks,

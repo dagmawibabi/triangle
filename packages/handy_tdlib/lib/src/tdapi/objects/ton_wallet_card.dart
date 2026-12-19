@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Describes a TON wallet card, which is shown on the profile page of a user to everyone.
 ///
 /// * [address]: Address of the wallet.
-/// * [gramAmount]: Balance of the wallet, in the smallest units of the cryptocurrency; may be slightly outdated.
+/// * [gramAmount]: Balance of the wallet, in the smallest units of TON Grams; may be slightly outdated.
 /// * [stickers]: Stickers placed on the card.
 /// * [backgroundNftAddress]: Address of the NFT of one of the stickers, whose colors must be used for the card background; may be empty if the default background must be used.
 final class TonWalletCard extends TdObject {
@@ -14,7 +14,7 @@ final class TonWalletCard extends TdObject {
   /// Describes a TON wallet card, which is shown on the profile page of a user to everyone.
   ///
   /// * [address]: Address of the wallet.
-  /// * [gramAmount]: Balance of the wallet, in the smallest units of the cryptocurrency; may be slightly outdated.
+  /// * [gramAmount]: Balance of the wallet, in the smallest units of TON Grams; may be slightly outdated.
   /// * [stickers]: Stickers placed on the card.
   /// * [backgroundNftAddress]: Address of the NFT of one of the stickers, whose colors must be used for the card background; may be empty if the default background must be used.
   const TonWalletCard({
@@ -29,7 +29,7 @@ final class TonWalletCard extends TdObject {
   /// Address of the wallet
   final String address;
 
-  /// Balance of the wallet, in the smallest units of the cryptocurrency; may be slightly outdated
+  /// Balance of the wallet, in the smallest units of TON Grams; may be slightly outdated
   final int gramAmount;
 
   /// Stickers placed on the card
@@ -49,7 +49,9 @@ final class TonWalletCard extends TdObject {
   /// Parse from a json
   factory TonWalletCard.fromJson(Map<String, dynamic> json) => TonWalletCard(
         address: json['address'],
-        gramAmount: json['gram_amount'],
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
         stickers: List<TonWalletCardSticker>.from((json['stickers'] ?? [])
             .map((item) => TonWalletCardSticker.fromJson(item))
             .toList()),
@@ -74,7 +76,7 @@ final class TonWalletCard extends TdObject {
   ///
   /// Properties:
   /// * [address]: Address of the wallet
-  /// * [gram_amount]: Balance of the wallet, in the smallest units of the cryptocurrency; may be slightly outdated
+  /// * [gram_amount]: Balance of the wallet, in the smallest units of TON Grams; may be slightly outdated
   /// * [stickers]: Stickers placed on the card
   /// * [background_nft_address]: Address of the NFT of one of the stickers, whose colors must be used for the card background; may be empty if the default background must be used
   TonWalletCard copyWith({

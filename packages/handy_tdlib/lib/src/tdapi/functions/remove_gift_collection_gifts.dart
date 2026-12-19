@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
 /// * [collectionId]: Identifier of the gift collection.
-/// * [receivedGiftIds]: Identifier of the gifts to remove from the collection.
+/// * [receivedGiftIds]: Identifiers of the gifts to remove from the collection.
 ///
 /// [GiftCollection] is returned on completion.
 final class RemoveGiftCollectionGifts extends TdFunction {
@@ -16,7 +16,7 @@ final class RemoveGiftCollectionGifts extends TdFunction {
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
   /// * [collectionId]: Identifier of the gift collection.
-  /// * [receivedGiftIds]: Identifier of the gifts to remove from the collection.
+  /// * [receivedGiftIds]: Identifiers of the gifts to remove from the collection.
   ///
   /// [GiftCollection] is returned on completion.
   const RemoveGiftCollectionGifts({
@@ -31,7 +31,7 @@ final class RemoveGiftCollectionGifts extends TdFunction {
   /// Identifier of the gift collection
   final int collectionId;
 
-  /// Identifier of the gifts to remove from the collection
+  /// Identifiers of the gifts to remove from the collection
   final List<String> receivedGiftIds;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class RemoveGiftCollectionGifts extends TdFunction {
   /// Properties:
   /// * [owner_id]: Identifier of the user or the channel chat that owns the collection
   /// * [collection_id]: Identifier of the gift collection
-  /// * [received_gift_ids]: Identifier of the gifts to remove from the collection
+  /// * [received_gift_ids]: Identifiers of the gifts to remove from the collection
   RemoveGiftCollectionGifts copyWith({
     MessageSender? ownerId,
     int? collectionId,

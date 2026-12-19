@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchUserByToken** *(searchUserByToken)* - TDLib function
 ///
-/// Searches a user by a token from the user's link.
+/// Searches for a user by a token from the user's link.
 ///
 /// * [token]: Token to search for.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SearchUserByToken extends TdFunction {
   /// **SearchUserByToken** *(searchUserByToken)* - TDLib function
   ///
-  /// Searches a user by a token from the user's link.
+  /// Searches for a user by a token from the user's link.
   ///
   /// * [token]: Token to search for.
   ///

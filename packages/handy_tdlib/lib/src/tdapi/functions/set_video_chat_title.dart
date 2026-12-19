@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetVideoChatTitle** *(setVideoChatTitle)* - TDLib function
 ///
-/// Sets title of a video chat; requires groupCall.can_be_managed right.
+/// Sets the title of a video chat; requires groupCall.can_be_managed right.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [title]: New group call title; 1-64 characters.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetVideoChatTitle extends TdFunction {
   /// **SetVideoChatTitle** *(setVideoChatTitle)* - TDLib function
   ///
-  /// Sets title of a video chat; requires groupCall.can_be_managed right.
+  /// Sets the title of a video chat; requires groupCall.can_be_managed right.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [title]: New group call title; 1-64 characters.

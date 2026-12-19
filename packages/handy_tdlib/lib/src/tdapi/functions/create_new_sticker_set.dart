@@ -6,10 +6,10 @@ part of '../tdapi.dart';
 ///
 /// * [userId]: Sticker set owner; ignored for regular users.
 /// * [title]: Sticker set title; 1-64 characters.
-/// * [name]: Sticker set name. Can contain only English letters, digits and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically.
+/// * [name]: Sticker set name. Can contain only English letters, digits, and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically.
 /// * [stickerType]: Type of the stickers in the set.
 /// * [needsRepainting]: Pass true if stickers in the sticker set must be repainted; for custom emoji sticker sets only.
-/// * [stickers]: List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise. For TGS stickers, uploadStickerFile must be used before the sticker is shown.
+/// * [stickers]: List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise.. For TGS stickers, uploadStickerFile must be used before the sticker is shown.
 /// * [source]: Source of the sticker set; may be empty if unknown.
 ///
 /// [StickerSet] is returned on completion.
@@ -20,10 +20,10 @@ final class CreateNewStickerSet extends TdFunction {
   ///
   /// * [userId]: Sticker set owner; ignored for regular users.
   /// * [title]: Sticker set title; 1-64 characters.
-  /// * [name]: Sticker set name. Can contain only English letters, digits and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically.
+  /// * [name]: Sticker set name. Can contain only English letters, digits, and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically.
   /// * [stickerType]: Type of the stickers in the set.
   /// * [needsRepainting]: Pass true if stickers in the sticker set must be repainted; for custom emoji sticker sets only.
-  /// * [stickers]: List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise. For TGS stickers, uploadStickerFile must be used before the sticker is shown.
+  /// * [stickers]: List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise.. For TGS stickers, uploadStickerFile must be used before the sticker is shown.
   /// * [source]: Source of the sticker set; may be empty if unknown.
   ///
   /// [StickerSet] is returned on completion.
@@ -43,7 +43,7 @@ final class CreateNewStickerSet extends TdFunction {
   /// Sticker set title; 1-64 characters
   final String title;
 
-  /// Sticker set name. Can contain only English letters, digits and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically
+  /// Sticker set name. Can contain only English letters, digits, and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically
   final String name;
 
   /// Type of the stickers in the set
@@ -52,7 +52,7 @@ final class CreateNewStickerSet extends TdFunction {
   /// Pass true if stickers in the sticker set must be repainted; for custom emoji sticker sets only
   final bool needsRepainting;
 
-  /// List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise. For TGS stickers, uploadStickerFile must be used before the sticker is shown
+  /// List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise.. For TGS stickers, uploadStickerFile must be used before the sticker is shown
   final List<NewSticker> stickers;
 
   /// Source of the sticker set; may be empty if unknown
@@ -79,10 +79,10 @@ final class CreateNewStickerSet extends TdFunction {
   /// Properties:
   /// * [user_id]: Sticker set owner; ignored for regular users
   /// * [title]: Sticker set title; 1-64 characters
-  /// * [name]: Sticker set name. Can contain only English letters, digits and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically
+  /// * [name]: Sticker set name. Can contain only English letters, digits, and underscores. Must end with *"_by_. If empty, then the name returned by getSuggestedStickerSetName will be used automatically
   /// * [sticker_type]: Type of the stickers in the set
   /// * [needs_repainting]: Pass true if stickers in the sticker set must be repainted; for custom emoji sticker sets only
-  /// * [stickers]: List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise. For TGS stickers, uploadStickerFile must be used before the sticker is shown
+  /// * [stickers]: List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise.. For TGS stickers, uploadStickerFile must be used before the sticker is shown
   /// * [source]: Source of the sticker set; may be empty if unknown
   CreateNewStickerSet copyWith({
     int? userId,

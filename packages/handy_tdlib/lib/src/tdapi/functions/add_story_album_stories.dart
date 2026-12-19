@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Identifier of the chat that owns the stories.
 /// * [storyAlbumId]: Identifier of the story album.
-/// * [storyIds]: Identifier of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album.
+/// * [storyIds]: Identifiers of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album.
 ///
 /// [StoryAlbum] is returned on completion.
 final class AddStoryAlbumStories extends TdFunction {
@@ -16,7 +16,7 @@ final class AddStoryAlbumStories extends TdFunction {
   ///
   /// * [chatId]: Identifier of the chat that owns the stories.
   /// * [storyAlbumId]: Identifier of the story album.
-  /// * [storyIds]: Identifier of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album.
+  /// * [storyIds]: Identifiers of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album.
   ///
   /// [StoryAlbum] is returned on completion.
   const AddStoryAlbumStories({
@@ -31,7 +31,7 @@ final class AddStoryAlbumStories extends TdFunction {
   /// Identifier of the story album
   final int storyAlbumId;
 
-  /// Identifier of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album
+  /// Identifiers of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album
   final List<int> storyIds;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class AddStoryAlbumStories extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat that owns the stories
   /// * [story_album_id]: Identifier of the story album
-  /// * [story_ids]: Identifier of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album
+  /// * [story_ids]: Identifiers of the stories to add to the album; 1-getOption("story_album_size_max") identifiers.. If after addition the album has more than getOption("story_album_size_max") stories, then the last ones are removed from the album
   AddStoryAlbumStories copyWith({
     int? chatId,
     int? storyAlbumId,

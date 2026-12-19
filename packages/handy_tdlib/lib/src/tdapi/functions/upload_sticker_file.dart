@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [userId]: Sticker file owner; ignored for regular users.
 /// * [stickerFormat]: Sticker format.
-/// * [sticker]: File to upload; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
+/// * [sticker]: File to upload; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
 ///
 /// [File] is returned on completion.
 final class UploadStickerFile extends TdFunction {
@@ -16,7 +16,7 @@ final class UploadStickerFile extends TdFunction {
   ///
   /// * [userId]: Sticker file owner; ignored for regular users.
   /// * [stickerFormat]: Sticker format.
-  /// * [sticker]: File to upload; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
+  /// * [sticker]: File to upload; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
   ///
   /// [File] is returned on completion.
   const UploadStickerFile({
@@ -31,7 +31,7 @@ final class UploadStickerFile extends TdFunction {
   /// Sticker format
   final StickerFormat stickerFormat;
 
-  /// File to upload; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
+  /// File to upload; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
   final InputFile sticker;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class UploadStickerFile extends TdFunction {
   /// Properties:
   /// * [user_id]: Sticker file owner; ignored for regular users
   /// * [sticker_format]: Sticker format
-  /// * [sticker]: File to upload; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
+  /// * [sticker]: File to upload; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
   UploadStickerFile copyWith({
     int? userId,
     StickerFormat? stickerFormat,

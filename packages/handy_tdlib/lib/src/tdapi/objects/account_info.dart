@@ -7,8 +7,8 @@ part of '../tdapi.dart';
 /// * [registrationMonth]: Month when the user was registered in Telegram; 0-12; may be 0 if unknown.
 /// * [registrationYear]: Year when the user was registered in Telegram; 0-9999; may be 0 if unknown.
 /// * [phoneNumberCountryCode]: A two-letter ISO 3166-1 alpha-2 country code based on the phone number of the user; may be empty if unknown.
-/// * [lastNameChangeDate]: Point in time (Unix timestamp) when the user changed name last time; 0 if unknown.
-/// * [lastPhotoChangeDate]: Point in time (Unix timestamp) when the user changed photo last time; 0 if unknown.
+/// * [lastNameChangeDate]: Point in time (Unix timestamp) when the user last changed their name; 0 if unknown.
+/// * [lastPhotoChangeDate]: Point in time (Unix timestamp) when the user last changed their photo; 0 if unknown.
 final class AccountInfo extends TdObject {
   /// **AccountInfo** *(accountInfo)* - basic class
   ///
@@ -17,8 +17,8 @@ final class AccountInfo extends TdObject {
   /// * [registrationMonth]: Month when the user was registered in Telegram; 0-12; may be 0 if unknown.
   /// * [registrationYear]: Year when the user was registered in Telegram; 0-9999; may be 0 if unknown.
   /// * [phoneNumberCountryCode]: A two-letter ISO 3166-1 alpha-2 country code based on the phone number of the user; may be empty if unknown.
-  /// * [lastNameChangeDate]: Point in time (Unix timestamp) when the user changed name last time; 0 if unknown.
-  /// * [lastPhotoChangeDate]: Point in time (Unix timestamp) when the user changed photo last time; 0 if unknown.
+  /// * [lastNameChangeDate]: Point in time (Unix timestamp) when the user last changed their name; 0 if unknown.
+  /// * [lastPhotoChangeDate]: Point in time (Unix timestamp) when the user last changed their photo; 0 if unknown.
   const AccountInfo({
     required this.registrationMonth,
     required this.registrationYear,
@@ -36,10 +36,10 @@ final class AccountInfo extends TdObject {
   /// A two-letter ISO 3166-1 alpha-2 country code based on the phone number of the user; may be empty if unknown
   final String phoneNumberCountryCode;
 
-  /// Point in time (Unix timestamp) when the user changed name last time; 0 if unknown
+  /// Point in time (Unix timestamp) when the user last changed their name; 0 if unknown
   final int lastNameChangeDate;
 
-  /// Point in time (Unix timestamp) when the user changed photo last time; 0 if unknown
+  /// Point in time (Unix timestamp) when the user last changed their photo; 0 if unknown
   final int lastPhotoChangeDate;
 
   /// Parse from a json
@@ -70,8 +70,8 @@ final class AccountInfo extends TdObject {
   /// * [registration_month]: Month when the user was registered in Telegram; 0-12; may be 0 if unknown
   /// * [registration_year]: Year when the user was registered in Telegram; 0-9999; may be 0 if unknown
   /// * [phone_number_country_code]: A two-letter ISO 3166-1 alpha-2 country code based on the phone number of the user; may be empty if unknown
-  /// * [last_name_change_date]: Point in time (Unix timestamp) when the user changed name last time; 0 if unknown
-  /// * [last_photo_change_date]: Point in time (Unix timestamp) when the user changed photo last time; 0 if unknown
+  /// * [last_name_change_date]: Point in time (Unix timestamp) when the user last changed their name; 0 if unknown
+  /// * [last_photo_change_date]: Point in time (Unix timestamp) when the user last changed their photo; 0 if unknown
   AccountInfo copyWith({
     int? registrationMonth,
     int? registrationYear,

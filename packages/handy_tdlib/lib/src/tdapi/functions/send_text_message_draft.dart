@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **SendTextMessageDraft** *(sendTextMessageDraft)* - TDLib function
 ///
-/// Sends a draft for a being generated text message; for bots only.
+/// Sends a draft for a text message being generated; for bots only.
 ///
 /// * [chatId]: Chat identifier.
-/// * [forumTopicId]: The forum topic identifier in which the message will be sent; pass 0 if none.
+/// * [forumTopicId]: The identifier of the forum topic in which the message will be sent; pass 0 if none.
 /// * [draftId]: Unique identifier of the draft.
 /// * [canStop]: Pass true to show the user a button to stop further drafts.
 /// * [keepOnStop]: Pass true to keep the current draft when the user stops further generation.
@@ -15,10 +15,10 @@ part of '../tdapi.dart';
 final class SendTextMessageDraft extends TdFunction {
   /// **SendTextMessageDraft** *(sendTextMessageDraft)* - TDLib function
   ///
-  /// Sends a draft for a being generated text message; for bots only.
+  /// Sends a draft for a text message being generated; for bots only.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [forumTopicId]: The forum topic identifier in which the message will be sent; pass 0 if none.
+  /// * [forumTopicId]: The identifier of the forum topic in which the message will be sent; pass 0 if none.
   /// * [draftId]: Unique identifier of the draft.
   /// * [canStop]: Pass true to show the user a button to stop further drafts.
   /// * [keepOnStop]: Pass true to keep the current draft when the user stops further generation.
@@ -37,7 +37,7 @@ final class SendTextMessageDraft extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// The forum topic identifier in which the message will be sent; pass 0 if none
+  /// The identifier of the forum topic in which the message will be sent; pass 0 if none
   final int forumTopicId;
 
   /// Unique identifier of the draft
@@ -71,7 +71,7 @@ final class SendTextMessageDraft extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [forum_topic_id]: The forum topic identifier in which the message will be sent; pass 0 if none
+  /// * [forum_topic_id]: The identifier of the forum topic in which the message will be sent; pass 0 if none
   /// * [draft_id]: Unique identifier of the draft
   /// * [can_stop]: Pass true to show the user a button to stop further drafts
   /// * [keep_on_stop]: Pass true to keep the current draft when the user stops further generation

@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetAuthenticationPasskeyParameters** *(getAuthenticationPasskeyParameters)* - TDLib function
 ///
-/// Returns parameters for authentication using a passkey as JSON-serialized string.
+/// Returns parameters for authentication using a passkey as a JSON-serialized string.
 ///
 /// [Text] is returned on completion.
 final class GetAuthenticationPasskeyParameters extends TdFunction {
   /// **GetAuthenticationPasskeyParameters** *(getAuthenticationPasskeyParameters)* - TDLib function
   ///
-  /// Returns parameters for authentication using a passkey as JSON-serialized string.
+  /// Returns parameters for authentication using a passkey as a JSON-serialized string.
   ///
   /// [Text] is returned on completion.
   const GetAuthenticationPasskeyParameters();

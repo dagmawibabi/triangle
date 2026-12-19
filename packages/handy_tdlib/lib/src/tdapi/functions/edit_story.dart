@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **EditStory** *(editStory)* - TDLib function
 ///
-/// Changes content and caption of a story. Can be called only if story.can_be_edited == true.
+/// Changes the content and caption of a story. Can be called only if story.can_be_edited == true.
 ///
 /// * [storyPosterChatId]: Identifier of the chat that posted the story.
 /// * [storyId]: Identifier of the story to edit.
 /// * [content]: New content of the story; pass null to keep the current content *(optional)*.
-/// * [areas]: New clickable rectangle areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if story content isn't changed *(optional)*.
+/// * [areas]: New clickable rectangular areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if the story content isn't changed *(optional)*.
 /// * [caption]: New story caption; pass null to keep the current caption *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class EditStory extends TdFunction {
   /// **EditStory** *(editStory)* - TDLib function
   ///
-  /// Changes content and caption of a story. Can be called only if story.can_be_edited == true.
+  /// Changes the content and caption of a story. Can be called only if story.can_be_edited == true.
   ///
   /// * [storyPosterChatId]: Identifier of the chat that posted the story.
   /// * [storyId]: Identifier of the story to edit.
   /// * [content]: New content of the story; pass null to keep the current content *(optional)*.
-  /// * [areas]: New clickable rectangle areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if story content isn't changed *(optional)*.
+  /// * [areas]: New clickable rectangular areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if the story content isn't changed *(optional)*.
   /// * [caption]: New story caption; pass null to keep the current caption *(optional)*.
   ///
   /// [Ok] is returned on completion.
@@ -40,7 +40,7 @@ final class EditStory extends TdFunction {
   /// New content of the story; pass null to keep the current content
   final InputStoryContent? content;
 
-  /// New clickable rectangle areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if story content isn't changed
+  /// New clickable rectangular areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if the story content isn't changed
   final InputStoryAreas? areas;
 
   /// New story caption; pass null to keep the current caption
@@ -66,7 +66,7 @@ final class EditStory extends TdFunction {
   /// * [story_poster_chat_id]: Identifier of the chat that posted the story
   /// * [story_id]: Identifier of the story to edit
   /// * [content]: New content of the story; pass null to keep the current content
-  /// * [areas]: New clickable rectangle areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if story content isn't changed
+  /// * [areas]: New clickable rectangular areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if the story content isn't changed
   /// * [caption]: New story caption; pass null to keep the current caption
   EditStory copyWith({
     int? storyPosterChatId,

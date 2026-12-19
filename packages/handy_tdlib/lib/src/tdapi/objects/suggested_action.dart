@@ -95,12 +95,12 @@ sealed class SuggestedAction extends TdObject {
 
 /// **SuggestedActionEnableArchiveAndMuteNewChats** *(suggestedActionEnableArchiveAndMuteNewChats)* - child of SuggestedAction
 ///
-/// Suggests the user to enable archive_and_mute_new_chats_from_unknown_users setting in archiveChatListSettings.
+/// Suggests that the user enable the archive_and_mute_new_chats_from_unknown_users setting in archiveChatListSettings.
 final class SuggestedActionEnableArchiveAndMuteNewChats
     extends SuggestedAction {
   /// **SuggestedActionEnableArchiveAndMuteNewChats** *(suggestedActionEnableArchiveAndMuteNewChats)* - child of SuggestedAction
   ///
-  /// Suggests the user to enable archive_and_mute_new_chats_from_unknown_users setting in archiveChatListSettings.
+  /// Suggests that the user enable the archive_and_mute_new_chats_from_unknown_users setting in archiveChatListSettings.
   const SuggestedActionEnableArchiveAndMuteNewChats();
 
   /// Parse from a json
@@ -136,11 +136,11 @@ final class SuggestedActionEnableArchiveAndMuteNewChats
 
 /// **SuggestedActionCheckPassword** *(suggestedActionCheckPassword)* - child of SuggestedAction
 ///
-/// Suggests the user to check whether they still remember their 2-step verification password.
+/// Suggests that the user check whether they still remember their 2-step verification password.
 final class SuggestedActionCheckPassword extends SuggestedAction {
   /// **SuggestedActionCheckPassword** *(suggestedActionCheckPassword)* - child of SuggestedAction
   ///
-  /// Suggests the user to check whether they still remember their 2-step verification password.
+  /// Suggests that the user check whether they still remember their 2-step verification password.
   const SuggestedActionCheckPassword();
 
   /// Parse from a json
@@ -174,11 +174,11 @@ final class SuggestedActionCheckPassword extends SuggestedAction {
 
 /// **SuggestedActionCheckPhoneNumber** *(suggestedActionCheckPhoneNumber)* - child of SuggestedAction
 ///
-/// Suggests the user to check whether authorization phone number is correct and change the phone number if it is inaccessible.
+/// Suggests that the user check whether the authorization phone number is correct and change the phone number if it is inaccessible.
 final class SuggestedActionCheckPhoneNumber extends SuggestedAction {
   /// **SuggestedActionCheckPhoneNumber** *(suggestedActionCheckPhoneNumber)* - child of SuggestedAction
   ///
-  /// Suggests the user to check whether authorization phone number is correct and change the phone number if it is inaccessible.
+  /// Suggests that the user check whether the authorization phone number is correct and change the phone number if it is inaccessible.
   const SuggestedActionCheckPhoneNumber();
 
   /// Parse from a json
@@ -212,11 +212,11 @@ final class SuggestedActionCheckPhoneNumber extends SuggestedAction {
 
 /// **SuggestedActionViewChecksHint** *(suggestedActionViewChecksHint)* - child of SuggestedAction
 ///
-/// Suggests the user to view a hint about the meaning of one and two check marks on sent messages.
+/// Suggests that the user view a hint about the meaning of one and two check marks on sent messages.
 final class SuggestedActionViewChecksHint extends SuggestedAction {
   /// **SuggestedActionViewChecksHint** *(suggestedActionViewChecksHint)* - child of SuggestedAction
   ///
-  /// Suggests the user to view a hint about the meaning of one and two check marks on sent messages.
+  /// Suggests that the user view a hint about the meaning of one and two check marks on sent messages.
   const SuggestedActionViewChecksHint();
 
   /// Parse from a json
@@ -250,12 +250,12 @@ final class SuggestedActionViewChecksHint extends SuggestedAction {
 
 /// **SuggestedActionViewFirstTonWalletTransferHint** *(suggestedActionViewFirstTonWalletTransferHint)* - child of SuggestedAction
 ///
-/// Suggests the user to view a hint about receiving of the first TON wallet transfer.
+/// Suggests that the user view a hint about receiving the first TON wallet transfer.
 final class SuggestedActionViewFirstTonWalletTransferHint
     extends SuggestedAction {
   /// **SuggestedActionViewFirstTonWalletTransferHint** *(suggestedActionViewFirstTonWalletTransferHint)* - child of SuggestedAction
   ///
-  /// Suggests the user to view a hint about receiving of the first TON wallet transfer.
+  /// Suggests that the user view a hint about receiving the first TON wallet transfer.
   const SuggestedActionViewFirstTonWalletTransferHint();
 
   /// Parse from a json
@@ -291,13 +291,13 @@ final class SuggestedActionViewFirstTonWalletTransferHint
 
 /// **SuggestedActionConvertToBroadcastGroup** *(suggestedActionConvertToBroadcastGroup)* - child of SuggestedAction
 ///
-/// Suggests the user to convert specified supergroup to a broadcast group.
+/// Suggests that the user convert the specified supergroup to a broadcast group.
 ///
 /// * [supergroupId]: Supergroup identifier.
 final class SuggestedActionConvertToBroadcastGroup extends SuggestedAction {
   /// **SuggestedActionConvertToBroadcastGroup** *(suggestedActionConvertToBroadcastGroup)* - child of SuggestedAction
   ///
-  /// Suggests the user to convert specified supergroup to a broadcast group.
+  /// Suggests that the user convert the specified supergroup to a broadcast group.
   ///
   /// * [supergroupId]: Supergroup identifier.
   const SuggestedActionConvertToBroadcastGroup({
@@ -350,20 +350,20 @@ final class SuggestedActionConvertToBroadcastGroup extends SuggestedAction {
 
 /// **SuggestedActionSetPassword** *(suggestedActionSetPassword)* - child of SuggestedAction
 ///
-/// Suggests the user to set a 2-step verification password to be able to log in again.
+/// Suggests that the user set a 2-step verification password to be able to log in again.
 ///
-/// * [authorizationDelay]: The number of days to pass between consecutive authorizations if the user declines to set password; if 0, then the user is advised to set the password for security reasons.
+/// * [authorizationDelay]: The number of days to pass between consecutive authorizations if the user declines to set a password; if 0, then the user is advised to set the password for security reasons.
 final class SuggestedActionSetPassword extends SuggestedAction {
   /// **SuggestedActionSetPassword** *(suggestedActionSetPassword)* - child of SuggestedAction
   ///
-  /// Suggests the user to set a 2-step verification password to be able to log in again.
+  /// Suggests that the user set a 2-step verification password to be able to log in again.
   ///
-  /// * [authorizationDelay]: The number of days to pass between consecutive authorizations if the user declines to set password; if 0, then the user is advised to set the password for security reasons.
+  /// * [authorizationDelay]: The number of days to pass between consecutive authorizations if the user declines to set a password; if 0, then the user is advised to set the password for security reasons.
   const SuggestedActionSetPassword({
     required this.authorizationDelay,
   });
 
-  /// The number of days to pass between consecutive authorizations if the user declines to set password; if 0, then the user is advised to set the password for security reasons
+  /// The number of days to pass between consecutive authorizations if the user declines to set a password; if 0, then the user is advised to set the password for security reasons
   final int authorizationDelay;
 
   /// Parse from a json
@@ -384,7 +384,7 @@ final class SuggestedActionSetPassword extends SuggestedAction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [authorization_delay]: The number of days to pass between consecutive authorizations if the user declines to set password; if 0, then the user is advised to set the password for security reasons
+  /// * [authorization_delay]: The number of days to pass between consecutive authorizations if the user declines to set a password; if 0, then the user is advised to set the password for security reasons
   @override
   SuggestedActionSetPassword copyWith({
     int? authorizationDelay,
@@ -407,11 +407,11 @@ final class SuggestedActionSetPassword extends SuggestedAction {
 
 /// **SuggestedActionUpgradePremium** *(suggestedActionUpgradePremium)* - child of SuggestedAction
 ///
-/// Suggests the user to upgrade the Premium subscription from monthly payments to annual payments.
+/// Suggests that the user upgrade the Premium subscription from monthly payments to annual payments.
 final class SuggestedActionUpgradePremium extends SuggestedAction {
   /// **SuggestedActionUpgradePremium** *(suggestedActionUpgradePremium)* - child of SuggestedAction
   ///
-  /// Suggests the user to upgrade the Premium subscription from monthly payments to annual payments.
+  /// Suggests that the user upgrade the Premium subscription from monthly payments to annual payments.
   const SuggestedActionUpgradePremium();
 
   /// Parse from a json
@@ -445,11 +445,11 @@ final class SuggestedActionUpgradePremium extends SuggestedAction {
 
 /// **SuggestedActionRestorePremium** *(suggestedActionRestorePremium)* - child of SuggestedAction
 ///
-/// Suggests the user to restore a recently expired Premium subscription.
+/// Suggests that the user restore a recently expired Premium subscription.
 final class SuggestedActionRestorePremium extends SuggestedAction {
   /// **SuggestedActionRestorePremium** *(suggestedActionRestorePremium)* - child of SuggestedAction
   ///
-  /// Suggests the user to restore a recently expired Premium subscription.
+  /// Suggests that the user restore a recently expired Premium subscription.
   const SuggestedActionRestorePremium();
 
   /// Parse from a json
@@ -483,11 +483,11 @@ final class SuggestedActionRestorePremium extends SuggestedAction {
 
 /// **SuggestedActionSubscribeToAnnualPremium** *(suggestedActionSubscribeToAnnualPremium)* - child of SuggestedAction
 ///
-/// Suggests the user to subscribe to the Premium subscription with annual payments.
+/// Suggests that the user subscribe to the Premium subscription with annual payments.
 final class SuggestedActionSubscribeToAnnualPremium extends SuggestedAction {
   /// **SuggestedActionSubscribeToAnnualPremium** *(suggestedActionSubscribeToAnnualPremium)* - child of SuggestedAction
   ///
-  /// Suggests the user to subscribe to the Premium subscription with annual payments.
+  /// Suggests that the user subscribe to the Premium subscription with annual payments.
   const SuggestedActionSubscribeToAnnualPremium();
 
   /// Parse from a json
@@ -523,11 +523,11 @@ final class SuggestedActionSubscribeToAnnualPremium extends SuggestedAction {
 
 /// **SuggestedActionGiftPremiumForChristmas** *(suggestedActionGiftPremiumForChristmas)* - child of SuggestedAction
 ///
-/// Suggests the user to gift Telegram Premium to friends for Christmas.
+/// Suggests that the user gift Telegram Premium to friends for Christmas.
 final class SuggestedActionGiftPremiumForChristmas extends SuggestedAction {
   /// **SuggestedActionGiftPremiumForChristmas** *(suggestedActionGiftPremiumForChristmas)* - child of SuggestedAction
   ///
-  /// Suggests the user to gift Telegram Premium to friends for Christmas.
+  /// Suggests that the user gift Telegram Premium to friends for Christmas.
   const SuggestedActionGiftPremiumForChristmas();
 
   /// Parse from a json
@@ -563,11 +563,11 @@ final class SuggestedActionGiftPremiumForChristmas extends SuggestedAction {
 
 /// **SuggestedActionSetBirthdate** *(suggestedActionSetBirthdate)* - child of SuggestedAction
 ///
-/// Suggests the user to set birthdate.
+/// Suggests that the user set their birthdate.
 final class SuggestedActionSetBirthdate extends SuggestedAction {
   /// **SuggestedActionSetBirthdate** *(suggestedActionSetBirthdate)* - child of SuggestedAction
   ///
-  /// Suggests the user to set birthdate.
+  /// Suggests that the user set their birthdate.
   const SuggestedActionSetBirthdate();
 
   /// Parse from a json
@@ -600,11 +600,11 @@ final class SuggestedActionSetBirthdate extends SuggestedAction {
 
 /// **SuggestedActionSetProfilePhoto** *(suggestedActionSetProfilePhoto)* - child of SuggestedAction
 ///
-/// Suggests the user to set profile photo.
+/// Suggests that the user set a profile photo.
 final class SuggestedActionSetProfilePhoto extends SuggestedAction {
   /// **SuggestedActionSetProfilePhoto** *(suggestedActionSetProfilePhoto)* - child of SuggestedAction
   ///
-  /// Suggests the user to set profile photo.
+  /// Suggests that the user set a profile photo.
   const SuggestedActionSetProfilePhoto();
 
   /// Parse from a json
@@ -638,20 +638,20 @@ final class SuggestedActionSetProfilePhoto extends SuggestedAction {
 
 /// **SuggestedActionExtendPremium** *(suggestedActionExtendPremium)* - child of SuggestedAction
 ///
-/// Suggests the user to extend their expiring Telegram Premium subscription.
+/// Suggests that the user extend their expiring Telegram Premium subscription.
 ///
-/// * [managePremiumSubscriptionUrl]: A URL for managing Telegram Premium subscription.
+/// * [managePremiumSubscriptionUrl]: A URL for managing the Telegram Premium subscription.
 final class SuggestedActionExtendPremium extends SuggestedAction {
   /// **SuggestedActionExtendPremium** *(suggestedActionExtendPremium)* - child of SuggestedAction
   ///
-  /// Suggests the user to extend their expiring Telegram Premium subscription.
+  /// Suggests that the user extend their expiring Telegram Premium subscription.
   ///
-  /// * [managePremiumSubscriptionUrl]: A URL for managing Telegram Premium subscription.
+  /// * [managePremiumSubscriptionUrl]: A URL for managing the Telegram Premium subscription.
   const SuggestedActionExtendPremium({
     required this.managePremiumSubscriptionUrl,
   });
 
-  /// A URL for managing Telegram Premium subscription
+  /// A URL for managing the Telegram Premium subscription
   final String managePremiumSubscriptionUrl;
 
   /// Parse from a json
@@ -672,7 +672,7 @@ final class SuggestedActionExtendPremium extends SuggestedAction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [manage_premium_subscription_url]: A URL for managing Telegram Premium subscription
+  /// * [manage_premium_subscription_url]: A URL for managing the Telegram Premium subscription
   @override
   SuggestedActionExtendPremium copyWith({
     String? managePremiumSubscriptionUrl,
@@ -696,11 +696,11 @@ final class SuggestedActionExtendPremium extends SuggestedAction {
 
 /// **SuggestedActionExtendStarSubscriptions** *(suggestedActionExtendStarSubscriptions)* - child of SuggestedAction
 ///
-/// Suggests the user to extend their expiring Telegram Star subscriptions. Call getStarSubscriptions with only_expiring == true. to get the number of expiring subscriptions and the number of required to buy Telegram Stars.
+/// Suggests that the user extend their expiring Telegram Star subscriptions. Call getStarSubscriptions with only_expiring == true. to get the number of expiring subscriptions and the number of Telegram Stars that must be bought.
 final class SuggestedActionExtendStarSubscriptions extends SuggestedAction {
   /// **SuggestedActionExtendStarSubscriptions** *(suggestedActionExtendStarSubscriptions)* - child of SuggestedAction
   ///
-  /// Suggests the user to extend their expiring Telegram Star subscriptions. Call getStarSubscriptions with only_expiring == true. to get the number of expiring subscriptions and the number of required to buy Telegram Stars.
+  /// Suggests that the user extend their expiring Telegram Star subscriptions. Call getStarSubscriptions with only_expiring == true. to get the number of expiring subscriptions and the number of Telegram Stars that must be bought.
   const SuggestedActionExtendStarSubscriptions();
 
   /// Parse from a json
@@ -826,13 +826,13 @@ final class SuggestedActionCustom extends SuggestedAction {
 
 /// **SuggestedActionSetLoginEmailAddress** *(suggestedActionSetLoginEmailAddress)* - child of SuggestedAction
 ///
-/// Suggests the user to add login email address. Call isLoginEmailAddressRequired, and then setLoginEmailAddress or checkLoginEmailAddressCode to change the login email address.
+/// Suggests that the user add a login email address. Call isLoginEmailAddressRequired, and then setLoginEmailAddress or checkLoginEmailAddressCode to change the login email address.
 ///
 /// * [canBeHidden]: True, if the suggested action can be hidden using hideSuggestedAction. Otherwise, the user must not be able to use the application without setting up the email address.
 final class SuggestedActionSetLoginEmailAddress extends SuggestedAction {
   /// **SuggestedActionSetLoginEmailAddress** *(suggestedActionSetLoginEmailAddress)* - child of SuggestedAction
   ///
-  /// Suggests the user to add login email address. Call isLoginEmailAddressRequired, and then setLoginEmailAddress or checkLoginEmailAddressCode to change the login email address.
+  /// Suggests that the user add a login email address. Call isLoginEmailAddressRequired, and then setLoginEmailAddress or checkLoginEmailAddressCode to change the login email address.
   ///
   /// * [canBeHidden]: True, if the suggested action can be hidden using hideSuggestedAction. Otherwise, the user must not be able to use the application without setting up the email address.
   const SuggestedActionSetLoginEmailAddress({
@@ -884,11 +884,11 @@ final class SuggestedActionSetLoginEmailAddress extends SuggestedAction {
 
 /// **SuggestedActionAddLoginPasskey** *(suggestedActionAddLoginPasskey)* - child of SuggestedAction
 ///
-/// Suggests the user to add a passkey for login using addLoginPasskey.
+/// Suggests that the user add a passkey for login using addLoginPasskey.
 final class SuggestedActionAddLoginPasskey extends SuggestedAction {
   /// **SuggestedActionAddLoginPasskey** *(suggestedActionAddLoginPasskey)* - child of SuggestedAction
   ///
-  /// Suggests the user to add a passkey for login using addLoginPasskey.
+  /// Suggests that the user add a passkey for login using addLoginPasskey.
   const SuggestedActionAddLoginPasskey();
 
   /// Parse from a json

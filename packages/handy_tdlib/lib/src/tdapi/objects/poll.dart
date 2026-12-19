@@ -7,21 +7,21 @@ part of '../tdapi.dart';
 /// * [id]: Unique poll identifier.
 /// * [question]: Poll question; 1-300 characters; may contain only custom emoji entities.
 /// * [options]: List of poll answer options.
-/// * [totalVoterCount]: Total number of voters, participating in the poll.
+/// * [totalVoterCount]: Total number of voters participating in the poll.
 /// * [recentVoterIds]: Identifiers of recent voters, if the poll is non-anonymous and poll results are available.
 /// * [canGetVoters]: True, if the current user can get voters in the poll using getPollVoters.
-/// * [canSeeResults]: True, if the current user can see results of the poll.
+/// * [canSeeResults]: True, if the current user can see the results of the poll.
 /// * [isAnonymous]: True, if the poll is anonymous.
 /// * [allowsMultipleAnswers]: True, if multiple answer options can be chosen simultaneously.
 /// * [allowsRevoting]: True, if the poll can be answered multiple times.
-/// * [membersOnly]: True, if only the users that are members of the chat for more than a day will be able to vote.
-/// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote. If empty, then all users can participate in the poll.
-/// * [optionOrder]: The list of 0-based poll option identifiers in which the options of the poll must be shown; empty if the order of options must not be changed.
+/// * [membersOnly]: True, if only the users who have been members of the chat for more than a day will be able to vote.
+/// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote. If empty, then all users can participate in the poll.
+/// * [optionOrder]: The list of 0-based poll option identifiers in the order in which the options of the poll must be shown; empty if the order of options must not be changed.
 /// * [type]: Type of the poll.
 /// * [openPeriod]: Amount of time the poll will be active after creation, in seconds.
 /// * [closeDate]: Point in time (Unix timestamp) when the poll will automatically be closed.
 /// * [isClosed]: True, if the poll is closed.
-/// * [voteRestrictionReason]: The reason describing, why the current user can't vote in the poll; may be null if the user can vote in the poll *(optional)*.
+/// * [voteRestrictionReason]: The reason describing why the current user can't vote in the poll; may be null if the user can vote in the poll *(optional)*.
 final class Poll extends TdObject {
   /// **Poll** *(poll)* - basic class
   ///
@@ -30,21 +30,21 @@ final class Poll extends TdObject {
   /// * [id]: Unique poll identifier.
   /// * [question]: Poll question; 1-300 characters; may contain only custom emoji entities.
   /// * [options]: List of poll answer options.
-  /// * [totalVoterCount]: Total number of voters, participating in the poll.
+  /// * [totalVoterCount]: Total number of voters participating in the poll.
   /// * [recentVoterIds]: Identifiers of recent voters, if the poll is non-anonymous and poll results are available.
   /// * [canGetVoters]: True, if the current user can get voters in the poll using getPollVoters.
-  /// * [canSeeResults]: True, if the current user can see results of the poll.
+  /// * [canSeeResults]: True, if the current user can see the results of the poll.
   /// * [isAnonymous]: True, if the poll is anonymous.
   /// * [allowsMultipleAnswers]: True, if multiple answer options can be chosen simultaneously.
   /// * [allowsRevoting]: True, if the poll can be answered multiple times.
-  /// * [membersOnly]: True, if only the users that are members of the chat for more than a day will be able to vote.
-  /// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote. If empty, then all users can participate in the poll.
-  /// * [optionOrder]: The list of 0-based poll option identifiers in which the options of the poll must be shown; empty if the order of options must not be changed.
+  /// * [membersOnly]: True, if only the users who have been members of the chat for more than a day will be able to vote.
+  /// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote. If empty, then all users can participate in the poll.
+  /// * [optionOrder]: The list of 0-based poll option identifiers in the order in which the options of the poll must be shown; empty if the order of options must not be changed.
   /// * [type]: Type of the poll.
   /// * [openPeriod]: Amount of time the poll will be active after creation, in seconds.
   /// * [closeDate]: Point in time (Unix timestamp) when the poll will automatically be closed.
   /// * [isClosed]: True, if the poll is closed.
-  /// * [voteRestrictionReason]: The reason describing, why the current user can't vote in the poll; may be null if the user can vote in the poll *(optional)*.
+  /// * [voteRestrictionReason]: The reason describing why the current user can't vote in the poll; may be null if the user can vote in the poll *(optional)*.
   const Poll({
     required this.id,
     required this.question,
@@ -75,7 +75,7 @@ final class Poll extends TdObject {
   /// List of poll answer options
   final List<PollOption> options;
 
-  /// Total number of voters, participating in the poll
+  /// Total number of voters participating in the poll
   final int totalVoterCount;
 
   /// Identifiers of recent voters, if the poll is non-anonymous and poll results are available
@@ -84,7 +84,7 @@ final class Poll extends TdObject {
   /// True, if the current user can get voters in the poll using getPollVoters
   final bool canGetVoters;
 
-  /// True, if the current user can see results of the poll
+  /// True, if the current user can see the results of the poll
   final bool canSeeResults;
 
   /// True, if the poll is anonymous
@@ -96,13 +96,13 @@ final class Poll extends TdObject {
   /// True, if the poll can be answered multiple times
   final bool allowsRevoting;
 
-  /// True, if only the users that are members of the chat for more than a day will be able to vote
+  /// True, if only the users who have been members of the chat for more than a day will be able to vote
   final bool membersOnly;
 
-  /// The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote. If empty, then all users can participate in the poll
+  /// The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote. If empty, then all users can participate in the poll
   final List<String> countryCodes;
 
-  /// The list of 0-based poll option identifiers in which the options of the poll must be shown; empty if the order of options must not be changed
+  /// The list of 0-based poll option identifiers in the order in which the options of the poll must be shown; empty if the order of options must not be changed
   final List<int> optionOrder;
 
   /// Type of the poll
@@ -117,7 +117,7 @@ final class Poll extends TdObject {
   /// True, if the poll is closed
   final bool isClosed;
 
-  /// The reason describing, why the current user can't vote in the poll; may be null if the user can vote in the poll
+  /// The reason describing why the current user can't vote in the poll; may be null if the user can vote in the poll
   final PollVoteRestrictionReason? voteRestrictionReason;
 
   /// Parse from a json
@@ -184,21 +184,21 @@ final class Poll extends TdObject {
   /// * [id]: Unique poll identifier
   /// * [question]: Poll question; 1-300 characters; may contain only custom emoji entities
   /// * [options]: List of poll answer options
-  /// * [total_voter_count]: Total number of voters, participating in the poll
+  /// * [total_voter_count]: Total number of voters participating in the poll
   /// * [recent_voter_ids]: Identifiers of recent voters, if the poll is non-anonymous and poll results are available
   /// * [can_get_voters]: True, if the current user can get voters in the poll using getPollVoters
-  /// * [can_see_results]: True, if the current user can see results of the poll
+  /// * [can_see_results]: True, if the current user can see the results of the poll
   /// * [is_anonymous]: True, if the poll is anonymous
   /// * [allows_multiple_answers]: True, if multiple answer options can be chosen simultaneously
   /// * [allows_revoting]: True, if the poll can be answered multiple times
-  /// * [members_only]: True, if only the users that are members of the chat for more than a day will be able to vote
-  /// * [country_codes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote. If empty, then all users can participate in the poll
-  /// * [option_order]: The list of 0-based poll option identifiers in which the options of the poll must be shown; empty if the order of options must not be changed
+  /// * [members_only]: True, if only the users who have been members of the chat for more than a day will be able to vote
+  /// * [country_codes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote. If empty, then all users can participate in the poll
+  /// * [option_order]: The list of 0-based poll option identifiers in the order in which the options of the poll must be shown; empty if the order of options must not be changed
   /// * [type]: Type of the poll
   /// * [open_period]: Amount of time the poll will be active after creation, in seconds
   /// * [close_date]: Point in time (Unix timestamp) when the poll will automatically be closed
   /// * [is_closed]: True, if the poll is closed
-  /// * [vote_restriction_reason]: The reason describing, why the current user can't vote in the poll; may be null if the user can vote in the poll
+  /// * [vote_restriction_reason]: The reason describing why the current user can't vote in the poll; may be null if the user can vote in the poll
   Poll copyWith({
     int? id,
     FormattedText? question,

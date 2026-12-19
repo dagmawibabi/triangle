@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetPaidMessageReactionType** *(setPaidMessageReactionType)* - TDLib function
 ///
-/// Changes type of paid message reaction of the current user on a message. The message must have paid reaction added by the current user.
+/// Changes the type of the paid message reaction of the current user on a message. The message must have a paid reaction added by the current user.
 ///
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetPaidMessageReactionType extends TdFunction {
   /// **SetPaidMessageReactionType** *(setPaidMessageReactionType)* - TDLib function
   ///
-  /// Changes type of paid message reaction of the current user on a message. The message must have paid reaction added by the current user.
+  /// Changes the type of the paid message reaction of the current user on a message. The message must have a paid reaction added by the current user.
   ///
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.

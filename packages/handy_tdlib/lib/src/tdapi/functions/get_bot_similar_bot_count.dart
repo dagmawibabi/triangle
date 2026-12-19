@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetBotSimilarBotCount** *(getBotSimilarBotCount)* - TDLib function
 ///
-/// Returns approximate number of bots similar to the given bot.
+/// Returns the approximate number of bots similar to the given bot.
 ///
 /// * [botUserId]: User identifier of the target bot.
 /// * [returnLocal]: Pass true to get the number of bots without sending network requests, or -1 if the number of bots is unknown locally.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetBotSimilarBotCount extends TdFunction {
   /// **GetBotSimilarBotCount** *(getBotSimilarBotCount)* - TDLib function
   ///
-  /// Returns approximate number of bots similar to the given bot.
+  /// Returns the approximate number of bots similar to the given bot.
   ///
   /// * [botUserId]: User identifier of the target bot.
   /// * [returnLocal]: Pass true to get the number of bots without sending network requests, or -1 if the number of bots is unknown locally.

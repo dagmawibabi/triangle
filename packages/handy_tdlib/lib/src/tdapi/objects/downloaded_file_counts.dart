@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DownloadedFileCounts** *(downloadedFileCounts)* - basic class
 ///
-/// Contains number of being downloaded and recently downloaded files found.
+/// Contains the number of files being downloaded and recently downloaded files found.
 ///
 /// * [activeCount]: Number of active file downloads found, including paused.
 /// * [pausedCount]: Number of paused file downloads found.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class DownloadedFileCounts extends TdObject {
   /// **DownloadedFileCounts** *(downloadedFileCounts)* - basic class
   ///
-  /// Contains number of being downloaded and recently downloaded files found.
+  /// Contains the number of files being downloaded and recently downloaded files found.
   ///
   /// * [activeCount]: Number of active file downloads found, including paused.
   /// * [pausedCount]: Number of paused file downloads found.

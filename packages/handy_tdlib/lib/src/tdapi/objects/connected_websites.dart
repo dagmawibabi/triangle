@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ConnectedWebsites** *(connectedWebsites)* - basic class
 ///
-/// Contains a list of websites the current user is logged in with Telegram.
+/// Contains a list of websites the current user is logged in to with Telegram.
 ///
 /// * [websites]: List of connected websites.
 final class ConnectedWebsites extends TdObject {
   /// **ConnectedWebsites** *(connectedWebsites)* - basic class
   ///
-  /// Contains a list of websites the current user is logged in with Telegram.
+  /// Contains a list of websites the current user is logged in to with Telegram.
   ///
   /// * [websites]: List of connected websites.
   const ConnectedWebsites({

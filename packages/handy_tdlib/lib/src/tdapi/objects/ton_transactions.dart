@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Represents a list of TON Gram transactions.
 ///
-/// * [gramAmount]: The total amount of owned Grams, in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The total owned amount, in the smallest units of TON Grams.
 /// * [transactions]: List of Gram transactions.
 /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
 final class TonTransactions extends TdObject {
@@ -12,7 +12,7 @@ final class TonTransactions extends TdObject {
   ///
   /// Represents a list of TON Gram transactions.
   ///
-  /// * [gramAmount]: The total amount of owned Grams, in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The total owned amount, in the smallest units of TON Grams.
   /// * [transactions]: List of Gram transactions.
   /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
   const TonTransactions({
@@ -23,7 +23,7 @@ final class TonTransactions extends TdObject {
     this.clientId,
   });
 
-  /// The total amount of owned Grams, in the smallest units of the cryptocurrency
+  /// The total owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// List of Gram transactions
@@ -66,7 +66,7 @@ final class TonTransactions extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gram_amount]: The total amount of owned Grams, in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The total owned amount, in the smallest units of TON Grams
   /// * [transactions]: List of Gram transactions
   /// * [next_offset]: The offset for the next request. If empty, then there are no more results
   TonTransactions copyWith({

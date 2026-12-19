@@ -43,6 +43,7 @@ sealed class Update extends TdObject {
   /// * [UpdateChatBusinessBotManageBar]
   /// * [UpdateChatAvailableReactions]
   /// * [UpdateChatDraftMessage]
+  /// * [UpdateChatTextCompositionParameters]
   /// * [UpdateChatEmojiStatus]
   /// * [UpdateChatMessageSender]
   /// * [UpdateChatMessageAutoDeleteTime]
@@ -59,11 +60,13 @@ sealed class Update extends TdObject {
   /// * [UpdateChatHasProtectedContent]
   /// * [UpdateChatIsTranslatable]
   /// * [UpdateChatIsMarkedAsUnread]
+  /// * [UpdateChatIsMarkedAsSpam]
   /// * [UpdateChatViewAsTopics]
   /// * [UpdateChatBlockList]
   /// * [UpdateChatHasScheduledMessages]
   /// * [UpdateChatHasWelcomeMessages]
   /// * [UpdateChatFolders]
+  /// * [UpdateNewsfeedReadPosition]
   /// * [UpdateChatOnlineMemberCount]
   /// * [UpdateSavedMessagesTopic]
   /// * [UpdateSavedMessagesTopicCount]
@@ -173,6 +176,7 @@ sealed class Update extends TdObject {
   /// * [UpdateStarRevenueStatus]
   /// * [UpdateGramRevenueStatus]
   /// * [UpdateSpeechRecognitionTrial]
+  /// * [UpdateSpeechRecognitionInFile]
   /// * [UpdateGroupCallMessageLevels]
   /// * [UpdateDiceEmojis]
   /// * [UpdateStakeDiceState]
@@ -193,6 +197,10 @@ sealed class Update extends TdObject {
   /// * [UpdateNewCallbackQuery]
   /// * [UpdateNewInlineCallbackQuery]
   /// * [UpdateNewBusinessCallbackQuery]
+  /// * [UpdateNewWidgetQuery]
+  /// * [UpdateNewInlineWidgetQuery]
+  /// * [UpdateNewWidgetCopyQuery]
+  /// * [UpdateNewBotProfileWidgetQuery]
   /// * [UpdateNewShippingQuery]
   /// * [UpdateNewPreCheckoutQuery]
   /// * [UpdateNewCustomEvent]
@@ -275,6 +283,8 @@ sealed class Update extends TdObject {
         return UpdateChatAvailableReactions.fromJson(json);
       case UpdateChatDraftMessage.defaultObjectId:
         return UpdateChatDraftMessage.fromJson(json);
+      case UpdateChatTextCompositionParameters.defaultObjectId:
+        return UpdateChatTextCompositionParameters.fromJson(json);
       case UpdateChatEmojiStatus.defaultObjectId:
         return UpdateChatEmojiStatus.fromJson(json);
       case UpdateChatMessageSender.defaultObjectId:
@@ -307,6 +317,8 @@ sealed class Update extends TdObject {
         return UpdateChatIsTranslatable.fromJson(json);
       case UpdateChatIsMarkedAsUnread.defaultObjectId:
         return UpdateChatIsMarkedAsUnread.fromJson(json);
+      case UpdateChatIsMarkedAsSpam.defaultObjectId:
+        return UpdateChatIsMarkedAsSpam.fromJson(json);
       case UpdateChatViewAsTopics.defaultObjectId:
         return UpdateChatViewAsTopics.fromJson(json);
       case UpdateChatBlockList.defaultObjectId:
@@ -317,6 +329,8 @@ sealed class Update extends TdObject {
         return UpdateChatHasWelcomeMessages.fromJson(json);
       case UpdateChatFolders.defaultObjectId:
         return UpdateChatFolders.fromJson(json);
+      case UpdateNewsfeedReadPosition.defaultObjectId:
+        return UpdateNewsfeedReadPosition.fromJson(json);
       case UpdateChatOnlineMemberCount.defaultObjectId:
         return UpdateChatOnlineMemberCount.fromJson(json);
       case UpdateSavedMessagesTopic.defaultObjectId:
@@ -536,6 +550,8 @@ sealed class Update extends TdObject {
         return UpdateGramRevenueStatus.fromJson(json);
       case UpdateSpeechRecognitionTrial.defaultObjectId:
         return UpdateSpeechRecognitionTrial.fromJson(json);
+      case UpdateSpeechRecognitionInFile.defaultObjectId:
+        return UpdateSpeechRecognitionInFile.fromJson(json);
       case UpdateGroupCallMessageLevels.defaultObjectId:
         return UpdateGroupCallMessageLevels.fromJson(json);
       case UpdateDiceEmojis.defaultObjectId:
@@ -576,6 +592,14 @@ sealed class Update extends TdObject {
         return UpdateNewInlineCallbackQuery.fromJson(json);
       case UpdateNewBusinessCallbackQuery.defaultObjectId:
         return UpdateNewBusinessCallbackQuery.fromJson(json);
+      case UpdateNewWidgetQuery.defaultObjectId:
+        return UpdateNewWidgetQuery.fromJson(json);
+      case UpdateNewInlineWidgetQuery.defaultObjectId:
+        return UpdateNewInlineWidgetQuery.fromJson(json);
+      case UpdateNewWidgetCopyQuery.defaultObjectId:
+        return UpdateNewWidgetCopyQuery.fromJson(json);
+      case UpdateNewBotProfileWidgetQuery.defaultObjectId:
+        return UpdateNewBotProfileWidgetQuery.fromJson(json);
       case UpdateNewShippingQuery.defaultObjectId:
         return UpdateNewShippingQuery.fromJson(json);
       case UpdateNewPreCheckoutQuery.defaultObjectId:
@@ -866,14 +890,14 @@ final class UpdateMessageSendAcknowledged extends Update {
 ///
 /// A message has been successfully sent.
 ///
-/// * [message]: The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled, or non-scheduled.
+/// * [message]: The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled or non-scheduled.
 /// * [oldMessageId]: The previous temporary message identifier.
 final class UpdateMessageSendSucceeded extends Update {
   /// **UpdateMessageSendSucceeded** *(updateMessageSendSucceeded)* - child of Update
   ///
   /// A message has been successfully sent.
   ///
-  /// * [message]: The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled, or non-scheduled.
+  /// * [message]: The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled or non-scheduled.
   /// * [oldMessageId]: The previous temporary message identifier.
   const UpdateMessageSendSucceeded({
     required this.message,
@@ -882,7 +906,7 @@ final class UpdateMessageSendSucceeded extends Update {
     this.clientId,
   });
 
-  /// The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled, or non-scheduled
+  /// The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled or non-scheduled
   final Message message;
 
   /// The previous temporary message identifier
@@ -918,7 +942,7 @@ final class UpdateMessageSendSucceeded extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message]: The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled, or non-scheduled
+  /// * [message]: The sent message. Almost any field of the new message can be different from the corresponding field of the original message.. For example, the field scheduling_state may change, making the message scheduled or non-scheduled
   /// * [old_message_id]: The previous temporary message identifier
   @override
   UpdateMessageSendSucceeded copyWith({
@@ -950,7 +974,7 @@ final class UpdateMessageSendSucceeded extends Update {
 ///
 /// A message failed to send. Be aware that some messages being sent can be irrecoverably deleted, in which case updateDeleteMessages will be received instead of this update.
 ///
-/// * [message]: The failed to send message.
+/// * [message]: The message that failed to send.
 /// * [oldMessageId]: The previous temporary message identifier.
 /// * [error]: The cause of the message sending failure.
 final class UpdateMessageSendFailed extends Update {
@@ -958,7 +982,7 @@ final class UpdateMessageSendFailed extends Update {
   ///
   /// A message failed to send. Be aware that some messages being sent can be irrecoverably deleted, in which case updateDeleteMessages will be received instead of this update.
   ///
-  /// * [message]: The failed to send message.
+  /// * [message]: The message that failed to send.
   /// * [oldMessageId]: The previous temporary message identifier.
   /// * [error]: The cause of the message sending failure.
   const UpdateMessageSendFailed({
@@ -969,7 +993,7 @@ final class UpdateMessageSendFailed extends Update {
     this.clientId,
   });
 
-  /// The failed to send message
+  /// The message that failed to send
   final Message message;
 
   /// The previous temporary message identifier
@@ -1010,7 +1034,7 @@ final class UpdateMessageSendFailed extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message]: The failed to send message
+  /// * [message]: The message that failed to send
   /// * [old_message_id]: The previous temporary message identifier
   /// * [error]: The cause of the message sending failure
   @override
@@ -1535,14 +1559,14 @@ final class UpdateMessageInteractionInfo extends Update {
 
 /// **UpdateMessageContentOpened** *(updateMessageContentOpened)* - child of Update
 ///
-/// The message content was opened. Updates voice note messages to "listened", video note messages to "viewed" and starts the self-destruct timer.
+/// The message content was opened. Updates voice note messages to "listened", video note messages to "viewed", and starts the self-destruct timer.
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
 final class UpdateMessageContentOpened extends Update {
   /// **UpdateMessageContentOpened** *(updateMessageContentOpened)* - child of Update
   ///
-  /// The message content was opened. Updates voice note messages to "listened", video note messages to "viewed" and starts the self-destruct timer.
+  /// The message content was opened. Updates voice note messages to "listened", video note messages to "viewed", and starts the self-destruct timer.
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.
@@ -1823,7 +1847,7 @@ final class UpdateMessageUnreadReactions extends Update {
 
 /// **UpdateMessageContainsUnreadPollVotes** *(updateMessageContainsUnreadPollVotes)* - child of Update
 ///
-/// Unread votes were added or removed from a poll message.
+/// Unread votes were added to or removed from a poll message.
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
@@ -1832,7 +1856,7 @@ final class UpdateMessageUnreadReactions extends Update {
 final class UpdateMessageContainsUnreadPollVotes extends Update {
   /// **UpdateMessageContainsUnreadPollVotes** *(updateMessageContainsUnreadPollVotes)* - child of Update
   ///
-  /// Unread votes were added or removed from a poll message.
+  /// Unread votes were added to or removed from a poll message.
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.
@@ -1935,7 +1959,7 @@ final class UpdateMessageContainsUnreadPollVotes extends Update {
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
-/// * [factCheck]: The new fact-check.
+/// * [factCheck]: The new fact-check; may be null if none *(optional)*.
 final class UpdateMessageFactCheck extends Update {
   /// **UpdateMessageFactCheck** *(updateMessageFactCheck)* - child of Update
   ///
@@ -1943,11 +1967,11 @@ final class UpdateMessageFactCheck extends Update {
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.
-  /// * [factCheck]: The new fact-check.
+  /// * [factCheck]: The new fact-check; may be null if none *(optional)*.
   const UpdateMessageFactCheck({
     required this.chatId,
     required this.messageId,
-    required this.factCheck,
+    this.factCheck,
     this.extra,
     this.clientId,
   });
@@ -1958,8 +1982,8 @@ final class UpdateMessageFactCheck extends Update {
   /// Message identifier
   final int messageId;
 
-  /// The new fact-check
-  final FactCheck factCheck;
+  /// The new fact-check; may be null if none
+  final FactCheck? factCheck;
 
   /// [extra] callback sign
   @override
@@ -1974,7 +1998,9 @@ final class UpdateMessageFactCheck extends Update {
       UpdateMessageFactCheck(
         chatId: json['chat_id'],
         messageId: json['message_id'],
-        factCheck: FactCheck.fromJson(json['fact_check']),
+        factCheck: json['fact_check'] == null
+            ? null
+            : FactCheck.fromJson(json['fact_check']),
         extra: json['@extra'],
         clientId: json['@client_id'],
       );
@@ -1986,7 +2012,7 @@ final class UpdateMessageFactCheck extends Update {
       "@type": defaultObjectId,
       "chat_id": chatId,
       "message_id": messageId,
-      "fact_check": factCheck.toJson(),
+      "fact_check": factCheck?.toJson(),
     };
   }
 
@@ -1995,7 +2021,7 @@ final class UpdateMessageFactCheck extends Update {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [message_id]: Message identifier
-  /// * [fact_check]: The new fact-check
+  /// * [fact_check]: The new fact-check; may be null if none
   @override
   UpdateMessageFactCheck copyWith({
     int? chatId,
@@ -2026,23 +2052,23 @@ final class UpdateMessageFactCheck extends Update {
 
 /// **UpdateMessageSuggestedPostInfo** *(updateMessageSuggestedPostInfo)* - child of Update
 ///
-/// Information about suggested post of a message was changed.
+/// Information about the suggested post of a message was changed.
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
-/// * [suggestedPostInfo]: The new information about the suggested post.
+/// * [suggestedPostInfo]: The new information about the suggested post; may be null if the message is no longer a suggested post *(optional)*.
 final class UpdateMessageSuggestedPostInfo extends Update {
   /// **UpdateMessageSuggestedPostInfo** *(updateMessageSuggestedPostInfo)* - child of Update
   ///
-  /// Information about suggested post of a message was changed.
+  /// Information about the suggested post of a message was changed.
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.
-  /// * [suggestedPostInfo]: The new information about the suggested post.
+  /// * [suggestedPostInfo]: The new information about the suggested post; may be null if the message is no longer a suggested post *(optional)*.
   const UpdateMessageSuggestedPostInfo({
     required this.chatId,
     required this.messageId,
-    required this.suggestedPostInfo,
+    this.suggestedPostInfo,
     this.extra,
     this.clientId,
   });
@@ -2053,8 +2079,8 @@ final class UpdateMessageSuggestedPostInfo extends Update {
   /// Message identifier
   final int messageId;
 
-  /// The new information about the suggested post
-  final SuggestedPostInfo suggestedPostInfo;
+  /// The new information about the suggested post; may be null if the message is no longer a suggested post
+  final SuggestedPostInfo? suggestedPostInfo;
 
   /// [extra] callback sign
   @override
@@ -2069,8 +2095,9 @@ final class UpdateMessageSuggestedPostInfo extends Update {
       UpdateMessageSuggestedPostInfo(
         chatId: json['chat_id'],
         messageId: json['message_id'],
-        suggestedPostInfo:
-            SuggestedPostInfo.fromJson(json['suggested_post_info']),
+        suggestedPostInfo: json['suggested_post_info'] == null
+            ? null
+            : SuggestedPostInfo.fromJson(json['suggested_post_info']),
         extra: json['@extra'],
         clientId: json['@client_id'],
       );
@@ -2082,7 +2109,7 @@ final class UpdateMessageSuggestedPostInfo extends Update {
       "@type": defaultObjectId,
       "chat_id": chatId,
       "message_id": messageId,
-      "suggested_post_info": suggestedPostInfo.toJson(),
+      "suggested_post_info": suggestedPostInfo?.toJson(),
     };
   }
 
@@ -2091,7 +2118,7 @@ final class UpdateMessageSuggestedPostInfo extends Update {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [message_id]: Message identifier
-  /// * [suggested_post_info]: The new information about the suggested post
+  /// * [suggested_post_info]: The new information about the suggested post; may be null if the message is no longer a suggested post
   @override
   UpdateMessageSuggestedPostInfo copyWith({
     int? chatId,
@@ -2125,14 +2152,14 @@ final class UpdateMessageSuggestedPostInfo extends Update {
 /// A message with a live location was viewed. When the update is received, the application is expected to update the live location.
 ///
 /// * [chatId]: Identifier of the chat with the live location message.
-/// * [messageId]: Identifier of the message with live location.
+/// * [messageId]: Identifier of the message with the live location.
 final class UpdateMessageLiveLocationViewed extends Update {
   /// **UpdateMessageLiveLocationViewed** *(updateMessageLiveLocationViewed)* - child of Update
   ///
   /// A message with a live location was viewed. When the update is received, the application is expected to update the live location.
   ///
   /// * [chatId]: Identifier of the chat with the live location message.
-  /// * [messageId]: Identifier of the message with live location.
+  /// * [messageId]: Identifier of the message with the live location.
   const UpdateMessageLiveLocationViewed({
     required this.chatId,
     required this.messageId,
@@ -2143,7 +2170,7 @@ final class UpdateMessageLiveLocationViewed extends Update {
   /// Identifier of the chat with the live location message
   final int chatId;
 
-  /// Identifier of the message with live location
+  /// Identifier of the message with the live location
   final int messageId;
 
   /// [extra] callback sign
@@ -2177,7 +2204,7 @@ final class UpdateMessageLiveLocationViewed extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the chat with the live location message
-  /// * [message_id]: Identifier of the message with live location
+  /// * [message_id]: Identifier of the message with the live location
   @override
   UpdateMessageLiveLocationViewed copyWith({
     int? chatId,
@@ -2206,14 +2233,14 @@ final class UpdateMessageLiveLocationViewed extends Update {
 
 /// **UpdateVideoPublished** *(updateVideoPublished)* - child of Update
 ///
-/// An automatically scheduled message with video has been successfully sent after conversion.
+/// An automatically scheduled message with a video has been successfully sent after conversion.
 ///
 /// * [chatId]: Identifier of the chat with the message.
 /// * [messageId]: Identifier of the sent message.
 final class UpdateVideoPublished extends Update {
   /// **UpdateVideoPublished** *(updateVideoPublished)* - child of Update
   ///
-  /// An automatically scheduled message with video has been successfully sent after conversion.
+  /// An automatically scheduled message with a video has been successfully sent after conversion.
   ///
   /// * [chatId]: Identifier of the chat with the message.
   /// * [messageId]: Identifier of the sent message.
@@ -2290,13 +2317,13 @@ final class UpdateVideoPublished extends Update {
 
 /// **UpdateNewChat** *(updateNewChat)* - child of Update
 ///
-/// A new chat has been loaded/created. This update is guaranteed to come before the chat identifier is returned to the application. The chat field changes will be reported through separate updates.
+/// A new chat has been loaded/created. This update is guaranteed to come before the chat identifier is returned to the application.. The chat field changes will be reported through separate updates.
 ///
 /// * [chat]: The chat.
 final class UpdateNewChat extends Update {
   /// **UpdateNewChat** *(updateNewChat)* - child of Update
   ///
-  /// A new chat has been loaded/created. This update is guaranteed to come before the chat identifier is returned to the application. The chat field changes will be reported through separate updates.
+  /// A new chat has been loaded/created. This update is guaranteed to come before the chat identifier is returned to the application.. The chat field changes will be reported through separate updates.
   ///
   /// * [chat]: The chat.
   const UpdateNewChat({
@@ -2758,7 +2785,7 @@ final class UpdateChatPermissions extends Update {
 /// The last message of a chat was changed.
 ///
 /// * [chatId]: Chat identifier.
-/// * [lastMessage]: The new last message in the chat; may be null if the last message became unknown. While the last message is unknown, new messages can be added to the chat without corresponding updateNewMessage update *(optional)*.
+/// * [lastMessage]: The new last message in the chat; may be null if the last message became unknown.. While the last message is unknown, new messages can be added to the chat without the corresponding updateNewMessage update *(optional)*.
 /// * [positions]: The new chat positions in the chat lists.
 final class UpdateChatLastMessage extends Update {
   /// **UpdateChatLastMessage** *(updateChatLastMessage)* - child of Update
@@ -2766,7 +2793,7 @@ final class UpdateChatLastMessage extends Update {
   /// The last message of a chat was changed.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [lastMessage]: The new last message in the chat; may be null if the last message became unknown. While the last message is unknown, new messages can be added to the chat without corresponding updateNewMessage update *(optional)*.
+  /// * [lastMessage]: The new last message in the chat; may be null if the last message became unknown.. While the last message is unknown, new messages can be added to the chat without the corresponding updateNewMessage update *(optional)*.
   /// * [positions]: The new chat positions in the chat lists.
   const UpdateChatLastMessage({
     required this.chatId,
@@ -2779,7 +2806,7 @@ final class UpdateChatLastMessage extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// The new last message in the chat; may be null if the last message became unknown. While the last message is unknown, new messages can be added to the chat without corresponding updateNewMessage update
+  /// The new last message in the chat; may be null if the last message became unknown.. While the last message is unknown, new messages can be added to the chat without the corresponding updateNewMessage update
   final Message? lastMessage;
 
   /// The new chat positions in the chat lists
@@ -2822,7 +2849,7 @@ final class UpdateChatLastMessage extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [last_message]: The new last message in the chat; may be null if the last message became unknown. While the last message is unknown, new messages can be added to the chat without corresponding updateNewMessage update
+  /// * [last_message]: The new last message in the chat; may be null if the last message became unknown.. While the last message is unknown, new messages can be added to the chat without the corresponding updateNewMessage update
   /// * [positions]: The new chat positions in the chat lists
   @override
   UpdateChatLastMessage copyWith({
@@ -2857,14 +2884,14 @@ final class UpdateChatLastMessage extends Update {
 /// The position of a chat in a chat list has changed. An updateChatLastMessage or updateChatDraftMessage update might be sent instead of the update.
 ///
 /// * [chatId]: Chat identifier.
-/// * [position]: New chat position. If new order is 0, then the chat needs to be removed from the list.
+/// * [position]: New chat position. If the new order is 0, then the chat needs to be removed from the list.
 final class UpdateChatPosition extends Update {
   /// **UpdateChatPosition** *(updateChatPosition)* - child of Update
   ///
   /// The position of a chat in a chat list has changed. An updateChatLastMessage or updateChatDraftMessage update might be sent instead of the update.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [position]: New chat position. If new order is 0, then the chat needs to be removed from the list.
+  /// * [position]: New chat position. If the new order is 0, then the chat needs to be removed from the list.
   const UpdateChatPosition({
     required this.chatId,
     required this.position,
@@ -2875,7 +2902,7 @@ final class UpdateChatPosition extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// New chat position. If new order is 0, then the chat needs to be removed from the list
+  /// New chat position. If the new order is 0, then the chat needs to be removed from the list
   final ChatPosition position;
 
   /// [extra] callback sign
@@ -2909,7 +2936,7 @@ final class UpdateChatPosition extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [position]: New chat position. If new order is 0, then the chat needs to be removed from the list
+  /// * [position]: New chat position. If the new order is 0, then the chat needs to be removed from the list
   @override
   UpdateChatPosition copyWith({
     int? chatId,
@@ -3205,14 +3232,14 @@ final class UpdateChatReadInbox extends Update {
 /// Outgoing messages were read.
 ///
 /// * [chatId]: Chat identifier.
-/// * [lastReadOutboxMessageId]: Identifier of last read outgoing message.
+/// * [lastReadOutboxMessageId]: Identifier of the last read outgoing message.
 final class UpdateChatReadOutbox extends Update {
   /// **UpdateChatReadOutbox** *(updateChatReadOutbox)* - child of Update
   ///
   /// Outgoing messages were read.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [lastReadOutboxMessageId]: Identifier of last read outgoing message.
+  /// * [lastReadOutboxMessageId]: Identifier of the last read outgoing message.
   const UpdateChatReadOutbox({
     required this.chatId,
     required this.lastReadOutboxMessageId,
@@ -3223,7 +3250,7 @@ final class UpdateChatReadOutbox extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// Identifier of last read outgoing message
+  /// Identifier of the last read outgoing message
   final int lastReadOutboxMessageId;
 
   /// [extra] callback sign
@@ -3257,7 +3284,7 @@ final class UpdateChatReadOutbox extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [last_read_outbox_message_id]: Identifier of last read outgoing message
+  /// * [last_read_outbox_message_id]: Identifier of the last read outgoing message
   @override
   UpdateChatReadOutbox copyWith({
     int? chatId,
@@ -3373,14 +3400,14 @@ final class UpdateChatActionBar extends Update {
 
 /// **UpdateChatBusinessBotManageBar** *(updateChatBusinessBotManageBar)* - child of Update
 ///
-/// The bar for managing business bot was changed in a chat.
+/// The bar for managing a business bot was changed in a chat.
 ///
 /// * [chatId]: Chat identifier.
 /// * [businessBotManageBar]: The new value of the business bot manage bar; may be null *(optional)*.
 final class UpdateChatBusinessBotManageBar extends Update {
   /// **UpdateChatBusinessBotManageBar** *(updateChatBusinessBotManageBar)* - child of Update
   ///
-  /// The bar for managing business bot was changed in a chat.
+  /// The bar for managing a business bot was changed in a chat.
   ///
   /// * [chatId]: Chat identifier.
   /// * [businessBotManageBar]: The new value of the business bot manage bar; may be null *(optional)*.
@@ -3462,14 +3489,14 @@ final class UpdateChatBusinessBotManageBar extends Update {
 /// The chat available reactions were changed.
 ///
 /// * [chatId]: Chat identifier.
-/// * [availableReactions]: The new reactions, available in the chat.
+/// * [availableReactions]: The new reactions available in the chat.
 final class UpdateChatAvailableReactions extends Update {
   /// **UpdateChatAvailableReactions** *(updateChatAvailableReactions)* - child of Update
   ///
   /// The chat available reactions were changed.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [availableReactions]: The new reactions, available in the chat.
+  /// * [availableReactions]: The new reactions available in the chat.
   const UpdateChatAvailableReactions({
     required this.chatId,
     required this.availableReactions,
@@ -3480,7 +3507,7 @@ final class UpdateChatAvailableReactions extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// The new reactions, available in the chat
+  /// The new reactions available in the chat
   final ChatAvailableReactions availableReactions;
 
   /// [extra] callback sign
@@ -3515,7 +3542,7 @@ final class UpdateChatAvailableReactions extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [available_reactions]: The new reactions, available in the chat
+  /// * [available_reactions]: The new reactions available in the chat
   @override
   UpdateChatAvailableReactions copyWith({
     int? chatId,
@@ -3544,7 +3571,7 @@ final class UpdateChatAvailableReactions extends Update {
 
 /// **UpdateChatDraftMessage** *(updateChatDraftMessage)* - child of Update
 ///
-/// A chat draft has changed. Be aware that the update may come in the currently opened chat but with old content of the draft. If the user has changed the content of the draft, this update mustn't be applied.
+/// A chat draft has changed. Be aware that the update may come in the currently opened chat but with old content of the draft.. If the user has changed the content of the draft, this update mustn't be applied.
 ///
 /// * [chatId]: Chat identifier.
 /// * [draftMessage]: The new draft message; may be null if none *(optional)*.
@@ -3552,7 +3579,7 @@ final class UpdateChatAvailableReactions extends Update {
 final class UpdateChatDraftMessage extends Update {
   /// **UpdateChatDraftMessage** *(updateChatDraftMessage)* - child of Update
   ///
-  /// A chat draft has changed. Be aware that the update may come in the currently opened chat but with old content of the draft. If the user has changed the content of the draft, this update mustn't be applied.
+  /// A chat draft has changed. Be aware that the update may come in the currently opened chat but with old content of the draft.. If the user has changed the content of the draft, this update mustn't be applied.
   ///
   /// * [chatId]: Chat identifier.
   /// * [draftMessage]: The new draft message; may be null if none *(optional)*.
@@ -3641,16 +3668,105 @@ final class UpdateChatDraftMessage extends Update {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **UpdateChatTextCompositionParameters** *(updateChatTextCompositionParameters)* - child of Update
+///
+/// Default parameters for text composition with AI in a chat have changed.
+///
+/// * [chatId]: Chat identifier.
+/// * [textCompositionParameters]: The new default parameters; may be null if none *(optional)*.
+final class UpdateChatTextCompositionParameters extends Update {
+  /// **UpdateChatTextCompositionParameters** *(updateChatTextCompositionParameters)* - child of Update
+  ///
+  /// Default parameters for text composition with AI in a chat have changed.
+  ///
+  /// * [chatId]: Chat identifier.
+  /// * [textCompositionParameters]: The new default parameters; may be null if none *(optional)*.
+  const UpdateChatTextCompositionParameters({
+    required this.chatId,
+    this.textCompositionParameters,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Chat identifier
+  final int chatId;
+
+  /// The new default parameters; may be null if none
+  final TextCompositionParameters? textCompositionParameters;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateChatTextCompositionParameters.fromJson(
+          Map<String, dynamic> json) =>
+      UpdateChatTextCompositionParameters(
+        chatId: json['chat_id'],
+        textCompositionParameters: json['text_composition_parameters'] == null
+            ? null
+            : TextCompositionParameters.fromJson(
+                json['text_composition_parameters']),
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "chat_id": chatId,
+      "text_composition_parameters": textCompositionParameters?.toJson(),
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [chat_id]: Chat identifier
+  /// * [text_composition_parameters]: The new default parameters; may be null if none
+  @override
+  UpdateChatTextCompositionParameters copyWith({
+    int? chatId,
+    TextCompositionParameters? textCompositionParameters,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateChatTextCompositionParameters(
+        chatId: chatId ?? this.chatId,
+        textCompositionParameters:
+            textCompositionParameters ?? this.textCompositionParameters,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateChatTextCompositionParameters';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **UpdateChatEmojiStatus** *(updateChatEmojiStatus)* - child of Update
 ///
-/// Chat emoji status has changed.
+/// The emoji status of a chat has changed.
 ///
 /// * [chatId]: Chat identifier.
 /// * [emojiStatus]: The new chat emoji status; may be null *(optional)*.
 final class UpdateChatEmojiStatus extends Update {
   /// **UpdateChatEmojiStatus** *(updateChatEmojiStatus)* - child of Update
   ///
-  /// Chat emoji status has changed.
+  /// The emoji status of a chat has changed.
   ///
   /// * [chatId]: Chat identifier.
   /// * [emojiStatus]: The new chat emoji status; may be null *(optional)*.
@@ -3732,14 +3848,14 @@ final class UpdateChatEmojiStatus extends Update {
 /// The message sender that is selected to send messages in a chat has changed.
 ///
 /// * [chatId]: Chat identifier.
-/// * [messageSenderId]: New value of message_sender_id; may be null if the user can't change message sender *(optional)*.
+/// * [messageSenderId]: New value of message_sender_id; may be null if the user can't change the message sender *(optional)*.
 final class UpdateChatMessageSender extends Update {
   /// **UpdateChatMessageSender** *(updateChatMessageSender)* - child of Update
   ///
   /// The message sender that is selected to send messages in a chat has changed.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [messageSenderId]: New value of message_sender_id; may be null if the user can't change message sender *(optional)*.
+  /// * [messageSenderId]: New value of message_sender_id; may be null if the user can't change the message sender *(optional)*.
   const UpdateChatMessageSender({
     required this.chatId,
     this.messageSenderId,
@@ -3750,7 +3866,7 @@ final class UpdateChatMessageSender extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// New value of message_sender_id; may be null if the user can't change message sender
+  /// New value of message_sender_id; may be null if the user can't change the message sender
   final MessageSender? messageSenderId;
 
   /// [extra] callback sign
@@ -3786,7 +3902,7 @@ final class UpdateChatMessageSender extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [message_sender_id]: New value of message_sender_id; may be null if the user can't change message sender
+  /// * [message_sender_id]: New value of message_sender_id; may be null if the user can't change the message sender
   @override
   UpdateChatMessageSender copyWith({
     int? chatId,
@@ -4160,14 +4276,14 @@ final class UpdateChatReplyMarkup extends Update {
 /// The chat background was changed.
 ///
 /// * [chatId]: Chat identifier.
-/// * [background]: The new chat background; may be null if background was reset to default *(optional)*.
+/// * [background]: The new chat background; may be null if the background was reset to the default *(optional)*.
 final class UpdateChatBackground extends Update {
   /// **UpdateChatBackground** *(updateChatBackground)* - child of Update
   ///
   /// The chat background was changed.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [background]: The new chat background; may be null if background was reset to default *(optional)*.
+  /// * [background]: The new chat background; may be null if the background was reset to the default *(optional)*.
   const UpdateChatBackground({
     required this.chatId,
     this.background,
@@ -4178,7 +4294,7 @@ final class UpdateChatBackground extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// The new chat background; may be null if background was reset to default
+  /// The new chat background; may be null if the background was reset to the default
   final ChatBackground? background;
 
   /// [extra] callback sign
@@ -4214,7 +4330,7 @@ final class UpdateChatBackground extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [background]: The new chat background; may be null if background was reset to default
+  /// * [background]: The new chat background; may be null if the background was reset to the default
   @override
   UpdateChatBackground copyWith({
     int? chatId,
@@ -4246,14 +4362,14 @@ final class UpdateChatBackground extends Update {
 /// The chat theme was changed.
 ///
 /// * [chatId]: Chat identifier.
-/// * [theme]: The new theme of the chat; may be null if theme was reset to default *(optional)*.
+/// * [theme]: The new theme of the chat; may be null if the theme was reset to the default *(optional)*.
 final class UpdateChatTheme extends Update {
   /// **UpdateChatTheme** *(updateChatTheme)* - child of Update
   ///
   /// The chat theme was changed.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [theme]: The new theme of the chat; may be null if theme was reset to default *(optional)*.
+  /// * [theme]: The new theme of the chat; may be null if the theme was reset to the default *(optional)*.
   const UpdateChatTheme({
     required this.chatId,
     this.theme,
@@ -4264,7 +4380,7 @@ final class UpdateChatTheme extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// The new theme of the chat; may be null if theme was reset to default
+  /// The new theme of the chat; may be null if the theme was reset to the default
   final ChatTheme? theme;
 
   /// [extra] callback sign
@@ -4298,7 +4414,7 @@ final class UpdateChatTheme extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [theme]: The new theme of the chat; may be null if theme was reset to default
+  /// * [theme]: The new theme of the chat; may be null if the theme was reset to the default
   @override
   UpdateChatTheme copyWith({
     int? chatId,
@@ -4579,14 +4695,14 @@ final class UpdateChatUnreadPollVoteCount extends Update {
 
 /// **UpdateChatVideoChat** *(updateChatVideoChat)* - child of Update
 ///
-/// A chat video chat state has changed.
+/// A chat's video chat state has changed.
 ///
 /// * [chatId]: Chat identifier.
 /// * [videoChat]: New value of video_chat.
 final class UpdateChatVideoChat extends Update {
   /// **UpdateChatVideoChat** *(updateChatVideoChat)* - child of Update
   ///
-  /// A chat video chat state has changed.
+  /// A chat's video chat state has changed.
   ///
   /// * [chatId]: Chat identifier.
   /// * [videoChat]: New value of video_chat.
@@ -4749,14 +4865,14 @@ final class UpdateChatDefaultDisableNotification extends Update {
 
 /// **UpdateChatHasProtectedContent** *(updateChatHasProtectedContent)* - child of Update
 ///
-/// A chat content was allowed or restricted for saving.
+/// Chat content was allowed or restricted for saving.
 ///
 /// * [chatId]: Chat identifier.
 /// * [hasProtectedContent]: New value of has_protected_content.
 final class UpdateChatHasProtectedContent extends Update {
   /// **UpdateChatHasProtectedContent** *(updateChatHasProtectedContent)* - child of Update
   ///
-  /// A chat content was allowed or restricted for saving.
+  /// Chat content was allowed or restricted for saving.
   ///
   /// * [chatId]: Chat identifier.
   /// * [hasProtectedContent]: New value of has_protected_content.
@@ -4999,16 +5115,100 @@ final class UpdateChatIsMarkedAsUnread extends Update {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **UpdateChatIsMarkedAsSpam** *(updateChatIsMarkedAsSpam)* - child of Update
+///
+/// A chat was automatically marked as spam or the mark was removed.
+///
+/// * [chatId]: Chat identifier.
+/// * [isMarkedAsSpam]: New value of is_marked_as_spam.
+final class UpdateChatIsMarkedAsSpam extends Update {
+  /// **UpdateChatIsMarkedAsSpam** *(updateChatIsMarkedAsSpam)* - child of Update
+  ///
+  /// A chat was automatically marked as spam or the mark was removed.
+  ///
+  /// * [chatId]: Chat identifier.
+  /// * [isMarkedAsSpam]: New value of is_marked_as_spam.
+  const UpdateChatIsMarkedAsSpam({
+    required this.chatId,
+    required this.isMarkedAsSpam,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Chat identifier
+  final int chatId;
+
+  /// New value of is_marked_as_spam
+  final bool isMarkedAsSpam;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateChatIsMarkedAsSpam.fromJson(Map<String, dynamic> json) =>
+      UpdateChatIsMarkedAsSpam(
+        chatId: json['chat_id'],
+        isMarkedAsSpam: json['is_marked_as_spam'],
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "chat_id": chatId,
+      "is_marked_as_spam": isMarkedAsSpam,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [chat_id]: Chat identifier
+  /// * [is_marked_as_spam]: New value of is_marked_as_spam
+  @override
+  UpdateChatIsMarkedAsSpam copyWith({
+    int? chatId,
+    bool? isMarkedAsSpam,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateChatIsMarkedAsSpam(
+        chatId: chatId ?? this.chatId,
+        isMarkedAsSpam: isMarkedAsSpam ?? this.isMarkedAsSpam,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateChatIsMarkedAsSpam';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **UpdateChatViewAsTopics** *(updateChatViewAsTopics)* - child of Update
 ///
-/// A chat default appearance has changed.
+/// A chat's default appearance has changed.
 ///
 /// * [chatId]: Chat identifier.
 /// * [viewAsTopics]: New value of view_as_topics.
 final class UpdateChatViewAsTopics extends Update {
   /// **UpdateChatViewAsTopics** *(updateChatViewAsTopics)* - child of Update
   ///
-  /// A chat default appearance has changed.
+  /// A chat's default appearance has changed.
   ///
   /// * [chatId]: Chat identifier.
   /// * [viewAsTopics]: New value of view_as_topics.
@@ -5342,7 +5542,7 @@ final class UpdateChatHasWelcomeMessages extends Update {
 /// The list of chat folders or a chat folder has changed.
 ///
 /// * [chatFolders]: The new list of chat folders.
-/// * [mainChatListPosition]: Position of the main chat list among chat folders, 0-based.
+/// * [mainChatListPosition]: Position of the main chat list among chat folders; 0-based.
 /// * [areTagsEnabled]: True, if folder tags are enabled.
 final class UpdateChatFolders extends Update {
   /// **UpdateChatFolders** *(updateChatFolders)* - child of Update
@@ -5350,7 +5550,7 @@ final class UpdateChatFolders extends Update {
   /// The list of chat folders or a chat folder has changed.
   ///
   /// * [chatFolders]: The new list of chat folders.
-  /// * [mainChatListPosition]: Position of the main chat list among chat folders, 0-based.
+  /// * [mainChatListPosition]: Position of the main chat list among chat folders; 0-based.
   /// * [areTagsEnabled]: True, if folder tags are enabled.
   const UpdateChatFolders({
     required this.chatFolders,
@@ -5363,7 +5563,7 @@ final class UpdateChatFolders extends Update {
   /// The new list of chat folders
   final List<ChatFolderInfo> chatFolders;
 
-  /// Position of the main chat list among chat folders, 0-based
+  /// Position of the main chat list among chat folders; 0-based
   final int mainChatListPosition;
 
   /// True, if folder tags are enabled
@@ -5404,7 +5604,7 @@ final class UpdateChatFolders extends Update {
   ///
   /// Properties:
   /// * [chat_folders]: The new list of chat folders
-  /// * [main_chat_list_position]: Position of the main chat list among chat folders, 0-based
+  /// * [main_chat_list_position]: Position of the main chat list among chat folders; 0-based
   /// * [are_tags_enabled]: True, if folder tags are enabled
   @override
   UpdateChatFolders copyWith({
@@ -5434,16 +5634,100 @@ final class UpdateChatFolders extends Update {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **UpdateNewsfeedReadPosition** *(updateNewsfeedReadPosition)* - child of Update
+///
+/// The position of the last read message in the newsfeed has changed.
+///
+/// * [chatFolderId]: Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
+/// * [readPosition]: The new position of the last read message.
+final class UpdateNewsfeedReadPosition extends Update {
+  /// **UpdateNewsfeedReadPosition** *(updateNewsfeedReadPosition)* - child of Update
+  ///
+  /// The position of the last read message in the newsfeed has changed.
+  ///
+  /// * [chatFolderId]: Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
+  /// * [readPosition]: The new position of the last read message.
+  const UpdateNewsfeedReadPosition({
+    required this.chatFolderId,
+    required this.readPosition,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels
+  final int chatFolderId;
+
+  /// The new position of the last read message
+  final NewsfeedPosition readPosition;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateNewsfeedReadPosition.fromJson(Map<String, dynamic> json) =>
+      UpdateNewsfeedReadPosition(
+        chatFolderId: json['chat_folder_id'],
+        readPosition: NewsfeedPosition.fromJson(json['read_position']),
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "chat_folder_id": chatFolderId,
+      "read_position": readPosition.toJson(),
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [chat_folder_id]: Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels
+  /// * [read_position]: The new position of the last read message
+  @override
+  UpdateNewsfeedReadPosition copyWith({
+    int? chatFolderId,
+    NewsfeedPosition? readPosition,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateNewsfeedReadPosition(
+        chatFolderId: chatFolderId ?? this.chatFolderId,
+        readPosition: readPosition ?? this.readPosition,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateNewsfeedReadPosition';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **UpdateChatOnlineMemberCount** *(updateChatOnlineMemberCount)* - child of Update
 ///
-/// The number of online group members has changed. This update with non-zero number of online group members is sent only for currently opened chats.. There is no guarantee that it is sent just after the number of online users has changed.
+/// The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats.. There is no guarantee that it is sent just after the number of online users has changed.
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [onlineMemberCount]: New number of online members in the chat, or 0 if unknown.
 final class UpdateChatOnlineMemberCount extends Update {
   /// **UpdateChatOnlineMemberCount** *(updateChatOnlineMemberCount)* - child of Update
   ///
-  /// The number of online group members has changed. This update with non-zero number of online group members is sent only for currently opened chats.. There is no guarantee that it is sent just after the number of online users has changed.
+  /// The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats.. There is no guarantee that it is sent just after the number of online users has changed.
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [onlineMemberCount]: New number of online members in the chat, or 0 if unknown.
@@ -5593,13 +5877,13 @@ final class UpdateSavedMessagesTopic extends Update {
 
 /// **UpdateSavedMessagesTopicCount** *(updateSavedMessagesTopicCount)* - child of Update
 ///
-/// Number of Saved Messages topics has changed.
+/// The number of Saved Messages topics has changed.
 ///
 /// * [topicCount]: Approximate total number of Saved Messages topics.
 final class UpdateSavedMessagesTopicCount extends Update {
   /// **UpdateSavedMessagesTopicCount** *(updateSavedMessagesTopicCount)* - child of Update
   ///
-  /// Number of Saved Messages topics has changed.
+  /// The number of Saved Messages topics has changed.
   ///
   /// * [topicCount]: Approximate total number of Saved Messages topics.
   const UpdateSavedMessagesTopicCount({
@@ -5666,13 +5950,13 @@ final class UpdateSavedMessagesTopicCount extends Update {
 
 /// **UpdateDirectMessagesChatTopic** *(updateDirectMessagesChatTopic)* - child of Update
 ///
-/// Basic information about a topic in a channel direct messages chat administered by the current user has changed. This update is guaranteed to come before the topic identifier is returned to the application.
+/// Basic information about a topic in a channel direct messages chat administered by the current user has changed.. This update is guaranteed to come before the topic identifier is returned to the application.
 ///
 /// * [topic]: New data about the topic.
 final class UpdateDirectMessagesChatTopic extends Update {
   /// **UpdateDirectMessagesChatTopic** *(updateDirectMessagesChatTopic)* - child of Update
   ///
-  /// Basic information about a topic in a channel direct messages chat administered by the current user has changed. This update is guaranteed to come before the topic identifier is returned to the application.
+  /// Basic information about a topic in a channel direct messages chat administered by the current user has changed.. This update is guaranteed to come before the topic identifier is returned to the application.
   ///
   /// * [topic]: New data about the topic.
   const UpdateDirectMessagesChatTopic({
@@ -5739,17 +6023,17 @@ final class UpdateDirectMessagesChatTopic extends Update {
 
 /// **UpdateTopicMessageCount** *(updateTopicMessageCount)* - child of Update
 ///
-/// Number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only.
+/// The number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only.
 ///
-/// * [chatId]: Identifier of the chat in topic of which the number of messages has changed.
+/// * [chatId]: Identifier of the chat in a topic of which the number of messages has changed.
 /// * [topicId]: Identifier of the topic.
 /// * [messageCount]: Approximate number of messages in the topic.
 final class UpdateTopicMessageCount extends Update {
   /// **UpdateTopicMessageCount** *(updateTopicMessageCount)* - child of Update
   ///
-  /// Number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only.
+  /// The number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only.
   ///
-  /// * [chatId]: Identifier of the chat in topic of which the number of messages has changed.
+  /// * [chatId]: Identifier of the chat in a topic of which the number of messages has changed.
   /// * [topicId]: Identifier of the topic.
   /// * [messageCount]: Approximate number of messages in the topic.
   const UpdateTopicMessageCount({
@@ -5760,7 +6044,7 @@ final class UpdateTopicMessageCount extends Update {
     this.clientId,
   });
 
-  /// Identifier of the chat in topic of which the number of messages has changed
+  /// Identifier of the chat in a topic of which the number of messages has changed
   final int chatId;
 
   /// Identifier of the topic
@@ -5801,7 +6085,7 @@ final class UpdateTopicMessageCount extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the chat in topic of which the number of messages has changed
+  /// * [chat_id]: Identifier of the chat in a topic of which the number of messages has changed
   /// * [topic_id]: Identifier of the topic
   /// * [message_count]: Approximate number of messages in the topic
   @override
@@ -6726,9 +7010,9 @@ final class UpdateNotification extends Update {
 /// * [notificationGroupId]: Unique notification group identifier.
 /// * [type]: New type of the notification group.
 /// * [chatId]: Identifier of a chat to which all notifications in the group belong.
-/// * [notificationSettingsChatId]: Chat identifier, which notification settings must be applied to the added notifications.
+/// * [notificationSettingsChatId]: Identifier of the chat whose notification settings must be applied to the added notifications.
 /// * [notificationSoundId]: Identifier of the notification sound to be played; 0 if sound is disabled.
-/// * [totalCount]: Total number of unread notifications in the group, can be bigger than number of active notifications.
+/// * [totalCount]: Total number of unread notifications in the group; can be greater than the number of active notifications.
 /// * [addedNotifications]: List of added group notifications, sorted by notification identifier.
 /// * [removedNotificationIds]: Identifiers of removed group notifications, sorted by notification identifier.
 final class UpdateNotificationGroup extends Update {
@@ -6739,9 +7023,9 @@ final class UpdateNotificationGroup extends Update {
   /// * [notificationGroupId]: Unique notification group identifier.
   /// * [type]: New type of the notification group.
   /// * [chatId]: Identifier of a chat to which all notifications in the group belong.
-  /// * [notificationSettingsChatId]: Chat identifier, which notification settings must be applied to the added notifications.
+  /// * [notificationSettingsChatId]: Identifier of the chat whose notification settings must be applied to the added notifications.
   /// * [notificationSoundId]: Identifier of the notification sound to be played; 0 if sound is disabled.
-  /// * [totalCount]: Total number of unread notifications in the group, can be bigger than number of active notifications.
+  /// * [totalCount]: Total number of unread notifications in the group; can be greater than the number of active notifications.
   /// * [addedNotifications]: List of added group notifications, sorted by notification identifier.
   /// * [removedNotificationIds]: Identifiers of removed group notifications, sorted by notification identifier.
   const UpdateNotificationGroup({
@@ -6766,13 +7050,13 @@ final class UpdateNotificationGroup extends Update {
   /// Identifier of a chat to which all notifications in the group belong
   final int chatId;
 
-  /// Chat identifier, which notification settings must be applied to the added notifications
+  /// Identifier of the chat whose notification settings must be applied to the added notifications
   final int notificationSettingsChatId;
 
   /// Identifier of the notification sound to be played; 0 if sound is disabled
   final int notificationSoundId;
 
-  /// Total number of unread notifications in the group, can be bigger than number of active notifications
+  /// Total number of unread notifications in the group; can be greater than the number of active notifications
   final int totalCount;
 
   /// List of added group notifications, sorted by notification identifier
@@ -6834,9 +7118,9 @@ final class UpdateNotificationGroup extends Update {
   /// * [notification_group_id]: Unique notification group identifier
   /// * [type]: New type of the notification group
   /// * [chat_id]: Identifier of a chat to which all notifications in the group belong
-  /// * [notification_settings_chat_id]: Chat identifier, which notification settings must be applied to the added notifications
+  /// * [notification_settings_chat_id]: Identifier of the chat whose notification settings must be applied to the added notifications
   /// * [notification_sound_id]: Identifier of the notification sound to be played; 0 if sound is disabled
-  /// * [total_count]: Total number of unread notifications in the group, can be bigger than number of active notifications
+  /// * [total_count]: Total number of unread notifications in the group; can be greater than the number of active notifications
   /// * [added_notifications]: List of added group notifications, sorted by notification identifier
   /// * [removed_notification_ids]: Identifiers of removed group notifications, sorted by notification identifier
   @override
@@ -6881,13 +7165,13 @@ final class UpdateNotificationGroup extends Update {
 
 /// **UpdateActiveNotifications** *(updateActiveNotifications)* - child of Update
 ///
-/// Contains active notifications that were shown on previous application launches. This update is sent only. if the message database is used. In that case it comes once before any updateNotification and updateNotificationGroup update.
+/// Contains active notifications that were shown on previous application launches. This update is sent only. if the message database is used. In that case, it comes once before any updateNotification and updateNotificationGroup updates.
 ///
 /// * [groups]: Lists of active notification groups.
 final class UpdateActiveNotifications extends Update {
   /// **UpdateActiveNotifications** *(updateActiveNotifications)* - child of Update
   ///
-  /// Contains active notifications that were shown on previous application launches. This update is sent only. if the message database is used. In that case it comes once before any updateNotification and updateNotificationGroup update.
+  /// Contains active notifications that were shown on previous application launches. This update is sent only. if the message database is used. In that case, it comes once before any updateNotification and updateNotificationGroup updates.
   ///
   /// * [groups]: Lists of active notification groups.
   const UpdateActiveNotifications({
@@ -6956,14 +7240,14 @@ final class UpdateActiveNotifications extends Update {
 
 /// **UpdateHavePendingNotifications** *(updateHavePendingNotifications)* - child of Update
 ///
-/// Describes whether there are some pending notification updates. Can be used to prevent application from killing, while there are some pending notifications.
+/// Describes whether there are some pending notification updates. Can be used to prevent the application from being killed while there are some pending notifications.
 ///
 /// * [haveDelayedNotifications]: True, if there are some delayed notification updates, which will be sent soon.
 /// * [haveUnreceivedNotifications]: True, if there can be some yet unreceived notifications, which are being fetched from the server.
 final class UpdateHavePendingNotifications extends Update {
   /// **UpdateHavePendingNotifications** *(updateHavePendingNotifications)* - child of Update
   ///
-  /// Describes whether there are some pending notification updates. Can be used to prevent application from killing, while there are some pending notifications.
+  /// Describes whether there are some pending notification updates. Can be used to prevent the application from being killed while there are some pending notifications.
   ///
   /// * [haveDelayedNotifications]: True, if there are some delayed notification updates, which will be sent soon.
   /// * [haveUnreceivedNotifications]: True, if there can be some yet unreceived notifications, which are being fetched from the server.
@@ -7149,7 +7433,7 @@ final class UpdateDeleteMessages extends Update {
 
 /// **UpdateChatAction** *(updateChatAction)* - child of Update
 ///
-/// A message sender activity in the chat has changed.
+/// A message sender's activity in the chat has changed.
 ///
 /// * [chatId]: Chat identifier.
 /// * [topicId]: Identifier of the specific topic in which the action was performed; may be null if none *(optional)*.
@@ -7158,7 +7442,7 @@ final class UpdateDeleteMessages extends Update {
 final class UpdateChatAction extends Update {
   /// **UpdateChatAction** *(updateChatAction)* - child of Update
   ///
-  /// A message sender activity in the chat has changed.
+  /// A message sender's activity in the chat has changed.
   ///
   /// * [chatId]: Chat identifier.
   /// * [topicId]: Identifier of the specific topic in which the action was performed; may be null if none *(optional)*.
@@ -7260,7 +7544,7 @@ final class UpdateChatAction extends Update {
 /// A new pending text or rich message was received in a chat with a bot. The message must be shown in the chat for at most getOption("pending_text_message_period") seconds,. replace any other pending message with the same draft_id with animation, and be deleted whenever any incoming message or a pending message with another draft_id is received in the message thread.
 ///
 /// * [chatId]: Chat identifier.
-/// * [forumTopicId]: The forum topic identifier in which the message will be sent; 0 if none.
+/// * [forumTopicId]: The identifier of the forum topic in which the message will be sent; 0 if none.
 /// * [draftId]: Unique identifier of the message draft within the message thread.
 /// * [canStop]: True, if a button that calls stopPendingMessage to stop further message generation must be shown.
 /// * [keepOnStop]: True, if the pending message must not be automatically deleted when the user presses the Stop button.
@@ -7271,7 +7555,7 @@ final class UpdatePendingMessage extends Update {
   /// A new pending text or rich message was received in a chat with a bot. The message must be shown in the chat for at most getOption("pending_text_message_period") seconds,. replace any other pending message with the same draft_id with animation, and be deleted whenever any incoming message or a pending message with another draft_id is received in the message thread.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [forumTopicId]: The forum topic identifier in which the message will be sent; 0 if none.
+  /// * [forumTopicId]: The identifier of the forum topic in which the message will be sent; 0 if none.
   /// * [draftId]: Unique identifier of the message draft within the message thread.
   /// * [canStop]: True, if a button that calls stopPendingMessage to stop further message generation must be shown.
   /// * [keepOnStop]: True, if the pending message must not be automatically deleted when the user presses the Stop button.
@@ -7290,7 +7574,7 @@ final class UpdatePendingMessage extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// The forum topic identifier in which the message will be sent; 0 if none
+  /// The identifier of the forum topic in which the message will be sent; 0 if none
   final int forumTopicId;
 
   /// Unique identifier of the message draft within the message thread
@@ -7346,7 +7630,7 @@ final class UpdatePendingMessage extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [forum_topic_id]: The forum topic identifier in which the message will be sent; 0 if none
+  /// * [forum_topic_id]: The identifier of the forum topic in which the message will be sent; 0 if none
   /// * [draft_id]: Unique identifier of the message draft within the message thread
   /// * [can_stop]: True, if a button that calls stopPendingMessage to stop further message generation must be shown
   /// * [keep_on_stop]: True, if the pending message must not be automatically deleted when the user presses the Stop button
@@ -8271,16 +8555,16 @@ final class UpdateCommunityFullInfo extends Update {
 
 /// **UpdateServiceNotification** *(updateServiceNotification)* - child of Update
 ///
-/// A service notification from the server was received. Upon receiving this the application must show a popup with the content of the notification.
+/// A service notification from the server was received. Upon receiving this, the application must show a popup with the content of the notification.
 ///
-/// * [type]: Notification type. If type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under notification; if user presses the second, all local data must be destroyed using Destroy method.
+/// * [type]: Notification type. If the type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under the notification;. if the user presses the second, all local data must be destroyed using the Destroy method.
 /// * [content]: Notification content.
 final class UpdateServiceNotification extends Update {
   /// **UpdateServiceNotification** *(updateServiceNotification)* - child of Update
   ///
-  /// A service notification from the server was received. Upon receiving this the application must show a popup with the content of the notification.
+  /// A service notification from the server was received. Upon receiving this, the application must show a popup with the content of the notification.
   ///
-  /// * [type]: Notification type. If type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under notification; if user presses the second, all local data must be destroyed using Destroy method.
+  /// * [type]: Notification type. If the type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under the notification;. if the user presses the second, all local data must be destroyed using the Destroy method.
   /// * [content]: Notification content.
   const UpdateServiceNotification({
     required this.type,
@@ -8289,7 +8573,7 @@ final class UpdateServiceNotification extends Update {
     this.clientId,
   });
 
-  /// Notification type. If type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under notification; if user presses the second, all local data must be destroyed using Destroy method
+  /// Notification type. If the type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under the notification;. if the user presses the second, all local data must be destroyed using the Destroy method
   final String type;
 
   /// Notification content
@@ -8325,7 +8609,7 @@ final class UpdateServiceNotification extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [type]: Notification type. If type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under notification; if user presses the second, all local data must be destroyed using Destroy method
+  /// * [type]: Notification type. If the type begins with "AUTH_KEY_DROP_", then two buttons "Cancel" and "Log out" must be shown under the notification;. if the user presses the second, all local data must be destroyed using the Destroy method
   /// * [content]: Notification content
   @override
   UpdateServiceNotification copyWith({
@@ -8800,17 +9084,17 @@ final class UpdateFileDownloads extends Update {
 
 /// **UpdateFileAddedToDownloads** *(updateFileAddedToDownloads)* - child of Update
 ///
-/// A file was added to the file download list. This update is sent only after file download list is loaded for the first time.
+/// A file was added to the file download list. This update is sent only after the file download list is loaded for the first time.
 ///
 /// * [fileDownload]: The added file download.
-/// * [counts]: New number of being downloaded and recently downloaded files found.
+/// * [counts]: New number of files being downloaded and recently downloaded files found.
 final class UpdateFileAddedToDownloads extends Update {
   /// **UpdateFileAddedToDownloads** *(updateFileAddedToDownloads)* - child of Update
   ///
-  /// A file was added to the file download list. This update is sent only after file download list is loaded for the first time.
+  /// A file was added to the file download list. This update is sent only after the file download list is loaded for the first time.
   ///
   /// * [fileDownload]: The added file download.
-  /// * [counts]: New number of being downloaded and recently downloaded files found.
+  /// * [counts]: New number of files being downloaded and recently downloaded files found.
   const UpdateFileAddedToDownloads({
     required this.fileDownload,
     required this.counts,
@@ -8821,7 +9105,7 @@ final class UpdateFileAddedToDownloads extends Update {
   /// The added file download
   final FileDownload fileDownload;
 
-  /// New number of being downloaded and recently downloaded files found
+  /// New number of files being downloaded and recently downloaded files found
   final DownloadedFileCounts counts;
 
   /// [extra] callback sign
@@ -8855,7 +9139,7 @@ final class UpdateFileAddedToDownloads extends Update {
   ///
   /// Properties:
   /// * [file_download]: The added file download
-  /// * [counts]: New number of being downloaded and recently downloaded files found
+  /// * [counts]: New number of files being downloaded and recently downloaded files found
   @override
   UpdateFileAddedToDownloads copyWith({
     FileDownload? fileDownload,
@@ -8884,21 +9168,21 @@ final class UpdateFileAddedToDownloads extends Update {
 
 /// **UpdateFileDownload** *(updateFileDownload)* - child of Update
 ///
-/// A file download was changed. This update is sent only after file download list is loaded for the first time.
+/// A file download was changed. This update is sent only after the file download list is loaded for the first time.
 ///
 /// * [fileId]: File identifier.
 /// * [completeDate]: Point in time (Unix timestamp) when the file downloading was completed; 0 if the file downloading isn't completed.
 /// * [isPaused]: True, if downloading of the file is paused.
-/// * [counts]: New number of being downloaded and recently downloaded files found.
+/// * [counts]: New number of files being downloaded and recently downloaded files found.
 final class UpdateFileDownload extends Update {
   /// **UpdateFileDownload** *(updateFileDownload)* - child of Update
   ///
-  /// A file download was changed. This update is sent only after file download list is loaded for the first time.
+  /// A file download was changed. This update is sent only after the file download list is loaded for the first time.
   ///
   /// * [fileId]: File identifier.
   /// * [completeDate]: Point in time (Unix timestamp) when the file downloading was completed; 0 if the file downloading isn't completed.
   /// * [isPaused]: True, if downloading of the file is paused.
-  /// * [counts]: New number of being downloaded and recently downloaded files found.
+  /// * [counts]: New number of files being downloaded and recently downloaded files found.
   const UpdateFileDownload({
     required this.fileId,
     required this.completeDate,
@@ -8917,7 +9201,7 @@ final class UpdateFileDownload extends Update {
   /// True, if downloading of the file is paused
   final bool isPaused;
 
-  /// New number of being downloaded and recently downloaded files found
+  /// New number of files being downloaded and recently downloaded files found
   final DownloadedFileCounts counts;
 
   /// [extra] callback sign
@@ -8957,7 +9241,7 @@ final class UpdateFileDownload extends Update {
   /// * [file_id]: File identifier
   /// * [complete_date]: Point in time (Unix timestamp) when the file downloading was completed; 0 if the file downloading isn't completed
   /// * [is_paused]: True, if downloading of the file is paused
-  /// * [counts]: New number of being downloaded and recently downloaded files found
+  /// * [counts]: New number of files being downloaded and recently downloaded files found
   @override
   UpdateFileDownload copyWith({
     int? fileId,
@@ -8990,17 +9274,17 @@ final class UpdateFileDownload extends Update {
 
 /// **UpdateFileRemovedFromDownloads** *(updateFileRemovedFromDownloads)* - child of Update
 ///
-/// A file was removed from the file download list. This update is sent only after file download list is loaded for the first time.
+/// A file was removed from the file download list. This update is sent only after the file download list is loaded for the first time.
 ///
 /// * [fileId]: File identifier.
-/// * [counts]: New number of being downloaded and recently downloaded files found.
+/// * [counts]: New number of files being downloaded and recently downloaded files found.
 final class UpdateFileRemovedFromDownloads extends Update {
   /// **UpdateFileRemovedFromDownloads** *(updateFileRemovedFromDownloads)* - child of Update
   ///
-  /// A file was removed from the file download list. This update is sent only after file download list is loaded for the first time.
+  /// A file was removed from the file download list. This update is sent only after the file download list is loaded for the first time.
   ///
   /// * [fileId]: File identifier.
-  /// * [counts]: New number of being downloaded and recently downloaded files found.
+  /// * [counts]: New number of files being downloaded and recently downloaded files found.
   const UpdateFileRemovedFromDownloads({
     required this.fileId,
     required this.counts,
@@ -9011,7 +9295,7 @@ final class UpdateFileRemovedFromDownloads extends Update {
   /// File identifier
   final int fileId;
 
-  /// New number of being downloaded and recently downloaded files found
+  /// New number of files being downloaded and recently downloaded files found
   final DownloadedFileCounts counts;
 
   /// [extra] callback sign
@@ -9045,7 +9329,7 @@ final class UpdateFileRemovedFromDownloads extends Update {
   ///
   /// Properties:
   /// * [file_id]: File identifier
-  /// * [counts]: New number of being downloaded and recently downloaded files found
+  /// * [counts]: New number of files being downloaded and recently downloaded files found
   @override
   UpdateFileRemovedFromDownloads copyWith({
     int? fileId,
@@ -9077,7 +9361,7 @@ final class UpdateFileRemovedFromDownloads extends Update {
 /// A request can't be completed unless application verification is performed; for official mobile applications only.. The method setApplicationVerificationToken must be called once the verification is completed or failed.
 ///
 /// * [verificationId]: Unique identifier for the verification process.
-/// * [nonce]: Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with verify_nonce field from a push notification for iOS.
+/// * [nonce]: Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with the verify_nonce field from a push notification for iOS.
 /// * [cloudProjectNumber]: Cloud project number to pass to the Play Integrity API on Android.
 final class UpdateApplicationVerificationRequired extends Update {
   /// **UpdateApplicationVerificationRequired** *(updateApplicationVerificationRequired)* - child of Update
@@ -9085,7 +9369,7 @@ final class UpdateApplicationVerificationRequired extends Update {
   /// A request can't be completed unless application verification is performed; for official mobile applications only.. The method setApplicationVerificationToken must be called once the verification is completed or failed.
   ///
   /// * [verificationId]: Unique identifier for the verification process.
-  /// * [nonce]: Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with verify_nonce field from a push notification for iOS.
+  /// * [nonce]: Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with the verify_nonce field from a push notification for iOS.
   /// * [cloudProjectNumber]: Cloud project number to pass to the Play Integrity API on Android.
   const UpdateApplicationVerificationRequired({
     required this.verificationId,
@@ -9098,7 +9382,7 @@ final class UpdateApplicationVerificationRequired extends Update {
   /// Unique identifier for the verification process
   final int verificationId;
 
-  /// Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with verify_nonce field from a push notification for iOS
+  /// Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with the verify_nonce field from a push notification for iOS
   final String nonce;
 
   /// Cloud project number to pass to the Play Integrity API on Android
@@ -9140,7 +9424,7 @@ final class UpdateApplicationVerificationRequired extends Update {
   ///
   /// Properties:
   /// * [verification_id]: Unique identifier for the verification process
-  /// * [nonce]: Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with verify_nonce field from a push notification for iOS
+  /// * [nonce]: Unique base64url-encoded nonce for the classic Play Integrity verification (https://developer.android.com/google/play/integrity/classic) for Android,. or a unique string to compare with the verify_nonce field from a push notification for iOS
   /// * [cloud_project_number]: Cloud project number to pass to the Play Integrity API on Android
   @override
   UpdateApplicationVerificationRequired copyWith({
@@ -9269,13 +9553,13 @@ final class UpdateApplicationRecaptchaVerificationRequired extends Update {
 
 /// **UpdateCall** *(updateCall)* - child of Update
 ///
-/// New call was created or information about a call was updated.
+/// A new call was created or information about a call was updated.
 ///
 /// * [call]: New data about a call.
 final class UpdateCall extends Update {
   /// **UpdateCall** *(updateCall)* - child of Update
   ///
-  /// New call was created or information about a call was updated.
+  /// A new call was created or information about a call was updated.
   ///
   /// * [call]: New data about a call.
   const UpdateCall({
@@ -9498,14 +9782,14 @@ final class UpdateGroupCallParticipant extends Update {
 
 /// **UpdateGroupCallParticipants** *(updateGroupCallParticipants)* - child of Update
 ///
-/// The list of group call participants that can send and receive encrypted call data has changed; for group calls not bound to a chat only.
+/// The list of group call participants who can send and receive encrypted call data has changed; for group calls not bound to a chat only.
 ///
 /// * [groupCallId]: Identifier of the group call.
 /// * [participantUserIds]: New list of group call participant user identifiers. The identifiers may be invalid or the corresponding users may be unknown.. The participants must be shown in the list of group call participants even if there is no information about them.
 final class UpdateGroupCallParticipants extends Update {
   /// **UpdateGroupCallParticipants** *(updateGroupCallParticipants)* - child of Update
   ///
-  /// The list of group call participants that can send and receive encrypted call data has changed; for group calls not bound to a chat only.
+  /// The list of group call participants who can send and receive encrypted call data has changed; for group calls not bound to a chat only.
   ///
   /// * [groupCallId]: Identifier of the group call.
   /// * [participantUserIds]: New list of group call participant user identifiers. The identifiers may be invalid or the corresponding users may be unknown.. The participants must be shown in the list of group call participants even if there is no information about them.
@@ -9587,7 +9871,7 @@ final class UpdateGroupCallParticipants extends Update {
 /// The verification state of an encrypted group call has changed; for group calls not bound to a chat only.
 ///
 /// * [groupCallId]: Identifier of the group call.
-/// * [generation]: The call state generation to which the emoji corresponds. If generation is different for two users, then their emoji may be also different.
+/// * [generation]: The call state generation to which the emoji corresponds. If the generation is different for two users, then their emoji may also be different.
 /// * [emojis]: Group call state fingerprint represented as 4 emoji; may be empty if the state isn't verified yet.
 final class UpdateGroupCallVerificationState extends Update {
   /// **UpdateGroupCallVerificationState** *(updateGroupCallVerificationState)* - child of Update
@@ -9595,7 +9879,7 @@ final class UpdateGroupCallVerificationState extends Update {
   /// The verification state of an encrypted group call has changed; for group calls not bound to a chat only.
   ///
   /// * [groupCallId]: Identifier of the group call.
-  /// * [generation]: The call state generation to which the emoji corresponds. If generation is different for two users, then their emoji may be also different.
+  /// * [generation]: The call state generation to which the emoji corresponds. If the generation is different for two users, then their emoji may also be different.
   /// * [emojis]: Group call state fingerprint represented as 4 emoji; may be empty if the state isn't verified yet.
   const UpdateGroupCallVerificationState({
     required this.groupCallId,
@@ -9608,7 +9892,7 @@ final class UpdateGroupCallVerificationState extends Update {
   /// Identifier of the group call
   final int groupCallId;
 
-  /// The call state generation to which the emoji corresponds. If generation is different for two users, then their emoji may be also different
+  /// The call state generation to which the emoji corresponds. If the generation is different for two users, then their emoji may also be different
   final int generation;
 
   /// Group call state fingerprint represented as 4 emoji; may be empty if the state isn't verified yet
@@ -9649,7 +9933,7 @@ final class UpdateGroupCallVerificationState extends Update {
   ///
   /// Properties:
   /// * [group_call_id]: Identifier of the group call
-  /// * [generation]: The call state generation to which the emoji corresponds. If generation is different for two users, then their emoji may be also different
+  /// * [generation]: The call state generation to which the emoji corresponds. If the generation is different for two users, then their emoji may also be different
   /// * [emojis]: Group call state fingerprint represented as 4 emoji; may be empty if the state isn't verified yet
   @override
   UpdateGroupCallVerificationState copyWith({
@@ -10041,14 +10325,14 @@ final class UpdateGroupCallMessagesDeleted extends Update {
 
 /// **UpdateLiveStoryTopDonors** *(updateLiveStoryTopDonors)* - child of Update
 ///
-/// The list of top donors in live story group call has changed.
+/// The list of top donors in the live story group call has changed.
 ///
 /// * [groupCallId]: Identifier of the group call.
 /// * [donors]: New list of live story donors.
 final class UpdateLiveStoryTopDonors extends Update {
   /// **UpdateLiveStoryTopDonors** *(updateLiveStoryTopDonors)* - child of Update
   ///
-  /// The list of top donors in live story group call has changed.
+  /// The list of top donors in the live story group call has changed.
   ///
   /// * [groupCallId]: Identifier of the group call.
   /// * [donors]: New list of live story donors.
@@ -10209,13 +10493,13 @@ final class UpdateNewCallSignalingData extends Update {
 
 /// **UpdateGiftAuctionState** *(updateGiftAuctionState)* - child of Update
 ///
-/// State of a gift auction was updated.
+/// The state of a gift auction was updated.
 ///
 /// * [state]: New state of the auction.
 final class UpdateGiftAuctionState extends Update {
   /// **UpdateGiftAuctionState** *(updateGiftAuctionState)* - child of Update
   ///
-  /// State of a gift auction was updated.
+  /// The state of a gift auction was updated.
   ///
   /// * [state]: New state of the auction.
   const UpdateGiftAuctionState({
@@ -10441,17 +10725,17 @@ final class UpdateUserPrivacySettingRules extends Update {
 
 /// **UpdateUnreadMessageCount** *(updateUnreadMessageCount)* - child of Update
 ///
-/// Number of unread messages in a chat list has changed. This update is sent only if the message database is used.
+/// The number of unread messages in a chat list has changed. This update is sent only if the message database is used.
 ///
-/// * [chatList]: The chat list with changed number of unread messages.
+/// * [chatList]: The chat list with a changed number of unread messages.
 /// * [unreadCount]: Total number of unread messages.
 /// * [unreadUnmutedCount]: Total number of unread messages in unmuted chats.
 final class UpdateUnreadMessageCount extends Update {
   /// **UpdateUnreadMessageCount** *(updateUnreadMessageCount)* - child of Update
   ///
-  /// Number of unread messages in a chat list has changed. This update is sent only if the message database is used.
+  /// The number of unread messages in a chat list has changed. This update is sent only if the message database is used.
   ///
-  /// * [chatList]: The chat list with changed number of unread messages.
+  /// * [chatList]: The chat list with a changed number of unread messages.
   /// * [unreadCount]: Total number of unread messages.
   /// * [unreadUnmutedCount]: Total number of unread messages in unmuted chats.
   const UpdateUnreadMessageCount({
@@ -10462,7 +10746,7 @@ final class UpdateUnreadMessageCount extends Update {
     this.clientId,
   });
 
-  /// The chat list with changed number of unread messages
+  /// The chat list with a changed number of unread messages
   final ChatList chatList;
 
   /// Total number of unread messages
@@ -10503,7 +10787,7 @@ final class UpdateUnreadMessageCount extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_list]: The chat list with changed number of unread messages
+  /// * [chat_list]: The chat list with a changed number of unread messages
   /// * [unread_count]: Total number of unread messages
   /// * [unread_unmuted_count]: Total number of unread messages in unmuted chats
   @override
@@ -10536,9 +10820,9 @@ final class UpdateUnreadMessageCount extends Update {
 
 /// **UpdateUnreadChatCount** *(updateUnreadChatCount)* - child of Update
 ///
-/// Number of unread chats, i.e. with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
+/// The number of unread chats, i.e., with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
 ///
-/// * [chatList]: The chat list with changed number of unread messages.
+/// * [chatList]: The chat list with a changed number of unread messages.
 /// * [totalCount]: Approximate total number of chats in the chat list.
 /// * [unreadCount]: Total number of unread chats.
 /// * [unreadUnmutedCount]: Total number of unread unmuted chats.
@@ -10547,9 +10831,9 @@ final class UpdateUnreadMessageCount extends Update {
 final class UpdateUnreadChatCount extends Update {
   /// **UpdateUnreadChatCount** *(updateUnreadChatCount)* - child of Update
   ///
-  /// Number of unread chats, i.e. with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
+  /// The number of unread chats, i.e., with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
   ///
-  /// * [chatList]: The chat list with changed number of unread messages.
+  /// * [chatList]: The chat list with a changed number of unread messages.
   /// * [totalCount]: Approximate total number of chats in the chat list.
   /// * [unreadCount]: Total number of unread chats.
   /// * [unreadUnmutedCount]: Total number of unread unmuted chats.
@@ -10566,7 +10850,7 @@ final class UpdateUnreadChatCount extends Update {
     this.clientId,
   });
 
-  /// The chat list with changed number of unread messages
+  /// The chat list with a changed number of unread messages
   final ChatList chatList;
 
   /// Approximate total number of chats in the chat list
@@ -10622,7 +10906,7 @@ final class UpdateUnreadChatCount extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_list]: The chat list with changed number of unread messages
+  /// * [chat_list]: The chat list with a changed number of unread messages
   /// * [total_count]: Approximate total number of chats in the chat list
   /// * [unread_count]: Total number of unread chats
   /// * [unread_unmuted_count]: Total number of unread unmuted chats
@@ -11004,7 +11288,7 @@ final class UpdateStoryPostSucceeded extends Update {
 ///
 /// A story failed to post. If the story posting is canceled, then updateStoryDeleted will be received instead of this update.
 ///
-/// * [story]: The failed to post story.
+/// * [story]: The story that failed to post.
 /// * [error]: The cause of the story posting failure.
 /// * [errorType]: Type of the error; may be null if unknown *(optional)*.
 final class UpdateStoryPostFailed extends Update {
@@ -11012,7 +11296,7 @@ final class UpdateStoryPostFailed extends Update {
   ///
   /// A story failed to post. If the story posting is canceled, then updateStoryDeleted will be received instead of this update.
   ///
-  /// * [story]: The failed to post story.
+  /// * [story]: The story that failed to post.
   /// * [error]: The cause of the story posting failure.
   /// * [errorType]: Type of the error; may be null if unknown *(optional)*.
   const UpdateStoryPostFailed({
@@ -11023,7 +11307,7 @@ final class UpdateStoryPostFailed extends Update {
     this.clientId,
   });
 
-  /// The failed to post story
+  /// The story that failed to post
   final Story story;
 
   /// The cause of the story posting failure
@@ -11066,7 +11350,7 @@ final class UpdateStoryPostFailed extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [story]: The failed to post story
+  /// * [story]: The story that failed to post
   /// * [error]: The cause of the story posting failure
   /// * [error_type]: Type of the error; may be null if unknown
   @override
@@ -11172,14 +11456,14 @@ final class UpdateChatActiveStories extends Update {
 
 /// **UpdateStoryListChatCount** *(updateStoryListChatCount)* - child of Update
 ///
-/// Number of chats in a story list has changed.
+/// The number of chats in a story list has changed.
 ///
 /// * [storyList]: The story list.
 /// * [chatCount]: Approximate total number of chats with active stories in the list.
 final class UpdateStoryListChatCount extends Update {
   /// **UpdateStoryListChatCount** *(updateStoryListChatCount)* - child of Update
   ///
-  /// Number of chats in a story list has changed.
+  /// The number of chats in a story list has changed.
   ///
   /// * [storyList]: The story list.
   /// * [chatCount]: Approximate total number of chats with active stories in the list.
@@ -11258,14 +11542,14 @@ final class UpdateStoryListChatCount extends Update {
 ///
 /// Story stealth mode settings have changed.
 ///
-/// * [activeUntilDate]: Point in time (Unix timestamp) until stealth mode is active; 0 if it is disabled.
+/// * [activeUntilDate]: Point in time (Unix timestamp) until which stealth mode is active; 0 if it is disabled.
 /// * [cooldownUntilDate]: Point in time (Unix timestamp) when stealth mode can be enabled again; 0 if there is no active cooldown.
 final class UpdateStoryStealthMode extends Update {
   /// **UpdateStoryStealthMode** *(updateStoryStealthMode)* - child of Update
   ///
   /// Story stealth mode settings have changed.
   ///
-  /// * [activeUntilDate]: Point in time (Unix timestamp) until stealth mode is active; 0 if it is disabled.
+  /// * [activeUntilDate]: Point in time (Unix timestamp) until which stealth mode is active; 0 if it is disabled.
   /// * [cooldownUntilDate]: Point in time (Unix timestamp) when stealth mode can be enabled again; 0 if there is no active cooldown.
   const UpdateStoryStealthMode({
     required this.activeUntilDate,
@@ -11274,7 +11558,7 @@ final class UpdateStoryStealthMode extends Update {
     this.clientId,
   });
 
-  /// Point in time (Unix timestamp) until stealth mode is active; 0 if it is disabled
+  /// Point in time (Unix timestamp) until which stealth mode is active; 0 if it is disabled
   final int activeUntilDate;
 
   /// Point in time (Unix timestamp) when stealth mode can be enabled again; 0 if there is no active cooldown
@@ -11310,7 +11594,7 @@ final class UpdateStoryStealthMode extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [active_until_date]: Point in time (Unix timestamp) until stealth mode is active; 0 if it is disabled
+  /// * [active_until_date]: Point in time (Unix timestamp) until which stealth mode is active; 0 if it is disabled
   /// * [cooldown_until_date]: Point in time (Unix timestamp) when stealth mode can be enabled again; 0 if there is no active cooldown
   @override
   UpdateStoryStealthMode copyWith({
@@ -11340,13 +11624,13 @@ final class UpdateStoryStealthMode extends Update {
 
 /// **UpdateAllowedBotUsernamePremiumSuffixes** *(updateAllowedBotUsernamePremiumSuffixes)* - child of Update
 ///
-/// Lists of suffixes allowed in secondary bot usernames, which can be added additionally to the main username if the bot's owner has a Telegram Premium subscription.
+/// Lists of suffixes allowed in secondary bot usernames, which can be added in addition to the main username if the bot's owner has a Telegram Premium subscription.
 ///
 /// * [suffixes]: The list of allowed suffixes.
 final class UpdateAllowedBotUsernamePremiumSuffixes extends Update {
   /// **UpdateAllowedBotUsernamePremiumSuffixes** *(updateAllowedBotUsernamePremiumSuffixes)* - child of Update
   ///
-  /// Lists of suffixes allowed in secondary bot usernames, which can be added additionally to the main username if the bot's owner has a Telegram Premium subscription.
+  /// Lists of suffixes allowed in secondary bot usernames, which can be added in addition to the main username if the bot's owner has a Telegram Premium subscription.
   ///
   /// * [suffixes]: The list of allowed suffixes.
   const UpdateAllowedBotUsernamePremiumSuffixes({
@@ -11416,13 +11700,13 @@ final class UpdateAllowedBotUsernamePremiumSuffixes extends Update {
 
 /// **UpdateTrustedMiniAppBots** *(updateTrustedMiniAppBots)* - child of Update
 ///
-/// Lists of bots which Mini Apps must be allowed to read text from clipboard and must be opened without a warning.
+/// Lists of bots whose Mini Apps must be allowed to read text from the clipboard and must be opened without a warning.
 ///
 /// * [botUserIds]: List of user identifiers of the bots; the corresponding users may not be sent using updateUser updates and may not be accessible.
 final class UpdateTrustedMiniAppBots extends Update {
   /// **UpdateTrustedMiniAppBots** *(updateTrustedMiniAppBots)* - child of Update
   ///
-  /// Lists of bots which Mini Apps must be allowed to read text from clipboard and must be opened without a warning.
+  /// Lists of bots whose Mini Apps must be allowed to read text from the clipboard and must be opened without a warning.
   ///
   /// * [botUserIds]: List of user identifiers of the bots; the corresponding users may not be sent using updateUser updates and may not be accessible.
   const UpdateTrustedMiniAppBots({
@@ -12127,14 +12411,14 @@ final class UpdateSavedNotificationSounds extends Update {
 ///
 /// The default background has changed.
 ///
-/// * [forDarkTheme]: True, if default background for dark theme has changed.
+/// * [forDarkTheme]: True, if the default background for a dark theme has changed.
 /// * [background]: The new default background; may be null *(optional)*.
 final class UpdateDefaultBackground extends Update {
   /// **UpdateDefaultBackground** *(updateDefaultBackground)* - child of Update
   ///
   /// The default background has changed.
   ///
-  /// * [forDarkTheme]: True, if default background for dark theme has changed.
+  /// * [forDarkTheme]: True, if the default background for a dark theme has changed.
   /// * [background]: The new default background; may be null *(optional)*.
   const UpdateDefaultBackground({
     required this.forDarkTheme,
@@ -12143,7 +12427,7 @@ final class UpdateDefaultBackground extends Update {
     this.clientId,
   });
 
-  /// True, if default background for dark theme has changed
+  /// True, if the default background for a dark theme has changed
   final bool forDarkTheme;
 
   /// The new default background; may be null
@@ -12181,7 +12465,7 @@ final class UpdateDefaultBackground extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [for_dark_theme]: True, if default background for dark theme has changed
+  /// * [for_dark_theme]: True, if the default background for a dark theme has changed
   /// * [background]: The new default background; may be null
   @override
   UpdateDefaultBackground copyWith({
@@ -13293,22 +13577,22 @@ final class UpdateUnconfirmedSession extends Update {
 
 /// **UpdateAttachmentMenuBots** *(updateAttachmentMenuBots)* - child of Update
 ///
-/// The list of bots added to attachment or side menu has changed.
+/// The list of bots added to the attachment or side menu has changed.
 ///
-/// * [bots]: The new list of bots. The bots must not be shown on scheduled messages screen.
+/// * [bots]: The new list of bots. The bots must not be shown on the scheduled messages screen.
 final class UpdateAttachmentMenuBots extends Update {
   /// **UpdateAttachmentMenuBots** *(updateAttachmentMenuBots)* - child of Update
   ///
-  /// The list of bots added to attachment or side menu has changed.
+  /// The list of bots added to the attachment or side menu has changed.
   ///
-  /// * [bots]: The new list of bots. The bots must not be shown on scheduled messages screen.
+  /// * [bots]: The new list of bots. The bots must not be shown on the scheduled messages screen.
   const UpdateAttachmentMenuBots({
     required this.bots,
     this.extra,
     this.clientId,
   });
 
-  /// The new list of bots. The bots must not be shown on scheduled messages screen
+  /// The new list of bots. The bots must not be shown on the scheduled messages screen
   final List<AttachmentMenuBot> bots;
 
   /// [extra] callback sign
@@ -13341,7 +13625,7 @@ final class UpdateAttachmentMenuBots extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [bots]: The new list of bots. The bots must not be shown on scheduled messages screen
+  /// * [bots]: The new list of bots. The bots must not be shown on the scheduled messages screen
   @override
   UpdateAttachmentMenuBots copyWith({
     List<AttachmentMenuBot>? bots,
@@ -13370,20 +13654,20 @@ final class UpdateAttachmentMenuBots extends Update {
 ///
 /// A message was sent by an opened Web App, so the Web App needs to be closed.
 ///
-/// * [webAppLaunchId]: Identifier of Web App launch.
+/// * [webAppLaunchId]: Identifier of the Web App launch.
 final class UpdateWebAppMessageSent extends Update {
   /// **UpdateWebAppMessageSent** *(updateWebAppMessageSent)* - child of Update
   ///
   /// A message was sent by an opened Web App, so the Web App needs to be closed.
   ///
-  /// * [webAppLaunchId]: Identifier of Web App launch.
+  /// * [webAppLaunchId]: Identifier of the Web App launch.
   const UpdateWebAppMessageSent({
     required this.webAppLaunchId,
     this.extra,
     this.clientId,
   });
 
-  /// Identifier of Web App launch
+  /// Identifier of the Web App launch
   final int webAppLaunchId;
 
   /// [extra] callback sign
@@ -13416,7 +13700,7 @@ final class UpdateWebAppMessageSent extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [web_app_launch_id]: Identifier of Web App launch
+  /// * [web_app_launch_id]: Identifier of the Web App launch
   @override
   UpdateWebAppMessageSent copyWith({
     int? webAppLaunchId,
@@ -13753,14 +14037,14 @@ final class UpdateDefaultPaidReactionType extends Update {
 ///
 /// Tags used in Saved Messages or a Saved Messages topic have changed.
 ///
-/// * [savedMessagesTopicId]: Identifier of Saved Messages topic which tags were changed; 0 if tags for the whole chat have changed.
+/// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose tags were changed; 0 if tags for the whole chat have changed.
 /// * [tags]: The new tags.
 final class UpdateSavedMessagesTags extends Update {
   /// **UpdateSavedMessagesTags** *(updateSavedMessagesTags)* - child of Update
   ///
   /// Tags used in Saved Messages or a Saved Messages topic have changed.
   ///
-  /// * [savedMessagesTopicId]: Identifier of Saved Messages topic which tags were changed; 0 if tags for the whole chat have changed.
+  /// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose tags were changed; 0 if tags for the whole chat have changed.
   /// * [tags]: The new tags.
   const UpdateSavedMessagesTags({
     required this.savedMessagesTopicId,
@@ -13769,7 +14053,7 @@ final class UpdateSavedMessagesTags extends Update {
     this.clientId,
   });
 
-  /// Identifier of Saved Messages topic which tags were changed; 0 if tags for the whole chat have changed
+  /// Identifier of the Saved Messages topic whose tags were changed; 0 if tags for the whole chat have changed
   final int savedMessagesTopicId;
 
   /// The new tags
@@ -13805,7 +14089,7 @@ final class UpdateSavedMessagesTags extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [saved_messages_topic_id]: Identifier of Saved Messages topic which tags were changed; 0 if tags for the whole chat have changed
+  /// * [saved_messages_topic_id]: Identifier of the Saved Messages topic whose tags were changed; 0 if tags for the whole chat have changed
   /// * [tags]: The new tags
   @override
   UpdateSavedMessagesTags copyWith({
@@ -13835,13 +14119,13 @@ final class UpdateSavedMessagesTags extends Update {
 
 /// **UpdateActiveLiveLocationMessages** *(updateActiveLiveLocationMessages)* - child of Update
 ///
-/// The list of messages with active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
+/// The list of messages with an active live location that need to be updated by the application has changed.. The list is persistent across application restarts only if the message database is used.
 ///
 /// * [messages]: The list of messages with active live locations.
 final class UpdateActiveLiveLocationMessages extends Update {
   /// **UpdateActiveLiveLocationMessages** *(updateActiveLiveLocationMessages)* - child of Update
   ///
-  /// The list of messages with active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
+  /// The list of messages with an active live location that need to be updated by the application has changed.. The list is persistent across application restarts only if the message database is used.
   ///
   /// * [messages]: The list of messages with active live locations.
   const UpdateActiveLiveLocationMessages({
@@ -13986,20 +14270,20 @@ final class UpdateOwnedStarCount extends Update {
 ///
 /// The number of TON Grams owned by the current user has changed.
 ///
-/// * [gramAmount]: The new amount of owned Grams; in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The new owned amount, in the smallest units of TON Grams.
 final class UpdateOwnedGramCount extends Update {
   /// **UpdateOwnedGramCount** *(updateOwnedGramCount)* - child of Update
   ///
   /// The number of TON Grams owned by the current user has changed.
   ///
-  /// * [gramAmount]: The new amount of owned Grams; in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The new owned amount, in the smallest units of TON Grams.
   const UpdateOwnedGramCount({
     required this.gramAmount,
     this.extra,
     this.clientId,
   });
 
-  /// The new amount of owned Grams; in the smallest units of the cryptocurrency
+  /// The new owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// [extra] callback sign
@@ -14030,7 +14314,7 @@ final class UpdateOwnedGramCount extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gram_amount]: The new amount of owned Grams; in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The new owned amount, in the smallest units of TON Grams
   @override
   UpdateOwnedGramCount copyWith({
     int? gramAmount,
@@ -14204,13 +14488,13 @@ final class UpdateTonWalletGaslessTransfersInfo extends Update {
 
 /// **UpdateTonWalletTonConnectSession** *(updateTonWalletTonConnectSession)* - child of Update
 ///
-/// A session of a TON Connect has changed.
+/// A TON Connect session has changed.
 ///
 /// * [session]: The new state of the session.
 final class UpdateTonWalletTonConnectSession extends Update {
   /// **UpdateTonWalletTonConnectSession** *(updateTonWalletTonConnectSession)* - child of Update
   ///
-  /// A session of a TON Connect has changed.
+  /// A TON Connect session has changed.
   ///
   /// * [session]: The new state of the session.
   const UpdateTonWalletTonConnectSession({
@@ -14355,14 +14639,14 @@ final class UpdateTonWalletTonConnectSessionDisconnectRequired extends Update {
 
 /// **UpdateChatRevenueAmount** *(updateChatRevenueAmount)* - child of Update
 ///
-/// The revenue earned from sponsored messages in a chat has changed. If chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions.
+/// The revenue earned from sponsored messages in a chat has changed. If the chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions.
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [revenueAmount]: New amount of earned revenue.
 final class UpdateChatRevenueAmount extends Update {
   /// **UpdateChatRevenueAmount** *(updateChatRevenueAmount)* - child of Update
   ///
-  /// The revenue earned from sponsored messages in a chat has changed. If chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions.
+  /// The revenue earned from sponsored messages in a chat has changed. If the chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions.
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [revenueAmount]: New amount of earned revenue.
@@ -14439,14 +14723,14 @@ final class UpdateChatRevenueAmount extends Update {
 
 /// **UpdateStarRevenueStatus** *(updateStarRevenueStatus)* - child of Update
 ///
-/// The Telegram Star revenue earned by a user or a chat has changed. If Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions.
+/// The Telegram Star revenue earned by a user or a chat has changed.. If the Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions.
 ///
 /// * [ownerId]: Identifier of the owner of the Telegram Stars.
 /// * [status]: New Telegram Star revenue status.
 final class UpdateStarRevenueStatus extends Update {
   /// **UpdateStarRevenueStatus** *(updateStarRevenueStatus)* - child of Update
   ///
-  /// The Telegram Star revenue earned by a user or a chat has changed. If Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions.
+  /// The Telegram Star revenue earned by a user or a chat has changed.. If the Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions.
   ///
   /// * [ownerId]: Identifier of the owner of the Telegram Stars.
   /// * [status]: New Telegram Star revenue status.
@@ -14523,13 +14807,13 @@ final class UpdateStarRevenueStatus extends Update {
 
 /// **UpdateGramRevenueStatus** *(updateGramRevenueStatus)* - child of Update
 ///
-/// The TON Gram revenue earned by the current user has changed. If Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
+/// The TON Gram revenue earned by the current user has changed. If the Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
 ///
 /// * [status]: New Gram revenue status.
 final class UpdateGramRevenueStatus extends Update {
   /// **UpdateGramRevenueStatus** *(updateGramRevenueStatus)* - child of Update
   ///
-  /// The TON Gram revenue earned by the current user has changed. If Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
+  /// The TON Gram revenue earned by the current user has changed. If the Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
   ///
   /// * [status]: New Gram revenue status.
   const UpdateGramRevenueStatus({
@@ -14596,20 +14880,20 @@ final class UpdateGramRevenueStatus extends Update {
 
 /// **UpdateSpeechRecognitionTrial** *(updateSpeechRecognitionTrial)* - child of Update
 ///
-/// The parameters of speech recognition without Telegram Premium subscription have changed.
+/// The parameters of speech recognition without a Telegram Premium subscription have changed.
 ///
-/// * [maxMediaDuration]: The maximum allowed duration of media for speech recognition without Telegram Premium subscription, in seconds.
+/// * [maxMediaDuration]: The maximum allowed duration of media for speech recognition without a Telegram Premium subscription, in seconds.
 /// * [weeklyCount]: The total number of allowed speech recognitions per week; 0 if none.
-/// * [leftCount]: Number of left speech recognition attempts this week.
+/// * [leftCount]: Number of remaining speech recognition attempts this week.
 /// * [nextResetDate]: Point in time (Unix timestamp) when the weekly number of tries will reset; 0 if unknown.
 final class UpdateSpeechRecognitionTrial extends Update {
   /// **UpdateSpeechRecognitionTrial** *(updateSpeechRecognitionTrial)* - child of Update
   ///
-  /// The parameters of speech recognition without Telegram Premium subscription have changed.
+  /// The parameters of speech recognition without a Telegram Premium subscription have changed.
   ///
-  /// * [maxMediaDuration]: The maximum allowed duration of media for speech recognition without Telegram Premium subscription, in seconds.
+  /// * [maxMediaDuration]: The maximum allowed duration of media for speech recognition without a Telegram Premium subscription, in seconds.
   /// * [weeklyCount]: The total number of allowed speech recognitions per week; 0 if none.
-  /// * [leftCount]: Number of left speech recognition attempts this week.
+  /// * [leftCount]: Number of remaining speech recognition attempts this week.
   /// * [nextResetDate]: Point in time (Unix timestamp) when the weekly number of tries will reset; 0 if unknown.
   const UpdateSpeechRecognitionTrial({
     required this.maxMediaDuration,
@@ -14620,13 +14904,13 @@ final class UpdateSpeechRecognitionTrial extends Update {
     this.clientId,
   });
 
-  /// The maximum allowed duration of media for speech recognition without Telegram Premium subscription, in seconds
+  /// The maximum allowed duration of media for speech recognition without a Telegram Premium subscription, in seconds
   final int maxMediaDuration;
 
   /// The total number of allowed speech recognitions per week; 0 if none
   final int weeklyCount;
 
-  /// Number of left speech recognition attempts this week
+  /// Number of remaining speech recognition attempts this week
   final int leftCount;
 
   /// Point in time (Unix timestamp) when the weekly number of tries will reset; 0 if unknown
@@ -14666,9 +14950,9 @@ final class UpdateSpeechRecognitionTrial extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [max_media_duration]: The maximum allowed duration of media for speech recognition without Telegram Premium subscription, in seconds
+  /// * [max_media_duration]: The maximum allowed duration of media for speech recognition without a Telegram Premium subscription, in seconds
   /// * [weekly_count]: The total number of allowed speech recognitions per week; 0 if none
-  /// * [left_count]: Number of left speech recognition attempts this week
+  /// * [left_count]: Number of remaining speech recognition attempts this week
   /// * [next_reset_date]: Point in time (Unix timestamp) when the weekly number of tries will reset; 0 if unknown
   @override
   UpdateSpeechRecognitionTrial copyWith({
@@ -14690,6 +14974,92 @@ final class UpdateSpeechRecognitionTrial extends Update {
 
   /// TDLib object type
   static const String defaultObjectId = 'updateSpeechRecognitionTrial';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **UpdateSpeechRecognitionInFile** *(updateSpeechRecognitionInFile)* - child of Update
+///
+/// Speech in an audio file was partially recognized. The final result will be returned by the corresponding recognizeSpeechInFile request.
+///
+/// * [recognitionId]: Identifier of the speech recognition as specified in recognizeSpeechInFile.
+/// * [partialText]: Partially recognized text.
+final class UpdateSpeechRecognitionInFile extends Update {
+  /// **UpdateSpeechRecognitionInFile** *(updateSpeechRecognitionInFile)* - child of Update
+  ///
+  /// Speech in an audio file was partially recognized. The final result will be returned by the corresponding recognizeSpeechInFile request.
+  ///
+  /// * [recognitionId]: Identifier of the speech recognition as specified in recognizeSpeechInFile.
+  /// * [partialText]: Partially recognized text.
+  const UpdateSpeechRecognitionInFile({
+    required this.recognitionId,
+    required this.partialText,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Identifier of the speech recognition as specified in recognizeSpeechInFile
+  final int recognitionId;
+
+  /// Partially recognized text
+  final String partialText;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateSpeechRecognitionInFile.fromJson(Map<String, dynamic> json) =>
+      UpdateSpeechRecognitionInFile(
+        recognitionId: json['recognition_id'] is int
+            ? json['recognition_id']
+            : int.parse(json['recognition_id']),
+        partialText: json['partial_text'],
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "recognition_id": recognitionId,
+      "partial_text": partialText,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [recognition_id]: Identifier of the speech recognition as specified in recognizeSpeechInFile
+  /// * [partial_text]: Partially recognized text
+  @override
+  UpdateSpeechRecognitionInFile copyWith({
+    int? recognitionId,
+    String? partialText,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateSpeechRecognitionInFile(
+        recognitionId: recognitionId ?? this.recognitionId,
+        partialText: partialText ?? this.partialText,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateSpeechRecognitionInFile';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override
@@ -14924,7 +15294,7 @@ final class UpdateStakeDiceState extends Update {
 
 /// **UpdateAnimatedEmojiMessageClicked** *(updateAnimatedEmojiMessageClicked)* - child of Update
 ///
-/// Some animated emoji message was clicked and a big animated sticker must be played if the message is visible on the screen. chatActionWatchingAnimations with the text of the message needs to be sent if the sticker is played.
+/// Some animated emoji message was clicked and a big animated sticker must be played if the message is visible on the screen.. chatActionWatchingAnimations with the text of the message needs to be sent if the sticker is played.
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
@@ -14932,7 +15302,7 @@ final class UpdateStakeDiceState extends Update {
 final class UpdateAnimatedEmojiMessageClicked extends Update {
   /// **UpdateAnimatedEmojiMessageClicked** *(updateAnimatedEmojiMessageClicked)* - child of Update
   ///
-  /// Some animated emoji message was clicked and a big animated sticker must be played if the message is visible on the screen. chatActionWatchingAnimations with the text of the message needs to be sent if the sticker is played.
+  /// Some animated emoji message was clicked and a big animated sticker must be played if the message is visible on the screen.. chatActionWatchingAnimations with the text of the message needs to be sent if the sticker is played.
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.
@@ -15020,14 +15390,14 @@ final class UpdateAnimatedEmojiMessageClicked extends Update {
 
 /// **UpdateAnimationSearchParameters** *(updateAnimationSearchParameters)* - child of Update
 ///
-/// The parameters of animation search through getOption("animation_search_bot_username") bot have changed.
+/// The parameters of animation search through the getOption("animation_search_bot_username") bot have changed.
 ///
 /// * [provider]: Name of the animation search provider.
 /// * [emojis]: The new list of emojis suggested for searching.
 final class UpdateAnimationSearchParameters extends Update {
   /// **UpdateAnimationSearchParameters** *(updateAnimationSearchParameters)* - child of Update
   ///
-  /// The parameters of animation search through getOption("animation_search_bot_username") bot have changed.
+  /// The parameters of animation search through the getOption("animation_search_bot_username") bot have changed.
   ///
   /// * [provider]: Name of the animation search provider.
   /// * [emojis]: The new list of emojis suggested for searching.
@@ -15180,14 +15550,14 @@ final class UpdateTextCompositionStyles extends Update {
 
 /// **UpdateSuggestedActions** *(updateSuggestedActions)* - child of Update
 ///
-/// The list of suggested to the user actions has changed.
+/// The list of actions suggested to the user has changed.
 ///
 /// * [addedActions]: Added suggested actions.
 /// * [removedActions]: Removed suggested actions.
 final class UpdateSuggestedActions extends Update {
   /// **UpdateSuggestedActions** *(updateSuggestedActions)* - child of Update
   ///
-  /// The list of suggested to the user actions has changed.
+  /// The list of actions suggested to the user has changed.
   ///
   /// * [addedActions]: Added suggested actions.
   /// * [removedActions]: Removed suggested actions.
@@ -15269,13 +15639,13 @@ final class UpdateSuggestedActions extends Update {
 
 /// **UpdateSpeedLimitNotification** *(updateSpeedLimitNotification)* - child of Update
 ///
-/// Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium. The notification can be postponed until a file being downloaded or uploaded is visible to the user.. Use getOption("premium_download_speedup") or getOption("premium_upload_speedup") to get expected speedup after subscription to Telegram Premium.
+/// Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium.. The notification can be postponed until a file being downloaded or uploaded is visible to the user.. Use getOption("premium_download_speedup") or getOption("premium_upload_speedup") to get the expected speedup after subscription to Telegram Premium.
 ///
 /// * [isUpload]: True, if upload speed was limited; false, if download speed was limited.
 final class UpdateSpeedLimitNotification extends Update {
   /// **UpdateSpeedLimitNotification** *(updateSpeedLimitNotification)* - child of Update
   ///
-  /// Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium. The notification can be postponed until a file being downloaded or uploaded is visible to the user.. Use getOption("premium_download_speedup") or getOption("premium_upload_speedup") to get expected speedup after subscription to Telegram Premium.
+  /// Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium.. The notification can be postponed until a file being downloaded or uploaded is visible to the user.. Use getOption("premium_download_speedup") or getOption("premium_upload_speedup") to get the expected speedup after subscription to Telegram Premium.
   ///
   /// * [isUpload]: True, if upload speed was limited; false, if download speed was limited.
   const UpdateSpeedLimitNotification({
@@ -15342,22 +15712,22 @@ final class UpdateSpeedLimitNotification extends Update {
 
 /// **UpdateContactCloseBirthdays** *(updateContactCloseBirthdays)* - child of Update
 ///
-/// The list of contacts that had birthdays recently or will have birthday soon has changed.
+/// The list of contacts who had birthdays recently or will have a birthday soon has changed.
 ///
-/// * [closeBirthdayUsers]: List of contact users with close birthday.
+/// * [closeBirthdayUsers]: List of contact users with close birthdays.
 final class UpdateContactCloseBirthdays extends Update {
   /// **UpdateContactCloseBirthdays** *(updateContactCloseBirthdays)* - child of Update
   ///
-  /// The list of contacts that had birthdays recently or will have birthday soon has changed.
+  /// The list of contacts who had birthdays recently or will have a birthday soon has changed.
   ///
-  /// * [closeBirthdayUsers]: List of contact users with close birthday.
+  /// * [closeBirthdayUsers]: List of contact users with close birthdays.
   const UpdateContactCloseBirthdays({
     required this.closeBirthdayUsers,
     this.extra,
     this.clientId,
   });
 
-  /// List of contact users with close birthday
+  /// List of contact users with close birthdays
   final List<CloseBirthdayUser> closeBirthdayUsers;
 
   /// [extra] callback sign
@@ -15392,7 +15762,7 @@ final class UpdateContactCloseBirthdays extends Update {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [close_birthday_users]: List of contact users with close birthday
+  /// * [close_birthday_users]: List of contact users with close birthdays
   @override
   UpdateContactCloseBirthdays copyWith({
     List<CloseBirthdayUser>? closeBirthdayUsers,
@@ -15422,14 +15792,14 @@ final class UpdateContactCloseBirthdays extends Update {
 /// Autosave settings for some type of chats were updated.
 ///
 /// * [scope]: Type of chats for which autosave settings were updated.
-/// * [settings]: The new autosave settings; may be null if the settings are reset to default *(optional)*.
+/// * [settings]: The new autosave settings; may be null if the settings are reset to the default *(optional)*.
 final class UpdateAutosaveSettings extends Update {
   /// **UpdateAutosaveSettings** *(updateAutosaveSettings)* - child of Update
   ///
   /// Autosave settings for some type of chats were updated.
   ///
   /// * [scope]: Type of chats for which autosave settings were updated.
-  /// * [settings]: The new autosave settings; may be null if the settings are reset to default *(optional)*.
+  /// * [settings]: The new autosave settings; may be null if the settings are reset to the default *(optional)*.
   const UpdateAutosaveSettings({
     required this.scope,
     this.settings,
@@ -15440,7 +15810,7 @@ final class UpdateAutosaveSettings extends Update {
   /// Type of chats for which autosave settings were updated
   final AutosaveSettingsScope scope;
 
-  /// The new autosave settings; may be null if the settings are reset to default
+  /// The new autosave settings; may be null if the settings are reset to the default
   final ScopeAutosaveSettings? settings;
 
   /// [extra] callback sign
@@ -15476,7 +15846,7 @@ final class UpdateAutosaveSettings extends Update {
   ///
   /// Properties:
   /// * [scope]: Type of chats for which autosave settings were updated
-  /// * [settings]: The new autosave settings; may be null if the settings are reset to default
+  /// * [settings]: The new autosave settings; may be null if the settings are reset to the default
   @override
   UpdateAutosaveSettings copyWith({
     AutosaveSettingsScope? scope,
@@ -16567,9 +16937,605 @@ final class UpdateNewBusinessCallbackQuery extends Update {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **UpdateNewWidgetQuery** *(updateNewWidgetQuery)* - child of Update
+///
+/// A new incoming widget query; for bots only.
+///
+/// * [id]: Unique query identifier.
+/// * [senderUserId]: Identifier of the user who sent the query.
+/// * [chatId]: Identifier of the chat where the query was sent.
+/// * [messageId]: Identifier of the message from which the query originated.
+/// * [chatInstance]: Identifier that uniquely corresponds to the chat to which the message was sent.
+/// * [chatType]: Type of the chat to which the message was sent.
+/// * [queryType]: Type of the query.
+/// * [data]: Data of the query.
+/// * [widgetId]: Identifier of the shared widget from which the query originated; 0 if the widget isn't shared.
+/// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+final class UpdateNewWidgetQuery extends Update {
+  /// **UpdateNewWidgetQuery** *(updateNewWidgetQuery)* - child of Update
+  ///
+  /// A new incoming widget query; for bots only.
+  ///
+  /// * [id]: Unique query identifier.
+  /// * [senderUserId]: Identifier of the user who sent the query.
+  /// * [chatId]: Identifier of the chat where the query was sent.
+  /// * [messageId]: Identifier of the message from which the query originated.
+  /// * [chatInstance]: Identifier that uniquely corresponds to the chat to which the message was sent.
+  /// * [chatType]: Type of the chat to which the message was sent.
+  /// * [queryType]: Type of the query.
+  /// * [data]: Data of the query.
+  /// * [widgetId]: Identifier of the shared widget from which the query originated; 0 if the widget isn't shared.
+  /// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+  const UpdateNewWidgetQuery({
+    required this.id,
+    required this.senderUserId,
+    required this.chatId,
+    required this.messageId,
+    required this.chatInstance,
+    required this.chatType,
+    required this.queryType,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Unique query identifier
+  final int id;
+
+  /// Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// Identifier of the chat where the query was sent
+  final int chatId;
+
+  /// Identifier of the message from which the query originated
+  final int messageId;
+
+  /// Identifier that uniquely corresponds to the chat to which the message was sent
+  final int chatInstance;
+
+  /// Type of the chat to which the message was sent
+  final String chatType;
+
+  /// Type of the query
+  final WidgetQueryType queryType;
+
+  /// Data of the query
+  final String data;
+
+  /// Identifier of the shared widget from which the query originated; 0 if the widget isn't shared
+  final int widgetId;
+
+  /// TON wallet card of the user who sent the query; may be null if none
+  final TonWalletCard? walletCard;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateNewWidgetQuery.fromJson(Map<String, dynamic> json) =>
+      UpdateNewWidgetQuery(
+        id: json['id'] is int ? json['id'] : int.parse(json['id']),
+        senderUserId: json['sender_user_id'],
+        chatId: json['chat_id'],
+        messageId: json['message_id'],
+        chatInstance: json['chat_instance'] is int
+            ? json['chat_instance']
+            : int.parse(json['chat_instance']),
+        chatType: json['chat_type'],
+        queryType: WidgetQueryType.fromJson(json['query_type']),
+        data: json['data'],
+        widgetId: json['widget_id'] is int
+            ? json['widget_id']
+            : int.parse(json['widget_id']),
+        walletCard: json['wallet_card'] == null
+            ? null
+            : TonWalletCard.fromJson(json['wallet_card']),
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "id": id,
+      "sender_user_id": senderUserId,
+      "chat_id": chatId,
+      "message_id": messageId,
+      "chat_instance": chatInstance,
+      "chat_type": chatType,
+      "query_type": queryType.toJson(),
+      "data": data,
+      "widget_id": widgetId,
+      "wallet_card": walletCard?.toJson(),
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [id]: Unique query identifier
+  /// * [sender_user_id]: Identifier of the user who sent the query
+  /// * [chat_id]: Identifier of the chat where the query was sent
+  /// * [message_id]: Identifier of the message from which the query originated
+  /// * [chat_instance]: Identifier that uniquely corresponds to the chat to which the message was sent
+  /// * [chat_type]: Type of the chat to which the message was sent
+  /// * [query_type]: Type of the query
+  /// * [data]: Data of the query
+  /// * [widget_id]: Identifier of the shared widget from which the query originated; 0 if the widget isn't shared
+  /// * [wallet_card]: TON wallet card of the user who sent the query; may be null if none
+  @override
+  UpdateNewWidgetQuery copyWith({
+    int? id,
+    int? senderUserId,
+    int? chatId,
+    int? messageId,
+    int? chatInstance,
+    String? chatType,
+    WidgetQueryType? queryType,
+    String? data,
+    int? widgetId,
+    TonWalletCard? walletCard,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateNewWidgetQuery(
+        id: id ?? this.id,
+        senderUserId: senderUserId ?? this.senderUserId,
+        chatId: chatId ?? this.chatId,
+        messageId: messageId ?? this.messageId,
+        chatInstance: chatInstance ?? this.chatInstance,
+        chatType: chatType ?? this.chatType,
+        queryType: queryType ?? this.queryType,
+        data: data ?? this.data,
+        widgetId: widgetId ?? this.widgetId,
+        walletCard: walletCard ?? this.walletCard,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateNewWidgetQuery';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **UpdateNewInlineWidgetQuery** *(updateNewInlineWidgetQuery)* - child of Update
+///
+/// A new incoming widget query from a message sent via a bot; for bots only.
+///
+/// * [id]: Unique query identifier.
+/// * [senderUserId]: Identifier of the user who sent the query.
+/// * [inlineMessageId]: Identifier of the inline message from which the query originated.
+/// * [chatInstance]: Identifier that uniquely corresponds to the chat to which the message was sent.
+/// * [chatType]: Type of the chat to which the message was sent.
+/// * [queryType]: Type of the query.
+/// * [data]: Data of the query.
+/// * [widgetId]: Identifier of the shared widget from which the query originated; 0 if the widget isn't shared.
+/// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+final class UpdateNewInlineWidgetQuery extends Update {
+  /// **UpdateNewInlineWidgetQuery** *(updateNewInlineWidgetQuery)* - child of Update
+  ///
+  /// A new incoming widget query from a message sent via a bot; for bots only.
+  ///
+  /// * [id]: Unique query identifier.
+  /// * [senderUserId]: Identifier of the user who sent the query.
+  /// * [inlineMessageId]: Identifier of the inline message from which the query originated.
+  /// * [chatInstance]: Identifier that uniquely corresponds to the chat to which the message was sent.
+  /// * [chatType]: Type of the chat to which the message was sent.
+  /// * [queryType]: Type of the query.
+  /// * [data]: Data of the query.
+  /// * [widgetId]: Identifier of the shared widget from which the query originated; 0 if the widget isn't shared.
+  /// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+  const UpdateNewInlineWidgetQuery({
+    required this.id,
+    required this.senderUserId,
+    required this.inlineMessageId,
+    required this.chatInstance,
+    required this.chatType,
+    required this.queryType,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Unique query identifier
+  final int id;
+
+  /// Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// Identifier of the inline message from which the query originated
+  final String inlineMessageId;
+
+  /// Identifier that uniquely corresponds to the chat to which the message was sent
+  final int chatInstance;
+
+  /// Type of the chat to which the message was sent
+  final String chatType;
+
+  /// Type of the query
+  final WidgetQueryType queryType;
+
+  /// Data of the query
+  final String data;
+
+  /// Identifier of the shared widget from which the query originated; 0 if the widget isn't shared
+  final int widgetId;
+
+  /// TON wallet card of the user who sent the query; may be null if none
+  final TonWalletCard? walletCard;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateNewInlineWidgetQuery.fromJson(Map<String, dynamic> json) =>
+      UpdateNewInlineWidgetQuery(
+        id: json['id'] is int ? json['id'] : int.parse(json['id']),
+        senderUserId: json['sender_user_id'],
+        inlineMessageId: json['inline_message_id'],
+        chatInstance: json['chat_instance'] is int
+            ? json['chat_instance']
+            : int.parse(json['chat_instance']),
+        chatType: json['chat_type'],
+        queryType: WidgetQueryType.fromJson(json['query_type']),
+        data: json['data'],
+        widgetId: json['widget_id'] is int
+            ? json['widget_id']
+            : int.parse(json['widget_id']),
+        walletCard: json['wallet_card'] == null
+            ? null
+            : TonWalletCard.fromJson(json['wallet_card']),
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "id": id,
+      "sender_user_id": senderUserId,
+      "inline_message_id": inlineMessageId,
+      "chat_instance": chatInstance,
+      "chat_type": chatType,
+      "query_type": queryType.toJson(),
+      "data": data,
+      "widget_id": widgetId,
+      "wallet_card": walletCard?.toJson(),
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [id]: Unique query identifier
+  /// * [sender_user_id]: Identifier of the user who sent the query
+  /// * [inline_message_id]: Identifier of the inline message from which the query originated
+  /// * [chat_instance]: Identifier that uniquely corresponds to the chat to which the message was sent
+  /// * [chat_type]: Type of the chat to which the message was sent
+  /// * [query_type]: Type of the query
+  /// * [data]: Data of the query
+  /// * [widget_id]: Identifier of the shared widget from which the query originated; 0 if the widget isn't shared
+  /// * [wallet_card]: TON wallet card of the user who sent the query; may be null if none
+  @override
+  UpdateNewInlineWidgetQuery copyWith({
+    int? id,
+    int? senderUserId,
+    String? inlineMessageId,
+    int? chatInstance,
+    String? chatType,
+    WidgetQueryType? queryType,
+    String? data,
+    int? widgetId,
+    TonWalletCard? walletCard,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateNewInlineWidgetQuery(
+        id: id ?? this.id,
+        senderUserId: senderUserId ?? this.senderUserId,
+        inlineMessageId: inlineMessageId ?? this.inlineMessageId,
+        chatInstance: chatInstance ?? this.chatInstance,
+        chatType: chatType ?? this.chatType,
+        queryType: queryType ?? this.queryType,
+        data: data ?? this.data,
+        widgetId: widgetId ?? this.widgetId,
+        walletCard: walletCard ?? this.walletCard,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateNewInlineWidgetQuery';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **UpdateNewWidgetCopyQuery** *(updateNewWidgetCopyQuery)* - child of Update
+///
+/// A new incoming widget query from a copy of a shared widget; for bots only.
+///
+/// * [id]: Unique query identifier.
+/// * [senderUserId]: Identifier of the user who sent the query.
+/// * [queryType]: Type of the query.
+/// * [data]: Data of the query.
+/// * [widgetId]: Identifier of the shared widget from which the query originated.
+/// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+final class UpdateNewWidgetCopyQuery extends Update {
+  /// **UpdateNewWidgetCopyQuery** *(updateNewWidgetCopyQuery)* - child of Update
+  ///
+  /// A new incoming widget query from a copy of a shared widget; for bots only.
+  ///
+  /// * [id]: Unique query identifier.
+  /// * [senderUserId]: Identifier of the user who sent the query.
+  /// * [queryType]: Type of the query.
+  /// * [data]: Data of the query.
+  /// * [widgetId]: Identifier of the shared widget from which the query originated.
+  /// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+  const UpdateNewWidgetCopyQuery({
+    required this.id,
+    required this.senderUserId,
+    required this.queryType,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Unique query identifier
+  final int id;
+
+  /// Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// Type of the query
+  final WidgetQueryType queryType;
+
+  /// Data of the query
+  final String data;
+
+  /// Identifier of the shared widget from which the query originated
+  final int widgetId;
+
+  /// TON wallet card of the user who sent the query; may be null if none
+  final TonWalletCard? walletCard;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateNewWidgetCopyQuery.fromJson(Map<String, dynamic> json) =>
+      UpdateNewWidgetCopyQuery(
+        id: json['id'] is int ? json['id'] : int.parse(json['id']),
+        senderUserId: json['sender_user_id'],
+        queryType: WidgetQueryType.fromJson(json['query_type']),
+        data: json['data'],
+        widgetId: json['widget_id'] is int
+            ? json['widget_id']
+            : int.parse(json['widget_id']),
+        walletCard: json['wallet_card'] == null
+            ? null
+            : TonWalletCard.fromJson(json['wallet_card']),
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "id": id,
+      "sender_user_id": senderUserId,
+      "query_type": queryType.toJson(),
+      "data": data,
+      "widget_id": widgetId,
+      "wallet_card": walletCard?.toJson(),
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [id]: Unique query identifier
+  /// * [sender_user_id]: Identifier of the user who sent the query
+  /// * [query_type]: Type of the query
+  /// * [data]: Data of the query
+  /// * [widget_id]: Identifier of the shared widget from which the query originated
+  /// * [wallet_card]: TON wallet card of the user who sent the query; may be null if none
+  @override
+  UpdateNewWidgetCopyQuery copyWith({
+    int? id,
+    int? senderUserId,
+    WidgetQueryType? queryType,
+    String? data,
+    int? widgetId,
+    TonWalletCard? walletCard,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateNewWidgetCopyQuery(
+        id: id ?? this.id,
+        senderUserId: senderUserId ?? this.senderUserId,
+        queryType: queryType ?? this.queryType,
+        data: data ?? this.data,
+        widgetId: widgetId ?? this.widgetId,
+        walletCard: walletCard ?? this.walletCard,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateNewWidgetCopyQuery';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **UpdateNewBotProfileWidgetQuery** *(updateNewBotProfileWidgetQuery)* - child of Update
+///
+/// A new incoming query from the profile widget of the bot; for bots only.
+///
+/// * [id]: Unique query identifier.
+/// * [senderUserId]: Identifier of the user who sent the query.
+/// * [queryType]: Type of the query.
+/// * [data]: Data of the query.
+/// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+final class UpdateNewBotProfileWidgetQuery extends Update {
+  /// **UpdateNewBotProfileWidgetQuery** *(updateNewBotProfileWidgetQuery)* - child of Update
+  ///
+  /// A new incoming query from the profile widget of the bot; for bots only.
+  ///
+  /// * [id]: Unique query identifier.
+  /// * [senderUserId]: Identifier of the user who sent the query.
+  /// * [queryType]: Type of the query.
+  /// * [data]: Data of the query.
+  /// * [walletCard]: TON wallet card of the user who sent the query; may be null if none *(optional)*.
+  const UpdateNewBotProfileWidgetQuery({
+    required this.id,
+    required this.senderUserId,
+    required this.queryType,
+    required this.data,
+    this.walletCard,
+    this.extra,
+    this.clientId,
+  });
+
+  /// Unique query identifier
+  final int id;
+
+  /// Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// Type of the query
+  final WidgetQueryType queryType;
+
+  /// Data of the query
+  final String data;
+
+  /// TON wallet card of the user who sent the query; may be null if none
+  final TonWalletCard? walletCard;
+
+  /// [extra] callback sign
+  @override
+  final dynamic extra;
+
+  /// [clientId] client identifier
+  @override
+  final int? clientId;
+
+  /// Parse from a json
+  factory UpdateNewBotProfileWidgetQuery.fromJson(Map<String, dynamic> json) =>
+      UpdateNewBotProfileWidgetQuery(
+        id: json['id'] is int ? json['id'] : int.parse(json['id']),
+        senderUserId: json['sender_user_id'],
+        queryType: WidgetQueryType.fromJson(json['query_type']),
+        data: json['data'],
+        walletCard: json['wallet_card'] == null
+            ? null
+            : TonWalletCard.fromJson(json['wallet_card']),
+        extra: json['@extra'],
+        clientId: json['@client_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "id": id,
+      "sender_user_id": senderUserId,
+      "query_type": queryType.toJson(),
+      "data": data,
+      "wallet_card": walletCard?.toJson(),
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [id]: Unique query identifier
+  /// * [sender_user_id]: Identifier of the user who sent the query
+  /// * [query_type]: Type of the query
+  /// * [data]: Data of the query
+  /// * [wallet_card]: TON wallet card of the user who sent the query; may be null if none
+  @override
+  UpdateNewBotProfileWidgetQuery copyWith({
+    int? id,
+    int? senderUserId,
+    WidgetQueryType? queryType,
+    String? data,
+    TonWalletCard? walletCard,
+    dynamic extra,
+    int? clientId,
+  }) =>
+      UpdateNewBotProfileWidgetQuery(
+        id: id ?? this.id,
+        senderUserId: senderUserId ?? this.senderUserId,
+        queryType: queryType ?? this.queryType,
+        data: data ?? this.data,
+        walletCard: walletCard ?? this.walletCard,
+        extra: extra ?? this.extra,
+        clientId: clientId ?? this.clientId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'updateNewBotProfileWidgetQuery';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **UpdateNewShippingQuery** *(updateNewShippingQuery)* - child of Update
 ///
-/// A new incoming shipping query; for bots only. Only for invoices with flexible price.
+/// A new incoming shipping query; for bots only. Only for invoices with a flexible price.
 ///
 /// * [id]: Unique query identifier.
 /// * [senderUserId]: Identifier of the user who sent the query.
@@ -16578,7 +17544,7 @@ final class UpdateNewBusinessCallbackQuery extends Update {
 final class UpdateNewShippingQuery extends Update {
   /// **UpdateNewShippingQuery** *(updateNewShippingQuery)* - child of Update
   ///
-  /// A new incoming shipping query; for bots only. Only for invoices with flexible price.
+  /// A new incoming shipping query; for bots only. Only for invoices with a flexible price.
   ///
   /// * [id]: Unique query identifier.
   /// * [senderUserId]: Identifier of the user who sent the query.
@@ -16984,7 +17950,7 @@ final class UpdateNewCustomQuery extends Update {
 
 /// **UpdateUserSubscription** *(updateUserSubscription)* - child of Update
 ///
-/// Subscription of a user to the bot was changed; for bots only.
+/// The subscription of a user to the bot was changed; for bots only.
 ///
 /// * [userId]: Identifier of the user.
 /// * [payload]: Bot-specified subscription invoice payload.
@@ -16994,7 +17960,7 @@ final class UpdateNewCustomQuery extends Update {
 final class UpdateUserSubscription extends Update {
   /// **UpdateUserSubscription** *(updateUserSubscription)* - child of Update
   ///
-  /// Subscription of a user to the bot was changed; for bots only.
+  /// The subscription of a user to the bot was changed; for bots only.
   ///
   /// * [userId]: Identifier of the user.
   /// * [payload]: Bot-specified subscription invoice payload.
@@ -17177,8 +18143,8 @@ final class UpdatePoll extends Update {
 ///
 /// * [pollId]: Unique poll identifier.
 /// * [voterId]: Identifier of the message sender that changed the answer to the poll.
-/// * [optionIds]: Unique identifiers of answer options, that were chosen by the user.
-/// * [optionPositions]: 0-based identifiers of answer options, that were chosen by the user.
+/// * [optionIds]: Unique identifiers of answer options that were chosen by the user.
+/// * [optionPositions]: 0-based identifiers of answer options that were chosen by the user.
 final class UpdatePollAnswer extends Update {
   /// **UpdatePollAnswer** *(updatePollAnswer)* - child of Update
   ///
@@ -17186,8 +18152,8 @@ final class UpdatePollAnswer extends Update {
   ///
   /// * [pollId]: Unique poll identifier.
   /// * [voterId]: Identifier of the message sender that changed the answer to the poll.
-  /// * [optionIds]: Unique identifiers of answer options, that were chosen by the user.
-  /// * [optionPositions]: 0-based identifiers of answer options, that were chosen by the user.
+  /// * [optionIds]: Unique identifiers of answer options that were chosen by the user.
+  /// * [optionPositions]: 0-based identifiers of answer options that were chosen by the user.
   const UpdatePollAnswer({
     required this.pollId,
     required this.voterId,
@@ -17203,10 +18169,10 @@ final class UpdatePollAnswer extends Update {
   /// Identifier of the message sender that changed the answer to the poll
   final MessageSender voterId;
 
-  /// Unique identifiers of answer options, that were chosen by the user
+  /// Unique identifiers of answer options that were chosen by the user
   final List<String> optionIds;
 
-  /// 0-based identifiers of answer options, that were chosen by the user
+  /// 0-based identifiers of answer options that were chosen by the user
   final List<int> optionPositions;
 
   /// [extra] callback sign
@@ -17249,8 +18215,8 @@ final class UpdatePollAnswer extends Update {
   /// Properties:
   /// * [poll_id]: Unique poll identifier
   /// * [voter_id]: Identifier of the message sender that changed the answer to the poll
-  /// * [option_ids]: Unique identifiers of answer options, that were chosen by the user
-  /// * [option_positions]: 0-based identifiers of answer options, that were chosen by the user
+  /// * [option_ids]: Unique identifiers of answer options that were chosen by the user
+  /// * [option_positions]: 0-based identifiers of answer options that were chosen by the user
   @override
   UpdatePollAnswer copyWith({
     int? pollId,
@@ -17370,9 +18336,9 @@ final class UpdateManagedBot extends Update {
 /// User rights changed in a chat; for bots only.
 ///
 /// * [chatId]: Chat identifier.
-/// * [actorUserId]: Identifier of the user, changing the rights.
+/// * [actorUserId]: Identifier of the user changing the rights.
 /// * [date]: Point in time (Unix timestamp) when the user rights were changed.
-/// * [inviteLink]: If user has joined the chat using an invite link, the invite link; may be null *(optional)*.
+/// * [inviteLink]: If the user has joined the chat using an invite link, the invite link; may be null *(optional)*.
 /// * [viaJoinRequest]: True, if the user has joined the chat after sending a join request and being approved by an administrator.
 /// * [viaChatFolderInviteLink]: True, if the user has joined the chat using an invite link for a chat folder.
 /// * [oldChatMember]: Previous chat member.
@@ -17383,9 +18349,9 @@ final class UpdateChatMember extends Update {
   /// User rights changed in a chat; for bots only.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [actorUserId]: Identifier of the user, changing the rights.
+  /// * [actorUserId]: Identifier of the user changing the rights.
   /// * [date]: Point in time (Unix timestamp) when the user rights were changed.
-  /// * [inviteLink]: If user has joined the chat using an invite link, the invite link; may be null *(optional)*.
+  /// * [inviteLink]: If the user has joined the chat using an invite link, the invite link; may be null *(optional)*.
   /// * [viaJoinRequest]: True, if the user has joined the chat after sending a join request and being approved by an administrator.
   /// * [viaChatFolderInviteLink]: True, if the user has joined the chat using an invite link for a chat folder.
   /// * [oldChatMember]: Previous chat member.
@@ -17406,13 +18372,13 @@ final class UpdateChatMember extends Update {
   /// Chat identifier
   final int chatId;
 
-  /// Identifier of the user, changing the rights
+  /// Identifier of the user changing the rights
   final int actorUserId;
 
   /// Point in time (Unix timestamp) when the user rights were changed
   final int date;
 
-  /// If user has joined the chat using an invite link, the invite link; may be null
+  /// If the user has joined the chat using an invite link, the invite link; may be null
   final ChatInviteLink? inviteLink;
 
   /// True, if the user has joined the chat after sending a join request and being approved by an administrator
@@ -17472,9 +18438,9 @@ final class UpdateChatMember extends Update {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [actor_user_id]: Identifier of the user, changing the rights
+  /// * [actor_user_id]: Identifier of the user changing the rights
   /// * [date]: Point in time (Unix timestamp) when the user rights were changed
-  /// * [invite_link]: If user has joined the chat using an invite link, the invite link; may be null
+  /// * [invite_link]: If the user has joined the chat using an invite link, the invite link; may be null
   /// * [via_join_request]: True, if the user has joined the chat after sending a join request and being approved by an administrator
   /// * [via_chat_folder_invite_link]: True, if the user has joined the chat using an invite link for a chat folder
   /// * [old_chat_member]: Previous chat member
@@ -17525,7 +18491,7 @@ final class UpdateChatMember extends Update {
 /// * [chatId]: Chat identifier.
 /// * [request]: Join request.
 /// * [userChatId]: Chat identifier of the private chat with the user.
-/// * [inviteLink]: The invite link, which was used to send join request; may be null *(optional)*.
+/// * [inviteLink]: The invite link that was used to send the join request; may be null *(optional)*.
 /// * [queryId]: Identifier of the join request query, which can be used in answerChatJoinRequestQuery; 0 if none.
 final class UpdateNewChatJoinRequest extends Update {
   /// **UpdateNewChatJoinRequest** *(updateNewChatJoinRequest)* - child of Update
@@ -17535,7 +18501,7 @@ final class UpdateNewChatJoinRequest extends Update {
   /// * [chatId]: Chat identifier.
   /// * [request]: Join request.
   /// * [userChatId]: Chat identifier of the private chat with the user.
-  /// * [inviteLink]: The invite link, which was used to send join request; may be null *(optional)*.
+  /// * [inviteLink]: The invite link that was used to send the join request; may be null *(optional)*.
   /// * [queryId]: Identifier of the join request query, which can be used in answerChatJoinRequestQuery; 0 if none.
   const UpdateNewChatJoinRequest({
     required this.chatId,
@@ -17556,7 +18522,7 @@ final class UpdateNewChatJoinRequest extends Update {
   /// Chat identifier of the private chat with the user
   final int userChatId;
 
-  /// The invite link, which was used to send join request; may be null
+  /// The invite link that was used to send the join request; may be null
   final ChatInviteLink? inviteLink;
 
   /// Identifier of the join request query, which can be used in answerChatJoinRequestQuery; 0 if none
@@ -17605,7 +18571,7 @@ final class UpdateNewChatJoinRequest extends Update {
   /// * [chat_id]: Chat identifier
   /// * [request]: Join request
   /// * [user_chat_id]: Chat identifier of the private chat with the user
-  /// * [invite_link]: The invite link, which was used to send join request; may be null
+  /// * [invite_link]: The invite link that was used to send the join request; may be null
   /// * [query_id]: Identifier of the join request query, which can be used in answerChatJoinRequestQuery; 0 if none
   @override
   UpdateNewChatJoinRequest copyWith({
@@ -17725,7 +18691,7 @@ final class UpdateChatBoost extends Update {
 
 /// **UpdateMessageReaction** *(updateMessageReaction)* - child of Update
 ///
-/// User changed its reactions on a message with public reactions; for bots only.
+/// A user changed their reactions on a message with public reactions; for bots only.
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Message identifier.
@@ -17736,7 +18702,7 @@ final class UpdateChatBoost extends Update {
 final class UpdateMessageReaction extends Update {
   /// **UpdateMessageReaction** *(updateMessageReaction)* - child of Update
   ///
-  /// User changed its reactions on a message with public reactions; for bots only.
+  /// A user changed their reactions on a message with public reactions; for bots only.
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Message identifier.

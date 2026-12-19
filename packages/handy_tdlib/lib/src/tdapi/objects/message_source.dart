@@ -20,6 +20,8 @@ sealed class MessageSource extends TdObject {
   /// * [MessageSourceChatEventLog]
   /// * [MessageSourceNotification]
   /// * [MessageSourceScreenshot]
+  /// * [MessageSourceNewsfeed]
+  /// * [MessageSourceStory]
   /// * [MessageSourceOther]
   factory MessageSource.fromJson(Map<String, dynamic> json) {
     switch (json["@type"]) {
@@ -43,6 +45,10 @@ sealed class MessageSource extends TdObject {
         return MessageSourceNotification.fromJson(json);
       case MessageSourceScreenshot.defaultObjectId:
         return MessageSourceScreenshot.fromJson(json);
+      case MessageSourceNewsfeed.defaultObjectId:
+        return MessageSourceNewsfeed.fromJson(json);
+      case MessageSourceStory.defaultObjectId:
+        return MessageSourceStory.fromJson(json);
       case MessageSourceOther.defaultObjectId:
         return MessageSourceOther.fromJson(json);
       default:
@@ -111,11 +117,11 @@ final class MessageSourceChatHistory extends MessageSource {
 
 /// **MessageSourceMessageThreadHistory** *(messageSourceMessageThreadHistory)* - child of MessageSource
 ///
-/// The message is from history of a message thread.
+/// The message is from the history of a message thread.
 final class MessageSourceMessageThreadHistory extends MessageSource {
   /// **MessageSourceMessageThreadHistory** *(messageSourceMessageThreadHistory)* - child of MessageSource
   ///
-  /// The message is from history of a message thread.
+  /// The message is from the history of a message thread.
   const MessageSourceMessageThreadHistory();
 
   /// Parse from a json
@@ -150,11 +156,11 @@ final class MessageSourceMessageThreadHistory extends MessageSource {
 
 /// **MessageSourceForumTopicHistory** *(messageSourceForumTopicHistory)* - child of MessageSource
 ///
-/// The message is from history of a forum topic.
+/// The message is from the history of a forum topic.
 final class MessageSourceForumTopicHistory extends MessageSource {
   /// **MessageSourceForumTopicHistory** *(messageSourceForumTopicHistory)* - child of MessageSource
   ///
-  /// The message is from history of a forum topic.
+  /// The message is from the history of a forum topic.
   const MessageSourceForumTopicHistory();
 
   /// Parse from a json
@@ -188,11 +194,11 @@ final class MessageSourceForumTopicHistory extends MessageSource {
 
 /// **MessageSourceDirectMessagesChatTopicHistory** *(messageSourceDirectMessagesChatTopicHistory)* - child of MessageSource
 ///
-/// The message is from history of a topic in a channel direct messages chat administered by the current user.
+/// The message is from the history of a topic in a channel direct messages chat administered by the current user.
 final class MessageSourceDirectMessagesChatTopicHistory extends MessageSource {
   /// **MessageSourceDirectMessagesChatTopicHistory** *(messageSourceDirectMessagesChatTopicHistory)* - child of MessageSource
   ///
-  /// The message is from history of a topic in a channel direct messages chat administered by the current user.
+  /// The message is from the history of a topic in a channel direct messages chat administered by the current user.
   const MessageSourceDirectMessagesChatTopicHistory();
 
   /// Parse from a json
@@ -228,11 +234,11 @@ final class MessageSourceDirectMessagesChatTopicHistory extends MessageSource {
 
 /// **MessageSourceHistoryPreview** *(messageSourceHistoryPreview)* - child of MessageSource
 ///
-/// The message is from chat, message thread or forum topic history preview.
+/// The message is from a chat, message thread or forum topic history preview.
 final class MessageSourceHistoryPreview extends MessageSource {
   /// **MessageSourceHistoryPreview** *(messageSourceHistoryPreview)* - child of MessageSource
   ///
-  /// The message is from chat, message thread or forum topic history preview.
+  /// The message is from a chat, message thread or forum topic history preview.
   const MessageSourceHistoryPreview();
 
   /// Parse from a json
@@ -438,6 +444,80 @@ final class MessageSourceScreenshot extends MessageSource {
 
   /// TDLib object type
   static const String defaultObjectId = 'messageSourceScreenshot';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **MessageSourceNewsfeed** *(messageSourceNewsfeed)* - child of MessageSource
+///
+/// The message is from the newsfeed, including recommended messages.
+final class MessageSourceNewsfeed extends MessageSource {
+  /// **MessageSourceNewsfeed** *(messageSourceNewsfeed)* - child of MessageSource
+  ///
+  /// The message is from the newsfeed, including recommended messages.
+  const MessageSourceNewsfeed();
+
+  /// Parse from a json
+  factory MessageSourceNewsfeed.fromJson(Map<String, dynamic> json) =>
+      const MessageSourceNewsfeed();
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+    };
+  }
+
+  /// Copy instance with no modifications.
+  @override
+  MessageSourceNewsfeed copyWith() => const MessageSourceNewsfeed();
+
+  /// TDLib object type
+  static const String defaultObjectId = 'messageSourceNewsfeed';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **MessageSourceStory** *(messageSourceStory)* - child of MessageSource
+///
+/// The message is from a story; for example, the message was reposted to a story.
+final class MessageSourceStory extends MessageSource {
+  /// **MessageSourceStory** *(messageSourceStory)* - child of MessageSource
+  ///
+  /// The message is from a story; for example, the message was reposted to a story.
+  const MessageSourceStory();
+
+  /// Parse from a json
+  factory MessageSourceStory.fromJson(Map<String, dynamic> json) =>
+      const MessageSourceStory();
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+    };
+  }
+
+  /// Copy instance with no modifications.
+  @override
+  MessageSourceStory copyWith() => const MessageSourceStory();
+
+  /// TDLib object type
+  static const String defaultObjectId = 'messageSourceStory';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override

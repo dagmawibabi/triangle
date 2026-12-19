@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **DiceStickers** *(diceStickers)* - parent
 ///
-/// Contains animated stickers which must be used for dice animation rendering.
+/// Contains animated stickers that must be used for dice animation rendering.
 sealed class DiceStickers extends TdObject {
   /// **DiceStickers** *(diceStickers)* - parent
   ///
-  /// Contains animated stickers which must be used for dice animation rendering.
+  /// Contains animated stickers that must be used for dice animation rendering.
   const DiceStickers();
 
   /// a DiceStickers return type can be :

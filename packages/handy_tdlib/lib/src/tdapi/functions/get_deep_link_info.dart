@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetDeepLinkInfo** *(getDeepLinkInfo)* - TDLib function
 ///
-/// Returns information about a tg:// deep link. Use "tg://need_update_for_some_feature" or "tg:some_unsupported_feature" for testing. Returns a 404 error for unknown links. Can be called before authorization.
+/// Returns information about a tg:// deep link. Use "tg://need_update_for_some_feature" or "tg:some_unsupported_feature" for testing.. Returns a 404 error for unknown links. Can be called before authorization.
 ///
 /// * [link]: The link.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetDeepLinkInfo extends TdFunction {
   /// **GetDeepLinkInfo** *(getDeepLinkInfo)* - TDLib function
   ///
-  /// Returns information about a tg:// deep link. Use "tg://need_update_for_some_feature" or "tg:some_unsupported_feature" for testing. Returns a 404 error for unknown links. Can be called before authorization.
+  /// Returns information about a tg:// deep link. Use "tg://need_update_for_some_feature" or "tg:some_unsupported_feature" for testing.. Returns a 404 error for unknown links. Can be called before authorization.
   ///
   /// * [link]: The link.
   ///

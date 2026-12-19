@@ -225,13 +225,13 @@ final class MessageTopicDirectMessages extends MessageTopic {
 
 /// **MessageTopicSavedMessages** *(messageTopicSavedMessages)* - child of MessageTopic
 ///
-/// A topic in Saved Messages chat.
+/// A topic in the Saved Messages chat.
 ///
 /// * [savedMessagesTopicId]: Unique identifier of the Saved Messages topic.
 final class MessageTopicSavedMessages extends MessageTopic {
   /// **MessageTopicSavedMessages** *(messageTopicSavedMessages)* - child of MessageTopic
   ///
-  /// A topic in Saved Messages chat.
+  /// A topic in the Saved Messages chat.
   ///
   /// * [savedMessagesTopicId]: Unique identifier of the Saved Messages topic.
   const MessageTopicSavedMessages({

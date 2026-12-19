@@ -56,11 +56,11 @@ sealed class WebProxyCarrierError extends TdObject {
 
 /// **WebProxyCarrierErrorUnsupported** *(webProxyCarrierErrorUnsupported)* - child of WebProxyCarrierError
 ///
-/// The application can't open the carrier, because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again.
+/// The application can't open the carrier because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again.
 final class WebProxyCarrierErrorUnsupported extends WebProxyCarrierError {
   /// **WebProxyCarrierErrorUnsupported** *(webProxyCarrierErrorUnsupported)* - child of WebProxyCarrierError
   ///
-  /// The application can't open the carrier, because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again.
+  /// The application can't open the carrier because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again.
   const WebProxyCarrierErrorUnsupported();
 
   /// Parse from a json

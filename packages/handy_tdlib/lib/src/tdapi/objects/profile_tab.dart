@@ -65,11 +65,11 @@ sealed class ProfileTab extends TdObject {
 
 /// **ProfileTabPosts** *(profileTabPosts)* - child of ProfileTab
 ///
-/// A tab with stories posted by the user or the channel chat and saved to profile.
+/// A tab with stories posted by the user or the channel chat and saved to the profile.
 final class ProfileTabPosts extends ProfileTab {
   /// **ProfileTabPosts** *(profileTabPosts)* - child of ProfileTab
   ///
-  /// A tab with stories posted by the user or the channel chat and saved to profile.
+  /// A tab with stories posted by the user or the channel chat and saved to the profile.
   const ProfileTabPosts();
 
   /// Parse from a json

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AddChatMember** *(addChatMember)* - TDLib function
 ///
-/// Adds a new member to a chat; requires can_invite_users member right. Members can't be added to private or secret chats. Returns information about members that weren't added.
+/// Adds a new member to a chat; requires can_invite_users member right. Members can't be added to private or secret chats. Returns information about members who weren't added.
 ///
 /// * [chatId]: Chat identifier.
 /// * [userId]: Identifier of the user.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class AddChatMember extends TdFunction {
   /// **AddChatMember** *(addChatMember)* - TDLib function
   ///
-  /// Adds a new member to a chat; requires can_invite_users member right. Members can't be added to private or secret chats. Returns information about members that weren't added.
+  /// Adds a new member to a chat; requires can_invite_users member right. Members can't be added to private or secret chats. Returns information about members who weren't added.
   ///
   /// * [chatId]: Chat identifier.
   /// * [userId]: Identifier of the user.

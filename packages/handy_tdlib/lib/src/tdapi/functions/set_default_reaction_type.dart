@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetDefaultReactionType** *(setDefaultReactionType)* - TDLib function
 ///
-/// Changes type of default reaction for the current user.
+/// Changes the type of the default reaction for the current user.
 ///
 /// * [reactionType]: New type of the default reaction. The paid reaction can't be set as default.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetDefaultReactionType extends TdFunction {
   /// **SetDefaultReactionType** *(setDefaultReactionType)* - TDLib function
   ///
-  /// Changes type of default reaction for the current user.
+  /// Changes the type of the default reaction for the current user.
   ///
   /// * [reactionType]: New type of the default reaction. The paid reaction can't be set as default.
   ///

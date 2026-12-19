@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **StoryAreaType** *(storyAreaType)* - parent
 ///
-/// Describes type of clickable area on a story media.
+/// Describes type of clickable area on story media.
 sealed class StoryAreaType extends TdObject {
   /// **StoryAreaType** *(storyAreaType)* - parent
   ///
-  /// Describes type of clickable area on a story media.
+  /// Describes type of clickable area on story media.
   const StoryAreaType();
 
   /// a StoryAreaType return type can be :
@@ -189,21 +189,21 @@ final class StoryAreaTypeVenue extends StoryAreaType {
 
 /// **StoryAreaTypeSuggestedReaction** *(storyAreaTypeSuggestedReaction)* - child of StoryAreaType
 ///
-/// An area pointing to a suggested reaction. App needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked.
+/// An area pointing to a suggested reaction. The app needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked.
 ///
 /// * [reactionType]: Type of the reaction.
 /// * [totalCount]: Number of times the reaction was added.
-/// * [isDark]: True, if reaction has a dark background.
-/// * [isFlipped]: True, if reaction corner is flipped.
+/// * [isDark]: True, if the reaction has a dark background.
+/// * [isFlipped]: True, if the reaction corner is flipped.
 final class StoryAreaTypeSuggestedReaction extends StoryAreaType {
   /// **StoryAreaTypeSuggestedReaction** *(storyAreaTypeSuggestedReaction)* - child of StoryAreaType
   ///
-  /// An area pointing to a suggested reaction. App needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked.
+  /// An area pointing to a suggested reaction. The app needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked.
   ///
   /// * [reactionType]: Type of the reaction.
   /// * [totalCount]: Number of times the reaction was added.
-  /// * [isDark]: True, if reaction has a dark background.
-  /// * [isFlipped]: True, if reaction corner is flipped.
+  /// * [isDark]: True, if the reaction has a dark background.
+  /// * [isFlipped]: True, if the reaction corner is flipped.
   const StoryAreaTypeSuggestedReaction({
     required this.reactionType,
     required this.totalCount,
@@ -217,10 +217,10 @@ final class StoryAreaTypeSuggestedReaction extends StoryAreaType {
   /// Number of times the reaction was added
   final int totalCount;
 
-  /// True, if reaction has a dark background
+  /// True, if the reaction has a dark background
   final bool isDark;
 
-  /// True, if reaction corner is flipped
+  /// True, if the reaction corner is flipped
   final bool isFlipped;
 
   /// Parse from a json
@@ -249,8 +249,8 @@ final class StoryAreaTypeSuggestedReaction extends StoryAreaType {
   /// Properties:
   /// * [reaction_type]: Type of the reaction
   /// * [total_count]: Number of times the reaction was added
-  /// * [is_dark]: True, if reaction has a dark background
-  /// * [is_flipped]: True, if reaction corner is flipped
+  /// * [is_dark]: True, if the reaction has a dark background
+  /// * [is_flipped]: True, if the reaction corner is flipped
   @override
   StoryAreaTypeSuggestedReaction copyWith({
     ReactionType? reactionType,
@@ -406,7 +406,7 @@ final class StoryAreaTypeLink extends StoryAreaType {
 ///
 /// An area with information about weather.
 ///
-/// * [temperature]: Temperature, in degree Celsius.
+/// * [temperature]: Temperature, in degrees Celsius.
 /// * [emoji]: Emoji representing the weather.
 /// * [backgroundColor]: A color of the area background in the ARGB format.
 final class StoryAreaTypeWeather extends StoryAreaType {
@@ -414,7 +414,7 @@ final class StoryAreaTypeWeather extends StoryAreaType {
   ///
   /// An area with information about weather.
   ///
-  /// * [temperature]: Temperature, in degree Celsius.
+  /// * [temperature]: Temperature, in degrees Celsius.
   /// * [emoji]: Emoji representing the weather.
   /// * [backgroundColor]: A color of the area background in the ARGB format.
   const StoryAreaTypeWeather({
@@ -423,7 +423,7 @@ final class StoryAreaTypeWeather extends StoryAreaType {
     required this.backgroundColor,
   });
 
-  /// Temperature, in degree Celsius
+  /// Temperature, in degrees Celsius
   final double temperature;
 
   /// Emoji representing the weather
@@ -454,7 +454,7 @@ final class StoryAreaTypeWeather extends StoryAreaType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [temperature]: Temperature, in degree Celsius
+  /// * [temperature]: Temperature, in degrees Celsius
   /// * [emoji]: Emoji representing the weather
   /// * [background_color]: A color of the area background in the ARGB format
   @override

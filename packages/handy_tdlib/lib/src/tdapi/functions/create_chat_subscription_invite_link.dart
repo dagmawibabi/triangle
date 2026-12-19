@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier.
 /// * [name]: Invite link name; 0-32 characters.
-/// * [subscriptionPricing]: Information about subscription plan that will be applied to the users joining the chat via the link.. Subscription period must be 2592000 in production environment, and 60 or 300 if Telegram test environment is used.
+/// * [subscriptionPricing]: Information about the subscription plan that will be applied to the users joining the chat via the link.. The subscription period must be 2592000 in the production environment, and 60 or 300 if the Telegram test environment is used.
 ///
 /// [ChatInviteLink] is returned on completion.
 final class CreateChatSubscriptionInviteLink extends TdFunction {
@@ -16,7 +16,7 @@ final class CreateChatSubscriptionInviteLink extends TdFunction {
   ///
   /// * [chatId]: Chat identifier.
   /// * [name]: Invite link name; 0-32 characters.
-  /// * [subscriptionPricing]: Information about subscription plan that will be applied to the users joining the chat via the link.. Subscription period must be 2592000 in production environment, and 60 or 300 if Telegram test environment is used.
+  /// * [subscriptionPricing]: Information about the subscription plan that will be applied to the users joining the chat via the link.. The subscription period must be 2592000 in the production environment, and 60 or 300 if the Telegram test environment is used.
   ///
   /// [ChatInviteLink] is returned on completion.
   const CreateChatSubscriptionInviteLink({
@@ -31,7 +31,7 @@ final class CreateChatSubscriptionInviteLink extends TdFunction {
   /// Invite link name; 0-32 characters
   final String name;
 
-  /// Information about subscription plan that will be applied to the users joining the chat via the link.. Subscription period must be 2592000 in production environment, and 60 or 300 if Telegram test environment is used
+  /// Information about the subscription plan that will be applied to the users joining the chat via the link.. The subscription period must be 2592000 in the production environment, and 60 or 300 if the Telegram test environment is used
   final StarSubscriptionPricing subscriptionPricing;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class CreateChatSubscriptionInviteLink extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [name]: Invite link name; 0-32 characters
-  /// * [subscription_pricing]: Information about subscription plan that will be applied to the users joining the chat via the link.. Subscription period must be 2592000 in production environment, and 60 or 300 if Telegram test environment is used
+  /// * [subscription_pricing]: Information about the subscription plan that will be applied to the users joining the chat via the link.. The subscription period must be 2592000 in the production environment, and 60 or 300 if the Telegram test environment is used
   CreateChatSubscriptionInviteLink copyWith({
     int? chatId,
     String? name,

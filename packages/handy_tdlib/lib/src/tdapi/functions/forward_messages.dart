@@ -2,28 +2,28 @@ part of '../tdapi.dart';
 
 /// **ForwardMessages** *(forwardMessages)* - TDLib function
 ///
-/// Forwards previously sent messages. Returns the forwarded messages in the same order as the message identifiers passed in message_ids. If a message can't be forwarded, null will be returned instead of the message.
+/// Forwards previously sent messages. Returns the forwarded messages in the same order as the message identifiers passed in message_ids.. If a message can't be forwarded, null will be returned instead of the message.
 ///
 /// * [chatId]: Identifier of the chat to which to forward messages.
 /// * [topicId]: Topic in which the messages will be forwarded; message threads aren't supported; pass null if none *(optional)*.
 /// * [fromChatId]: Identifier of the chat from which to forward messages.
-/// * [messageIds]: Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously. A message can be forwarded only if messageProperties.can_be_forwarded.
+/// * [messageIds]: Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously.. A message can be forwarded only if messageProperties.can_be_forwarded.
 /// * [options]: Options to be used to send the messages; pass null to use default options *(optional)*.
-/// * [sendCopy]: Pass true to copy content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable.
+/// * [sendCopy]: Pass true to copy the content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable.
 /// * [removeCaption]: Pass true to remove media captions of message copies. Ignored if send_copy is false.
 ///
 /// [Messages] is returned on completion.
 final class ForwardMessages extends TdFunction {
   /// **ForwardMessages** *(forwardMessages)* - TDLib function
   ///
-  /// Forwards previously sent messages. Returns the forwarded messages in the same order as the message identifiers passed in message_ids. If a message can't be forwarded, null will be returned instead of the message.
+  /// Forwards previously sent messages. Returns the forwarded messages in the same order as the message identifiers passed in message_ids.. If a message can't be forwarded, null will be returned instead of the message.
   ///
   /// * [chatId]: Identifier of the chat to which to forward messages.
   /// * [topicId]: Topic in which the messages will be forwarded; message threads aren't supported; pass null if none *(optional)*.
   /// * [fromChatId]: Identifier of the chat from which to forward messages.
-  /// * [messageIds]: Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously. A message can be forwarded only if messageProperties.can_be_forwarded.
+  /// * [messageIds]: Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously.. A message can be forwarded only if messageProperties.can_be_forwarded.
   /// * [options]: Options to be used to send the messages; pass null to use default options *(optional)*.
-  /// * [sendCopy]: Pass true to copy content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable.
+  /// * [sendCopy]: Pass true to copy the content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable.
   /// * [removeCaption]: Pass true to remove media captions of message copies. Ignored if send_copy is false.
   ///
   /// [Messages] is returned on completion.
@@ -46,13 +46,13 @@ final class ForwardMessages extends TdFunction {
   /// Identifier of the chat from which to forward messages
   final int fromChatId;
 
-  /// Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously. A message can be forwarded only if messageProperties.can_be_forwarded
+  /// Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously.. A message can be forwarded only if messageProperties.can_be_forwarded
   final List<int> messageIds;
 
   /// Options to be used to send the messages; pass null to use default options
   final MessageSendOptions? options;
 
-  /// Pass true to copy content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable
+  /// Pass true to copy the content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable
   final bool sendCopy;
 
   /// Pass true to remove media captions of message copies. Ignored if send_copy is false
@@ -80,9 +80,9 @@ final class ForwardMessages extends TdFunction {
   /// * [chat_id]: Identifier of the chat to which to forward messages
   /// * [topic_id]: Topic in which the messages will be forwarded; message threads aren't supported; pass null if none
   /// * [from_chat_id]: Identifier of the chat from which to forward messages
-  /// * [message_ids]: Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously. A message can be forwarded only if messageProperties.can_be_forwarded
+  /// * [message_ids]: Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously.. A message can be forwarded only if messageProperties.can_be_forwarded
   /// * [options]: Options to be used to send the messages; pass null to use default options
-  /// * [send_copy]: Pass true to copy content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable
+  /// * [send_copy]: Pass true to copy the content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local.. Use messageProperties.can_be_copied and messageProperties.can_be_copied_to_secret_chat to check whether the message is suitable
   /// * [remove_caption]: Pass true to remove media captions of message copies. Ignored if send_copy is false
   ForwardMessages copyWith({
     int? chatId,

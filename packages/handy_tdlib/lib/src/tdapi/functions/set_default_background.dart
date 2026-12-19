@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetDefaultBackground** *(setDefaultBackground)* - TDLib function
 ///
-/// Sets default background for chats; adds the background to the list of installed backgrounds.
+/// Sets the default background for chats; adds the background to the list of installed backgrounds.
 ///
 /// * [background]: The input background to use; pass null to create a new filled background *(optional)*.
 /// * [type]: Background type; pass null to use the default type of the remote background; backgroundTypeChatTheme isn't supported *(optional)*.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SetDefaultBackground extends TdFunction {
   /// **SetDefaultBackground** *(setDefaultBackground)* - TDLib function
   ///
-  /// Sets default background for chats; adds the background to the list of installed backgrounds.
+  /// Sets the default background for chats; adds the background to the list of installed backgrounds.
   ///
   /// * [background]: The input background to use; pass null to create a new filled background *(optional)*.
   /// * [type]: Background type; pass null to use the default type of the remote background; backgroundTypeChatTheme isn't supported *(optional)*.

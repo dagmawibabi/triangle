@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [id]: Unique topic identifier.
 /// * [type]: Type of the topic.
 /// * [isPinned]: True, if the topic is pinned.
-/// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+/// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
 /// * [lastMessage]: Last message in the topic; may be null if none or unknown *(optional)*.
 /// * [draftMessage]: A draft of a message in the topic; may be null if none *(optional)*.
 final class SavedMessagesTopic extends TdObject {
@@ -18,7 +18,7 @@ final class SavedMessagesTopic extends TdObject {
   /// * [id]: Unique topic identifier.
   /// * [type]: Type of the topic.
   /// * [isPinned]: True, if the topic is pinned.
-  /// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+  /// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
   /// * [lastMessage]: Last message in the topic; may be null if none or unknown *(optional)*.
   /// * [draftMessage]: A draft of a message in the topic; may be null if none *(optional)*.
   const SavedMessagesTopic({
@@ -39,7 +39,7 @@ final class SavedMessagesTopic extends TdObject {
   /// True, if the topic is pinned
   final bool isPinned;
 
-  /// A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+  /// A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
   final int order;
 
   /// Last message in the topic; may be null if none or unknown
@@ -83,7 +83,7 @@ final class SavedMessagesTopic extends TdObject {
   /// * [id]: Unique topic identifier
   /// * [type]: Type of the topic
   /// * [is_pinned]: True, if the topic is pinned
-  /// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+  /// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
   /// * [last_message]: Last message in the topic; may be null if none or unknown
   /// * [draft_message]: A draft of a message in the topic; may be null if none
   SavedMessagesTopic copyWith({

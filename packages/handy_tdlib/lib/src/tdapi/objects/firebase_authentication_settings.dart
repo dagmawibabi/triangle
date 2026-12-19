@@ -89,7 +89,7 @@ final class FirebaseAuthenticationSettingsAndroid
 ///
 /// Settings for Firebase Authentication in the official iOS application.
 ///
-/// * [deviceToken]: Device token from Apple Push Notification service.
+/// * [deviceToken]: Device token from the Apple Push Notification service.
 /// * [isAppSandbox]: True, if App Sandbox is enabled.
 final class FirebaseAuthenticationSettingsIos
     extends FirebaseAuthenticationSettings {
@@ -97,14 +97,14 @@ final class FirebaseAuthenticationSettingsIos
   ///
   /// Settings for Firebase Authentication in the official iOS application.
   ///
-  /// * [deviceToken]: Device token from Apple Push Notification service.
+  /// * [deviceToken]: Device token from the Apple Push Notification service.
   /// * [isAppSandbox]: True, if App Sandbox is enabled.
   const FirebaseAuthenticationSettingsIos({
     required this.deviceToken,
     required this.isAppSandbox,
   });
 
-  /// Device token from Apple Push Notification service
+  /// Device token from the Apple Push Notification service
   final String deviceToken;
 
   /// True, if App Sandbox is enabled
@@ -131,7 +131,7 @@ final class FirebaseAuthenticationSettingsIos
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [device_token]: Device token from Apple Push Notification service
+  /// * [device_token]: Device token from the Apple Push Notification service
   /// * [is_app_sandbox]: True, if App Sandbox is enabled
   @override
   FirebaseAuthenticationSettingsIos copyWith({

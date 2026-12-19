@@ -2,22 +2,22 @@ part of '../tdapi.dart';
 
 /// **SearchAffiliatePrograms** *(searchAffiliatePrograms)* - TDLib function
 ///
-/// Searches affiliate programs that can be connected to the given affiliate.
+/// Searches for affiliate programs that can be connected to the given affiliate.
 ///
-/// * [affiliate]: The affiliate for which affiliate programs are searched for.
+/// * [affiliate]: The affiliate for which affiliate programs are searched.
 /// * [sortOrder]: Sort order for the results.
-/// * [offset]: Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of affiliate programs to return.
 ///
 /// [FoundAffiliatePrograms] is returned on completion.
 final class SearchAffiliatePrograms extends TdFunction {
   /// **SearchAffiliatePrograms** *(searchAffiliatePrograms)* - TDLib function
   ///
-  /// Searches affiliate programs that can be connected to the given affiliate.
+  /// Searches for affiliate programs that can be connected to the given affiliate.
   ///
-  /// * [affiliate]: The affiliate for which affiliate programs are searched for.
+  /// * [affiliate]: The affiliate for which affiliate programs are searched.
   /// * [sortOrder]: Sort order for the results.
-  /// * [offset]: Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of affiliate programs to return.
   ///
   /// [FoundAffiliatePrograms] is returned on completion.
@@ -28,13 +28,13 @@ final class SearchAffiliatePrograms extends TdFunction {
     required this.limit,
   });
 
-  /// The affiliate for which affiliate programs are searched for
+  /// The affiliate for which affiliate programs are searched
   final AffiliateType affiliate;
 
   /// Sort order for the results
   final AffiliateProgramSortOrder sortOrder;
 
-  /// Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of affiliate programs to return
@@ -56,9 +56,9 @@ final class SearchAffiliatePrograms extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [affiliate]: The affiliate for which affiliate programs are searched for
+  /// * [affiliate]: The affiliate for which affiliate programs are searched
   /// * [sort_order]: Sort order for the results
-  /// * [offset]: Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of affiliate programs to return
   SearchAffiliatePrograms copyWith({
     AffiliateType? affiliate,

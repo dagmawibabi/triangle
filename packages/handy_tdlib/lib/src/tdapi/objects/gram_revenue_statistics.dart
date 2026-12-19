@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **GramRevenueStatistics** *(gramRevenueStatistics)* - basic class
 ///
-/// A detailed statistics about TON Grams earned by the current user.
+/// Detailed statistics about TON Grams earned by the current user.
 ///
-/// * [revenueByDayGraph]: A graph containing amount of revenue in a given day.
+/// * [revenueByDayGraph]: A graph containing the amount of revenue on a given day.
 /// * [status]: Amount of earned revenue.
-/// * [usdRate]: Current exchange rate of nanogram to USD cents.
+/// * [usdRate]: Current exchange rate of a nanogram to USD cents.
 final class GramRevenueStatistics extends TdObject {
   /// **GramRevenueStatistics** *(gramRevenueStatistics)* - basic class
   ///
-  /// A detailed statistics about TON Grams earned by the current user.
+  /// Detailed statistics about TON Grams earned by the current user.
   ///
-  /// * [revenueByDayGraph]: A graph containing amount of revenue in a given day.
+  /// * [revenueByDayGraph]: A graph containing the amount of revenue on a given day.
   /// * [status]: Amount of earned revenue.
-  /// * [usdRate]: Current exchange rate of nanogram to USD cents.
+  /// * [usdRate]: Current exchange rate of a nanogram to USD cents.
   const GramRevenueStatistics({
     required this.revenueByDayGraph,
     required this.status,
@@ -23,13 +23,13 @@ final class GramRevenueStatistics extends TdObject {
     this.clientId,
   });
 
-  /// A graph containing amount of revenue in a given day
+  /// A graph containing the amount of revenue on a given day
   final StatisticalGraph revenueByDayGraph;
 
   /// Amount of earned revenue
   final GramRevenueStatus status;
 
-  /// Current exchange rate of nanogram to USD cents
+  /// Current exchange rate of a nanogram to USD cents
   final double usdRate;
 
   /// [extra] callback sign
@@ -65,9 +65,9 @@ final class GramRevenueStatistics extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [revenue_by_day_graph]: A graph containing amount of revenue in a given day
+  /// * [revenue_by_day_graph]: A graph containing the amount of revenue on a given day
   /// * [status]: Amount of earned revenue
-  /// * [usd_rate]: Current exchange rate of nanogram to USD cents
+  /// * [usd_rate]: Current exchange rate of a nanogram to USD cents
   GramRevenueStatistics copyWith({
     StatisticalGraph? revenueByDayGraph,
     GramRevenueStatus? status,

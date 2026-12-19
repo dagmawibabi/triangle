@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Deletes all messages in the topic in a channel direct messages chat administered by the current user.
 ///
 /// * [chatId]: Chat identifier of the channel direct messages chat.
-/// * [topicId]: Identifier of the topic which messages will be deleted.
+/// * [topicId]: Identifier of the topic whose messages will be deleted.
 ///
 /// [Ok] is returned on completion.
 final class DeleteDirectMessagesChatTopicHistory extends TdFunction {
@@ -14,7 +14,7 @@ final class DeleteDirectMessagesChatTopicHistory extends TdFunction {
   /// Deletes all messages in the topic in a channel direct messages chat administered by the current user.
   ///
   /// * [chatId]: Chat identifier of the channel direct messages chat.
-  /// * [topicId]: Identifier of the topic which messages will be deleted.
+  /// * [topicId]: Identifier of the topic whose messages will be deleted.
   ///
   /// [Ok] is returned on completion.
   const DeleteDirectMessagesChatTopicHistory({
@@ -25,7 +25,7 @@ final class DeleteDirectMessagesChatTopicHistory extends TdFunction {
   /// Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// Identifier of the topic which messages will be deleted
+  /// Identifier of the topic whose messages will be deleted
   final int topicId;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class DeleteDirectMessagesChatTopicHistory extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier of the channel direct messages chat
-  /// * [topic_id]: Identifier of the topic which messages will be deleted
+  /// * [topic_id]: Identifier of the topic whose messages will be deleted
   DeleteDirectMessagesChatTopicHistory copyWith({
     int? chatId,
     int? topicId,

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Disables backup of the TON wallet of the user. Works only if tonWalletState.is_backup_enabled is true.
 ///
-/// * [password]: Password of the current user; pass an empty string unless receive an error with a message "PASSWORD_MISSING" for a passwordless request.
+/// * [password]: Password of the current user; pass an empty string unless an error with a message "PASSWORD_MISSING" was received for a passwordless request.
 ///
 /// [Ok] is returned on completion.
 final class DisableTonWalletBackup extends TdFunction {
@@ -12,14 +12,14 @@ final class DisableTonWalletBackup extends TdFunction {
   ///
   /// Disables backup of the TON wallet of the user. Works only if tonWalletState.is_backup_enabled is true.
   ///
-  /// * [password]: Password of the current user; pass an empty string unless receive an error with a message "PASSWORD_MISSING" for a passwordless request.
+  /// * [password]: Password of the current user; pass an empty string unless an error with a message "PASSWORD_MISSING" was received for a passwordless request.
   ///
   /// [Ok] is returned on completion.
   const DisableTonWalletBackup({
     required this.password,
   });
 
-  /// Password of the current user; pass an empty string unless receive an error with a message "PASSWORD_MISSING" for a passwordless request
+  /// Password of the current user; pass an empty string unless an error with a message "PASSWORD_MISSING" was received for a passwordless request
   final String password;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class DisableTonWalletBackup extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [password]: Password of the current user; pass an empty string unless receive an error with a message "PASSWORD_MISSING" for a passwordless request
+  /// * [password]: Password of the current user; pass an empty string unless an error with a message "PASSWORD_MISSING" was received for a passwordless request
   DisableTonWalletBackup copyWith({
     String? password,
   }) =>

@@ -74,11 +74,11 @@ sealed class BusinessFeature extends TdObject {
 
 /// **BusinessFeatureLocation** *(businessFeatureLocation)* - child of BusinessFeature
 ///
-/// The ability to set location.
+/// The ability to set the location.
 final class BusinessFeatureLocation extends BusinessFeature {
   /// **BusinessFeatureLocation** *(businessFeatureLocation)* - child of BusinessFeature
   ///
-  /// The ability to set location.
+  /// The ability to set the location.
   const BusinessFeatureLocation();
 
   /// Parse from a json
@@ -297,11 +297,11 @@ final class BusinessFeatureAccountLinks extends BusinessFeature {
 
 /// **BusinessFeatureStartPage** *(businessFeatureStartPage)* - child of BusinessFeature
 ///
-/// The ability to customize start page.
+/// The ability to customize the start page.
 final class BusinessFeatureStartPage extends BusinessFeature {
   /// **BusinessFeatureStartPage** *(businessFeatureStartPage)* - child of BusinessFeature
   ///
-  /// The ability to customize start page.
+  /// The ability to customize the start page.
   const BusinessFeatureStartPage();
 
   /// Parse from a json

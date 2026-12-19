@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **StoryFullId** *(storyFullId)* - basic class
 ///
-/// Contains identifier of a story along with identifier of the chat that posted it.
+/// Contains the identifier of a story along with the identifier of the chat that posted it.
 ///
 /// * [posterChatId]: Identifier of the chat that posted the story.
 /// * [storyId]: Unique story identifier among stories of the chat.
 final class StoryFullId extends TdObject {
   /// **StoryFullId** *(storyFullId)* - basic class
   ///
-  /// Contains identifier of a story along with identifier of the chat that posted it.
+  /// Contains the identifier of a story along with the identifier of the chat that posted it.
   ///
   /// * [posterChatId]: Identifier of the chat that posted the story.
   /// * [storyId]: Unique story identifier among stories of the chat.

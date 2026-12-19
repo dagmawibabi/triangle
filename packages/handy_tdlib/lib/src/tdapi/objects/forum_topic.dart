@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [info]: Basic information about the topic.
 /// * [lastMessage]: Last message in the topic; may be null if unknown *(optional)*.
-/// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+/// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
 /// * [isPinned]: True, if the topic is pinned in the topic list.
 /// * [unreadCount]: Number of unread messages in the topic.
 /// * [lastReadInboxMessageId]: Identifier of the last read incoming message.
@@ -23,7 +23,7 @@ final class ForumTopic extends TdObject {
   ///
   /// * [info]: Basic information about the topic.
   /// * [lastMessage]: Last message in the topic; may be null if unknown *(optional)*.
-  /// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+  /// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
   /// * [isPinned]: True, if the topic is pinned in the topic list.
   /// * [unreadCount]: Number of unread messages in the topic.
   /// * [lastReadInboxMessageId]: Identifier of the last read incoming message.
@@ -56,7 +56,7 @@ final class ForumTopic extends TdObject {
   /// Last message in the topic; may be null if unknown
   final Message? lastMessage;
 
-  /// A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+  /// A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
   final int order;
 
   /// True, if the topic is pinned in the topic list
@@ -142,7 +142,7 @@ final class ForumTopic extends TdObject {
   /// Properties:
   /// * [info]: Basic information about the topic
   /// * [last_message]: Last message in the topic; may be null if unknown
-  /// * [order]: A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order
+  /// * [order]: A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order
   /// * [is_pinned]: True, if the topic is pinned in the topic list
   /// * [unread_count]: Number of unread messages in the topic
   /// * [last_read_inbox_message_id]: Identifier of the last read incoming message

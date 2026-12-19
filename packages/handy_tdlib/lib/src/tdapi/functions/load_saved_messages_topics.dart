@@ -2,24 +2,24 @@ part of '../tdapi.dart';
 
 /// **LoadSavedMessagesTopics** *(loadSavedMessagesTopics)* - TDLib function
 ///
-/// Loads more Saved Messages topics. The loaded topics will be sent through updateSavedMessagesTopic. Topics are sorted by their topic.order in descending order. Returns a 404 error if all topics have been loaded.
+/// Loads more Saved Messages topics. The loaded topics will be sent through updateSavedMessagesTopic. Topics are sorted by their topic.order in descending order.. Returns a 404 error if all topics have been loaded.
 ///
-/// * [limit]: The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
+/// * [limit]: The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
 ///
 /// [Ok] is returned on completion.
 final class LoadSavedMessagesTopics extends TdFunction {
   /// **LoadSavedMessagesTopics** *(loadSavedMessagesTopics)* - TDLib function
   ///
-  /// Loads more Saved Messages topics. The loaded topics will be sent through updateSavedMessagesTopic. Topics are sorted by their topic.order in descending order. Returns a 404 error if all topics have been loaded.
+  /// Loads more Saved Messages topics. The loaded topics will be sent through updateSavedMessagesTopic. Topics are sorted by their topic.order in descending order.. Returns a 404 error if all topics have been loaded.
   ///
-  /// * [limit]: The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
+  /// * [limit]: The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
   ///
   /// [Ok] is returned on completion.
   const LoadSavedMessagesTopics({
     required this.limit,
   });
 
-  /// The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
+  /// The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
   final int limit;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class LoadSavedMessagesTopics extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [limit]: The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
+  /// * [limit]: The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
   LoadSavedMessagesTopics copyWith({
     int? limit,
   }) =>

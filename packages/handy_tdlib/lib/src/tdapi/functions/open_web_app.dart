@@ -5,10 +5,10 @@ part of '../tdapi.dart';
 /// Informs TDLib that a Web App is being opened from the attachment menu, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an inlineKeyboardButtonTypeWebApp button.. For each bot, a confirmation alert about data sent to the bot must be shown once.
 ///
 /// * [chatId]: Identifier of the chat in which the Web App is opened. The Web App can't be opened in secret chats.
-/// * [botUserId]: Identifier of the bot, providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method.
+/// * [botUserId]: Identifier of the bot providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method.
 /// * [url]: The URL from an inlineKeyboardButtonTypeWebApp button, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an empty string otherwise.
 /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
-/// * [replyTo]: Information about the message or story to be replied in the message sent by the Web App; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message or story to be replied to in the message sent by the Web App; pass null if none *(optional)*.
 /// * [parameters]: Parameters to use to open the Web App.
 ///
 /// [WebAppInfo] is returned on completion.
@@ -18,10 +18,10 @@ final class OpenWebApp extends TdFunction {
   /// Informs TDLib that a Web App is being opened from the attachment menu, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an inlineKeyboardButtonTypeWebApp button.. For each bot, a confirmation alert about data sent to the bot must be shown once.
   ///
   /// * [chatId]: Identifier of the chat in which the Web App is opened. The Web App can't be opened in secret chats.
-  /// * [botUserId]: Identifier of the bot, providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method.
+  /// * [botUserId]: Identifier of the bot providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method.
   /// * [url]: The URL from an inlineKeyboardButtonTypeWebApp button, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an empty string otherwise.
   /// * [topicId]: Topic in which the message will be sent; pass null if none *(optional)*.
-  /// * [replyTo]: Information about the message or story to be replied in the message sent by the Web App; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message or story to be replied to in the message sent by the Web App; pass null if none *(optional)*.
   /// * [parameters]: Parameters to use to open the Web App.
   ///
   /// [WebAppInfo] is returned on completion.
@@ -37,7 +37,7 @@ final class OpenWebApp extends TdFunction {
   /// Identifier of the chat in which the Web App is opened. The Web App can't be opened in secret chats
   final int chatId;
 
-  /// Identifier of the bot, providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method
+  /// Identifier of the bot providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method
   final int botUserId;
 
   /// The URL from an inlineKeyboardButtonTypeWebApp button, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an empty string otherwise
@@ -46,7 +46,7 @@ final class OpenWebApp extends TdFunction {
   /// Topic in which the message will be sent; pass null if none
   final MessageTopic? topicId;
 
-  /// Information about the message or story to be replied in the message sent by the Web App; pass null if none
+  /// Information about the message or story to be replied to in the message sent by the Web App; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Parameters to use to open the Web App
@@ -71,10 +71,10 @@ final class OpenWebApp extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the chat in which the Web App is opened. The Web App can't be opened in secret chats
-  /// * [bot_user_id]: Identifier of the bot, providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method
+  /// * [bot_user_id]: Identifier of the bot providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method
   /// * [url]: The URL from an inlineKeyboardButtonTypeWebApp button, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an empty string otherwise
   /// * [topic_id]: Topic in which the message will be sent; pass null if none
-  /// * [reply_to]: Information about the message or story to be replied in the message sent by the Web App; pass null if none
+  /// * [reply_to]: Information about the message or story to be replied to in the message sent by the Web App; pass null if none
   /// * [parameters]: Parameters to use to open the Web App
   OpenWebApp copyWith({
     int? chatId,

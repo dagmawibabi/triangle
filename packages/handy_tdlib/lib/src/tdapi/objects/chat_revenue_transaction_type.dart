@@ -299,14 +299,14 @@ final class ChatRevenueTransactionTypeFragmentWithdrawal
 
 /// **ChatRevenueTransactionTypeFragmentRefund** *(chatRevenueTransactionTypeFragmentRefund)* - child of ChatRevenueTransactionType
 ///
-/// Describes a refund for failed withdrawal of earnings through Fragment.
+/// Describes a refund for a failed withdrawal of earnings through Fragment.
 ///
 /// * [refundDate]: Point in time (Unix timestamp) when the transaction was refunded.
 final class ChatRevenueTransactionTypeFragmentRefund
     extends ChatRevenueTransactionType {
   /// **ChatRevenueTransactionTypeFragmentRefund** *(chatRevenueTransactionTypeFragmentRefund)* - child of ChatRevenueTransactionType
   ///
-  /// Describes a refund for failed withdrawal of earnings through Fragment.
+  /// Describes a refund for a failed withdrawal of earnings through Fragment.
   ///
   /// * [refundDate]: Point in time (Unix timestamp) when the transaction was refunded.
   const ChatRevenueTransactionTypeFragmentRefund({

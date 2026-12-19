@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [paletteColors]: The list of 1-2 colors in RGB format, describing the colors, as expected to be shown in the color palette settings.
 /// * [backgroundColors]: The list of 1-2 colors in RGB format, describing the colors, as expected to be used for the profile photo background.
-/// * [storyColors]: The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around profile photo.
+/// * [storyColors]: The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo.
 final class ProfileAccentColors extends TdObject {
   /// **ProfileAccentColors** *(profileAccentColors)* - basic class
   ///
@@ -14,7 +14,7 @@ final class ProfileAccentColors extends TdObject {
   ///
   /// * [paletteColors]: The list of 1-2 colors in RGB format, describing the colors, as expected to be shown in the color palette settings.
   /// * [backgroundColors]: The list of 1-2 colors in RGB format, describing the colors, as expected to be used for the profile photo background.
-  /// * [storyColors]: The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around profile photo.
+  /// * [storyColors]: The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo.
   const ProfileAccentColors({
     required this.paletteColors,
     required this.backgroundColors,
@@ -27,7 +27,7 @@ final class ProfileAccentColors extends TdObject {
   /// The list of 1-2 colors in RGB format, describing the colors, as expected to be used for the profile photo background
   final List<int> backgroundColors;
 
-  /// The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around profile photo
+  /// The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo
   final List<int> storyColors;
 
   /// Parse from a json
@@ -57,7 +57,7 @@ final class ProfileAccentColors extends TdObject {
   /// Properties:
   /// * [palette_colors]: The list of 1-2 colors in RGB format, describing the colors, as expected to be shown in the color palette settings
   /// * [background_colors]: The list of 1-2 colors in RGB format, describing the colors, as expected to be used for the profile photo background
-  /// * [story_colors]: The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around profile photo
+  /// * [story_colors]: The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo
   ProfileAccentColors copyWith({
     List<int>? paletteColors,
     List<int>? backgroundColors,

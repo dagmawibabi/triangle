@@ -8,8 +8,8 @@ part of '../tdapi.dart';
 /// * [customEmojiId]: Identifier of the custom emoji corresponding to the style; 0 if none.
 /// * [title]: Title of the style in the user application's language.
 /// * [isCustom]: True, if the style is created by a user.
-/// * [isCreator]: True, if the user is creator of the style.
-/// * [installCount]: Number of users that installed the style; for created custom styles only; 0 if unknown.
+/// * [isCreator]: True, if the user is the creator of the style.
+/// * [installCount]: Number of users who installed the style; for created custom styles only; 0 if unknown.
 /// * [prompt]: Prompt of the style; for created custom styles only.
 /// * [creatorUserId]: User identifier of the creator of the style; 0 if none or unknown.
 /// * [englishExample]: Example of the style usage in English; may be null if unknown *(optional)*.
@@ -22,8 +22,8 @@ final class TextCompositionStyle extends TdObject {
   /// * [customEmojiId]: Identifier of the custom emoji corresponding to the style; 0 if none.
   /// * [title]: Title of the style in the user application's language.
   /// * [isCustom]: True, if the style is created by a user.
-  /// * [isCreator]: True, if the user is creator of the style.
-  /// * [installCount]: Number of users that installed the style; for created custom styles only; 0 if unknown.
+  /// * [isCreator]: True, if the user is the creator of the style.
+  /// * [installCount]: Number of users who installed the style; for created custom styles only; 0 if unknown.
   /// * [prompt]: Prompt of the style; for created custom styles only.
   /// * [creatorUserId]: User identifier of the creator of the style; 0 if none or unknown.
   /// * [englishExample]: Example of the style usage in English; may be null if unknown *(optional)*.
@@ -53,10 +53,10 @@ final class TextCompositionStyle extends TdObject {
   /// True, if the style is created by a user
   final bool isCustom;
 
-  /// True, if the user is creator of the style
+  /// True, if the user is the creator of the style
   final bool isCreator;
 
-  /// Number of users that installed the style; for created custom styles only; 0 if unknown
+  /// Number of users who installed the style; for created custom styles only; 0 if unknown
   final int installCount;
 
   /// Prompt of the style; for created custom styles only
@@ -120,8 +120,8 @@ final class TextCompositionStyle extends TdObject {
   /// * [custom_emoji_id]: Identifier of the custom emoji corresponding to the style; 0 if none
   /// * [title]: Title of the style in the user application's language
   /// * [is_custom]: True, if the style is created by a user
-  /// * [is_creator]: True, if the user is creator of the style
-  /// * [install_count]: Number of users that installed the style; for created custom styles only; 0 if unknown
+  /// * [is_creator]: True, if the user is the creator of the style
+  /// * [install_count]: Number of users who installed the style; for created custom styles only; 0 if unknown
   /// * [prompt]: Prompt of the style; for created custom styles only
   /// * [creator_user_id]: User identifier of the creator of the style; 0 if none or unknown
   /// * [english_example]: Example of the style usage in English; may be null if unknown

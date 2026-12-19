@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetMessageAuthor** *(getMessageAuthor)* - TDLib function
 ///
-/// Returns information about actual author of a message sent on behalf of a channel. The method can be called if messageProperties.can_get_author == true.
+/// Returns information about the actual author of a message sent on behalf of a channel. The method can be called if messageProperties.can_get_author == true.
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Identifier of the message.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetMessageAuthor extends TdFunction {
   /// **GetMessageAuthor** *(getMessageAuthor)* - TDLib function
   ///
-  /// Returns information about actual author of a message sent on behalf of a channel. The method can be called if messageProperties.can_get_author == true.
+  /// Returns information about the actual author of a message sent on behalf of a channel. The method can be called if messageProperties.can_get_author == true.
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Identifier of the message.

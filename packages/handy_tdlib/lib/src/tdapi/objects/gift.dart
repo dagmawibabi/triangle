@@ -8,19 +8,20 @@ part of '../tdapi.dart';
 /// * [publisherChatId]: Identifier of the chat that published the gift; 0 if none.
 /// * [sticker]: The sticker representing the gift.
 /// * [starCount]: Number of Telegram Stars that must be paid for the gift.
-/// * [defaultSellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default. If the gift was paid with just bought Telegram Stars, then full value can be claimed.
+/// * [defaultSellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default.. If the gift was paid for with just bought Telegram Stars, then the full value can be claimed.
 /// * [upgradeStarCount]: Number of Telegram Stars that must be paid to upgrade the gift; 0 if upgrade isn't possible.
 /// * [upgradeVariantCount]: Number of unique gift variants that are available for the upgraded gift; 0 if unknown.
 /// * [hasColors]: True, if the gift can be used to customize the user's name, and backgrounds of profile photo, reply header, and link preview.
 /// * [isForBirthday]: True, if the gift is a birthday gift.
 /// * [isPremium]: True, if the gift can be bought only by Telegram Premium subscribers.
-/// * [auctionInfo]: Information about the auction on which the gift can be purchased; may be null if the gift can be purchased directly *(optional)*.
-/// * [nextSendDate]: Point in time (Unix timestamp) when the gift can be sent next time by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason, why the gift can't be sent now.
+/// * [isNew]: True, if the gift is new and must be marked with a "NEW" badge.
+/// * [auctionInfo]: Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly *(optional)*.
+/// * [nextSendDate]: Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now.
 /// * [userLimits]: Number of times the gift can be purchased by the current user; may be null if not limited *(optional)*.
 /// * [overallLimits]: Number of times the gift can be purchased by all users; may be null if not limited *(optional)*.
 /// * [background]: Background of the gift; may be null if the gift has no background *(optional)*.
-/// * [firstSendDate]: Point in time (Unix timestamp) when the gift was sent for the first time; for sold out gifts only.
-/// * [lastSendDate]: Point in time (Unix timestamp) when the gift was sent for the last time; for sold out gifts only.
+/// * [firstSendDate]: Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only.
+/// * [lastSendDate]: Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only.
 final class Gift extends TdObject {
   /// **Gift** *(gift)* - basic class
   ///
@@ -30,19 +31,20 @@ final class Gift extends TdObject {
   /// * [publisherChatId]: Identifier of the chat that published the gift; 0 if none.
   /// * [sticker]: The sticker representing the gift.
   /// * [starCount]: Number of Telegram Stars that must be paid for the gift.
-  /// * [defaultSellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default. If the gift was paid with just bought Telegram Stars, then full value can be claimed.
+  /// * [defaultSellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default.. If the gift was paid for with just bought Telegram Stars, then the full value can be claimed.
   /// * [upgradeStarCount]: Number of Telegram Stars that must be paid to upgrade the gift; 0 if upgrade isn't possible.
   /// * [upgradeVariantCount]: Number of unique gift variants that are available for the upgraded gift; 0 if unknown.
   /// * [hasColors]: True, if the gift can be used to customize the user's name, and backgrounds of profile photo, reply header, and link preview.
   /// * [isForBirthday]: True, if the gift is a birthday gift.
   /// * [isPremium]: True, if the gift can be bought only by Telegram Premium subscribers.
-  /// * [auctionInfo]: Information about the auction on which the gift can be purchased; may be null if the gift can be purchased directly *(optional)*.
-  /// * [nextSendDate]: Point in time (Unix timestamp) when the gift can be sent next time by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason, why the gift can't be sent now.
+  /// * [isNew]: True, if the gift is new and must be marked with a "NEW" badge.
+  /// * [auctionInfo]: Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly *(optional)*.
+  /// * [nextSendDate]: Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now.
   /// * [userLimits]: Number of times the gift can be purchased by the current user; may be null if not limited *(optional)*.
   /// * [overallLimits]: Number of times the gift can be purchased by all users; may be null if not limited *(optional)*.
   /// * [background]: Background of the gift; may be null if the gift has no background *(optional)*.
-  /// * [firstSendDate]: Point in time (Unix timestamp) when the gift was sent for the first time; for sold out gifts only.
-  /// * [lastSendDate]: Point in time (Unix timestamp) when the gift was sent for the last time; for sold out gifts only.
+  /// * [firstSendDate]: Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only.
+  /// * [lastSendDate]: Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only.
   const Gift({
     required this.id,
     required this.publisherChatId,
@@ -54,6 +56,7 @@ final class Gift extends TdObject {
     required this.hasColors,
     required this.isForBirthday,
     required this.isPremium,
+    required this.isNew,
     this.auctionInfo,
     required this.nextSendDate,
     this.userLimits,
@@ -75,7 +78,7 @@ final class Gift extends TdObject {
   /// Number of Telegram Stars that must be paid for the gift
   final int starCount;
 
-  /// Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default. If the gift was paid with just bought Telegram Stars, then full value can be claimed
+  /// Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default.. If the gift was paid for with just bought Telegram Stars, then the full value can be claimed
   final int defaultSellStarCount;
 
   /// Number of Telegram Stars that must be paid to upgrade the gift; 0 if upgrade isn't possible
@@ -93,10 +96,13 @@ final class Gift extends TdObject {
   /// True, if the gift can be bought only by Telegram Premium subscribers
   final bool isPremium;
 
-  /// Information about the auction on which the gift can be purchased; may be null if the gift can be purchased directly
+  /// True, if the gift is new and must be marked with a "NEW" badge
+  final bool isNew;
+
+  /// Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly
   final GiftAuction? auctionInfo;
 
-  /// Point in time (Unix timestamp) when the gift can be sent next time by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason, why the gift can't be sent now
+  /// Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now
   final int nextSendDate;
 
   /// Number of times the gift can be purchased by the current user; may be null if not limited
@@ -108,10 +114,10 @@ final class Gift extends TdObject {
   /// Background of the gift; may be null if the gift has no background
   final GiftBackground? background;
 
-  /// Point in time (Unix timestamp) when the gift was sent for the first time; for sold out gifts only
+  /// Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only
   final int firstSendDate;
 
-  /// Point in time (Unix timestamp) when the gift was sent for the last time; for sold out gifts only
+  /// Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only
   final int lastSendDate;
 
   /// Parse from a json
@@ -126,6 +132,7 @@ final class Gift extends TdObject {
         hasColors: json['has_colors'],
         isForBirthday: json['is_for_birthday'],
         isPremium: json['is_premium'],
+        isNew: json['is_new'],
         auctionInfo: json['auction_info'] == null
             ? null
             : GiftAuction.fromJson(json['auction_info']),
@@ -158,6 +165,7 @@ final class Gift extends TdObject {
       "has_colors": hasColors,
       "is_for_birthday": isForBirthday,
       "is_premium": isPremium,
+      "is_new": isNew,
       "auction_info": auctionInfo?.toJson(),
       "next_send_date": nextSendDate,
       "user_limits": userLimits?.toJson(),
@@ -175,19 +183,20 @@ final class Gift extends TdObject {
   /// * [publisher_chat_id]: Identifier of the chat that published the gift; 0 if none
   /// * [sticker]: The sticker representing the gift
   /// * [star_count]: Number of Telegram Stars that must be paid for the gift
-  /// * [default_sell_star_count]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default. If the gift was paid with just bought Telegram Stars, then full value can be claimed
+  /// * [default_sell_star_count]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift by default.. If the gift was paid for with just bought Telegram Stars, then the full value can be claimed
   /// * [upgrade_star_count]: Number of Telegram Stars that must be paid to upgrade the gift; 0 if upgrade isn't possible
   /// * [upgrade_variant_count]: Number of unique gift variants that are available for the upgraded gift; 0 if unknown
   /// * [has_colors]: True, if the gift can be used to customize the user's name, and backgrounds of profile photo, reply header, and link preview
   /// * [is_for_birthday]: True, if the gift is a birthday gift
   /// * [is_premium]: True, if the gift can be bought only by Telegram Premium subscribers
-  /// * [auction_info]: Information about the auction on which the gift can be purchased; may be null if the gift can be purchased directly
-  /// * [next_send_date]: Point in time (Unix timestamp) when the gift can be sent next time by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason, why the gift can't be sent now
+  /// * [is_new]: True, if the gift is new and must be marked with a "NEW" badge
+  /// * [auction_info]: Information about the auction at which the gift can be purchased; may be null if the gift can be purchased directly
+  /// * [next_send_date]: Point in time (Unix timestamp) when the gift can next be sent by the current user; may be 0 or a date in the past.. If the date is in the future, then call canSendGift to get the reason why the gift can't be sent now
   /// * [user_limits]: Number of times the gift can be purchased by the current user; may be null if not limited
   /// * [overall_limits]: Number of times the gift can be purchased by all users; may be null if not limited
   /// * [background]: Background of the gift; may be null if the gift has no background
-  /// * [first_send_date]: Point in time (Unix timestamp) when the gift was sent for the first time; for sold out gifts only
-  /// * [last_send_date]: Point in time (Unix timestamp) when the gift was sent for the last time; for sold out gifts only
+  /// * [first_send_date]: Point in time (Unix timestamp) when the gift was sent for the first time; for sold-out gifts only
+  /// * [last_send_date]: Point in time (Unix timestamp) when the gift was sent for the last time; for sold-out gifts only
   Gift copyWith({
     int? id,
     int? publisherChatId,
@@ -199,6 +208,7 @@ final class Gift extends TdObject {
     bool? hasColors,
     bool? isForBirthday,
     bool? isPremium,
+    bool? isNew,
     GiftAuction? auctionInfo,
     int? nextSendDate,
     GiftPurchaseLimits? userLimits,
@@ -218,6 +228,7 @@ final class Gift extends TdObject {
         hasColors: hasColors ?? this.hasColors,
         isForBirthday: isForBirthday ?? this.isForBirthday,
         isPremium: isPremium ?? this.isPremium,
+        isNew: isNew ?? this.isNew,
         auctionInfo: auctionInfo ?? this.auctionInfo,
         nextSendDate: nextSendDate ?? this.nextSendDate,
         userLimits: userLimits ?? this.userLimits,

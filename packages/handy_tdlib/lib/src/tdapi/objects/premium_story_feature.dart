@@ -180,12 +180,12 @@ final class PremiumStoryFeaturePermanentViewsHistory
 
 /// **PremiumStoryFeatureCustomExpirationDuration** *(premiumStoryFeatureCustomExpirationDuration)* - child of PremiumStoryFeature
 ///
-/// The ability to set custom expiration duration for stories.
+/// The ability to set a custom expiration duration for stories.
 final class PremiumStoryFeatureCustomExpirationDuration
     extends PremiumStoryFeature {
   /// **PremiumStoryFeatureCustomExpirationDuration** *(premiumStoryFeatureCustomExpirationDuration)* - child of PremiumStoryFeature
   ///
-  /// The ability to set custom expiration duration for stories.
+  /// The ability to set a custom expiration duration for stories.
   const PremiumStoryFeatureCustomExpirationDuration();
 
   /// Parse from a json
@@ -259,11 +259,11 @@ final class PremiumStoryFeatureSaveStories extends PremiumStoryFeature {
 
 /// **PremiumStoryFeatureLinksAndFormatting** *(premiumStoryFeatureLinksAndFormatting)* - child of PremiumStoryFeature
 ///
-/// The ability to use links and formatting in story caption, and use inputStoryAreaTypeLink areas.
+/// The ability to use links and formatting in story captions and to use inputStoryAreaTypeLink areas.
 final class PremiumStoryFeatureLinksAndFormatting extends PremiumStoryFeature {
   /// **PremiumStoryFeatureLinksAndFormatting** *(premiumStoryFeatureLinksAndFormatting)* - child of PremiumStoryFeature
   ///
-  /// The ability to use links and formatting in story caption, and use inputStoryAreaTypeLink areas.
+  /// The ability to use links and formatting in story captions and to use inputStoryAreaTypeLink areas.
   const PremiumStoryFeatureLinksAndFormatting();
 
   /// Parse from a json

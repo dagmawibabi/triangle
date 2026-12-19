@@ -4,17 +4,17 @@ part of '../tdapi.dart';
 ///
 /// Contains auto-download settings presets for the current user.
 ///
-/// * [low]: Preset with lowest settings; expected to be used by default when roaming.
+/// * [low]: Preset with the lowest settings; expected to be used by default when roaming.
 /// * [medium]: Preset with medium settings; expected to be used by default when using mobile data.
-/// * [high]: Preset with highest settings; expected to be used by default when connected on Wi-Fi.
+/// * [high]: Preset with the highest settings; expected to be used by default when connected on Wi-Fi.
 final class AutoDownloadSettingsPresets extends TdObject {
   /// **AutoDownloadSettingsPresets** *(autoDownloadSettingsPresets)* - basic class
   ///
   /// Contains auto-download settings presets for the current user.
   ///
-  /// * [low]: Preset with lowest settings; expected to be used by default when roaming.
+  /// * [low]: Preset with the lowest settings; expected to be used by default when roaming.
   /// * [medium]: Preset with medium settings; expected to be used by default when using mobile data.
-  /// * [high]: Preset with highest settings; expected to be used by default when connected on Wi-Fi.
+  /// * [high]: Preset with the highest settings; expected to be used by default when connected on Wi-Fi.
   const AutoDownloadSettingsPresets({
     required this.low,
     required this.medium,
@@ -23,13 +23,13 @@ final class AutoDownloadSettingsPresets extends TdObject {
     this.clientId,
   });
 
-  /// Preset with lowest settings; expected to be used by default when roaming
+  /// Preset with the lowest settings; expected to be used by default when roaming
   final AutoDownloadSettings low;
 
   /// Preset with medium settings; expected to be used by default when using mobile data
   final AutoDownloadSettings medium;
 
-  /// Preset with highest settings; expected to be used by default when connected on Wi-Fi
+  /// Preset with the highest settings; expected to be used by default when connected on Wi-Fi
   final AutoDownloadSettings high;
 
   /// [extra] callback sign
@@ -64,9 +64,9 @@ final class AutoDownloadSettingsPresets extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [low]: Preset with lowest settings; expected to be used by default when roaming
+  /// * [low]: Preset with the lowest settings; expected to be used by default when roaming
   /// * [medium]: Preset with medium settings; expected to be used by default when using mobile data
-  /// * [high]: Preset with highest settings; expected to be used by default when connected on Wi-Fi
+  /// * [high]: Preset with the highest settings; expected to be used by default when connected on Wi-Fi
   AutoDownloadSettingsPresets copyWith({
     AutoDownloadSettings? low,
     AutoDownloadSettings? medium,

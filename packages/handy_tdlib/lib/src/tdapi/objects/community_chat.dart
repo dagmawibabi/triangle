@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Describes a chat in a community.
 ///
 /// * [chatId]: Identifier of the chat in the community.
-/// * [canViewHistory]: True, if message history of the chat can be viewed.
+/// * [canViewHistory]: True, if the message history of the chat can be viewed.
 /// * [isHidden]: True, if the chat is hidden in the list of community chats; for community administrators only.
 final class CommunityChat extends TdObject {
   /// **CommunityChat** *(communityChat)* - basic class
@@ -13,7 +13,7 @@ final class CommunityChat extends TdObject {
   /// Describes a chat in a community.
   ///
   /// * [chatId]: Identifier of the chat in the community.
-  /// * [canViewHistory]: True, if message history of the chat can be viewed.
+  /// * [canViewHistory]: True, if the message history of the chat can be viewed.
   /// * [isHidden]: True, if the chat is hidden in the list of community chats; for community administrators only.
   const CommunityChat({
     required this.chatId,
@@ -24,7 +24,7 @@ final class CommunityChat extends TdObject {
   /// Identifier of the chat in the community
   final int chatId;
 
-  /// True, if message history of the chat can be viewed
+  /// True, if the message history of the chat can be viewed
   final bool canViewHistory;
 
   /// True, if the chat is hidden in the list of community chats; for community administrators only
@@ -52,7 +52,7 @@ final class CommunityChat extends TdObject {
   ///
   /// Properties:
   /// * [chat_id]: Identifier of the chat in the community
-  /// * [can_view_history]: True, if message history of the chat can be viewed
+  /// * [can_view_history]: True, if the message history of the chat can be viewed
   /// * [is_hidden]: True, if the chat is hidden in the list of community chats; for community administrators only
   CommunityChat copyWith({
     int? chatId,

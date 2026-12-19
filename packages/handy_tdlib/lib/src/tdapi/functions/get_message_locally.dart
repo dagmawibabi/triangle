@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetMessageLocally** *(getMessageLocally)* - TDLib function
 ///
-/// Returns information about a message, if it is available without sending network request. Returns a 404 error if message isn't available locally. This is an offline method.
+/// Returns information about a message if it is available without sending a network request. Returns a 404 error if the message isn't available locally. This is an offline method.
 ///
 /// * [chatId]: Identifier of the chat the message belongs to.
 /// * [messageId]: Identifier of the message to get.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetMessageLocally extends TdFunction {
   /// **GetMessageLocally** *(getMessageLocally)* - TDLib function
   ///
-  /// Returns information about a message, if it is available without sending network request. Returns a 404 error if message isn't available locally. This is an offline method.
+  /// Returns information about a message if it is available without sending a network request. Returns a 404 error if the message isn't available locally. This is an offline method.
   ///
   /// * [chatId]: Identifier of the chat the message belongs to.
   /// * [messageId]: Identifier of the message to get.

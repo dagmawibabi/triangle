@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [personalPhoto]: User profile photo set by the current user for the contact; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos *(optional)*.
 /// * [photo]: User profile photo; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and personal_photo is null, then it is the same photo as in user.profile_photo and chat.photo *(optional)*.
 /// * [publicPhoto]: User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and both photo and personal_photo are null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos *(optional)*.
-/// * [communityId]: Identifier of the community to which chat with the bot was added; for bots only.
+/// * [communityId]: Identifier of the community to which the bot was added; 0 if none.
 /// * [blockList]: Block list to which the user is added; may be null if none *(optional)*.
 /// * [canBeCalled]: True, if the user can be called.
 /// * [supportsVideoCalls]: True, if a video call can be created with the user.
@@ -16,23 +16,23 @@ part of '../tdapi.dart';
 /// * [hasRestrictedVoiceAndVideoNoteMessages]: True, if voice and video notes can't be sent or forwarded to the user.
 /// * [hasPostedToProfileStories]: True, if the user has posted to profile stories.
 /// * [hasSponsoredMessagesEnabled]: True, if the user always enabled sponsored messages; known only for the current user.
-/// * [needPhoneNumberPrivacyException]: True, if the current user needs to explicitly allow to share their phone number with the user when the method addContact is used.
-/// * [setChatBackground]: True, if the user set chat background for both chat users and it wasn't reverted yet.
+/// * [needPhoneNumberPrivacyException]: True, if the current user needs to explicitly allow sharing their phone number with the user when the method addContact is used.
+/// * [setChatBackground]: True, if the user set the chat background for both chat users and it hasn't been reverted yet.
 /// * [usesUnofficialApp]: True, if the user uses an unofficial application that poses a security risk.
 /// * [bio]: A short user bio; may be null for bots *(optional)*.
 /// * [birthdate]: Birthdate of the user; may be null if unknown *(optional)*.
 /// * [personalChatId]: Identifier of the personal chat of the user; 0 if none.
-/// * [giftCount]: Number of saved to profile gifts for other users or the total number of received gifts for the current user.
-/// * [groupInCommonCount]: Number of group chats where both the other user and the current user are a member; 0 for the current user.
+/// * [giftCount]: Number of gifts saved to the profile for other users or the total number of received gifts for the current user.
+/// * [groupInCommonCount]: Number of group chats where both the other user and the current user are members; 0 for the current user.
 /// * [incomingPaidMessageStarCount]: Number of Telegram Stars that must be paid by the user for each sent message to the current user.
 /// * [outgoingPaidMessageStarCount]: Number of Telegram Stars that must be paid by the current user for each sent message to the user.
 /// * [giftSettings]: Settings for gift receiving for the user.
-/// * [botVerification]: Information about verification status of the user provided by a bot; may be null if none or unknown *(optional)*.
+/// * [botVerification]: Information about the verification status of the user provided by a bot; may be null if none or unknown *(optional)*.
 /// * [mainProfileTab]: The main tab chosen by the user; may be null if not chosen manually *(optional)*.
 /// * [firstProfileAudio]: The first audio file added to the user's profile; may be null if none *(optional)*.
 /// * [rating]: The current rating of the user; may be null if none *(optional)*.
 /// * [pendingRating]: The rating of the user after the next change; may be null if the user isn't the current user or there are no pending rating changes *(optional)*.
-/// * [pendingRatingDate]: Unix timestamp when rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes.
+/// * [pendingRatingDate]: Unix timestamp when the rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes.
 /// * [note]: Note added to the user's contact; may be null if none *(optional)*.
 /// * [tonWalletCard]: TON wallet card of the user; may be null if none *(optional)*.
 /// * [shareTheme]: Theme of the screen for sharing a link to the user; may be null if the default theme is used *(optional)*.
@@ -46,7 +46,7 @@ final class UserFullInfo extends TdObject {
   /// * [personalPhoto]: User profile photo set by the current user for the contact; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos *(optional)*.
   /// * [photo]: User profile photo; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and personal_photo is null, then it is the same photo as in user.profile_photo and chat.photo *(optional)*.
   /// * [publicPhoto]: User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and both photo and personal_photo are null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos *(optional)*.
-  /// * [communityId]: Identifier of the community to which chat with the bot was added; for bots only.
+  /// * [communityId]: Identifier of the community to which the bot was added; 0 if none.
   /// * [blockList]: Block list to which the user is added; may be null if none *(optional)*.
   /// * [canBeCalled]: True, if the user can be called.
   /// * [supportsVideoCalls]: True, if a video call can be created with the user.
@@ -55,23 +55,23 @@ final class UserFullInfo extends TdObject {
   /// * [hasRestrictedVoiceAndVideoNoteMessages]: True, if voice and video notes can't be sent or forwarded to the user.
   /// * [hasPostedToProfileStories]: True, if the user has posted to profile stories.
   /// * [hasSponsoredMessagesEnabled]: True, if the user always enabled sponsored messages; known only for the current user.
-  /// * [needPhoneNumberPrivacyException]: True, if the current user needs to explicitly allow to share their phone number with the user when the method addContact is used.
-  /// * [setChatBackground]: True, if the user set chat background for both chat users and it wasn't reverted yet.
+  /// * [needPhoneNumberPrivacyException]: True, if the current user needs to explicitly allow sharing their phone number with the user when the method addContact is used.
+  /// * [setChatBackground]: True, if the user set the chat background for both chat users and it hasn't been reverted yet.
   /// * [usesUnofficialApp]: True, if the user uses an unofficial application that poses a security risk.
   /// * [bio]: A short user bio; may be null for bots *(optional)*.
   /// * [birthdate]: Birthdate of the user; may be null if unknown *(optional)*.
   /// * [personalChatId]: Identifier of the personal chat of the user; 0 if none.
-  /// * [giftCount]: Number of saved to profile gifts for other users or the total number of received gifts for the current user.
-  /// * [groupInCommonCount]: Number of group chats where both the other user and the current user are a member; 0 for the current user.
+  /// * [giftCount]: Number of gifts saved to the profile for other users or the total number of received gifts for the current user.
+  /// * [groupInCommonCount]: Number of group chats where both the other user and the current user are members; 0 for the current user.
   /// * [incomingPaidMessageStarCount]: Number of Telegram Stars that must be paid by the user for each sent message to the current user.
   /// * [outgoingPaidMessageStarCount]: Number of Telegram Stars that must be paid by the current user for each sent message to the user.
   /// * [giftSettings]: Settings for gift receiving for the user.
-  /// * [botVerification]: Information about verification status of the user provided by a bot; may be null if none or unknown *(optional)*.
+  /// * [botVerification]: Information about the verification status of the user provided by a bot; may be null if none or unknown *(optional)*.
   /// * [mainProfileTab]: The main tab chosen by the user; may be null if not chosen manually *(optional)*.
   /// * [firstProfileAudio]: The first audio file added to the user's profile; may be null if none *(optional)*.
   /// * [rating]: The current rating of the user; may be null if none *(optional)*.
   /// * [pendingRating]: The rating of the user after the next change; may be null if the user isn't the current user or there are no pending rating changes *(optional)*.
-  /// * [pendingRatingDate]: Unix timestamp when rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes.
+  /// * [pendingRatingDate]: Unix timestamp when the rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes.
   /// * [note]: Note added to the user's contact; may be null if none *(optional)*.
   /// * [tonWalletCard]: TON wallet card of the user; may be null if none *(optional)*.
   /// * [shareTheme]: Theme of the screen for sharing a link to the user; may be null if the default theme is used *(optional)*.
@@ -125,7 +125,7 @@ final class UserFullInfo extends TdObject {
   /// User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and both photo and personal_photo are null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos
   final ChatPhoto? publicPhoto;
 
-  /// Identifier of the community to which chat with the bot was added; for bots only
+  /// Identifier of the community to which the bot was added; 0 if none
   final int communityId;
 
   /// Block list to which the user is added; may be null if none
@@ -152,10 +152,10 @@ final class UserFullInfo extends TdObject {
   /// True, if the user always enabled sponsored messages; known only for the current user
   final bool hasSponsoredMessagesEnabled;
 
-  /// True, if the current user needs to explicitly allow to share their phone number with the user when the method addContact is used
+  /// True, if the current user needs to explicitly allow sharing their phone number with the user when the method addContact is used
   final bool needPhoneNumberPrivacyException;
 
-  /// True, if the user set chat background for both chat users and it wasn't reverted yet
+  /// True, if the user set the chat background for both chat users and it hasn't been reverted yet
   final bool setChatBackground;
 
   /// True, if the user uses an unofficial application that poses a security risk
@@ -170,10 +170,10 @@ final class UserFullInfo extends TdObject {
   /// Identifier of the personal chat of the user; 0 if none
   final int personalChatId;
 
-  /// Number of saved to profile gifts for other users or the total number of received gifts for the current user
+  /// Number of gifts saved to the profile for other users or the total number of received gifts for the current user
   final int giftCount;
 
-  /// Number of group chats where both the other user and the current user are a member; 0 for the current user
+  /// Number of group chats where both the other user and the current user are members; 0 for the current user
   final int groupInCommonCount;
 
   /// Number of Telegram Stars that must be paid by the user for each sent message to the current user
@@ -185,7 +185,7 @@ final class UserFullInfo extends TdObject {
   /// Settings for gift receiving for the user
   final GiftSettings giftSettings;
 
-  /// Information about verification status of the user provided by a bot; may be null if none or unknown
+  /// Information about the verification status of the user provided by a bot; may be null if none or unknown
   final BotVerification? botVerification;
 
   /// The main tab chosen by the user; may be null if not chosen manually
@@ -200,7 +200,7 @@ final class UserFullInfo extends TdObject {
   /// The rating of the user after the next change; may be null if the user isn't the current user or there are no pending rating changes
   final UserRating? pendingRating;
 
-  /// Unix timestamp when rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes
+  /// Unix timestamp when the rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes
   final int pendingRatingDate;
 
   /// Note added to the user's contact; may be null if none
@@ -235,7 +235,7 @@ final class UserFullInfo extends TdObject {
         publicPhoto: json['public_photo'] == null
             ? null
             : ChatPhoto.fromJson(json['public_photo']),
-        communityId: json['community_id'],
+        communityId: json['community_id'] ?? 0,
         blockList: json['block_list'] == null
             ? null
             : BlockList.fromJson(json['block_list']),
@@ -343,7 +343,7 @@ final class UserFullInfo extends TdObject {
   /// * [personal_photo]: User profile photo set by the current user for the contact; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos
   /// * [photo]: User profile photo; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and personal_photo is null, then it is the same photo as in user.profile_photo and chat.photo
   /// * [public_photo]: User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profile_photo is null, then the photo is empty; otherwise, it is unknown.. If non-null and both photo and personal_photo are null, then it is the same photo as in user.profile_photo and chat.photo. This photo isn't returned in the list of user photos
-  /// * [community_id]: Identifier of the community to which chat with the bot was added; for bots only
+  /// * [community_id]: Identifier of the community to which the bot was added; 0 if none
   /// * [block_list]: Block list to which the user is added; may be null if none
   /// * [can_be_called]: True, if the user can be called
   /// * [supports_video_calls]: True, if a video call can be created with the user
@@ -352,23 +352,23 @@ final class UserFullInfo extends TdObject {
   /// * [has_restricted_voice_and_video_note_messages]: True, if voice and video notes can't be sent or forwarded to the user
   /// * [has_posted_to_profile_stories]: True, if the user has posted to profile stories
   /// * [has_sponsored_messages_enabled]: True, if the user always enabled sponsored messages; known only for the current user
-  /// * [need_phone_number_privacy_exception]: True, if the current user needs to explicitly allow to share their phone number with the user when the method addContact is used
-  /// * [set_chat_background]: True, if the user set chat background for both chat users and it wasn't reverted yet
+  /// * [need_phone_number_privacy_exception]: True, if the current user needs to explicitly allow sharing their phone number with the user when the method addContact is used
+  /// * [set_chat_background]: True, if the user set the chat background for both chat users and it hasn't been reverted yet
   /// * [uses_unofficial_app]: True, if the user uses an unofficial application that poses a security risk
   /// * [bio]: A short user bio; may be null for bots
   /// * [birthdate]: Birthdate of the user; may be null if unknown
   /// * [personal_chat_id]: Identifier of the personal chat of the user; 0 if none
-  /// * [gift_count]: Number of saved to profile gifts for other users or the total number of received gifts for the current user
-  /// * [group_in_common_count]: Number of group chats where both the other user and the current user are a member; 0 for the current user
+  /// * [gift_count]: Number of gifts saved to the profile for other users or the total number of received gifts for the current user
+  /// * [group_in_common_count]: Number of group chats where both the other user and the current user are members; 0 for the current user
   /// * [incoming_paid_message_star_count]: Number of Telegram Stars that must be paid by the user for each sent message to the current user
   /// * [outgoing_paid_message_star_count]: Number of Telegram Stars that must be paid by the current user for each sent message to the user
   /// * [gift_settings]: Settings for gift receiving for the user
-  /// * [bot_verification]: Information about verification status of the user provided by a bot; may be null if none or unknown
+  /// * [bot_verification]: Information about the verification status of the user provided by a bot; may be null if none or unknown
   /// * [main_profile_tab]: The main tab chosen by the user; may be null if not chosen manually
   /// * [first_profile_audio]: The first audio file added to the user's profile; may be null if none
   /// * [rating]: The current rating of the user; may be null if none
   /// * [pending_rating]: The rating of the user after the next change; may be null if the user isn't the current user or there are no pending rating changes
-  /// * [pending_rating_date]: Unix timestamp when rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes
+  /// * [pending_rating_date]: Unix timestamp when the rating of the user will change to pending_rating; 0 if the user isn't the current user or there are no pending rating changes
   /// * [note]: Note added to the user's contact; may be null if none
   /// * [ton_wallet_card]: TON wallet card of the user; may be null if none
   /// * [share_theme]: Theme of the screen for sharing a link to the user; may be null if the default theme is used

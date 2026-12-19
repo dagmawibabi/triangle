@@ -94,7 +94,7 @@ final class TonConnectManifestPending extends TonConnectManifest {
 ///
 /// * [url]: URL of the dApp.
 /// * [name]: Name of the dApp.
-/// * [icon]: App icon in PNG or ICO format.
+/// * [icon]: App icon in PNG or ICO format; may be null if the dApp has no icon *(optional)*.
 final class TonConnectManifestInfo extends TonConnectManifest {
   /// **TonConnectManifestInfo** *(tonConnectManifestInfo)* - child of TonConnectManifest
   ///
@@ -102,11 +102,11 @@ final class TonConnectManifestInfo extends TonConnectManifest {
   ///
   /// * [url]: URL of the dApp.
   /// * [name]: Name of the dApp.
-  /// * [icon]: App icon in PNG or ICO format.
+  /// * [icon]: App icon in PNG or ICO format; may be null if the dApp has no icon *(optional)*.
   const TonConnectManifestInfo({
     required this.url,
     required this.name,
-    required this.icon,
+    this.icon,
   });
 
   /// URL of the dApp
@@ -115,15 +115,15 @@ final class TonConnectManifestInfo extends TonConnectManifest {
   /// Name of the dApp
   final String name;
 
-  /// App icon in PNG or ICO format
-  final Document icon;
+  /// App icon in PNG or ICO format; may be null if the dApp has no icon
+  final Document? icon;
 
   /// Parse from a json
   factory TonConnectManifestInfo.fromJson(Map<String, dynamic> json) =>
       TonConnectManifestInfo(
         url: json['url'],
         name: json['name'],
-        icon: Document.fromJson(json['icon']),
+        icon: json['icon'] == null ? null : Document.fromJson(json['icon']),
       );
 
   /// Convert model to TDLib JSON format
@@ -133,7 +133,7 @@ final class TonConnectManifestInfo extends TonConnectManifest {
       "@type": defaultObjectId,
       "url": url,
       "name": name,
-      "icon": icon.toJson(),
+      "icon": icon?.toJson(),
     };
   }
 
@@ -142,7 +142,7 @@ final class TonConnectManifestInfo extends TonConnectManifest {
   /// Properties:
   /// * [url]: URL of the dApp
   /// * [name]: Name of the dApp
-  /// * [icon]: App icon in PNG or ICO format
+  /// * [icon]: App icon in PNG or ICO format; may be null if the dApp has no icon
   @override
   TonConnectManifestInfo copyWith({
     String? url,

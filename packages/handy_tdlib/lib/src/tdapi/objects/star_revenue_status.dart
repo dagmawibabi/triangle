@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [currentAmount]: The Telegram Star amount that isn't withdrawn yet.
 /// * [availableAmount]: The Telegram Star amount that is available for withdrawal.
 /// * [withdrawalEnabled]: True, if Telegram Stars can be withdrawn now or later.
-/// * [nextWithdrawalIn]: Time left before the next withdrawal can be started, in seconds; 0 if withdrawal can be started now.
+/// * [nextWithdrawalIn]: Time left before the next withdrawal can be started, in seconds; 0 if a withdrawal can be started now.
 final class StarRevenueStatus extends TdObject {
   /// **StarRevenueStatus** *(starRevenueStatus)* - basic class
   ///
@@ -18,7 +18,7 @@ final class StarRevenueStatus extends TdObject {
   /// * [currentAmount]: The Telegram Star amount that isn't withdrawn yet.
   /// * [availableAmount]: The Telegram Star amount that is available for withdrawal.
   /// * [withdrawalEnabled]: True, if Telegram Stars can be withdrawn now or later.
-  /// * [nextWithdrawalIn]: Time left before the next withdrawal can be started, in seconds; 0 if withdrawal can be started now.
+  /// * [nextWithdrawalIn]: Time left before the next withdrawal can be started, in seconds; 0 if a withdrawal can be started now.
   const StarRevenueStatus({
     required this.totalAmount,
     required this.currentAmount,
@@ -39,7 +39,7 @@ final class StarRevenueStatus extends TdObject {
   /// True, if Telegram Stars can be withdrawn now or later
   final bool withdrawalEnabled;
 
-  /// Time left before the next withdrawal can be started, in seconds; 0 if withdrawal can be started now
+  /// Time left before the next withdrawal can be started, in seconds; 0 if a withdrawal can be started now
   final int nextWithdrawalIn;
 
   /// Parse from a json
@@ -72,7 +72,7 @@ final class StarRevenueStatus extends TdObject {
   /// * [current_amount]: The Telegram Star amount that isn't withdrawn yet
   /// * [available_amount]: The Telegram Star amount that is available for withdrawal
   /// * [withdrawal_enabled]: True, if Telegram Stars can be withdrawn now or later
-  /// * [next_withdrawal_in]: Time left before the next withdrawal can be started, in seconds; 0 if withdrawal can be started now
+  /// * [next_withdrawal_in]: Time left before the next withdrawal can be started, in seconds; 0 if a withdrawal can be started now
   StarRevenueStatus copyWith({
     StarAmount? totalAmount,
     StarAmount? currentAmount,

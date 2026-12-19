@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Sets the list of commands supported by the bot for the given user scope and language; for bots only.
 ///
 /// * [scope]: The scope to which the commands are relevant; pass null to change commands in the default bot command scope *(optional)*.
-/// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope, for which language there are no dedicated commands.
+/// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope for whose language there are no dedicated commands.
 /// * [commands]: List of the bot's commands.
 ///
 /// [Ok] is returned on completion.
@@ -15,7 +15,7 @@ final class SetCommands extends TdFunction {
   /// Sets the list of commands supported by the bot for the given user scope and language; for bots only.
   ///
   /// * [scope]: The scope to which the commands are relevant; pass null to change commands in the default bot command scope *(optional)*.
-  /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope, for which language there are no dedicated commands.
+  /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope for whose language there are no dedicated commands.
   /// * [commands]: List of the bot's commands.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class SetCommands extends TdFunction {
   /// The scope to which the commands are relevant; pass null to change commands in the default bot command scope
   final BotCommandScope? scope;
 
-  /// A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope, for which language there are no dedicated commands
+  /// A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope for whose language there are no dedicated commands
   final String languageCode;
 
   /// List of the bot's commands
@@ -50,7 +50,7 @@ final class SetCommands extends TdFunction {
   ///
   /// Properties:
   /// * [scope]: The scope to which the commands are relevant; pass null to change commands in the default bot command scope
-  /// * [language_code]: A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope, for which language there are no dedicated commands
+  /// * [language_code]: A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope for whose language there are no dedicated commands
   /// * [commands]: List of the bot's commands
   SetCommands copyWith({
     BotCommandScope? scope,

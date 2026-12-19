@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes the list of keywords of a sticker. The sticker must belong to a regular or custom emoji sticker set that is owned by the current user.
 ///
 /// * [sticker]: Sticker.
-/// * [keywords]: List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker.
+/// * [keywords]: List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker.
 ///
 /// [Ok] is returned on completion.
 final class SetStickerKeywords extends TdFunction {
@@ -14,7 +14,7 @@ final class SetStickerKeywords extends TdFunction {
   /// Changes the list of keywords of a sticker. The sticker must belong to a regular or custom emoji sticker set that is owned by the current user.
   ///
   /// * [sticker]: Sticker.
-  /// * [keywords]: List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker.
+  /// * [keywords]: List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker.
   ///
   /// [Ok] is returned on completion.
   const SetStickerKeywords({
@@ -25,7 +25,7 @@ final class SetStickerKeywords extends TdFunction {
   /// Sticker
   final InputFile sticker;
 
-  /// List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker
+  /// List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker
   final List<String> keywords;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetStickerKeywords extends TdFunction {
   ///
   /// Properties:
   /// * [sticker]: Sticker
-  /// * [keywords]: List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker
+  /// * [keywords]: List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker
   SetStickerKeywords copyWith({
     InputFile? sticker,
     List<String>? keywords,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetPremiumLimit** *(getPremiumLimit)* - TDLib function
 ///
-/// Returns information about a limit, increased for Premium users. Returns a 404 error if the limit is unknown.
+/// Returns information about a limit increased for Premium users. Returns a 404 error if the limit is unknown.
 ///
 /// * [limitType]: Type of the limit.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetPremiumLimit extends TdFunction {
   /// **GetPremiumLimit** *(getPremiumLimit)* - TDLib function
   ///
-  /// Returns information about a limit, increased for Premium users. Returns a 404 error if the limit is unknown.
+  /// Returns information about a limit increased for Premium users. Returns a 404 error if the limit is unknown.
   ///
   /// * [limitType]: Type of the limit.
   ///

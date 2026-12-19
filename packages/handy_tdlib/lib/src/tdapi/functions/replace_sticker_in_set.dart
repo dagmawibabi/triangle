@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReplaceStickerInSet** *(replaceStickerInSet)* - TDLib function
 ///
-/// Replaces existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet.
+/// Replaces an existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet.
 ///
 /// * [userId]: Sticker set owner; ignored for regular users.
 /// * [name]: Sticker set name. The sticker set must be owned by the current user.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class ReplaceStickerInSet extends TdFunction {
   /// **ReplaceStickerInSet** *(replaceStickerInSet)* - TDLib function
   ///
-  /// Replaces existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet.
+  /// Replaces an existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet.
   ///
   /// * [userId]: Sticker set owner; ignored for regular users.
   /// * [name]: Sticker set name. The sticker set must be owned by the current user.

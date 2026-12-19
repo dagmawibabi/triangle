@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReorderActiveUsernames** *(reorderActiveUsernames)* - TDLib function
 ///
-/// Changes order of active usernames of the current user.
+/// Changes the order of active usernames of the current user.
 ///
 /// * [usernames]: The new order of active usernames. All currently active usernames must be specified.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ReorderActiveUsernames extends TdFunction {
   /// **ReorderActiveUsernames** *(reorderActiveUsernames)* - TDLib function
   ///
-  /// Changes order of active usernames of the current user.
+  /// Changes the order of active usernames of the current user.
   ///
   /// * [usernames]: The new order of active usernames. All currently active usernames must be specified.
   ///

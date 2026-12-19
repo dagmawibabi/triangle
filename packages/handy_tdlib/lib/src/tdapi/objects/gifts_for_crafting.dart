@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [totalCount]: The total number of received gifts.
 /// * [gifts]: The list of gifts.
-/// * [attributePersistenceProbabilities]: The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft correspondingly.
+/// * [attributePersistenceProbabilities]: The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft respectively.
 /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
 final class GiftsForCrafting extends TdObject {
   /// **GiftsForCrafting** *(giftsForCrafting)* - basic class
@@ -15,7 +15,7 @@ final class GiftsForCrafting extends TdObject {
   ///
   /// * [totalCount]: The total number of received gifts.
   /// * [gifts]: The list of gifts.
-  /// * [attributePersistenceProbabilities]: The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft correspondingly.
+  /// * [attributePersistenceProbabilities]: The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft respectively.
   /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
   const GiftsForCrafting({
     required this.totalCount,
@@ -32,7 +32,7 @@ final class GiftsForCrafting extends TdObject {
   /// The list of gifts
   final List<ReceivedGift> gifts;
 
-  /// The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft correspondingly
+  /// The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft respectively
   final List<AttributeCraftPersistenceProbability>
       attributePersistenceProbabilities;
 
@@ -83,7 +83,7 @@ final class GiftsForCrafting extends TdObject {
   /// Properties:
   /// * [total_count]: The total number of received gifts
   /// * [gifts]: The list of gifts
-  /// * [attribute_persistence_probabilities]: The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft correspondingly
+  /// * [attribute_persistence_probabilities]: The 4 objects that describe probabilities of the crafted gift to have the backdrop or symbol of one of the original gifts. for the cases when 1-4 gifts are used in the craft respectively
   /// * [next_offset]: The offset for the next request. If empty, then there are no more results
   GiftsForCrafting copyWith({
     int? totalCount,

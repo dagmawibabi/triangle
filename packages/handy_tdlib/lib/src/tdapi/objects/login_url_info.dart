@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **LoginUrlInfo** *(loginUrlInfo)* - parent
 ///
-/// Contains information about an inline button of type inlineKeyboardButtonTypeLoginUrl or an external link.
+/// Contains information about an inline button of the type inlineKeyboardButtonTypeLoginUrl or an external link.
 sealed class LoginUrlInfo extends TdObject {
   /// **LoginUrlInfo** *(loginUrlInfo)* - parent
   ///
-  /// Contains information about an inline button of type inlineKeyboardButtonTypeLoginUrl or an external link.
+  /// Contains information about an inline button of the type inlineKeyboardButtonTypeLoginUrl or an external link.
   const LoginUrlInfo();
 
   /// a LoginUrlInfo return type can be :
@@ -47,14 +47,14 @@ sealed class LoginUrlInfo extends TdObject {
 
 /// **LoginUrlInfoOpen** *(loginUrlInfoOpen)* - child of LoginUrlInfo
 ///
-/// An HTTP URL needs to be open.
+/// An HTTP URL needs to be opened.
 ///
 /// * [url]: The URL to open.
 /// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation.
 final class LoginUrlInfoOpen extends LoginUrlInfo {
   /// **LoginUrlInfoOpen** *(loginUrlInfoOpen)* - child of LoginUrlInfo
   ///
-  /// An HTTP URL needs to be open.
+  /// An HTTP URL needs to be opened.
   ///
   /// * [url]: The URL to open.
   /// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation.
@@ -136,7 +136,7 @@ final class LoginUrlInfoOpen extends LoginUrlInfo {
 /// * [url]: An HTTP URL to be opened.
 /// * [domain]: A domain of the URL.
 /// * [botUserId]: User identifier of a bot linked with the website.
-/// * [requestWriteAccess]: True, if the user must be asked for the permission to the bot to send them messages.
+/// * [requestWriteAccess]: True, if the user must be asked for the permission for the bot to send them messages.
 final class LoginUrlInfoRequestConfirmation extends LoginUrlInfo {
   /// **LoginUrlInfoRequestConfirmation** *(loginUrlInfoRequestConfirmation)* - child of LoginUrlInfo
   ///
@@ -145,7 +145,7 @@ final class LoginUrlInfoRequestConfirmation extends LoginUrlInfo {
   /// * [url]: An HTTP URL to be opened.
   /// * [domain]: A domain of the URL.
   /// * [botUserId]: User identifier of a bot linked with the website.
-  /// * [requestWriteAccess]: True, if the user must be asked for the permission to the bot to send them messages.
+  /// * [requestWriteAccess]: True, if the user must be asked for the permission for the bot to send them messages.
   const LoginUrlInfoRequestConfirmation({
     required this.url,
     required this.domain,
@@ -164,7 +164,7 @@ final class LoginUrlInfoRequestConfirmation extends LoginUrlInfo {
   /// User identifier of a bot linked with the website
   final int botUserId;
 
-  /// True, if the user must be asked for the permission to the bot to send them messages
+  /// True, if the user must be asked for the permission for the bot to send them messages
   final bool requestWriteAccess;
 
   /// [extra] callback sign
@@ -204,7 +204,7 @@ final class LoginUrlInfoRequestConfirmation extends LoginUrlInfo {
   /// * [url]: An HTTP URL to be opened
   /// * [domain]: A domain of the URL
   /// * [bot_user_id]: User identifier of a bot linked with the website
-  /// * [request_write_access]: True, if the user must be asked for the permission to the bot to send them messages
+  /// * [request_write_access]: True, if the user must be asked for the permission for the bot to send them messages
   @override
   LoginUrlInfoRequestConfirmation copyWith({
     String? url,

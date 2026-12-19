@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 /// * [preloadLargeVideos]: True, if the beginning of video files needs to be preloaded for instant playback.
 /// * [preloadNextAudio]: True, if the next audio track needs to be preloaded while the user is listening to an audio file.
 /// * [preloadStories]: True, if stories need to be preloaded.
-/// * [useLessDataForCalls]: True, if "use less data for calls" option needs to be enabled.
+/// * [useLessDataForCalls]: True, if the "use less data for calls" option needs to be enabled.
 final class AutoDownloadSettings extends TdObject {
   /// **AutoDownloadSettings** *(autoDownloadSettings)* - basic class
   ///
@@ -26,7 +26,7 @@ final class AutoDownloadSettings extends TdObject {
   /// * [preloadLargeVideos]: True, if the beginning of video files needs to be preloaded for instant playback.
   /// * [preloadNextAudio]: True, if the next audio track needs to be preloaded while the user is listening to an audio file.
   /// * [preloadStories]: True, if stories need to be preloaded.
-  /// * [useLessDataForCalls]: True, if "use less data for calls" option needs to be enabled.
+  /// * [useLessDataForCalls]: True, if the "use less data for calls" option needs to be enabled.
   const AutoDownloadSettings({
     required this.isAutoDownloadEnabled,
     required this.maxPhotoFileSize,
@@ -63,7 +63,7 @@ final class AutoDownloadSettings extends TdObject {
   /// True, if stories need to be preloaded
   final bool preloadStories;
 
-  /// True, if "use less data for calls" option needs to be enabled
+  /// True, if the "use less data for calls" option needs to be enabled
   final bool useLessDataForCalls;
 
   /// Parse from a json
@@ -108,7 +108,7 @@ final class AutoDownloadSettings extends TdObject {
   /// * [preload_large_videos]: True, if the beginning of video files needs to be preloaded for instant playback
   /// * [preload_next_audio]: True, if the next audio track needs to be preloaded while the user is listening to an audio file
   /// * [preload_stories]: True, if stories need to be preloaded
-  /// * [use_less_data_for_calls]: True, if "use less data for calls" option needs to be enabled
+  /// * [use_less_data_for_calls]: True, if the "use less data for calls" option needs to be enabled
   AutoDownloadSettings copyWith({
     bool? isAutoDownloadEnabled,
     int? maxPhotoFileSize,

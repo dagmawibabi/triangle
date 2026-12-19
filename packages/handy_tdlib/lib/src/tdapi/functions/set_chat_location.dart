@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetChatLocation** *(setChatLocation)* - TDLib function
 ///
-/// Changes the location of a chat. Available only for some location-based supergroups, use supergroupFullInfo.can_set_location to check whether the method is allowed to use.
+/// Changes the location of a chat. Use supergroupFullInfo.can_set_location to check whether the method can be used.
 ///
 /// * [chatId]: Chat identifier.
 /// * [location]: New location for the chat; must be valid and not null.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetChatLocation extends TdFunction {
   /// **SetChatLocation** *(setChatLocation)* - TDLib function
   ///
-  /// Changes the location of a chat. Available only for some location-based supergroups, use supergroupFullInfo.can_set_location to check whether the method is allowed to use.
+  /// Changes the location of a chat. Use supergroupFullInfo.can_set_location to check whether the method can be used.
   ///
   /// * [chatId]: Chat identifier.
   /// * [location]: New location for the chat; must be valid and not null.

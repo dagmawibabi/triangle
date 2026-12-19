@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [reactions]: List of added reactions.
 /// * [areTags]: True, if the reactions are tags and Telegram Premium users can filter messages by them.
-/// * [paidReactors]: Information about top users that added the paid reaction.
+/// * [paidReactors]: Information about top users who added the paid reaction.
 /// * [canGetAddedReactions]: True, if the list of added reactions is available using getMessageAddedReactions.
 final class MessageReactions extends TdObject {
   /// **MessageReactions** *(messageReactions)* - basic class
@@ -15,7 +15,7 @@ final class MessageReactions extends TdObject {
   ///
   /// * [reactions]: List of added reactions.
   /// * [areTags]: True, if the reactions are tags and Telegram Premium users can filter messages by them.
-  /// * [paidReactors]: Information about top users that added the paid reaction.
+  /// * [paidReactors]: Information about top users who added the paid reaction.
   /// * [canGetAddedReactions]: True, if the list of added reactions is available using getMessageAddedReactions.
   const MessageReactions({
     required this.reactions,
@@ -30,7 +30,7 @@ final class MessageReactions extends TdObject {
   /// True, if the reactions are tags and Telegram Premium users can filter messages by them
   final bool areTags;
 
-  /// Information about top users that added the paid reaction
+  /// Information about top users who added the paid reaction
   final List<PaidReactor> paidReactors;
 
   /// True, if the list of added reactions is available using getMessageAddedReactions
@@ -66,7 +66,7 @@ final class MessageReactions extends TdObject {
   /// Properties:
   /// * [reactions]: List of added reactions
   /// * [are_tags]: True, if the reactions are tags and Telegram Premium users can filter messages by them
-  /// * [paid_reactors]: Information about top users that added the paid reaction
+  /// * [paid_reactors]: Information about top users who added the paid reaction
   /// * [can_get_added_reactions]: True, if the list of added reactions is available using getMessageAddedReactions
   MessageReactions copyWith({
     List<MessageReaction>? reactions,

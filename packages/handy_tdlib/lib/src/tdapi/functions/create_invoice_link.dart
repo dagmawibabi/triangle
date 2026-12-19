@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Creates a link for the given invoice; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request.
 /// * [invoice]: Information about the invoice of the type inputMessageInvoice.
 ///
 /// [HttpUrl] is returned on completion.
@@ -13,7 +13,7 @@ final class CreateInvoiceLink extends TdFunction {
   ///
   /// Creates a link for the given invoice; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request.
   /// * [invoice]: Information about the invoice of the type inputMessageInvoice.
   ///
   /// [HttpUrl] is returned on completion.
@@ -22,7 +22,7 @@ final class CreateInvoiceLink extends TdFunction {
     required this.invoice,
   });
 
-  /// Unique identifier of business connection on behalf of which to send the request
+  /// Unique identifier of the business connection on behalf of which to send the request
   final String businessConnectionId;
 
   /// Information about the invoice of the type inputMessageInvoice
@@ -42,7 +42,7 @@ final class CreateInvoiceLink extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which to send the request
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which to send the request
   /// * [invoice]: Information about the invoice of the type inputMessageInvoice
   CreateInvoiceLink copyWith({
     String? businessConnectionId,

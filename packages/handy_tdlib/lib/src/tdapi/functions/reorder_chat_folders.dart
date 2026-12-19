@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes the order of chat folders.
 ///
 /// * [chatFolderIds]: Identifiers of chat folders in the new correct order.
-/// * [mainChatListPosition]: Position of the main chat list among chat folders, 0-based. Can be non-zero only for Premium users.
+/// * [mainChatListPosition]: Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users.
 ///
 /// [Ok] is returned on completion.
 final class ReorderChatFolders extends TdFunction {
@@ -14,7 +14,7 @@ final class ReorderChatFolders extends TdFunction {
   /// Changes the order of chat folders.
   ///
   /// * [chatFolderIds]: Identifiers of chat folders in the new correct order.
-  /// * [mainChatListPosition]: Position of the main chat list among chat folders, 0-based. Can be non-zero only for Premium users.
+  /// * [mainChatListPosition]: Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users.
   ///
   /// [Ok] is returned on completion.
   const ReorderChatFolders({
@@ -25,7 +25,7 @@ final class ReorderChatFolders extends TdFunction {
   /// Identifiers of chat folders in the new correct order
   final List<int> chatFolderIds;
 
-  /// Position of the main chat list among chat folders, 0-based. Can be non-zero only for Premium users
+  /// Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users
   final int mainChatListPosition;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class ReorderChatFolders extends TdFunction {
   ///
   /// Properties:
   /// * [chat_folder_ids]: Identifiers of chat folders in the new correct order
-  /// * [main_chat_list_position]: Position of the main chat list among chat folders, 0-based. Can be non-zero only for Premium users
+  /// * [main_chat_list_position]: Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users
   ReorderChatFolders copyWith({
     List<int>? chatFolderIds,
     int? mainChatListPosition,

@@ -53,14 +53,14 @@ sealed class BotWriteAccessAllowReason extends TdObject {
 
 /// **BotWriteAccessAllowReasonConnectedWebsite** *(botWriteAccessAllowReasonConnectedWebsite)* - child of BotWriteAccessAllowReason
 ///
-/// The user connected a website by logging in using Telegram Login Widget on it.
+/// The user connected a website by logging in using the Telegram Login Widget on it.
 ///
 /// * [domainName]: Domain name of the connected website.
 final class BotWriteAccessAllowReasonConnectedWebsite
     extends BotWriteAccessAllowReason {
   /// **BotWriteAccessAllowReasonConnectedWebsite** *(botWriteAccessAllowReasonConnectedWebsite)* - child of BotWriteAccessAllowReason
   ///
-  /// The user connected a website by logging in using Telegram Login Widget on it.
+  /// The user connected a website by logging in using the Telegram Login Widget on it.
   ///
   /// * [domainName]: Domain name of the connected website.
   const BotWriteAccessAllowReasonConnectedWebsite({
@@ -113,12 +113,12 @@ final class BotWriteAccessAllowReasonConnectedWebsite
 
 /// **BotWriteAccessAllowReasonAddedToAttachmentMenu** *(botWriteAccessAllowReasonAddedToAttachmentMenu)* - child of BotWriteAccessAllowReason
 ///
-/// The user added the bot to attachment or side menu using toggleBotIsAddedToAttachmentMenu.
+/// The user added the bot to the attachment or side menu using toggleBotIsAddedToAttachmentMenu.
 final class BotWriteAccessAllowReasonAddedToAttachmentMenu
     extends BotWriteAccessAllowReason {
   /// **BotWriteAccessAllowReasonAddedToAttachmentMenu** *(botWriteAccessAllowReasonAddedToAttachmentMenu)* - child of BotWriteAccessAllowReason
   ///
-  /// The user added the bot to attachment or side menu using toggleBotIsAddedToAttachmentMenu.
+  /// The user added the bot to the attachment or side menu using toggleBotIsAddedToAttachmentMenu.
   const BotWriteAccessAllowReasonAddedToAttachmentMenu();
 
   /// Parse from a json
@@ -214,12 +214,12 @@ final class BotWriteAccessAllowReasonLaunchedWebApp
 
 /// **BotWriteAccessAllowReasonAcceptedRequest** *(botWriteAccessAllowReasonAcceptedRequest)* - child of BotWriteAccessAllowReason
 ///
-/// The user accepted bot's request to send messages with allowBotToSendMessages.
+/// The user accepted the bot's request to send messages with allowBotToSendMessages.
 final class BotWriteAccessAllowReasonAcceptedRequest
     extends BotWriteAccessAllowReason {
   /// **BotWriteAccessAllowReasonAcceptedRequest** *(botWriteAccessAllowReasonAcceptedRequest)* - child of BotWriteAccessAllowReason
   ///
-  /// The user accepted bot's request to send messages with allowBotToSendMessages.
+  /// The user accepted the bot's request to send messages with allowBotToSendMessages.
   const BotWriteAccessAllowReasonAcceptedRequest();
 
   /// Parse from a json

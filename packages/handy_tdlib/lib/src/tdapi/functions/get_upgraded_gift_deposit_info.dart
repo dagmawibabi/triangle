@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetUpgradedGiftDepositInfo** *(getUpgradedGiftDepositInfo)* - TDLib function
 ///
-/// Returns information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account. Use sendTonWalletTransfer to complete transfer of the gift.. The gift will be received by the new owner with a message about the gift after the transfer is confirmed in the blockchain.
+/// Returns information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account. Use sendTonWalletTransaction to complete the transfer of the gift.. The gift will be received by the new owner with a message about the gift after the transfer is confirmed on the blockchain.
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that will receive the gift.
 /// * [name]: Unique name of the upgraded gift.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class GetUpgradedGiftDepositInfo extends TdFunction {
   /// **GetUpgradedGiftDepositInfo** *(getUpgradedGiftDepositInfo)* - TDLib function
   ///
-  /// Returns information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account. Use sendTonWalletTransfer to complete transfer of the gift.. The gift will be received by the new owner with a message about the gift after the transfer is confirmed in the blockchain.
+  /// Returns information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account. Use sendTonWalletTransaction to complete the transfer of the gift.. The gift will be received by the new owner with a message about the gift after the transfer is confirmed on the blockchain.
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that will receive the gift.
   /// * [name]: Unique name of the upgraded gift.

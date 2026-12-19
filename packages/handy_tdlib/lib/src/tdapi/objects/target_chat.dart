@@ -144,13 +144,13 @@ final class TargetChatChosen extends TargetChat {
 
 /// **TargetChatInternalLink** *(targetChatInternalLink)* - child of TargetChat
 ///
-/// The chat needs to be open with the provided internal link.
+/// The chat needs to be opened with the provided internal link.
 ///
 /// * [link]: An internal link pointing to the chat.
 final class TargetChatInternalLink extends TargetChat {
   /// **TargetChatInternalLink** *(targetChatInternalLink)* - child of TargetChat
   ///
-  /// The chat needs to be open with the provided internal link.
+  /// The chat needs to be opened with the provided internal link.
   ///
   /// * [link]: An internal link pointing to the chat.
   const TargetChatInternalLink({

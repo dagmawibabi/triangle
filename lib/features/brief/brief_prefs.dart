@@ -60,7 +60,16 @@ class BriefPrefs {
     this.instructions = '',
     this.accountIds,
     this.excludedFolders = const {},
+    this.model = '',
+    this.backupModels = const [],
   });
+
+  /// The model briefs are written with; empty for the chat's model.
+  final String model;
+
+  /// Models that write the brief, in order, when [model] fails or answers
+  /// with nothing.
+  final List<String> backupModels;
 
   /// Folders never read or mentioned, as "<account id>:<folder id>" (a
   /// folder id means a folder of one account) to the folder's name. Their
@@ -123,7 +132,11 @@ class BriefPrefs {
     List<String>? accountIds,
     bool allAccounts = false,
     Map<String, String>? excludedFolders,
+    String? model,
+    List<String>? backupModels,
   }) => BriefPrefs(
+    model: model ?? this.model,
+    backupModels: backupModels ?? this.backupModels,
     scope: scope ?? this.scope,
     chosen: chosen ?? this.chosen,
     excluded: excluded ?? this.excluded,
@@ -163,6 +176,8 @@ class BriefPrefs {
     'instructions': instructions,
     'accounts': ?accountIds,
     if (excludedFolders.isNotEmpty) 'excluded_folders': excludedFolders,
+    if (model.isNotEmpty) 'model': model,
+    if (backupModels.isNotEmpty) 'backup_models': backupModels,
   };
 
   factory BriefPrefs.fromJson(Map<String, dynamic> j) {
@@ -172,6 +187,8 @@ class BriefPrefs {
         if (x is num) x.toInt(),
     };
     return BriefPrefs(
+      model: '${j['model'] ?? ''}',
+      backupModels: [for (final m in (j['backup_models'] as List? ?? const [])) '$m'],
       scope: BriefScope.values.asNameMap()[j['scope']] ?? d.scope,
       chosen: ids(j['chosen']),
       excluded: ids(j['excluded']),

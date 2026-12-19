@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **ToggleBotCanManageEmojiStatus** *(toggleBotCanManageEmojiStatus)* - TDLib function
 ///
-/// Toggles whether the bot can manage emoji status of the current user.
+/// Toggles whether the bot can manage the emoji status of the current user.
 ///
 /// * [botUserId]: User identifier of the bot.
-/// * [canManageEmojiStatus]: Pass true if the bot is allowed to change emoji status of the user; pass false otherwise.
+/// * [canManageEmojiStatus]: Pass true if the bot is allowed to change the emoji status of the user; pass false otherwise.
 ///
 /// [Ok] is returned on completion.
 final class ToggleBotCanManageEmojiStatus extends TdFunction {
   /// **ToggleBotCanManageEmojiStatus** *(toggleBotCanManageEmojiStatus)* - TDLib function
   ///
-  /// Toggles whether the bot can manage emoji status of the current user.
+  /// Toggles whether the bot can manage the emoji status of the current user.
   ///
   /// * [botUserId]: User identifier of the bot.
-  /// * [canManageEmojiStatus]: Pass true if the bot is allowed to change emoji status of the user; pass false otherwise.
+  /// * [canManageEmojiStatus]: Pass true if the bot is allowed to change the emoji status of the user; pass false otherwise.
   ///
   /// [Ok] is returned on completion.
   const ToggleBotCanManageEmojiStatus({
@@ -25,7 +25,7 @@ final class ToggleBotCanManageEmojiStatus extends TdFunction {
   /// User identifier of the bot
   final int botUserId;
 
-  /// Pass true if the bot is allowed to change emoji status of the user; pass false otherwise
+  /// Pass true if the bot is allowed to change the emoji status of the user; pass false otherwise
   final bool canManageEmojiStatus;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class ToggleBotCanManageEmojiStatus extends TdFunction {
   ///
   /// Properties:
   /// * [bot_user_id]: User identifier of the bot
-  /// * [can_manage_emoji_status]: Pass true if the bot is allowed to change emoji status of the user; pass false otherwise
+  /// * [can_manage_emoji_status]: Pass true if the bot is allowed to change the emoji status of the user; pass false otherwise
   ToggleBotCanManageEmojiStatus copyWith({
     int? botUserId,
     bool? canManageEmojiStatus,

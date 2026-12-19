@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns an existing chat corresponding to a known basic group.
 ///
 /// * [basicGroupId]: Basic group identifier.
-/// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+/// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
 ///
 /// [Chat] is returned on completion.
 final class CreateBasicGroupChat extends TdFunction {
@@ -14,7 +14,7 @@ final class CreateBasicGroupChat extends TdFunction {
   /// Returns an existing chat corresponding to a known basic group.
   ///
   /// * [basicGroupId]: Basic group identifier.
-  /// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+  /// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
   ///
   /// [Chat] is returned on completion.
   const CreateBasicGroupChat({
@@ -25,7 +25,7 @@ final class CreateBasicGroupChat extends TdFunction {
   /// Basic group identifier
   final int basicGroupId;
 
-  /// Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+  /// Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
   final bool force;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class CreateBasicGroupChat extends TdFunction {
   ///
   /// Properties:
   /// * [basic_group_id]: Basic group identifier
-  /// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+  /// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
   CreateBasicGroupChat copyWith({
     int? basicGroupId,
     bool? force,

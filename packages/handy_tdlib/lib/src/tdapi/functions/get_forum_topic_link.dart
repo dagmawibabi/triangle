@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetForumTopicLink** *(getForumTopicLink)* - TDLib function
 ///
-/// Returns an HTTPS link to a topic in a forum supergroup chat. This is an offline method.
+/// Returns an HTTPS link to a topic in a forum supergroup chat or a chat with a bot. This is an offline method.
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [forumTopicId]: Forum topic identifier.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetForumTopicLink extends TdFunction {
   /// **GetForumTopicLink** *(getForumTopicLink)* - TDLib function
   ///
-  /// Returns an HTTPS link to a topic in a forum supergroup chat. This is an offline method.
+  /// Returns an HTTPS link to a topic in a forum supergroup chat or a chat with a bot. This is an offline method.
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [forumTopicId]: Forum topic identifier.

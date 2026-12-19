@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message. Use messageProperties.can_be_edited to check whether the message can be edited.
 /// * [replyMarkup]: The new message reply markup; pass null if none; for bots only *(optional)*.
-/// * [caption]: New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove caption *(optional)*.
+/// * [caption]: New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove the caption *(optional)*.
 /// * [showCaptionAboveMedia]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
 ///
 /// [Message] is returned on completion.
@@ -19,7 +19,7 @@ final class EditMessageCaption extends TdFunction {
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message. Use messageProperties.can_be_edited to check whether the message can be edited.
   /// * [replyMarkup]: The new message reply markup; pass null if none; for bots only *(optional)*.
-  /// * [caption]: New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove caption *(optional)*.
+  /// * [caption]: New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove the caption *(optional)*.
   /// * [showCaptionAboveMedia]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
   ///
   /// [Message] is returned on completion.
@@ -40,7 +40,7 @@ final class EditMessageCaption extends TdFunction {
   /// The new message reply markup; pass null if none; for bots only
   final ReplyMarkup? replyMarkup;
 
-  /// New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove caption
+  /// New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove the caption
   final FormattedText? caption;
 
   /// Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
@@ -66,7 +66,7 @@ final class EditMessageCaption extends TdFunction {
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message. Use messageProperties.can_be_edited to check whether the message can be edited
   /// * [reply_markup]: The new message reply markup; pass null if none; for bots only
-  /// * [caption]: New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove caption
+  /// * [caption]: New message content caption; 0-getOption("message_caption_length_max") characters; pass null to remove the caption
   /// * [show_caption_above_media]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
   EditMessageCaption copyWith({
     int? chatId,

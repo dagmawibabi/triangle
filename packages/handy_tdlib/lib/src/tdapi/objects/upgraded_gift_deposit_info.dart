@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **UpgradedGiftDepositInfo** *(upgradedGiftDepositInfo)* - basic class
 ///
-/// Contains information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account.. The gift must be transferred by an internal message from the wallet to nft_address with gram_amount attached and with payload as the message body.
+/// Contains information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account.. The gift must be transferred by an internal message from the wallet to nft_address with gram_amount attached and with payload as the message body. Use sendTonWalletTransaction to send the message.
 ///
-/// * [nftAddress]: Address in TON blockchain to which the message must be sent.
+/// * [nftAddress]: Address on the TON blockchain to which the message must be sent.
 /// * [payload]: Body of the NFT transfer message.
-/// * [gramAmount]: The amount of TON Grams that must be attached to the message to cover fees, in the smallest units of the cryptocurrency; excess amount will be returned to the wallet.
+/// * [gramAmount]: The amount that must be attached to the message to cover fees, in the smallest units of TON Grams; the excess amount will be returned to the wallet.
 final class UpgradedGiftDepositInfo extends TdObject {
   /// **UpgradedGiftDepositInfo** *(upgradedGiftDepositInfo)* - basic class
   ///
-  /// Contains information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account.. The gift must be transferred by an internal message from the wallet to nft_address with gram_amount attached and with payload as the message body.
+  /// Contains information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account.. The gift must be transferred by an internal message from the wallet to nft_address with gram_amount attached and with payload as the message body. Use sendTonWalletTransaction to send the message.
   ///
-  /// * [nftAddress]: Address in TON blockchain to which the message must be sent.
+  /// * [nftAddress]: Address on the TON blockchain to which the message must be sent.
   /// * [payload]: Body of the NFT transfer message.
-  /// * [gramAmount]: The amount of TON Grams that must be attached to the message to cover fees, in the smallest units of the cryptocurrency; excess amount will be returned to the wallet.
+  /// * [gramAmount]: The amount that must be attached to the message to cover fees, in the smallest units of TON Grams; the excess amount will be returned to the wallet.
   const UpgradedGiftDepositInfo({
     required this.nftAddress,
     required this.payload,
@@ -23,13 +23,13 @@ final class UpgradedGiftDepositInfo extends TdObject {
     this.clientId,
   });
 
-  /// Address in TON blockchain to which the message must be sent
+  /// Address on the TON blockchain to which the message must be sent
   final String nftAddress;
 
   /// Body of the NFT transfer message
   final String payload;
 
-  /// The amount of TON Grams that must be attached to the message to cover fees, in the smallest units of the cryptocurrency; excess amount will be returned to the wallet
+  /// The amount that must be attached to the message to cover fees, in the smallest units of TON Grams; the excess amount will be returned to the wallet
   final int gramAmount;
 
   /// [extra] callback sign
@@ -45,7 +45,9 @@ final class UpgradedGiftDepositInfo extends TdObject {
       UpgradedGiftDepositInfo(
         nftAddress: json['nft_address'],
         payload: json['payload'],
-        gramAmount: json['gram_amount'],
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
         extra: json['@extra'],
         clientId: json['@client_id'],
       );
@@ -64,9 +66,9 @@ final class UpgradedGiftDepositInfo extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [nft_address]: Address in TON blockchain to which the message must be sent
+  /// * [nft_address]: Address on the TON blockchain to which the message must be sent
   /// * [payload]: Body of the NFT transfer message
-  /// * [gram_amount]: The amount of TON Grams that must be attached to the message to cover fees, in the smallest units of the cryptocurrency; excess amount will be returned to the wallet
+  /// * [gram_amount]: The amount that must be attached to the message to cover fees, in the smallest units of TON Grams; the excess amount will be returned to the wallet
   UpgradedGiftDepositInfo copyWith({
     String? nftAddress,
     String? payload,

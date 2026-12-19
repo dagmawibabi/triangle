@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchPublicChat** *(searchPublicChat)* - TDLib function
 ///
-/// Searches a public chat by its username. Currently, only private chats, supergroups and channels can be public. Returns the chat if found; otherwise, an error is returned.
+/// Searches for a public chat by its username. Currently, only private chats, supergroups, and channels can be public. Returns the chat if found; otherwise, an error is returned.
 ///
 /// * [username]: Username to be resolved.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SearchPublicChat extends TdFunction {
   /// **SearchPublicChat** *(searchPublicChat)* - TDLib function
   ///
-  /// Searches a public chat by its username. Currently, only private chats, supergroups and channels can be public. Returns the chat if found; otherwise, an error is returned.
+  /// Searches for a public chat by its username. Currently, only private chats, supergroups, and channels can be public. Returns the chat if found; otherwise, an error is returned.
   ///
   /// * [username]: Username to be resolved.
   ///

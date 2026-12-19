@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [messages]: List of found public posts.
 /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
 /// * [searchLimits]: Updated public post search limits after the query; repeated requests with the same query will be free; may be null if they didn't change *(optional)*.
-/// * [areLimitsExceeded]: True, if the query has failed because search limits are exceeded. In this case search_limits.daily_free_query_count will be equal to 0.
+/// * [areLimitsExceeded]: True, if the query has failed because search limits are exceeded. In this case, search_limits.daily_free_query_count will be equal to 0.
 final class FoundPublicPosts extends TdObject {
   /// **FoundPublicPosts** *(foundPublicPosts)* - basic class
   ///
@@ -16,7 +16,7 @@ final class FoundPublicPosts extends TdObject {
   /// * [messages]: List of found public posts.
   /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
   /// * [searchLimits]: Updated public post search limits after the query; repeated requests with the same query will be free; may be null if they didn't change *(optional)*.
-  /// * [areLimitsExceeded]: True, if the query has failed because search limits are exceeded. In this case search_limits.daily_free_query_count will be equal to 0.
+  /// * [areLimitsExceeded]: True, if the query has failed because search limits are exceeded. In this case, search_limits.daily_free_query_count will be equal to 0.
   const FoundPublicPosts({
     required this.messages,
     required this.nextOffset,
@@ -35,7 +35,7 @@ final class FoundPublicPosts extends TdObject {
   /// Updated public post search limits after the query; repeated requests with the same query will be free; may be null if they didn't change
   final PublicPostSearchLimits? searchLimits;
 
-  /// True, if the query has failed because search limits are exceeded. In this case search_limits.daily_free_query_count will be equal to 0
+  /// True, if the query has failed because search limits are exceeded. In this case, search_limits.daily_free_query_count will be equal to 0
   final bool areLimitsExceeded;
 
   /// [extra] callback sign
@@ -79,7 +79,7 @@ final class FoundPublicPosts extends TdObject {
   /// * [messages]: List of found public posts
   /// * [next_offset]: The offset for the next request. If empty, then there are no more results
   /// * [search_limits]: Updated public post search limits after the query; repeated requests with the same query will be free; may be null if they didn't change
-  /// * [are_limits_exceeded]: True, if the query has failed because search limits are exceeded. In this case search_limits.daily_free_query_count will be equal to 0
+  /// * [are_limits_exceeded]: True, if the query has failed because search limits are exceeded. In this case, search_limits.daily_free_query_count will be equal to 0
   FoundPublicPosts copyWith({
     List<Message>? messages,
     String? nextOffset,

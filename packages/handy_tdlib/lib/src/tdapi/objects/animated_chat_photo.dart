@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [length]: Animation width and height.
 /// * [file]: Information about the animation file.
-/// * [mainFrameTimestamp]: Timestamp of the frame, used as a static chat photo.
+/// * [mainFrameTimestamp]: Timestamp of the frame used as a static chat photo.
 final class AnimatedChatPhoto extends TdObject {
   /// **AnimatedChatPhoto** *(animatedChatPhoto)* - basic class
   ///
@@ -14,7 +14,7 @@ final class AnimatedChatPhoto extends TdObject {
   ///
   /// * [length]: Animation width and height.
   /// * [file]: Information about the animation file.
-  /// * [mainFrameTimestamp]: Timestamp of the frame, used as a static chat photo.
+  /// * [mainFrameTimestamp]: Timestamp of the frame used as a static chat photo.
   const AnimatedChatPhoto({
     required this.length,
     required this.file,
@@ -27,7 +27,7 @@ final class AnimatedChatPhoto extends TdObject {
   /// Information about the animation file
   final File file;
 
-  /// Timestamp of the frame, used as a static chat photo
+  /// Timestamp of the frame used as a static chat photo
   final double mainFrameTimestamp;
 
   /// Parse from a json
@@ -54,7 +54,7 @@ final class AnimatedChatPhoto extends TdObject {
   /// Properties:
   /// * [length]: Animation width and height
   /// * [file]: Information about the animation file
-  /// * [main_frame_timestamp]: Timestamp of the frame, used as a static chat photo
+  /// * [main_frame_timestamp]: Timestamp of the frame used as a static chat photo
   AnimatedChatPhoto copyWith({
     int? length,
     File? file,

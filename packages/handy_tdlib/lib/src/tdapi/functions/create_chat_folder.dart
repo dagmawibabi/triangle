@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **CreateChatFolder** *(createChatFolder)* - TDLib function
 ///
-/// Creates new chat folder. Returns information about the created chat folder. There can be up to getOption("chat_folder_count_max") chat folders, but the limit can be increased with Telegram Premium.
+/// Creates a new chat folder. Returns information about the created chat folder.. There can be up to getOption("chat_folder_count_max") chat folders, but the limit can be increased with Telegram Premium.
 ///
 /// * [folder]: The new chat folder.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class CreateChatFolder extends TdFunction {
   /// **CreateChatFolder** *(createChatFolder)* - TDLib function
   ///
-  /// Creates new chat folder. Returns information about the created chat folder. There can be up to getOption("chat_folder_count_max") chat folders, but the limit can be increased with Telegram Premium.
+  /// Creates a new chat folder. Returns information about the created chat folder.. There can be up to getOption("chat_folder_count_max") chat folders, but the limit can be increased with Telegram Premium.
   ///
   /// * [folder]: The new chat folder.
   ///

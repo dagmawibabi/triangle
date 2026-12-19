@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Sets the result of a pre-checkout query; for bots only.
 ///
 /// * [preCheckoutQueryId]: Identifier of the pre-checkout query.
-/// * [errorMessage]: An error message, empty on success.
+/// * [errorMessage]: An error message; empty on success.
 ///
 /// [Ok] is returned on completion.
 final class AnswerPreCheckoutQuery extends TdFunction {
@@ -14,7 +14,7 @@ final class AnswerPreCheckoutQuery extends TdFunction {
   /// Sets the result of a pre-checkout query; for bots only.
   ///
   /// * [preCheckoutQueryId]: Identifier of the pre-checkout query.
-  /// * [errorMessage]: An error message, empty on success.
+  /// * [errorMessage]: An error message; empty on success.
   ///
   /// [Ok] is returned on completion.
   const AnswerPreCheckoutQuery({
@@ -25,7 +25,7 @@ final class AnswerPreCheckoutQuery extends TdFunction {
   /// Identifier of the pre-checkout query
   final int preCheckoutQueryId;
 
-  /// An error message, empty on success
+  /// An error message; empty on success
   final String errorMessage;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class AnswerPreCheckoutQuery extends TdFunction {
   ///
   /// Properties:
   /// * [pre_checkout_query_id]: Identifier of the pre-checkout query
-  /// * [error_message]: An error message, empty on success
+  /// * [error_message]: An error message; empty on success
   AnswerPreCheckoutQuery copyWith({
     int? preCheckoutQueryId,
     String? errorMessage,

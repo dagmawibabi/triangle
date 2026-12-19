@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [giftId]: Identifier of the gift to send.
 /// * [ownerId]: Identifier of the user or the channel chat that will receive the gift; limited gifts can't be sent to channel chats.
 /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages.
-/// * [isPrivate]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+/// * [isPrivate]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
 /// * [payForUpgrade]: Pass true to additionally pay for the gift upgrade and allow the receiver to upgrade it for free.
 ///
 /// [Ok] is returned on completion.
@@ -19,7 +19,7 @@ final class SendGift extends TdFunction {
   /// * [giftId]: Identifier of the gift to send.
   /// * [ownerId]: Identifier of the user or the channel chat that will receive the gift; limited gifts can't be sent to channel chats.
   /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages.
-  /// * [isPrivate]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+  /// * [isPrivate]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
   /// * [payForUpgrade]: Pass true to additionally pay for the gift upgrade and allow the receiver to upgrade it for free.
   ///
   /// [Ok] is returned on completion.
@@ -40,7 +40,7 @@ final class SendGift extends TdFunction {
   /// Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages
   final FormattedText text;
 
-  /// Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+  /// Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
   final bool isPrivate;
 
   /// Pass true to additionally pay for the gift upgrade and allow the receiver to upgrade it for free
@@ -66,7 +66,7 @@ final class SendGift extends TdFunction {
   /// * [gift_id]: Identifier of the gift to send
   /// * [owner_id]: Identifier of the user or the channel chat that will receive the gift; limited gifts can't be sent to channel chats
   /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages
-  /// * [is_private]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+  /// * [is_private]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
   /// * [pay_for_upgrade]: Pass true to additionally pay for the gift upgrade and allow the receiver to upgrade it for free
   SendGift copyWith({
     int? giftId,

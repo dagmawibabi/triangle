@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Describes a location on planet Earth.
 ///
-/// * [latitude]: Latitude of the location in degrees; as defined by the sender.
+/// * [latitude]: Latitude of the location, in degrees; as defined by the sender.
 /// * [longitude]: Longitude of the location, in degrees; as defined by the sender.
 /// * [horizontalAccuracy]: The estimated horizontal accuracy of the location, in meters; as defined by the sender. 0 if unknown.
 final class Location extends TdObject {
@@ -12,7 +12,7 @@ final class Location extends TdObject {
   ///
   /// Describes a location on planet Earth.
   ///
-  /// * [latitude]: Latitude of the location in degrees; as defined by the sender.
+  /// * [latitude]: Latitude of the location, in degrees; as defined by the sender.
   /// * [longitude]: Longitude of the location, in degrees; as defined by the sender.
   /// * [horizontalAccuracy]: The estimated horizontal accuracy of the location, in meters; as defined by the sender. 0 if unknown.
   const Location({
@@ -21,7 +21,7 @@ final class Location extends TdObject {
     required this.horizontalAccuracy,
   });
 
-  /// Latitude of the location in degrees; as defined by the sender
+  /// Latitude of the location, in degrees; as defined by the sender
   final double latitude;
 
   /// Longitude of the location, in degrees; as defined by the sender
@@ -51,7 +51,7 @@ final class Location extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [latitude]: Latitude of the location in degrees; as defined by the sender
+  /// * [latitude]: Latitude of the location, in degrees; as defined by the sender
   /// * [longitude]: Longitude of the location, in degrees; as defined by the sender
   /// * [horizontal_accuracy]: The estimated horizontal accuracy of the location, in meters; as defined by the sender. 0 if unknown
   Location copyWith({

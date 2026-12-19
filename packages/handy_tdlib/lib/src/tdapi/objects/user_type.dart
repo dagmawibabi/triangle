@@ -129,40 +129,42 @@ final class UserTypeDeleted extends UserType {
 ///
 /// A bot (see https://core.telegram.org/bots).
 ///
-/// * [canBeEdited]: True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto, setBotName, setBotInfoDescription, and setBotInfoShortDescription.
+/// * [canBeEdited]: True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto,. setBotName, setBotInfoDescription, and setBotInfoShortDescription.
 /// * [canJoinGroups]: True, if the bot can be invited to basic group and supergroup chats.
-/// * [canReadAllGroupMessages]: True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot. In private and channel chats a bot can always read all messages.
+/// * [canReadAllGroupMessages]: True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot.. In private and channel chats a bot can always read all messages.
 /// * [hasMainWebApp]: True, if the bot has the main Web App.
 /// * [hasTopics]: True, if the bot has topics.
+/// * [hasTopicSidebar]: True, if the bot has topics, which are shown in a sidebar.
 /// * [allowsUsersToCreateTopics]: True, if users can create and delete topics in the chat with the bot.
 /// * [canManageBots]: True, if the bot can manage other bots.
 /// * [isInline]: True, if the bot supports inline queries.
-/// * [inlineQueryPlaceholder]: Placeholder for inline queries (displayed on the application input field).
+/// * [inlineQueryPlaceholder]: Placeholder for inline queries (displayed in the application input field).
 /// * [supportsGuestQueries]: True, if the bot can be queried by username from any non-secret chat.
 /// * [isGuard]: True, if the bot can be set as a guard bot in supergroup chats.
 /// * [needLocation]: True, if the location of the user is expected to be sent with every inline query to this bot.
 /// * [canConnectToBusiness]: True, if the bot supports connection to user accounts for chat automation.
-/// * [canBeAddedToAttachmentMenu]: True, if the bot can be added to attachment or side menu.
+/// * [canBeAddedToAttachmentMenu]: True, if the bot can be added to the attachment or side menu.
 /// * [activeUserCount]: The number of recently active users of the bot.
 final class UserTypeBot extends UserType {
   /// **UserTypeBot** *(userTypeBot)* - child of UserType
   ///
   /// A bot (see https://core.telegram.org/bots).
   ///
-  /// * [canBeEdited]: True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto, setBotName, setBotInfoDescription, and setBotInfoShortDescription.
+  /// * [canBeEdited]: True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto,. setBotName, setBotInfoDescription, and setBotInfoShortDescription.
   /// * [canJoinGroups]: True, if the bot can be invited to basic group and supergroup chats.
-  /// * [canReadAllGroupMessages]: True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot. In private and channel chats a bot can always read all messages.
+  /// * [canReadAllGroupMessages]: True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot.. In private and channel chats a bot can always read all messages.
   /// * [hasMainWebApp]: True, if the bot has the main Web App.
   /// * [hasTopics]: True, if the bot has topics.
+  /// * [hasTopicSidebar]: True, if the bot has topics, which are shown in a sidebar.
   /// * [allowsUsersToCreateTopics]: True, if users can create and delete topics in the chat with the bot.
   /// * [canManageBots]: True, if the bot can manage other bots.
   /// * [isInline]: True, if the bot supports inline queries.
-  /// * [inlineQueryPlaceholder]: Placeholder for inline queries (displayed on the application input field).
+  /// * [inlineQueryPlaceholder]: Placeholder for inline queries (displayed in the application input field).
   /// * [supportsGuestQueries]: True, if the bot can be queried by username from any non-secret chat.
   /// * [isGuard]: True, if the bot can be set as a guard bot in supergroup chats.
   /// * [needLocation]: True, if the location of the user is expected to be sent with every inline query to this bot.
   /// * [canConnectToBusiness]: True, if the bot supports connection to user accounts for chat automation.
-  /// * [canBeAddedToAttachmentMenu]: True, if the bot can be added to attachment or side menu.
+  /// * [canBeAddedToAttachmentMenu]: True, if the bot can be added to the attachment or side menu.
   /// * [activeUserCount]: The number of recently active users of the bot.
   const UserTypeBot({
     required this.canBeEdited,
@@ -170,6 +172,7 @@ final class UserTypeBot extends UserType {
     required this.canReadAllGroupMessages,
     required this.hasMainWebApp,
     required this.hasTopics,
+    required this.hasTopicSidebar,
     required this.allowsUsersToCreateTopics,
     required this.canManageBots,
     required this.isInline,
@@ -182,13 +185,13 @@ final class UserTypeBot extends UserType {
     required this.activeUserCount,
   });
 
-  /// True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto, setBotName, setBotInfoDescription, and setBotInfoShortDescription
+  /// True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto,. setBotName, setBotInfoDescription, and setBotInfoShortDescription
   final bool canBeEdited;
 
   /// True, if the bot can be invited to basic group and supergroup chats
   final bool canJoinGroups;
 
-  /// True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot. In private and channel chats a bot can always read all messages
+  /// True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot.. In private and channel chats a bot can always read all messages
   final bool canReadAllGroupMessages;
 
   /// True, if the bot has the main Web App
@@ -196,6 +199,9 @@ final class UserTypeBot extends UserType {
 
   /// True, if the bot has topics
   final bool hasTopics;
+
+  /// True, if the bot has topics, which are shown in a sidebar
+  final bool hasTopicSidebar;
 
   /// True, if users can create and delete topics in the chat with the bot
   final bool allowsUsersToCreateTopics;
@@ -206,7 +212,7 @@ final class UserTypeBot extends UserType {
   /// True, if the bot supports inline queries
   final bool isInline;
 
-  /// Placeholder for inline queries (displayed on the application input field)
+  /// Placeholder for inline queries (displayed in the application input field)
   final String inlineQueryPlaceholder;
 
   /// True, if the bot can be queried by username from any non-secret chat
@@ -221,7 +227,7 @@ final class UserTypeBot extends UserType {
   /// True, if the bot supports connection to user accounts for chat automation
   final bool canConnectToBusiness;
 
-  /// True, if the bot can be added to attachment or side menu
+  /// True, if the bot can be added to the attachment or side menu
   final bool canBeAddedToAttachmentMenu;
 
   /// The number of recently active users of the bot
@@ -234,6 +240,7 @@ final class UserTypeBot extends UserType {
         canReadAllGroupMessages: json['can_read_all_group_messages'],
         hasMainWebApp: json['has_main_web_app'],
         hasTopics: json['has_topics'],
+        hasTopicSidebar: json['has_topic_sidebar'],
         allowsUsersToCreateTopics: json['allows_users_to_create_topics'],
         canManageBots: json['can_manage_bots'],
         isInline: json['is_inline'],
@@ -256,6 +263,7 @@ final class UserTypeBot extends UserType {
       "can_read_all_group_messages": canReadAllGroupMessages,
       "has_main_web_app": hasMainWebApp,
       "has_topics": hasTopics,
+      "has_topic_sidebar": hasTopicSidebar,
       "allows_users_to_create_topics": allowsUsersToCreateTopics,
       "can_manage_bots": canManageBots,
       "is_inline": isInline,
@@ -272,20 +280,21 @@ final class UserTypeBot extends UserType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [can_be_edited]: True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto, setBotName, setBotInfoDescription, and setBotInfoShortDescription
+  /// * [can_be_edited]: True, if the bot is owned by the current user and can be edited using the methods toggleBotUsernameIsActive, reorderBotActiveUsernames, setBotProfilePhoto,. setBotName, setBotInfoDescription, and setBotInfoShortDescription
   /// * [can_join_groups]: True, if the bot can be invited to basic group and supergroup chats
-  /// * [can_read_all_group_messages]: True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot. In private and channel chats a bot can always read all messages
+  /// * [can_read_all_group_messages]: True, if the bot can read all messages in basic group or supergroup chats and not just those addressed to the bot.. In private and channel chats a bot can always read all messages
   /// * [has_main_web_app]: True, if the bot has the main Web App
   /// * [has_topics]: True, if the bot has topics
+  /// * [has_topic_sidebar]: True, if the bot has topics, which are shown in a sidebar
   /// * [allows_users_to_create_topics]: True, if users can create and delete topics in the chat with the bot
   /// * [can_manage_bots]: True, if the bot can manage other bots
   /// * [is_inline]: True, if the bot supports inline queries
-  /// * [inline_query_placeholder]: Placeholder for inline queries (displayed on the application input field)
+  /// * [inline_query_placeholder]: Placeholder for inline queries (displayed in the application input field)
   /// * [supports_guest_queries]: True, if the bot can be queried by username from any non-secret chat
   /// * [is_guard]: True, if the bot can be set as a guard bot in supergroup chats
   /// * [need_location]: True, if the location of the user is expected to be sent with every inline query to this bot
   /// * [can_connect_to_business]: True, if the bot supports connection to user accounts for chat automation
-  /// * [can_be_added_to_attachment_menu]: True, if the bot can be added to attachment or side menu
+  /// * [can_be_added_to_attachment_menu]: True, if the bot can be added to the attachment or side menu
   /// * [active_user_count]: The number of recently active users of the bot
   @override
   UserTypeBot copyWith({
@@ -294,6 +303,7 @@ final class UserTypeBot extends UserType {
     bool? canReadAllGroupMessages,
     bool? hasMainWebApp,
     bool? hasTopics,
+    bool? hasTopicSidebar,
     bool? allowsUsersToCreateTopics,
     bool? canManageBots,
     bool? isInline,
@@ -312,6 +322,7 @@ final class UserTypeBot extends UserType {
             canReadAllGroupMessages ?? this.canReadAllGroupMessages,
         hasMainWebApp: hasMainWebApp ?? this.hasMainWebApp,
         hasTopics: hasTopics ?? this.hasTopics,
+        hasTopicSidebar: hasTopicSidebar ?? this.hasTopicSidebar,
         allowsUsersToCreateTopics:
             allowsUsersToCreateTopics ?? this.allowsUsersToCreateTopics,
         canManageBots: canManageBots ?? this.canManageBots,

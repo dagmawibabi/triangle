@@ -106,18 +106,18 @@ final class SuggestedPostPriceStar extends SuggestedPostPrice {
 ///
 /// Describes price of a suggested post in TON Grams.
 ///
-/// * [gramCentCount]: The amount of 1/100 of Gram expected to be paid for the post; getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max").
+/// * [gramCentCount]: The amount of 1/100 of a Gram expected to be paid for the post.
 final class SuggestedPostPriceGram extends SuggestedPostPrice {
   /// **SuggestedPostPriceGram** *(suggestedPostPriceGram)* - child of SuggestedPostPrice
   ///
   /// Describes price of a suggested post in TON Grams.
   ///
-  /// * [gramCentCount]: The amount of 1/100 of Gram expected to be paid for the post; getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max").
+  /// * [gramCentCount]: The amount of 1/100 of a Gram expected to be paid for the post.
   const SuggestedPostPriceGram({
     required this.gramCentCount,
   });
 
-  /// The amount of 1/100 of Gram expected to be paid for the post; getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max")
+  /// The amount of 1/100 of a Gram expected to be paid for the post
   final int gramCentCount;
 
   /// Parse from a json
@@ -138,7 +138,7 @@ final class SuggestedPostPriceGram extends SuggestedPostPrice {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gram_cent_count]: The amount of 1/100 of Gram expected to be paid for the post; getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max")
+  /// * [gram_cent_count]: The amount of 1/100 of a Gram expected to be paid for the post
   @override
   SuggestedPostPriceGram copyWith({
     int? gramCentCount,

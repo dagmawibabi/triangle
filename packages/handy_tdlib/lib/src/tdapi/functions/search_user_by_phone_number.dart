@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchUserByPhoneNumber** *(searchUserByPhoneNumber)* - TDLib function
 ///
-/// Searches a user by their phone number. Returns a 404 error if the user can't be found.
+/// Searches for a user by their phone number. Returns a 404 error if the user can't be found.
 ///
 /// * [phoneNumber]: Phone number to search for.
 /// * [onlyLocal]: Pass true to get only locally available information without sending network requests.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SearchUserByPhoneNumber extends TdFunction {
   /// **SearchUserByPhoneNumber** *(searchUserByPhoneNumber)* - TDLib function
   ///
-  /// Searches a user by their phone number. Returns a 404 error if the user can't be found.
+  /// Searches for a user by their phone number. Returns a 404 error if the user can't be found.
   ///
   /// * [phoneNumber]: Phone number to search for.
   /// * [onlyLocal]: Pass true to get only locally available information without sending network requests.

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetLiveStoryRtmpUrl** *(getLiveStoryRtmpUrl)* - TDLib function
 ///
-/// Returns RTMP URL for streaming to a live story; requires can_post_stories administrator right for channel chats.
+/// Returns the RTMP URL for streaming to a live story; requires can_post_stories administrator right for channel chats.
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetLiveStoryRtmpUrl extends TdFunction {
   /// **GetLiveStoryRtmpUrl** *(getLiveStoryRtmpUrl)* - TDLib function
   ///
-  /// Returns RTMP URL for streaming to a live story; requires can_post_stories administrator right for channel chats.
+  /// Returns the RTMP URL for streaming to a live story; requires can_post_stories administrator right for channel chats.
   ///
   /// * [chatId]: Chat identifier.
   ///

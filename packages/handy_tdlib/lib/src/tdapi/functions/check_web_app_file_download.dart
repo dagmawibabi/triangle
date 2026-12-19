@@ -2,9 +2,9 @@ part of '../tdapi.dart';
 
 /// **CheckWebAppFileDownload** *(checkWebAppFileDownload)* - TDLib function
 ///
-/// Checks whether a file can be downloaded and saved locally by Web App request.
+/// Checks whether a file can be downloaded and saved locally by a Web App request.
 ///
-/// * [botUserId]: Identifier of the bot, providing the Web App.
+/// * [botUserId]: Identifier of the bot providing the Web App.
 /// * [fileName]: Name of the file.
 /// * [url]: URL of the file.
 ///
@@ -12,9 +12,9 @@ part of '../tdapi.dart';
 final class CheckWebAppFileDownload extends TdFunction {
   /// **CheckWebAppFileDownload** *(checkWebAppFileDownload)* - TDLib function
   ///
-  /// Checks whether a file can be downloaded and saved locally by Web App request.
+  /// Checks whether a file can be downloaded and saved locally by a Web App request.
   ///
-  /// * [botUserId]: Identifier of the bot, providing the Web App.
+  /// * [botUserId]: Identifier of the bot providing the Web App.
   /// * [fileName]: Name of the file.
   /// * [url]: URL of the file.
   ///
@@ -25,7 +25,7 @@ final class CheckWebAppFileDownload extends TdFunction {
     required this.url,
   });
 
-  /// Identifier of the bot, providing the Web App
+  /// Identifier of the bot providing the Web App
   final int botUserId;
 
   /// Name of the file
@@ -49,7 +49,7 @@ final class CheckWebAppFileDownload extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [bot_user_id]: Identifier of the bot, providing the Web App
+  /// * [bot_user_id]: Identifier of the bot providing the Web App
   /// * [file_name]: Name of the file
   /// * [url]: URL of the file
   CheckWebAppFileDownload copyWith({

@@ -52,6 +52,9 @@ class _ForumTopicsListState extends ConsumerState<ForumTopicsList> {
             td.GetForumTopics(
               chatId: widget.chatId,
               query: '',
+              iconCustomEmojiId: 0,
+              excludeOpen: false,
+              excludeClosed: false,
               offsetDate: _offset.$1,
               offsetMessageId: _offset.$2,
               offsetForumTopicId: _offset.$3,

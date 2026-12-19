@@ -6,8 +6,8 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Identifier of the chat that posted the stories.
 /// * [list]: Identifier of the story list in which the stories are shown; may be null if the stories aren't shown in a story list *(optional)*.
-/// * [order]: A parameter used to determine order of the stories in the story list; 0 if the stories don't need to be shown in the story list. Stories must be sorted by the pair (order, story_poster_chat_id) in descending order.
-/// * [canBeArchived]: True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived nor hidden using removeTopChat.
+/// * [order]: A parameter used to determine the order of the stories in the story list; 0 if the stories don't need to be shown in the story list.. Stories must be sorted by the pair (order, chat_id) in descending order.
+/// * [canBeArchived]: True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived or hidden using removeTopChat.
 /// * [maxReadStoryId]: Identifier of the last read active story.
 /// * [stories]: Basic information about the stories; use getStory to get full information about the stories. The stories are in chronological order (i.e., in order of increasing story identifiers).
 final class ChatActiveStories extends TdObject {
@@ -17,8 +17,8 @@ final class ChatActiveStories extends TdObject {
   ///
   /// * [chatId]: Identifier of the chat that posted the stories.
   /// * [list]: Identifier of the story list in which the stories are shown; may be null if the stories aren't shown in a story list *(optional)*.
-  /// * [order]: A parameter used to determine order of the stories in the story list; 0 if the stories don't need to be shown in the story list. Stories must be sorted by the pair (order, story_poster_chat_id) in descending order.
-  /// * [canBeArchived]: True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived nor hidden using removeTopChat.
+  /// * [order]: A parameter used to determine the order of the stories in the story list; 0 if the stories don't need to be shown in the story list.. Stories must be sorted by the pair (order, chat_id) in descending order.
+  /// * [canBeArchived]: True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived or hidden using removeTopChat.
   /// * [maxReadStoryId]: Identifier of the last read active story.
   /// * [stories]: Basic information about the stories; use getStory to get full information about the stories. The stories are in chronological order (i.e., in order of increasing story identifiers).
   const ChatActiveStories({
@@ -38,10 +38,10 @@ final class ChatActiveStories extends TdObject {
   /// Identifier of the story list in which the stories are shown; may be null if the stories aren't shown in a story list
   final StoryList? list;
 
-  /// A parameter used to determine order of the stories in the story list; 0 if the stories don't need to be shown in the story list. Stories must be sorted by the pair (order, story_poster_chat_id) in descending order
+  /// A parameter used to determine the order of the stories in the story list; 0 if the stories don't need to be shown in the story list.. Stories must be sorted by the pair (order, chat_id) in descending order
   final int order;
 
-  /// True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived nor hidden using removeTopChat
+  /// True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived or hidden using removeTopChat
   final bool canBeArchived;
 
   /// Identifier of the last read active story
@@ -92,8 +92,8 @@ final class ChatActiveStories extends TdObject {
   /// Properties:
   /// * [chat_id]: Identifier of the chat that posted the stories
   /// * [list]: Identifier of the story list in which the stories are shown; may be null if the stories aren't shown in a story list
-  /// * [order]: A parameter used to determine order of the stories in the story list; 0 if the stories don't need to be shown in the story list. Stories must be sorted by the pair (order, story_poster_chat_id) in descending order
-  /// * [can_be_archived]: True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived nor hidden using removeTopChat
+  /// * [order]: A parameter used to determine the order of the stories in the story list; 0 if the stories don't need to be shown in the story list.. Stories must be sorted by the pair (order, chat_id) in descending order
+  /// * [can_be_archived]: True, if the stories are shown in the main story list and can be archived; otherwise, the stories can be hidden from the main story list. only by calling removeTopChat with topChatCategoryUsers and the chat_id. Stories of the current user can't be archived or hidden using removeTopChat
   /// * [max_read_story_id]: Identifier of the last read active story
   /// * [stories]: Basic information about the stories; use getStory to get full information about the stories. The stories are in chronological order (i.e., in order of increasing story identifiers)
   ChatActiveStories copyWith({

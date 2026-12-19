@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetDefaultMessageAutoDeleteTime** *(getDefaultMessageAutoDeleteTime)* - TDLib function
 ///
-/// Returns default message auto-delete time setting for new chats.
+/// Returns the default message auto-delete time setting for new chats.
 ///
 /// [MessageAutoDeleteTime] is returned on completion.
 final class GetDefaultMessageAutoDeleteTime extends TdFunction {
   /// **GetDefaultMessageAutoDeleteTime** *(getDefaultMessageAutoDeleteTime)* - TDLib function
   ///
-  /// Returns default message auto-delete time setting for new chats.
+  /// Returns the default message auto-delete time setting for new chats.
   ///
   /// [MessageAutoDeleteTime] is returned on completion.
   const GetDefaultMessageAutoDeleteTime();

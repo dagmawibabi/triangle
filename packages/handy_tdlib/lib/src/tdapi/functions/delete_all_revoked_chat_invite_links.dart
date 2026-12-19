@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **DeleteAllRevokedChatInviteLinks** *(deleteAllRevokedChatInviteLinks)* - TDLib function
 ///
-/// Deletes all revoked chat invite links created by a given chat administrator. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+/// Deletes all revoked chat invite links created by a given chat administrator.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
 ///
 /// * [chatId]: Chat identifier.
-/// * [creatorUserId]: User identifier of a chat administrator, which links will be deleted. Must be an identifier of the current user for non-owner.
+/// * [creatorUserId]: User identifier of a chat administrator whose links will be deleted. Must be an identifier of the current user for non-owners.
 ///
 /// [Ok] is returned on completion.
 final class DeleteAllRevokedChatInviteLinks extends TdFunction {
   /// **DeleteAllRevokedChatInviteLinks** *(deleteAllRevokedChatInviteLinks)* - TDLib function
   ///
-  /// Deletes all revoked chat invite links created by a given chat administrator. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+  /// Deletes all revoked chat invite links created by a given chat administrator.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [creatorUserId]: User identifier of a chat administrator, which links will be deleted. Must be an identifier of the current user for non-owner.
+  /// * [creatorUserId]: User identifier of a chat administrator whose links will be deleted. Must be an identifier of the current user for non-owners.
   ///
   /// [Ok] is returned on completion.
   const DeleteAllRevokedChatInviteLinks({
@@ -25,7 +25,7 @@ final class DeleteAllRevokedChatInviteLinks extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// User identifier of a chat administrator, which links will be deleted. Must be an identifier of the current user for non-owner
+  /// User identifier of a chat administrator whose links will be deleted. Must be an identifier of the current user for non-owners
   final int creatorUserId;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class DeleteAllRevokedChatInviteLinks extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [creator_user_id]: User identifier of a chat administrator, which links will be deleted. Must be an identifier of the current user for non-owner
+  /// * [creator_user_id]: User identifier of a chat administrator whose links will be deleted. Must be an identifier of the current user for non-owners
   DeleteAllRevokedChatInviteLinks copyWith({
     int? chatId,
     int? creatorUserId,

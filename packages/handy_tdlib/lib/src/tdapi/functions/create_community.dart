@@ -2,20 +2,20 @@ part of '../tdapi.dart';
 
 /// **CreateCommunity** *(createCommunity)* - TDLib function
 ///
-/// Creates a new community for the given chat. Returns identifier of the created community.
+/// Creates a new community for the given chat. Returns the identifier of the created community.
 ///
 /// * [name]: Name of the new community.
-/// * [chatId]: Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats.
+/// * [chatId]: Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup, and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats.
 /// * [isChatHidden]: Pass true if the chat will be visible only to administrators of the community.
 ///
 /// [CommunityId] is returned on completion.
 final class CreateCommunity extends TdFunction {
   /// **CreateCommunity** *(createCommunity)* - TDLib function
   ///
-  /// Creates a new community for the given chat. Returns identifier of the created community.
+  /// Creates a new community for the given chat. Returns the identifier of the created community.
   ///
   /// * [name]: Name of the new community.
-  /// * [chatId]: Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats.
+  /// * [chatId]: Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup, and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats.
   /// * [isChatHidden]: Pass true if the chat will be visible only to administrators of the community.
   ///
   /// [CommunityId] is returned on completion.
@@ -28,7 +28,7 @@ final class CreateCommunity extends TdFunction {
   /// Name of the new community
   final String name;
 
-  /// Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats
+  /// Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup, and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats
   final int chatId;
 
   /// Pass true if the chat will be visible only to administrators of the community
@@ -50,7 +50,7 @@ final class CreateCommunity extends TdFunction {
   ///
   /// Properties:
   /// * [name]: Name of the new community
-  /// * [chat_id]: Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats
+  /// * [chat_id]: Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup, and channel chats are allowed;. basic group chats will be automatically upgraded to supergroup chats
   /// * [is_chat_hidden]: Pass true if the chat will be visible only to administrators of the community
   CreateCommunity copyWith({
     String? name,

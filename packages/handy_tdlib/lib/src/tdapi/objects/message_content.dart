@@ -35,6 +35,7 @@ sealed class MessageContent extends TdObject {
   /// * [MessagePoll]
   /// * [MessageStakeDice]
   /// * [MessageStory]
+  /// * [MessageWidget]
   /// * [MessageChecklist]
   /// * [MessageInvoice]
   /// * [MessageCall]
@@ -78,6 +79,7 @@ sealed class MessageContent extends TdObject {
   /// * [MessageCustomServiceAction]
   /// * [MessageGameScore]
   /// * [MessageManagedBotCreated]
+  /// * [MessageBotInvite]
   /// * [MessagePaymentSuccessful]
   /// * [MessagePaymentSuccessfulBot]
   /// * [MessagePaymentRefunded]
@@ -97,6 +99,7 @@ sealed class MessageContent extends TdObject {
   /// * [MessageRefundedUpgradedGift]
   /// * [MessageUpgradedGiftPurchaseOffer]
   /// * [MessageUpgradedGiftPurchaseOfferRejected]
+  /// * [MessageUpgradedGiftOnChainPurchaseOffer]
   /// * [MessagePaidMessagesRefunded]
   /// * [MessagePaidMessagePriceChanged]
   /// * [MessageDirectMessagePriceChanged]
@@ -170,6 +173,8 @@ sealed class MessageContent extends TdObject {
         return MessageStakeDice.fromJson(json);
       case MessageStory.defaultObjectId:
         return MessageStory.fromJson(json);
+      case MessageWidget.defaultObjectId:
+        return MessageWidget.fromJson(json);
       case MessageChecklist.defaultObjectId:
         return MessageChecklist.fromJson(json);
       case MessageInvoice.defaultObjectId:
@@ -256,6 +261,8 @@ sealed class MessageContent extends TdObject {
         return MessageGameScore.fromJson(json);
       case MessageManagedBotCreated.defaultObjectId:
         return MessageManagedBotCreated.fromJson(json);
+      case MessageBotInvite.defaultObjectId:
+        return MessageBotInvite.fromJson(json);
       case MessagePaymentSuccessful.defaultObjectId:
         return MessagePaymentSuccessful.fromJson(json);
       case MessagePaymentSuccessfulBot.defaultObjectId:
@@ -294,6 +301,8 @@ sealed class MessageContent extends TdObject {
         return MessageUpgradedGiftPurchaseOffer.fromJson(json);
       case MessageUpgradedGiftPurchaseOfferRejected.defaultObjectId:
         return MessageUpgradedGiftPurchaseOfferRejected.fromJson(json);
+      case MessageUpgradedGiftOnChainPurchaseOffer.defaultObjectId:
+        return MessageUpgradedGiftOnChainPurchaseOffer.fromJson(json);
       case MessagePaidMessagesRefunded.defaultObjectId:
         return MessagePaidMessagesRefunded.fromJson(json);
       case MessagePaidMessagePriceChanged.defaultObjectId:
@@ -369,7 +378,7 @@ sealed class MessageContent extends TdObject {
 ///
 /// * [text]: Text of the message.
 /// * [linkPreview]: A link preview attached to the message; may be null *(optional)*.
-/// * [linkPreviewOptions]: Options which were used for generation of the link preview; may be null if default options were used *(optional)*.
+/// * [linkPreviewOptions]: Options that were used for generation of the link preview; may be null if default options were used *(optional)*.
 final class MessageText extends MessageContent {
   /// **MessageText** *(messageText)* - child of MessageContent
   ///
@@ -377,7 +386,7 @@ final class MessageText extends MessageContent {
   ///
   /// * [text]: Text of the message.
   /// * [linkPreview]: A link preview attached to the message; may be null *(optional)*.
-  /// * [linkPreviewOptions]: Options which were used for generation of the link preview; may be null if default options were used *(optional)*.
+  /// * [linkPreviewOptions]: Options that were used for generation of the link preview; may be null if default options were used *(optional)*.
   const MessageText({
     required this.text,
     this.linkPreview,
@@ -390,7 +399,7 @@ final class MessageText extends MessageContent {
   /// A link preview attached to the message; may be null
   final LinkPreview? linkPreview;
 
-  /// Options which were used for generation of the link preview; may be null if default options were used
+  /// Options that were used for generation of the link preview; may be null if default options were used
   final LinkPreviewOptions? linkPreviewOptions;
 
   /// Parse from a json
@@ -420,7 +429,7 @@ final class MessageText extends MessageContent {
   /// Properties:
   /// * [text]: Text of the message
   /// * [link_preview]: A link preview attached to the message; may be null
-  /// * [link_preview_options]: Options which were used for generation of the link preview; may be null if default options were used
+  /// * [link_preview_options]: Options that were used for generation of the link preview; may be null if default options were used
   @override
   MessageText copyWith({
     FormattedText? text,
@@ -949,14 +958,14 @@ final class MessagePhoto extends MessageContent {
 /// A sticker message.
 ///
 /// * [sticker]: The sticker description.
-/// * [isPremium]: True, if premium animation of the sticker must be played.
+/// * [isPremium]: True, if the premium animation of the sticker must be played.
 final class MessageSticker extends MessageContent {
   /// **MessageSticker** *(messageSticker)* - child of MessageContent
   ///
   /// A sticker message.
   ///
   /// * [sticker]: The sticker description.
-  /// * [isPremium]: True, if premium animation of the sticker must be played.
+  /// * [isPremium]: True, if the premium animation of the sticker must be played.
   const MessageSticker({
     required this.sticker,
     required this.isPremium,
@@ -965,7 +974,7 @@ final class MessageSticker extends MessageContent {
   /// The sticker description
   final Sticker sticker;
 
-  /// True, if premium animation of the sticker must be played
+  /// True, if the premium animation of the sticker must be played
   final bool isPremium;
 
   /// Parse from a json
@@ -988,7 +997,7 @@ final class MessageSticker extends MessageContent {
   ///
   /// Properties:
   /// * [sticker]: The sticker description
-  /// * [is_premium]: True, if premium animation of the sticker must be played
+  /// * [is_premium]: True, if the premium animation of the sticker must be played
   @override
   MessageSticker copyWith({
     Sticker? sticker,
@@ -1472,14 +1481,14 @@ final class MessageExpiredVoiceNote extends MessageContent {
 /// A message with a live location.
 ///
 /// * [location]: The current location.
-/// * [expiresIn]: Left time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes.
+/// * [expiresIn]: Remaining time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes.
 final class MessageLiveLocation extends MessageContent {
   /// **MessageLiveLocation** *(messageLiveLocation)* - child of MessageContent
   ///
   /// A message with a live location.
   ///
   /// * [location]: The current location.
-  /// * [expiresIn]: Left time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes.
+  /// * [expiresIn]: Remaining time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes.
   const MessageLiveLocation({
     required this.location,
     required this.expiresIn,
@@ -1488,7 +1497,7 @@ final class MessageLiveLocation extends MessageContent {
   /// The current location
   final LiveLocation location;
 
-  /// Left time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes
+  /// Remaining time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes
   final int expiresIn;
 
   /// Parse from a json
@@ -1512,7 +1521,7 @@ final class MessageLiveLocation extends MessageContent {
   ///
   /// Properties:
   /// * [location]: The current location
-  /// * [expires_in]: Left time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes
+  /// * [expires_in]: Remaining time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes
   @override
   MessageLiveLocation copyWith({
     LiveLocation? location,
@@ -1776,21 +1785,21 @@ final class MessageAnimatedEmoji extends MessageContent {
 ///
 /// A dice message. The dice value is randomly generated by the server.
 ///
-/// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
-/// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
+/// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
+/// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
 /// * [emoji]: Emoji on which the dice throw animation is based.
-/// * [value]: The dice value. If the value is 0, then the dice don't have final state yet.
-/// * [successAnimationFrameNumber]: Number of frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded.
+/// * [value]: The dice value. If the value is 0, then the dice don't have a final state yet.
+/// * [successAnimationFrameNumber]: Number of the frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded.
 final class MessageDice extends MessageContent {
   /// **MessageDice** *(messageDice)* - child of MessageContent
   ///
   /// A dice message. The dice value is randomly generated by the server.
   ///
-  /// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
-  /// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
+  /// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
+  /// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
   /// * [emoji]: Emoji on which the dice throw animation is based.
-  /// * [value]: The dice value. If the value is 0, then the dice don't have final state yet.
-  /// * [successAnimationFrameNumber]: Number of frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded.
+  /// * [value]: The dice value. If the value is 0, then the dice don't have a final state yet.
+  /// * [successAnimationFrameNumber]: Number of the frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded.
   const MessageDice({
     this.initialState,
     this.finalState,
@@ -1799,19 +1808,19 @@ final class MessageDice extends MessageContent {
     required this.successAnimationFrameNumber,
   });
 
-  /// The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
+  /// The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
   final DiceStickers? initialState;
 
-  /// The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
+  /// The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
   final DiceStickers? finalState;
 
   /// Emoji on which the dice throw animation is based
   final String emoji;
 
-  /// The dice value. If the value is 0, then the dice don't have final state yet
+  /// The dice value. If the value is 0, then the dice don't have a final state yet
   final int value;
 
-  /// Number of frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded
+  /// Number of the frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded
   final int successAnimationFrameNumber;
 
   /// Parse from a json
@@ -1843,11 +1852,11 @@ final class MessageDice extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [initial_state]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
-  /// * [final_state]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
+  /// * [initial_state]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
+  /// * [final_state]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
   /// * [emoji]: Emoji on which the dice throw animation is based
-  /// * [value]: The dice value. If the value is 0, then the dice don't have final state yet
-  /// * [success_animation_frame_number]: Number of frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded
+  /// * [value]: The dice value. If the value is 0, then the dice don't have a final state yet
+  /// * [success_animation_frame_number]: Number of the frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded
   @override
   MessageDice copyWith({
     DiceStickers? initialState,
@@ -1939,7 +1948,7 @@ final class MessageGame extends MessageContent {
 ///
 /// * [poll]: Information about the poll.
 /// * [description]: Description of the poll.
-/// * [media]: Media attached to the poll; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo *(optional)*.
+/// * [media]: Media attached to the poll; may be null if none.. If present, currently, can only be of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo *(optional)*.
 /// * [canAddOption]: True, if an option can be added to the poll using addPollOption.
 final class MessagePoll extends MessageContent {
   /// **MessagePoll** *(messagePoll)* - child of MessageContent
@@ -1948,7 +1957,7 @@ final class MessagePoll extends MessageContent {
   ///
   /// * [poll]: Information about the poll.
   /// * [description]: Description of the poll.
-  /// * [media]: Media attached to the poll; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo *(optional)*.
+  /// * [media]: Media attached to the poll; may be null if none.. If present, currently, can only be of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo *(optional)*.
   /// * [canAddOption]: True, if an option can be added to the poll using addPollOption.
   const MessagePoll({
     required this.poll,
@@ -1963,7 +1972,7 @@ final class MessagePoll extends MessageContent {
   /// Description of the poll
   final FormattedText description;
 
-  /// Media attached to the poll; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo
+  /// Media attached to the poll; may be null if none.. If present, currently, can only be of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo
   final PollMedia? media;
 
   /// True, if an option can be added to the poll using addPollOption
@@ -1994,7 +2003,7 @@ final class MessagePoll extends MessageContent {
   /// Properties:
   /// * [poll]: Information about the poll
   /// * [description]: Description of the poll
-  /// * [media]: Media attached to the poll; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo
+  /// * [media]: Media attached to the poll; may be null if none.. If present, currently, can only be of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo
   /// * [can_add_option]: True, if an option can be added to the poll using addPollOption
   @override
   MessagePoll copyWith({
@@ -2026,21 +2035,21 @@ final class MessagePoll extends MessageContent {
 ///
 /// A stake dice message. The dice value is randomly generated by the server.
 ///
-/// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
-/// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
-/// * [value]: The dice value. If the value is 0, then the dice don't have final state yet.
-/// * [stakeGramAmount]: The TON Gram amount that was staked; in the smallest units of the currency.
-/// * [prizeGramAmount]: The TON Gram amount that was gained from the roll; in the smallest units of the currency; -1 if the dice don't have final state yet.
+/// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
+/// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
+/// * [value]: The dice value. If the value is 0, then the dice don't have a final state yet.
+/// * [stakeGramAmount]: The TON Gram amount that was staked, in the smallest units of the currency.
+/// * [prizeGramAmount]: The TON Gram amount that was gained from the roll, in the smallest units of the currency; -1 if the dice don't have a final state yet.
 final class MessageStakeDice extends MessageContent {
   /// **MessageStakeDice** *(messageStakeDice)* - child of MessageContent
   ///
   /// A stake dice message. The dice value is randomly generated by the server.
   ///
-  /// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
-  /// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known *(optional)*.
-  /// * [value]: The dice value. If the value is 0, then the dice don't have final state yet.
-  /// * [stakeGramAmount]: The TON Gram amount that was staked; in the smallest units of the currency.
-  /// * [prizeGramAmount]: The TON Gram amount that was gained from the roll; in the smallest units of the currency; -1 if the dice don't have final state yet.
+  /// * [initialState]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
+  /// * [finalState]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known *(optional)*.
+  /// * [value]: The dice value. If the value is 0, then the dice don't have a final state yet.
+  /// * [stakeGramAmount]: The TON Gram amount that was staked, in the smallest units of the currency.
+  /// * [prizeGramAmount]: The TON Gram amount that was gained from the roll, in the smallest units of the currency; -1 if the dice don't have a final state yet.
   const MessageStakeDice({
     this.initialState,
     this.finalState,
@@ -2049,19 +2058,19 @@ final class MessageStakeDice extends MessageContent {
     required this.prizeGramAmount,
   });
 
-  /// The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
+  /// The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
   final DiceStickers? initialState;
 
-  /// The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
+  /// The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
   final DiceStickers? finalState;
 
-  /// The dice value. If the value is 0, then the dice don't have final state yet
+  /// The dice value. If the value is 0, then the dice don't have a final state yet
   final int value;
 
-  /// The TON Gram amount that was staked; in the smallest units of the currency
+  /// The TON Gram amount that was staked, in the smallest units of the currency
   final int stakeGramAmount;
 
-  /// The TON Gram amount that was gained from the roll; in the smallest units of the currency; -1 if the dice don't have final state yet
+  /// The TON Gram amount that was gained from the roll, in the smallest units of the currency; -1 if the dice don't have a final state yet
   final int prizeGramAmount;
 
   /// Parse from a json
@@ -2094,11 +2103,11 @@ final class MessageStakeDice extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [initial_state]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
-  /// * [final_state]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker became known
-  /// * [value]: The dice value. If the value is 0, then the dice don't have final state yet
-  /// * [stake_gram_amount]: The TON Gram amount that was staked; in the smallest units of the currency
-  /// * [prize_gram_amount]: The TON Gram amount that was gained from the roll; in the smallest units of the currency; -1 if the dice don't have final state yet
+  /// * [initial_state]: The animated stickers with the initial dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
+  /// * [final_state]: The animated stickers with the final dice animation; may be null if unknown. The update updateMessageContent will be sent when the sticker becomes known
+  /// * [value]: The dice value. If the value is 0, then the dice don't have a final state yet
+  /// * [stake_gram_amount]: The TON Gram amount that was staked, in the smallest units of the currency
+  /// * [prize_gram_amount]: The TON Gram amount that was gained from the roll, in the smallest units of the currency; -1 if the dice don't have a final state yet
   @override
   MessageStakeDice copyWith({
     DiceStickers? initialState,
@@ -2195,6 +2204,176 @@ final class MessageStory extends MessageContent {
 
   /// TDLib object type
   static const String defaultObjectId = 'messageStory';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **MessageWidget** *(messageWidget)* - child of MessageContent
+///
+/// A message with an HTML widget.
+///
+/// * [width]: Width of the widget; 0 if the widget must occupy the whole width of the message bubble.
+/// * [height]: Height of the widget; 0 if the height of the widget isn't fixed.
+/// * [html]: HTML code of the widget.
+/// * [publicData]: Public data of the widget.
+/// * [chatData]: Data of the widget that is specific to the chat.
+/// * [widgetId]: Identifier of the shared widget; 0 if the widget isn't shared.
+/// * [caption]: Widget caption.
+/// * [showCaptionAboveMedia]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
+/// * [isCopy]: True, if the message is a copy of the widget.
+/// * [canSendQueries]: True, if the widget can send queries to the bot.
+/// * [canSendBackgroundQueries]: True, if the widget can send queries to the bot in the background.
+final class MessageWidget extends MessageContent {
+  /// **MessageWidget** *(messageWidget)* - child of MessageContent
+  ///
+  /// A message with an HTML widget.
+  ///
+  /// * [width]: Width of the widget; 0 if the widget must occupy the whole width of the message bubble.
+  /// * [height]: Height of the widget; 0 if the height of the widget isn't fixed.
+  /// * [html]: HTML code of the widget.
+  /// * [publicData]: Public data of the widget.
+  /// * [chatData]: Data of the widget that is specific to the chat.
+  /// * [widgetId]: Identifier of the shared widget; 0 if the widget isn't shared.
+  /// * [caption]: Widget caption.
+  /// * [showCaptionAboveMedia]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
+  /// * [isCopy]: True, if the message is a copy of the widget.
+  /// * [canSendQueries]: True, if the widget can send queries to the bot.
+  /// * [canSendBackgroundQueries]: True, if the widget can send queries to the bot in the background.
+  const MessageWidget({
+    required this.width,
+    required this.height,
+    required this.html,
+    required this.publicData,
+    required this.chatData,
+    required this.widgetId,
+    required this.caption,
+    required this.showCaptionAboveMedia,
+    required this.isCopy,
+    required this.canSendQueries,
+    required this.canSendBackgroundQueries,
+  });
+
+  /// Width of the widget; 0 if the widget must occupy the whole width of the message bubble
+  final int width;
+
+  /// Height of the widget; 0 if the height of the widget isn't fixed
+  final int height;
+
+  /// HTML code of the widget
+  final String html;
+
+  /// Public data of the widget
+  final String publicData;
+
+  /// Data of the widget that is specific to the chat
+  final String chatData;
+
+  /// Identifier of the shared widget; 0 if the widget isn't shared
+  final int widgetId;
+
+  /// Widget caption
+  final FormattedText caption;
+
+  /// True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
+  final bool showCaptionAboveMedia;
+
+  /// True, if the message is a copy of the widget
+  final bool isCopy;
+
+  /// True, if the widget can send queries to the bot
+  final bool canSendQueries;
+
+  /// True, if the widget can send queries to the bot in the background
+  final bool canSendBackgroundQueries;
+
+  /// Parse from a json
+  factory MessageWidget.fromJson(Map<String, dynamic> json) => MessageWidget(
+        width: json['width'],
+        height: json['height'],
+        html: json['html'],
+        publicData: json['public_data'],
+        chatData: json['chat_data'],
+        widgetId: json['widget_id'] is int
+            ? json['widget_id']
+            : int.parse(json['widget_id']),
+        caption: FormattedText.fromJson(json['caption']),
+        showCaptionAboveMedia: json['show_caption_above_media'],
+        isCopy: json['is_copy'],
+        canSendQueries: json['can_send_queries'],
+        canSendBackgroundQueries: json['can_send_background_queries'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "width": width,
+      "height": height,
+      "html": html,
+      "public_data": publicData,
+      "chat_data": chatData,
+      "widget_id": widgetId,
+      "caption": caption.toJson(),
+      "show_caption_above_media": showCaptionAboveMedia,
+      "is_copy": isCopy,
+      "can_send_queries": canSendQueries,
+      "can_send_background_queries": canSendBackgroundQueries,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [width]: Width of the widget; 0 if the widget must occupy the whole width of the message bubble
+  /// * [height]: Height of the widget; 0 if the height of the widget isn't fixed
+  /// * [html]: HTML code of the widget
+  /// * [public_data]: Public data of the widget
+  /// * [chat_data]: Data of the widget that is specific to the chat
+  /// * [widget_id]: Identifier of the shared widget; 0 if the widget isn't shared
+  /// * [caption]: Widget caption
+  /// * [show_caption_above_media]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
+  /// * [is_copy]: True, if the message is a copy of the widget
+  /// * [can_send_queries]: True, if the widget can send queries to the bot
+  /// * [can_send_background_queries]: True, if the widget can send queries to the bot in the background
+  @override
+  MessageWidget copyWith({
+    int? width,
+    int? height,
+    String? html,
+    String? publicData,
+    String? chatData,
+    int? widgetId,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+    bool? isCopy,
+    bool? canSendQueries,
+    bool? canSendBackgroundQueries,
+  }) =>
+      MessageWidget(
+        width: width ?? this.width,
+        height: height ?? this.height,
+        html: html ?? this.html,
+        publicData: publicData ?? this.publicData,
+        chatData: chatData ?? this.chatData,
+        widgetId: widgetId ?? this.widgetId,
+        caption: caption ?? this.caption,
+        showCaptionAboveMedia:
+            showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+        isCopy: isCopy ?? this.isCopy,
+        canSendQueries: canSendQueries ?? this.canSendQueries,
+        canSendBackgroundQueries:
+            canSendBackgroundQueries ?? this.canSendBackgroundQueries,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'messageWidget';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override
@@ -2503,10 +2682,10 @@ final class MessageCall extends MessageContent {
 
 /// **MessageGroupCall** *(messageGroupCall)* - child of MessageContent
 ///
-/// A message with information about a group call not bound to a chat. If the message is incoming, the call isn't active, isn't missed, and has no duration,. and getOption("can_accept_calls") is true, then incoming call screen must be shown to the user. Use getGroupCallParticipants to show current group call participants on the screen.. Use joinGroupCall to accept the call or declineGroupCallInvitation to decline it. If the call becomes active or missed, then the call screen must be hidden.
+/// A message with information about a group call not bound to a chat. If the message is incoming, the call isn't active, isn't missed, and has no duration,. and getOption("can_accept_calls") is true, then the incoming call screen must be shown to the user. Use getGroupCallParticipants to show current group call participants on the screen.. Use joinGroupCall to accept the call or declineGroupCallInvitation to decline it. If the call becomes active or missed, then the call screen must be hidden.
 ///
 /// * [uniqueId]: Persistent unique group call identifier.
-/// * [isActive]: True, if the call is active, i.e. the called user joined the call.
+/// * [isActive]: True, if the call is active, i.e., the called user joined the call.
 /// * [wasMissed]: True, if the called user missed or declined the call.
 /// * [isVideo]: True, if the call is a video call.
 /// * [duration]: Call duration, in seconds; for left calls only.
@@ -2514,10 +2693,10 @@ final class MessageCall extends MessageContent {
 final class MessageGroupCall extends MessageContent {
   /// **MessageGroupCall** *(messageGroupCall)* - child of MessageContent
   ///
-  /// A message with information about a group call not bound to a chat. If the message is incoming, the call isn't active, isn't missed, and has no duration,. and getOption("can_accept_calls") is true, then incoming call screen must be shown to the user. Use getGroupCallParticipants to show current group call participants on the screen.. Use joinGroupCall to accept the call or declineGroupCallInvitation to decline it. If the call becomes active or missed, then the call screen must be hidden.
+  /// A message with information about a group call not bound to a chat. If the message is incoming, the call isn't active, isn't missed, and has no duration,. and getOption("can_accept_calls") is true, then the incoming call screen must be shown to the user. Use getGroupCallParticipants to show current group call participants on the screen.. Use joinGroupCall to accept the call or declineGroupCallInvitation to decline it. If the call becomes active or missed, then the call screen must be hidden.
   ///
   /// * [uniqueId]: Persistent unique group call identifier.
-  /// * [isActive]: True, if the call is active, i.e. the called user joined the call.
+  /// * [isActive]: True, if the call is active, i.e., the called user joined the call.
   /// * [wasMissed]: True, if the called user missed or declined the call.
   /// * [isVideo]: True, if the call is a video call.
   /// * [duration]: Call duration, in seconds; for left calls only.
@@ -2534,7 +2713,7 @@ final class MessageGroupCall extends MessageContent {
   /// Persistent unique group call identifier
   final int uniqueId;
 
-  /// True, if the call is active, i.e. the called user joined the call
+  /// True, if the call is active, i.e., the called user joined the call
   final bool isActive;
 
   /// True, if the called user missed or declined the call
@@ -2584,7 +2763,7 @@ final class MessageGroupCall extends MessageContent {
   ///
   /// Properties:
   /// * [unique_id]: Persistent unique group call identifier
-  /// * [is_active]: True, if the call is active, i.e. the called user joined the call
+  /// * [is_active]: True, if the call is active, i.e., the called user joined the call
   /// * [was_missed]: True, if the called user missed or declined the call
   /// * [is_video]: True, if the call is a video call
   /// * [duration]: Call duration, in seconds; for left calls only
@@ -3422,7 +3601,7 @@ final class MessageChatOwnerChanged extends MessageContent {
 
 /// **MessageChatHasProtectedContentToggled** *(messageChatHasProtectedContentToggled)* - child of MessageContent
 ///
-/// Chat has_protected_content setting was changed or request to change it was rejected.
+/// The chat has_protected_content setting was changed or a request to change it was rejected.
 ///
 /// * [requestMessageId]: Identifier of the message with the request to change the setting; can be an identifier of a deleted message or 0.
 /// * [oldHasProtectedContent]: Previous value of the setting.
@@ -3430,7 +3609,7 @@ final class MessageChatOwnerChanged extends MessageContent {
 final class MessageChatHasProtectedContentToggled extends MessageContent {
   /// **MessageChatHasProtectedContentToggled** *(messageChatHasProtectedContentToggled)* - child of MessageContent
   ///
-  /// Chat has_protected_content setting was changed or request to change it was rejected.
+  /// The chat has_protected_content setting was changed or a request to change it was rejected.
   ///
   /// * [requestMessageId]: Identifier of the message with the request to change the setting; can be an identifier of a deleted message or 0.
   /// * [oldHasProtectedContent]: Previous value of the setting.
@@ -3504,14 +3683,14 @@ final class MessageChatHasProtectedContentToggled extends MessageContent {
 
 /// **MessageChatHasProtectedContentDisableRequested** *(messageChatHasProtectedContentDisableRequested)* - child of MessageContent
 ///
-/// Chat has_protected_content setting was requested to be disabled.
+/// The chat has_protected_content setting was requested to be disabled.
 ///
 /// * [isExpired]: True, if the request has expired.
 final class MessageChatHasProtectedContentDisableRequested
     extends MessageContent {
   /// **MessageChatHasProtectedContentDisableRequested** *(messageChatHasProtectedContentDisableRequested)* - child of MessageContent
   ///
-  /// Chat has_protected_content setting was requested to be disabled.
+  /// The chat has_protected_content setting was requested to be disabled.
   ///
   /// * [isExpired]: True, if the request has expired.
   const MessageChatHasProtectedContentDisableRequested({
@@ -3905,13 +4084,13 @@ final class MessageChatRemovedFromCommunity extends MessageContent {
 
 /// **MessageChatUpgradeTo** *(messageChatUpgradeTo)* - child of MessageContent
 ///
-/// A basic group was upgraded to a supergroup and was deactivated as the result.
+/// A basic group was upgraded to a supergroup and was deactivated as a result.
 ///
 /// * [supergroupId]: Identifier of the supergroup to which the basic group was upgraded.
 final class MessageChatUpgradeTo extends MessageContent {
   /// **MessageChatUpgradeTo** *(messageChatUpgradeTo)* - child of MessageContent
   ///
-  /// A basic group was upgraded to a supergroup and was deactivated as the result.
+  /// A basic group was upgraded to a supergroup and was deactivated as a result.
   ///
   /// * [supergroupId]: Identifier of the supergroup to which the basic group was upgraded.
   const MessageChatUpgradeTo({
@@ -4032,18 +4211,18 @@ final class MessageChatUpgradeFrom extends MessageContent {
 ///
 /// A message has been pinned.
 ///
-/// * [messageId]: Identifier of the pinned message, can be an identifier of a deleted message or 0.
+/// * [messageId]: Identifier of the pinned message; can be an identifier of a deleted message or 0.
 final class MessagePinMessage extends MessageContent {
   /// **MessagePinMessage** *(messagePinMessage)* - child of MessageContent
   ///
   /// A message has been pinned.
   ///
-  /// * [messageId]: Identifier of the pinned message, can be an identifier of a deleted message or 0.
+  /// * [messageId]: Identifier of the pinned message; can be an identifier of a deleted message or 0.
   const MessagePinMessage({
     required this.messageId,
   });
 
-  /// Identifier of the pinned message, can be an identifier of a deleted message or 0
+  /// Identifier of the pinned message; can be an identifier of a deleted message or 0
   final int messageId;
 
   /// Parse from a json
@@ -4064,7 +4243,7 @@ final class MessagePinMessage extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message_id]: Identifier of the pinned message, can be an identifier of a deleted message or 0
+  /// * [message_id]: Identifier of the pinned message; can be an identifier of a deleted message or 0
   @override
   MessagePinMessage copyWith({
     int? messageId,
@@ -4206,18 +4385,18 @@ final class MessageChatSetBackground extends MessageContent {
 ///
 /// A theme in the chat has been changed.
 ///
-/// * [theme]: New theme for the chat; may be null if chat theme was reset to the default one *(optional)*.
+/// * [theme]: New theme for the chat; may be null if the chat theme was reset to the default one *(optional)*.
 final class MessageChatSetTheme extends MessageContent {
   /// **MessageChatSetTheme** *(messageChatSetTheme)* - child of MessageContent
   ///
   /// A theme in the chat has been changed.
   ///
-  /// * [theme]: New theme for the chat; may be null if chat theme was reset to the default one *(optional)*.
+  /// * [theme]: New theme for the chat; may be null if the chat theme was reset to the default one *(optional)*.
   const MessageChatSetTheme({
     this.theme,
   });
 
-  /// New theme for the chat; may be null if chat theme was reset to the default one
+  /// New theme for the chat; may be null if the chat theme was reset to the default one
   final ChatTheme? theme;
 
   /// Parse from a json
@@ -4238,7 +4417,7 @@ final class MessageChatSetTheme extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [theme]: New theme for the chat; may be null if chat theme was reset to the default one
+  /// * [theme]: New theme for the chat; may be null if the chat theme was reset to the default one
   @override
   MessageChatSetTheme copyWith({
     ChatTheme? theme,
@@ -4263,24 +4442,24 @@ final class MessageChatSetTheme extends MessageContent {
 ///
 /// The auto-delete or self-destruct timer for messages in the chat has been changed.
 ///
-/// * [messageAutoDeleteTime]: New value auto-delete or self-destruct time, in seconds; 0 if disabled.
-/// * [fromUserId]: If not 0, a user identifier, which default setting was automatically applied.
+/// * [messageAutoDeleteTime]: New value of the auto-delete or self-destruct time, in seconds; 0 if disabled.
+/// * [fromUserId]: If not 0, the identifier of the user whose default setting was automatically applied.
 final class MessageChatSetMessageAutoDeleteTime extends MessageContent {
   /// **MessageChatSetMessageAutoDeleteTime** *(messageChatSetMessageAutoDeleteTime)* - child of MessageContent
   ///
   /// The auto-delete or self-destruct timer for messages in the chat has been changed.
   ///
-  /// * [messageAutoDeleteTime]: New value auto-delete or self-destruct time, in seconds; 0 if disabled.
-  /// * [fromUserId]: If not 0, a user identifier, which default setting was automatically applied.
+  /// * [messageAutoDeleteTime]: New value of the auto-delete or self-destruct time, in seconds; 0 if disabled.
+  /// * [fromUserId]: If not 0, the identifier of the user whose default setting was automatically applied.
   const MessageChatSetMessageAutoDeleteTime({
     required this.messageAutoDeleteTime,
     required this.fromUserId,
   });
 
-  /// New value auto-delete or self-destruct time, in seconds; 0 if disabled
+  /// New value of the auto-delete or self-destruct time, in seconds; 0 if disabled
   final int messageAutoDeleteTime;
 
-  /// If not 0, a user identifier, which default setting was automatically applied
+  /// If not 0, the identifier of the user whose default setting was automatically applied
   final int fromUserId;
 
   /// Parse from a json
@@ -4304,8 +4483,8 @@ final class MessageChatSetMessageAutoDeleteTime extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message_auto_delete_time]: New value auto-delete or self-destruct time, in seconds; 0 if disabled
-  /// * [from_user_id]: If not 0, a user identifier, which default setting was automatically applied
+  /// * [message_auto_delete_time]: New value of the auto-delete or self-destruct time, in seconds; 0 if disabled
+  /// * [from_user_id]: If not 0, the identifier of the user whose default setting was automatically applied
   @override
   MessageChatSetMessageAutoDeleteTime copyWith({
     int? messageAutoDeleteTime,
@@ -4607,13 +4786,13 @@ final class MessageForumTopicIsClosedToggled extends MessageContent {
 
 /// **MessageForumTopicIsHiddenToggled** *(messageForumTopicIsHiddenToggled)* - child of MessageContent
 ///
-/// A General forum topic has been hidden or unhidden.
+/// The General forum topic has been hidden or unhidden.
 ///
 /// * [isHidden]: True, if the topic was hidden; otherwise, the topic was unhidden.
 final class MessageForumTopicIsHiddenToggled extends MessageContent {
   /// **MessageForumTopicIsHiddenToggled** *(messageForumTopicIsHiddenToggled)* - child of MessageContent
   ///
-  /// A General forum topic has been hidden or unhidden.
+  /// The General forum topic has been hidden or unhidden.
   ///
   /// * [isHidden]: True, if the topic was hidden; otherwise, the topic was unhidden.
   const MessageForumTopicIsHiddenToggled({
@@ -4838,7 +5017,7 @@ final class MessageCustomServiceAction extends MessageContent {
 ///
 /// A new high score was achieved in a game.
 ///
-/// * [gameMessageId]: Identifier of the message with the game, can be an identifier of a deleted message.
+/// * [gameMessageId]: Identifier of the message with the game; can be an identifier of a deleted message.
 /// * [gameId]: Identifier of the game; may be different from the games presented in the message with the game.
 /// * [score]: New score.
 final class MessageGameScore extends MessageContent {
@@ -4846,7 +5025,7 @@ final class MessageGameScore extends MessageContent {
   ///
   /// A new high score was achieved in a game.
   ///
-  /// * [gameMessageId]: Identifier of the message with the game, can be an identifier of a deleted message.
+  /// * [gameMessageId]: Identifier of the message with the game; can be an identifier of a deleted message.
   /// * [gameId]: Identifier of the game; may be different from the games presented in the message with the game.
   /// * [score]: New score.
   const MessageGameScore({
@@ -4855,7 +5034,7 @@ final class MessageGameScore extends MessageContent {
     required this.score,
   });
 
-  /// Identifier of the message with the game, can be an identifier of a deleted message
+  /// Identifier of the message with the game; can be an identifier of a deleted message
   final int gameMessageId;
 
   /// Identifier of the game; may be different from the games presented in the message with the game
@@ -4888,7 +5067,7 @@ final class MessageGameScore extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [game_message_id]: Identifier of the message with the game, can be an identifier of a deleted message
+  /// * [game_message_id]: Identifier of the message with the game; can be an identifier of a deleted message
   /// * [game_id]: Identifier of the game; may be different from the games presented in the message with the game
   /// * [score]: New score
   @override
@@ -4920,14 +5099,14 @@ final class MessageGameScore extends MessageContent {
 /// A bot managed by another bot was created by the user.
 ///
 /// * [botUserId]: User identifier of the created bot.
-/// * [managerBotUserId]: Identifier of the bot which will manage the new bot.
+/// * [managerBotUserId]: Identifier of the bot that will manage the new bot.
 final class MessageManagedBotCreated extends MessageContent {
   /// **MessageManagedBotCreated** *(messageManagedBotCreated)* - child of MessageContent
   ///
   /// A bot managed by another bot was created by the user.
   ///
   /// * [botUserId]: User identifier of the created bot.
-  /// * [managerBotUserId]: Identifier of the bot which will manage the new bot.
+  /// * [managerBotUserId]: Identifier of the bot that will manage the new bot.
   const MessageManagedBotCreated({
     required this.botUserId,
     required this.managerBotUserId,
@@ -4936,7 +5115,7 @@ final class MessageManagedBotCreated extends MessageContent {
   /// User identifier of the created bot
   final int botUserId;
 
-  /// Identifier of the bot which will manage the new bot
+  /// Identifier of the bot that will manage the new bot
   final int managerBotUserId;
 
   /// Parse from a json
@@ -4960,7 +5139,7 @@ final class MessageManagedBotCreated extends MessageContent {
   ///
   /// Properties:
   /// * [bot_user_id]: User identifier of the created bot
-  /// * [manager_bot_user_id]: Identifier of the bot which will manage the new bot
+  /// * [manager_bot_user_id]: Identifier of the bot that will manage the new bot
   @override
   MessageManagedBotCreated copyWith({
     int? botUserId,
@@ -4983,11 +5162,68 @@ final class MessageManagedBotCreated extends MessageContent {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **MessageBotInvite** *(messageBotInvite)* - child of MessageContent
+///
+/// A user was invited to the private chat with a bot by the owner of the bot.
+///
+/// * [inviterUserId]: Identifier of the user who sent the invitation.
+final class MessageBotInvite extends MessageContent {
+  /// **MessageBotInvite** *(messageBotInvite)* - child of MessageContent
+  ///
+  /// A user was invited to the private chat with a bot by the owner of the bot.
+  ///
+  /// * [inviterUserId]: Identifier of the user who sent the invitation.
+  const MessageBotInvite({
+    required this.inviterUserId,
+  });
+
+  /// Identifier of the user who sent the invitation
+  final int inviterUserId;
+
+  /// Parse from a json
+  factory MessageBotInvite.fromJson(Map<String, dynamic> json) =>
+      MessageBotInvite(
+        inviterUserId: json['inviter_user_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "inviter_user_id": inviterUserId,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [inviter_user_id]: Identifier of the user who sent the invitation
+  @override
+  MessageBotInvite copyWith({
+    int? inviterUserId,
+  }) =>
+      MessageBotInvite(
+        inviterUserId: inviterUserId ?? this.inviterUserId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'messageBotInvite';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **MessagePaymentSuccessful** *(messagePaymentSuccessful)* - child of MessageContent
 ///
 /// A payment has been sent to a bot or a business account.
 ///
-/// * [invoiceChatId]: Identifier of the chat, containing the corresponding invoice message.
+/// * [invoiceChatId]: Identifier of the chat containing the corresponding invoice message.
 /// * [invoiceMessageId]: Identifier of the message with the corresponding invoice; may be 0 or an identifier of a deleted message.
 /// * [currency]: Currency for the price of the product.
 /// * [totalAmount]: Total price for the product, in the smallest units of the currency.
@@ -5000,7 +5236,7 @@ final class MessagePaymentSuccessful extends MessageContent {
   ///
   /// A payment has been sent to a bot or a business account.
   ///
-  /// * [invoiceChatId]: Identifier of the chat, containing the corresponding invoice message.
+  /// * [invoiceChatId]: Identifier of the chat containing the corresponding invoice message.
   /// * [invoiceMessageId]: Identifier of the message with the corresponding invoice; may be 0 or an identifier of a deleted message.
   /// * [currency]: Currency for the price of the product.
   /// * [totalAmount]: Total price for the product, in the smallest units of the currency.
@@ -5019,7 +5255,7 @@ final class MessagePaymentSuccessful extends MessageContent {
     required this.invoiceName,
   });
 
-  /// Identifier of the chat, containing the corresponding invoice message
+  /// Identifier of the chat containing the corresponding invoice message
   final int invoiceChatId;
 
   /// Identifier of the message with the corresponding invoice; may be 0 or an identifier of a deleted message
@@ -5075,7 +5311,7 @@ final class MessagePaymentSuccessful extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [invoice_chat_id]: Identifier of the chat, containing the corresponding invoice message
+  /// * [invoice_chat_id]: Identifier of the chat containing the corresponding invoice message
   /// * [invoice_message_id]: Identifier of the message with the corresponding invoice; may be 0 or an identifier of a deleted message
   /// * [currency]: Currency for the price of the product
   /// * [total_amount]: Total price for the product, in the smallest units of the currency
@@ -5122,7 +5358,7 @@ final class MessagePaymentSuccessful extends MessageContent {
 ///
 /// A payment has been received by the bot or the business account.
 ///
-/// * [currency]: Currency for price of the product.
+/// * [currency]: Currency for the price of the product.
 /// * [totalAmount]: Total price for the product, in the smallest units of the currency.
 /// * [subscriptionUntilDate]: Point in time (Unix timestamp) when the subscription will expire; 0 if unknown or the payment isn't recurring.
 /// * [isRecurring]: True, if this is a recurring payment.
@@ -5137,7 +5373,7 @@ final class MessagePaymentSuccessfulBot extends MessageContent {
   ///
   /// A payment has been received by the bot or the business account.
   ///
-  /// * [currency]: Currency for price of the product.
+  /// * [currency]: Currency for the price of the product.
   /// * [totalAmount]: Total price for the product, in the smallest units of the currency.
   /// * [subscriptionUntilDate]: Point in time (Unix timestamp) when the subscription will expire; 0 if unknown or the payment isn't recurring.
   /// * [isRecurring]: True, if this is a recurring payment.
@@ -5160,7 +5396,7 @@ final class MessagePaymentSuccessfulBot extends MessageContent {
     required this.providerPaymentChargeId,
   });
 
-  /// Currency for price of the product
+  /// Currency for the price of the product
   final String currency;
 
   /// Total price for the product, in the smallest units of the currency
@@ -5228,7 +5464,7 @@ final class MessagePaymentSuccessfulBot extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [currency]: Currency for price of the product
+  /// * [currency]: Currency for the price of the product
   /// * [total_amount]: Total price for the product, in the smallest units of the currency
   /// * [subscription_until_date]: Point in time (Unix timestamp) when the subscription will expire; 0 if unknown or the payment isn't recurring
   /// * [is_recurring]: True, if this is a recurring payment
@@ -5404,7 +5640,7 @@ final class MessagePaymentRefunded extends MessageContent {
 /// * [amount]: The paid amount, in the smallest units of the currency.
 /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none.
 /// * [cryptocurrencyAmount]: The paid amount, in the smallest units of the cryptocurrency; 0 if none.
-/// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer.
+/// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer.
 /// * [dayCount]: Number of days the Telegram Premium subscription will be active.
 /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
 final class MessageGiftedPremium extends MessageContent {
@@ -5419,7 +5655,7 @@ final class MessageGiftedPremium extends MessageContent {
   /// * [amount]: The paid amount, in the smallest units of the currency.
   /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none.
   /// * [cryptocurrencyAmount]: The paid amount, in the smallest units of the cryptocurrency; 0 if none.
-  /// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer.
+  /// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer.
   /// * [dayCount]: Number of days the Telegram Premium subscription will be active.
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
   const MessageGiftedPremium({
@@ -5456,7 +5692,7 @@ final class MessageGiftedPremium extends MessageContent {
   /// The paid amount, in the smallest units of the cryptocurrency; 0 if none
   final int cryptocurrencyAmount;
 
-  /// Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer
+  /// Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer
   final int monthCount;
 
   /// Number of days the Telegram Premium subscription will be active
@@ -5511,7 +5747,7 @@ final class MessageGiftedPremium extends MessageContent {
   /// * [amount]: The paid amount, in the smallest units of the currency
   /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none
   /// * [cryptocurrency_amount]: The paid amount, in the smallest units of the cryptocurrency; 0 if none
-  /// * [month_count]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer
+  /// * [month_count]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer
   /// * [day_count]: Number of days the Telegram Premium subscription will be active
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown
   @override
@@ -5564,7 +5800,7 @@ final class MessageGiftedPremium extends MessageContent {
 /// * [amount]: The paid amount, in the smallest units of the currency; 0 if unknown.
 /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none or unknown.
 /// * [cryptocurrencyAmount]: The paid amount, in the smallest units of the cryptocurrency; 0 if unknown.
-/// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer.
+/// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer.
 /// * [dayCount]: Number of days the Telegram Premium subscription will be active after code activation.
 /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
 /// * [code]: The gift code.
@@ -5581,7 +5817,7 @@ final class MessagePremiumGiftCode extends MessageContent {
   /// * [amount]: The paid amount, in the smallest units of the currency; 0 if unknown.
   /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none or unknown.
   /// * [cryptocurrencyAmount]: The paid amount, in the smallest units of the cryptocurrency; 0 if unknown.
-  /// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer.
+  /// * [monthCount]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer.
   /// * [dayCount]: Number of days the Telegram Premium subscription will be active after code activation.
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
   /// * [code]: The gift code.
@@ -5624,7 +5860,7 @@ final class MessagePremiumGiftCode extends MessageContent {
   /// The paid amount, in the smallest units of the cryptocurrency; 0 if unknown
   final int cryptocurrencyAmount;
 
-  /// Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer
+  /// Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer
   final int monthCount;
 
   /// Number of days the Telegram Premium subscription will be active after code activation
@@ -5689,7 +5925,7 @@ final class MessagePremiumGiftCode extends MessageContent {
   /// * [amount]: The paid amount, in the smallest units of the currency; 0 if unknown
   /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none or unknown
   /// * [cryptocurrency_amount]: The paid amount, in the smallest units of the cryptocurrency; 0 if unknown
-  /// * [month_count]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer
+  /// * [month_count]: Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer
   /// * [day_count]: Number of days the Telegram Premium subscription will be active after code activation
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown
   /// * [code]: The gift code
@@ -5737,13 +5973,13 @@ final class MessagePremiumGiftCode extends MessageContent {
 
 /// **MessageGiveawayCreated** *(messageGiveawayCreated)* - child of MessageContent
 ///
-/// A giveaway was created for the chat. Use telegramPaymentPurposePremiumGiveaway, storePaymentPurposePremiumGiveaway, telegramPaymentPurposeStarGiveaway, or storePaymentPurposeStarGiveaway to create a giveaway.
+/// A giveaway was created for the chat.. Use telegramPaymentPurposePremiumGiveaway, storePaymentPurposePremiumGiveaway, telegramPaymentPurposeStarGiveaway, or storePaymentPurposeStarGiveaway to create a giveaway.
 ///
 /// * [starCount]: Number of Telegram Stars that will be shared by winners of the giveaway; 0 for Telegram Premium giveaways.
 final class MessageGiveawayCreated extends MessageContent {
   /// **MessageGiveawayCreated** *(messageGiveawayCreated)* - child of MessageContent
   ///
-  /// A giveaway was created for the chat. Use telegramPaymentPurposePremiumGiveaway, storePaymentPurposePremiumGiveaway, telegramPaymentPurposeStarGiveaway, or storePaymentPurposeStarGiveaway to create a giveaway.
+  /// A giveaway was created for the chat.. Use telegramPaymentPurposePremiumGiveaway, storePaymentPurposePremiumGiveaway, telegramPaymentPurposeStarGiveaway, or storePaymentPurposeStarGiveaway to create a giveaway.
   ///
   /// * [starCount]: Number of Telegram Stars that will be shared by winners of the giveaway; 0 for Telegram Premium giveaways.
   const MessageGiveawayCreated({
@@ -5977,10 +6213,10 @@ final class MessageGiveawayCompleted extends MessageContent {
 ///
 /// A giveaway with public winners has been completed for the chat.
 ///
-/// * [boostedChatId]: Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway.
+/// * [boostedChatId]: Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway.
 /// * [giveawayMessageId]: Identifier of the message with the giveaway in the boosted chat.
 /// * [additionalChatCount]: Number of other chats that participated in the giveaway.
-/// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway.
+/// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway.
 /// * [onlyNewMembers]: True, if only new members of the chats were eligible for the giveaway.
 /// * [wasRefunded]: True, if the giveaway was canceled and was fully refunded.
 /// * [prize]: Prize of the giveaway.
@@ -5993,10 +6229,10 @@ final class MessageGiveawayWinners extends MessageContent {
   ///
   /// A giveaway with public winners has been completed for the chat.
   ///
-  /// * [boostedChatId]: Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway.
+  /// * [boostedChatId]: Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway.
   /// * [giveawayMessageId]: Identifier of the message with the giveaway in the boosted chat.
   /// * [additionalChatCount]: Number of other chats that participated in the giveaway.
-  /// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway.
+  /// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway.
   /// * [onlyNewMembers]: True, if only new members of the chats were eligible for the giveaway.
   /// * [wasRefunded]: True, if the giveaway was canceled and was fully refunded.
   /// * [prize]: Prize of the giveaway.
@@ -6018,7 +6254,7 @@ final class MessageGiveawayWinners extends MessageContent {
     required this.unclaimedPrizeCount,
   });
 
-  /// Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway
+  /// Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway
   final int boostedChatId;
 
   /// Identifier of the message with the giveaway in the boosted chat
@@ -6027,7 +6263,7 @@ final class MessageGiveawayWinners extends MessageContent {
   /// Number of other chats that participated in the giveaway
   final int additionalChatCount;
 
-  /// Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway
+  /// Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway
   final int actualWinnersSelectionDate;
 
   /// True, if only new members of the chats were eligible for the giveaway
@@ -6090,10 +6326,10 @@ final class MessageGiveawayWinners extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway
+  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway
   /// * [giveaway_message_id]: Identifier of the message with the giveaway in the boosted chat
   /// * [additional_chat_count]: Number of other chats that participated in the giveaway
-  /// * [actual_winners_selection_date]: Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway
+  /// * [actual_winners_selection_date]: Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway
   /// * [only_new_members]: True, if only new members of the chats were eligible for the giveaway
   /// * [was_refunded]: True, if the giveaway was canceled and was fully refunded
   /// * [prize]: Prize of the giveaway
@@ -6153,7 +6389,7 @@ final class MessageGiveawayWinners extends MessageContent {
 /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none.
 /// * [cryptocurrencyAmount]: The paid amount, in the smallest units of the cryptocurrency; 0 if none.
 /// * [starCount]: Number of Telegram Stars that were gifted.
-/// * [transactionId]: Identifier of the transaction for Telegram Stars purchase; for receiver only.
+/// * [transactionId]: Identifier of the transaction for Telegram Stars purchase; for the receiver only.
 /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
 final class MessageGiftedStars extends MessageContent {
   /// **MessageGiftedStars** *(messageGiftedStars)* - child of MessageContent
@@ -6167,7 +6403,7 @@ final class MessageGiftedStars extends MessageContent {
   /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none.
   /// * [cryptocurrencyAmount]: The paid amount, in the smallest units of the cryptocurrency; 0 if none.
   /// * [starCount]: Number of Telegram Stars that were gifted.
-  /// * [transactionId]: Identifier of the transaction for Telegram Stars purchase; for receiver only.
+  /// * [transactionId]: Identifier of the transaction for Telegram Stars purchase; for the receiver only.
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
   const MessageGiftedStars({
     required this.gifterUserId,
@@ -6202,7 +6438,7 @@ final class MessageGiftedStars extends MessageContent {
   /// Number of Telegram Stars that were gifted
   final int starCount;
 
-  /// Identifier of the transaction for Telegram Stars purchase; for receiver only
+  /// Identifier of the transaction for Telegram Stars purchase; for the receiver only
   final String transactionId;
 
   /// A sticker to be shown in the message; may be null if unknown
@@ -6252,7 +6488,7 @@ final class MessageGiftedStars extends MessageContent {
   /// * [cryptocurrency]: Cryptocurrency used to pay for the gift; may be empty if none
   /// * [cryptocurrency_amount]: The paid amount, in the smallest units of the cryptocurrency; 0 if none
   /// * [star_count]: Number of Telegram Stars that were gifted
-  /// * [transaction_id]: Identifier of the transaction for Telegram Stars purchase; for receiver only
+  /// * [transaction_id]: Identifier of the transaction for Telegram Stars purchase; for the receiver only
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown
   @override
   MessageGiftedStars copyWith({
@@ -6296,8 +6532,8 @@ final class MessageGiftedStars extends MessageContent {
 ///
 /// * [gifterUserId]: The identifier of a user who gifted Grams; 0 if the gift was anonymous or is outgoing.
 /// * [receiverUserId]: The identifier of a user who received Grams; 0 if the gift is incoming.
-/// * [gramAmount]: The received Gram amount, in the smallest units of the cryptocurrency.
-/// * [transactionId]: Identifier of the transaction for Gram credit; for receiver only.
+/// * [gramAmount]: The received amount, in the smallest units of TON Grams.
+/// * [transactionId]: Identifier of the transaction for Gram credit; for the receiver only.
 /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
 final class MessageGiftedGrams extends MessageContent {
   /// **MessageGiftedGrams** *(messageGiftedGrams)* - child of MessageContent
@@ -6306,8 +6542,8 @@ final class MessageGiftedGrams extends MessageContent {
   ///
   /// * [gifterUserId]: The identifier of a user who gifted Grams; 0 if the gift was anonymous or is outgoing.
   /// * [receiverUserId]: The identifier of a user who received Grams; 0 if the gift is incoming.
-  /// * [gramAmount]: The received Gram amount, in the smallest units of the cryptocurrency.
-  /// * [transactionId]: Identifier of the transaction for Gram credit; for receiver only.
+  /// * [gramAmount]: The received amount, in the smallest units of TON Grams.
+  /// * [transactionId]: Identifier of the transaction for Gram credit; for the receiver only.
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
   const MessageGiftedGrams({
     required this.gifterUserId,
@@ -6323,10 +6559,10 @@ final class MessageGiftedGrams extends MessageContent {
   /// The identifier of a user who received Grams; 0 if the gift is incoming
   final int receiverUserId;
 
-  /// The received Gram amount, in the smallest units of the cryptocurrency
+  /// The received amount, in the smallest units of TON Grams
   final int gramAmount;
 
-  /// Identifier of the transaction for Gram credit; for receiver only
+  /// Identifier of the transaction for Gram credit; for the receiver only
   final String transactionId;
 
   /// A sticker to be shown in the message; may be null if unknown
@@ -6361,8 +6597,8 @@ final class MessageGiftedGrams extends MessageContent {
   /// Properties:
   /// * [gifter_user_id]: The identifier of a user who gifted Grams; 0 if the gift was anonymous or is outgoing
   /// * [receiver_user_id]: The identifier of a user who received Grams; 0 if the gift is incoming
-  /// * [gram_amount]: The received Gram amount, in the smallest units of the cryptocurrency
-  /// * [transaction_id]: Identifier of the transaction for Gram credit; for receiver only
+  /// * [gram_amount]: The received amount, in the smallest units of TON Grams
+  /// * [transaction_id]: Identifier of the transaction for Gram credit; for the receiver only
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown
   @override
   MessageGiftedGrams copyWith({
@@ -6398,7 +6634,7 @@ final class MessageGiftedGrams extends MessageContent {
 ///
 /// * [starCount]: Number of Telegram Stars that were received.
 /// * [transactionId]: Identifier of the transaction for Telegram Stars credit.
-/// * [boostedChatId]: Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway.
+/// * [boostedChatId]: Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway.
 /// * [giveawayMessageId]: Identifier of the message with the giveaway in the boosted chat; may be 0 or an identifier of a deleted message.
 /// * [isUnclaimed]: True, if the corresponding winner wasn't chosen and the Telegram Stars were received by the owner of the boosted chat.
 /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
@@ -6409,7 +6645,7 @@ final class MessageGiveawayPrizeStars extends MessageContent {
   ///
   /// * [starCount]: Number of Telegram Stars that were received.
   /// * [transactionId]: Identifier of the transaction for Telegram Stars credit.
-  /// * [boostedChatId]: Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway.
+  /// * [boostedChatId]: Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway.
   /// * [giveawayMessageId]: Identifier of the message with the giveaway in the boosted chat; may be 0 or an identifier of a deleted message.
   /// * [isUnclaimed]: True, if the corresponding winner wasn't chosen and the Telegram Stars were received by the owner of the boosted chat.
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown *(optional)*.
@@ -6428,7 +6664,7 @@ final class MessageGiveawayPrizeStars extends MessageContent {
   /// Identifier of the transaction for Telegram Stars credit
   final String transactionId;
 
-  /// Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway
+  /// Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway
   final int boostedChatId;
 
   /// Identifier of the message with the giveaway in the boosted chat; may be 0 or an identifier of a deleted message
@@ -6471,7 +6707,7 @@ final class MessageGiveawayPrizeStars extends MessageContent {
   /// Properties:
   /// * [star_count]: Number of Telegram Stars that were received
   /// * [transaction_id]: Identifier of the transaction for Telegram Stars credit
-  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway
+  /// * [boosted_chat_id]: Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway
   /// * [giveaway_message_id]: Identifier of the message with the giveaway in the boosted chat; may be 0 or an identifier of a deleted message
   /// * [is_unclaimed]: True, if the corresponding winner wasn't chosen and the Telegram Stars were received by the owner of the boosted chat
   /// * [sticker]: A sticker to be shown in the message; may be null if unknown
@@ -6511,10 +6747,11 @@ final class MessageGiveawayPrizeStars extends MessageContent {
 ///
 /// * [senderUserId]: Sender of the transfer; 0 if unknown.
 /// * [transactionId]: Unique identifier of the transaction; may be empty if the transfer isn't sent yet. Use getTonWalletTransaction to get additional information about the transaction.
-/// * [peerAddress]: Address in the TON blockchain of the transaction peer.
-/// * [amount]: The amount of received cryptocurrency, in the smallest units of the cryptocurrency; negative for outgoing transactions.
+/// * [peerAddress]: Address on the TON blockchain of the transaction peer.
+/// * [amount]: The received amount, in the smallest units of TON Grams; negative for outgoing transactions.
 /// * [comment]: Comment added to the transaction.
 /// * [isCommentEncrypted]: True, if the comment is encrypted and must be decrypted using the receiver's or sender's private key.
+/// * [onRampProviderName]: Name of the on-ramp provider if the transfer is an on-ramp deposit; empty otherwise.
 final class MessageTonWalletTransfer extends MessageContent {
   /// **MessageTonWalletTransfer** *(messageTonWalletTransfer)* - child of MessageContent
   ///
@@ -6522,10 +6759,11 @@ final class MessageTonWalletTransfer extends MessageContent {
   ///
   /// * [senderUserId]: Sender of the transfer; 0 if unknown.
   /// * [transactionId]: Unique identifier of the transaction; may be empty if the transfer isn't sent yet. Use getTonWalletTransaction to get additional information about the transaction.
-  /// * [peerAddress]: Address in the TON blockchain of the transaction peer.
-  /// * [amount]: The amount of received cryptocurrency, in the smallest units of the cryptocurrency; negative for outgoing transactions.
+  /// * [peerAddress]: Address on the TON blockchain of the transaction peer.
+  /// * [amount]: The received amount, in the smallest units of TON Grams; negative for outgoing transactions.
   /// * [comment]: Comment added to the transaction.
   /// * [isCommentEncrypted]: True, if the comment is encrypted and must be decrypted using the receiver's or sender's private key.
+  /// * [onRampProviderName]: Name of the on-ramp provider if the transfer is an on-ramp deposit; empty otherwise.
   const MessageTonWalletTransfer({
     required this.senderUserId,
     required this.transactionId,
@@ -6533,6 +6771,7 @@ final class MessageTonWalletTransfer extends MessageContent {
     required this.amount,
     required this.comment,
     required this.isCommentEncrypted,
+    required this.onRampProviderName,
   });
 
   /// Sender of the transfer; 0 if unknown
@@ -6541,10 +6780,10 @@ final class MessageTonWalletTransfer extends MessageContent {
   /// Unique identifier of the transaction; may be empty if the transfer isn't sent yet. Use getTonWalletTransaction to get additional information about the transaction
   final String transactionId;
 
-  /// Address in the TON blockchain of the transaction peer
+  /// Address on the TON blockchain of the transaction peer
   final String peerAddress;
 
-  /// The amount of received cryptocurrency, in the smallest units of the cryptocurrency; negative for outgoing transactions
+  /// The received amount, in the smallest units of TON Grams; negative for outgoing transactions
   final int amount;
 
   /// Comment added to the transaction
@@ -6553,15 +6792,20 @@ final class MessageTonWalletTransfer extends MessageContent {
   /// True, if the comment is encrypted and must be decrypted using the receiver's or sender's private key
   final bool isCommentEncrypted;
 
+  /// Name of the on-ramp provider if the transfer is an on-ramp deposit; empty otherwise
+  final String onRampProviderName;
+
   /// Parse from a json
   factory MessageTonWalletTransfer.fromJson(Map<String, dynamic> json) =>
       MessageTonWalletTransfer(
         senderUserId: json['sender_user_id'],
         transactionId: json['transaction_id'],
         peerAddress: json['peer_address'],
-        amount: json['amount'],
+        amount:
+            json['amount'] is int ? json['amount'] : int.parse(json['amount']),
         comment: json['comment'],
         isCommentEncrypted: json['is_comment_encrypted'],
+        onRampProviderName: json['on_ramp_provider_name'],
       );
 
   /// Convert model to TDLib JSON format
@@ -6575,6 +6819,7 @@ final class MessageTonWalletTransfer extends MessageContent {
       "amount": amount,
       "comment": comment,
       "is_comment_encrypted": isCommentEncrypted,
+      "on_ramp_provider_name": onRampProviderName,
     };
   }
 
@@ -6583,10 +6828,11 @@ final class MessageTonWalletTransfer extends MessageContent {
   /// Properties:
   /// * [sender_user_id]: Sender of the transfer; 0 if unknown
   /// * [transaction_id]: Unique identifier of the transaction; may be empty if the transfer isn't sent yet. Use getTonWalletTransaction to get additional information about the transaction
-  /// * [peer_address]: Address in the TON blockchain of the transaction peer
-  /// * [amount]: The amount of received cryptocurrency, in the smallest units of the cryptocurrency; negative for outgoing transactions
+  /// * [peer_address]: Address on the TON blockchain of the transaction peer
+  /// * [amount]: The received amount, in the smallest units of TON Grams; negative for outgoing transactions
   /// * [comment]: Comment added to the transaction
   /// * [is_comment_encrypted]: True, if the comment is encrypted and must be decrypted using the receiver's or sender's private key
+  /// * [on_ramp_provider_name]: Name of the on-ramp provider if the transfer is an on-ramp deposit; empty otherwise
   @override
   MessageTonWalletTransfer copyWith({
     int? senderUserId,
@@ -6595,6 +6841,7 @@ final class MessageTonWalletTransfer extends MessageContent {
     int? amount,
     String? comment,
     bool? isCommentEncrypted,
+    String? onRampProviderName,
   }) =>
       MessageTonWalletTransfer(
         senderUserId: senderUserId ?? this.senderUserId,
@@ -6603,6 +6850,7 @@ final class MessageTonWalletTransfer extends MessageContent {
         amount: amount ?? this.amount,
         comment: comment ?? this.comment,
         isCommentEncrypted: isCommentEncrypted ?? this.isCommentEncrypted,
+        onRampProviderName: onRampProviderName ?? this.onRampProviderName,
       );
 
   /// TDLib object type
@@ -6730,10 +6978,10 @@ final class MessageTonConnectRequest extends MessageContent {
 /// * [receivedGiftId]: Unique identifier of the received gift for the current user; only for the receiver of the gift.
 /// * [text]: Message added to the gift.
 /// * [uniqueGiftNumber]: Unique number of the gift among gifts upgraded from the same gift after upgrade; 0 if yet unassigned.
-/// * [sellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the receiver.
+/// * [sellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption("gift_sell_period") seconds from its sending;. 0 if the gift can't be sold by the receiver.
 /// * [prepaidUpgradeStarCount]: Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift.
-/// * [isUpgradeSeparate]: True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost.
-/// * [isFromAuction]: True, if the message is a notification about a gift won on an auction.
+/// * [isUpgradeSeparate]: True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost.
+/// * [isFromAuction]: True, if the message is a notification about a gift won at an auction.
 /// * [isPrivate]: True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them.
 /// * [isSaved]: True, if the gift is displayed on the user's or the channel's profile page; only for the receiver of the gift.
 /// * [isPrepaidUpgrade]: True, if the message is about prepaid upgrade of the gift by another user.
@@ -6755,10 +7003,10 @@ final class MessageGift extends MessageContent {
   /// * [receivedGiftId]: Unique identifier of the received gift for the current user; only for the receiver of the gift.
   /// * [text]: Message added to the gift.
   /// * [uniqueGiftNumber]: Unique number of the gift among gifts upgraded from the same gift after upgrade; 0 if yet unassigned.
-  /// * [sellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the receiver.
+  /// * [sellStarCount]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption("gift_sell_period") seconds from its sending;. 0 if the gift can't be sold by the receiver.
   /// * [prepaidUpgradeStarCount]: Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift.
-  /// * [isUpgradeSeparate]: True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost.
-  /// * [isFromAuction]: True, if the message is a notification about a gift won on an auction.
+  /// * [isUpgradeSeparate]: True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost.
+  /// * [isFromAuction]: True, if the message is a notification about a gift won at an auction.
   /// * [isPrivate]: True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them.
   /// * [isSaved]: True, if the gift is displayed on the user's or the channel's profile page; only for the receiver of the gift.
   /// * [isPrepaidUpgrade]: True, if the message is about prepaid upgrade of the gift by another user.
@@ -6810,16 +7058,16 @@ final class MessageGift extends MessageContent {
   /// Unique number of the gift among gifts upgraded from the same gift after upgrade; 0 if yet unassigned
   final int uniqueGiftNumber;
 
-  /// Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the receiver
+  /// Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption("gift_sell_period") seconds from its sending;. 0 if the gift can't be sold by the receiver
   final int sellStarCount;
 
   /// Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift
   final int prepaidUpgradeStarCount;
 
-  /// True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost
+  /// True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost
   final bool isUpgradeSeparate;
 
-  /// True, if the message is a notification about a gift won on an auction
+  /// True, if the message is a notification about a gift won at an auction
   final bool isFromAuction;
 
   /// True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
@@ -6915,10 +7163,10 @@ final class MessageGift extends MessageContent {
   /// * [received_gift_id]: Unique identifier of the received gift for the current user; only for the receiver of the gift
   /// * [text]: Message added to the gift
   /// * [unique_gift_number]: Unique number of the gift among gifts upgraded from the same gift after upgrade; 0 if yet unassigned
-  /// * [sell_star_count]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the receiver
+  /// * [sell_star_count]: Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption("gift_sell_period") seconds from its sending;. 0 if the gift can't be sold by the receiver
   /// * [prepaid_upgrade_star_count]: Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift
-  /// * [is_upgrade_separate]: True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost
-  /// * [is_from_auction]: True, if the message is a notification about a gift won on an auction
+  /// * [is_upgrade_separate]: True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost
+  /// * [is_from_auction]: True, if the message is a notification about a gift won at an auction
   /// * [is_private]: True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
   /// * [is_saved]: True, if the gift is displayed on the user's or the channel's profile page; only for the receiver of the gift
   /// * [is_prepaid_upgrade]: True, if the message is about prepaid upgrade of the gift by another user
@@ -7004,10 +7252,10 @@ final class MessageGift extends MessageContent {
 /// * [canBeTransferred]: True, if the gift can be transferred to another owner; only for the receiver of the gift.
 /// * [wasTransferred]: True, if the gift has already been transferred to another owner; only for the receiver of the gift.
 /// * [transferStarCount]: Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift.
-/// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift.
-/// * [nextTransferDate]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift.
+/// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available; only for the receiver of the gift.
+/// * [nextTransferDate]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past;. 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift.
 /// * [nextResaleDate]: Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift.
-/// * [exportDate]: Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift.
+/// * [mintDate]: Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past; 0 if the gift can't be minted; only for the receiver of the gift.
 /// * [craftDate]: Point in time (Unix timestamp) when the gift can be used to craft another gift; can be in the past; only for the receiver of the gift.
 final class MessageUpgradedGift extends MessageContent {
   /// **MessageUpgradedGift** *(messageUpgradedGift)* - child of MessageContent
@@ -7025,10 +7273,10 @@ final class MessageUpgradedGift extends MessageContent {
   /// * [canBeTransferred]: True, if the gift can be transferred to another owner; only for the receiver of the gift.
   /// * [wasTransferred]: True, if the gift has already been transferred to another owner; only for the receiver of the gift.
   /// * [transferStarCount]: Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift.
-  /// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift.
-  /// * [nextTransferDate]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift.
+  /// * [dropOriginalDetailsStarCount]: Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available; only for the receiver of the gift.
+  /// * [nextTransferDate]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past;. 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift.
   /// * [nextResaleDate]: Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift.
-  /// * [exportDate]: Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift.
+  /// * [mintDate]: Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past; 0 if the gift can't be minted; only for the receiver of the gift.
   /// * [craftDate]: Point in time (Unix timestamp) when the gift can be used to craft another gift; can be in the past; only for the receiver of the gift.
   const MessageUpgradedGift({
     required this.gift,
@@ -7045,7 +7293,7 @@ final class MessageUpgradedGift extends MessageContent {
     required this.dropOriginalDetailsStarCount,
     required this.nextTransferDate,
     required this.nextResaleDate,
-    required this.exportDate,
+    required this.mintDate,
     required this.craftDate,
   });
 
@@ -7082,17 +7330,17 @@ final class MessageUpgradedGift extends MessageContent {
   /// Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift
   final int transferStarCount;
 
-  /// Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift
+  /// Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available; only for the receiver of the gift
   final int dropOriginalDetailsStarCount;
 
-  /// Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift
+  /// Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past;. 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift
   final int nextTransferDate;
 
   /// Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
   final int nextResaleDate;
 
-  /// Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift
-  final int exportDate;
+  /// Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past; 0 if the gift can't be minted; only for the receiver of the gift
+  final int mintDate;
 
   /// Point in time (Unix timestamp) when the gift can be used to craft another gift; can be in the past; only for the receiver of the gift
   final int craftDate;
@@ -7116,7 +7364,7 @@ final class MessageUpgradedGift extends MessageContent {
         dropOriginalDetailsStarCount: json['drop_original_details_star_count'],
         nextTransferDate: json['next_transfer_date'],
         nextResaleDate: json['next_resale_date'],
-        exportDate: json['export_date'],
+        mintDate: json['mint_date'],
         craftDate: json['craft_date'],
       );
 
@@ -7139,7 +7387,7 @@ final class MessageUpgradedGift extends MessageContent {
       "drop_original_details_star_count": dropOriginalDetailsStarCount,
       "next_transfer_date": nextTransferDate,
       "next_resale_date": nextResaleDate,
-      "export_date": exportDate,
+      "mint_date": mintDate,
       "craft_date": craftDate,
     };
   }
@@ -7158,10 +7406,10 @@ final class MessageUpgradedGift extends MessageContent {
   /// * [can_be_transferred]: True, if the gift can be transferred to another owner; only for the receiver of the gift
   /// * [was_transferred]: True, if the gift has already been transferred to another owner; only for the receiver of the gift
   /// * [transfer_star_count]: Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift
-  /// * [drop_original_details_star_count]: Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift
-  /// * [next_transfer_date]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift
+  /// * [drop_original_details_star_count]: Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available; only for the receiver of the gift
+  /// * [next_transfer_date]: Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past;. 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift
   /// * [next_resale_date]: Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift
-  /// * [export_date]: Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift
+  /// * [mint_date]: Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past; 0 if the gift can't be minted; only for the receiver of the gift
   /// * [craft_date]: Point in time (Unix timestamp) when the gift can be used to craft another gift; can be in the past; only for the receiver of the gift
   @override
   MessageUpgradedGift copyWith({
@@ -7179,7 +7427,7 @@ final class MessageUpgradedGift extends MessageContent {
     int? dropOriginalDetailsStarCount,
     int? nextTransferDate,
     int? nextResaleDate,
-    int? exportDate,
+    int? mintDate,
     int? craftDate,
   }) =>
       MessageUpgradedGift(
@@ -7198,7 +7446,7 @@ final class MessageUpgradedGift extends MessageContent {
             dropOriginalDetailsStarCount ?? this.dropOriginalDetailsStarCount,
         nextTransferDate: nextTransferDate ?? this.nextTransferDate,
         nextResaleDate: nextResaleDate ?? this.nextResaleDate,
-        exportDate: exportDate ?? this.exportDate,
+        mintDate: mintDate ?? this.mintDate,
         craftDate: craftDate ?? this.craftDate,
       );
 
@@ -7216,7 +7464,7 @@ final class MessageUpgradedGift extends MessageContent {
 
 /// **MessageRefundedUpgradedGift** *(messageRefundedUpgradedGift)* - child of MessageContent
 ///
-/// A gift which purchase, upgrade, or transfer were refunded.
+/// A gift whose purchase, upgrade, or transfer was refunded.
 ///
 /// * [gift]: The gift.
 /// * [senderId]: Sender of the gift.
@@ -7225,7 +7473,7 @@ final class MessageUpgradedGift extends MessageContent {
 final class MessageRefundedUpgradedGift extends MessageContent {
   /// **MessageRefundedUpgradedGift** *(messageRefundedUpgradedGift)* - child of MessageContent
   ///
-  /// A gift which purchase, upgrade, or transfer were refunded.
+  /// A gift whose purchase, upgrade, or transfer was refunded.
   ///
   /// * [gift]: The gift.
   /// * [senderId]: Sender of the gift.
@@ -7401,7 +7649,7 @@ final class MessageUpgradedGiftPurchaseOffer extends MessageContent {
 ///
 /// * [gift]: The gift.
 /// * [price]: The proposed price.
-/// * [offerMessageId]: Identifier of the message with purchase offer which was rejected or expired; may be 0 or an identifier of a deleted message.
+/// * [offerMessageId]: Identifier of the message with the purchase offer that was rejected or expired; may be 0 or an identifier of a deleted message.
 /// * [wasExpired]: True, if the offer has expired; otherwise, the offer was explicitly rejected.
 final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   /// **MessageUpgradedGiftPurchaseOfferRejected** *(messageUpgradedGiftPurchaseOfferRejected)* - child of MessageContent
@@ -7410,7 +7658,7 @@ final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   ///
   /// * [gift]: The gift.
   /// * [price]: The proposed price.
-  /// * [offerMessageId]: Identifier of the message with purchase offer which was rejected or expired; may be 0 or an identifier of a deleted message.
+  /// * [offerMessageId]: Identifier of the message with the purchase offer that was rejected or expired; may be 0 or an identifier of a deleted message.
   /// * [wasExpired]: True, if the offer has expired; otherwise, the offer was explicitly rejected.
   const MessageUpgradedGiftPurchaseOfferRejected({
     required this.gift,
@@ -7425,7 +7673,7 @@ final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   /// The proposed price
   final GiftResalePrice price;
 
-  /// Identifier of the message with purchase offer which was rejected or expired; may be 0 or an identifier of a deleted message
+  /// Identifier of the message with the purchase offer that was rejected or expired; may be 0 or an identifier of a deleted message
   final int offerMessageId;
 
   /// True, if the offer has expired; otherwise, the offer was explicitly rejected
@@ -7458,7 +7706,7 @@ final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   /// Properties:
   /// * [gift]: The gift
   /// * [price]: The proposed price
-  /// * [offer_message_id]: Identifier of the message with purchase offer which was rejected or expired; may be 0 or an identifier of a deleted message
+  /// * [offer_message_id]: Identifier of the message with the purchase offer that was rejected or expired; may be 0 or an identifier of a deleted message
   /// * [was_expired]: True, if the offer has expired; otherwise, the offer was explicitly rejected
   @override
   MessageUpgradedGiftPurchaseOfferRejected copyWith({
@@ -7477,6 +7725,144 @@ final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   /// TDLib object type
   static const String defaultObjectId =
       'messageUpgradedGiftPurchaseOfferRejected';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **MessageUpgradedGiftOnChainPurchaseOffer** *(messageUpgradedGiftOnChainPurchaseOffer)* - child of MessageContent
+///
+/// An on-chain offer to purchase an upgraded gift was sent or received.
+///
+/// * [gift]: The gift.
+/// * [isBuyer]: True, if the offer was sent by the current user; otherwise, the offer was received by the current user as the owner of the gift.
+/// * [state]: State of the offer.
+/// * [offerAddress]: Address of the smart contract of the offer on the TON blockchain; can be used to match TON wallet transactions related to the offer.
+/// * [gramAmount]: The price offered for the gift, in the smallest units of TON Grams; the owner of the gift receives the full price if the offer is accepted.
+/// * [feeBasisPoints]: The fee paid by the buyer in addition to the price, in basis points; 1 basis point is 0.01%.
+/// * [expirationDate]: Point in time (Unix timestamp) when the offer will expire or has expired.
+/// * [offerMessageId]: Identifier of the message with the offer if this message was received after the offer has ended; otherwise, 0. May be an identifier of a deleted message.
+final class MessageUpgradedGiftOnChainPurchaseOffer extends MessageContent {
+  /// **MessageUpgradedGiftOnChainPurchaseOffer** *(messageUpgradedGiftOnChainPurchaseOffer)* - child of MessageContent
+  ///
+  /// An on-chain offer to purchase an upgraded gift was sent or received.
+  ///
+  /// * [gift]: The gift.
+  /// * [isBuyer]: True, if the offer was sent by the current user; otherwise, the offer was received by the current user as the owner of the gift.
+  /// * [state]: State of the offer.
+  /// * [offerAddress]: Address of the smart contract of the offer on the TON blockchain; can be used to match TON wallet transactions related to the offer.
+  /// * [gramAmount]: The price offered for the gift, in the smallest units of TON Grams; the owner of the gift receives the full price if the offer is accepted.
+  /// * [feeBasisPoints]: The fee paid by the buyer in addition to the price, in basis points; 1 basis point is 0.01%.
+  /// * [expirationDate]: Point in time (Unix timestamp) when the offer will expire or has expired.
+  /// * [offerMessageId]: Identifier of the message with the offer if this message was received after the offer has ended; otherwise, 0. May be an identifier of a deleted message.
+  const MessageUpgradedGiftOnChainPurchaseOffer({
+    required this.gift,
+    required this.isBuyer,
+    required this.state,
+    required this.offerAddress,
+    required this.gramAmount,
+    required this.feeBasisPoints,
+    required this.expirationDate,
+    required this.offerMessageId,
+  });
+
+  /// The gift
+  final UpgradedGift gift;
+
+  /// True, if the offer was sent by the current user; otherwise, the offer was received by the current user as the owner of the gift
+  final bool isBuyer;
+
+  /// State of the offer
+  final GiftOnChainPurchaseOfferState state;
+
+  /// Address of the smart contract of the offer on the TON blockchain; can be used to match TON wallet transactions related to the offer
+  final String offerAddress;
+
+  /// The price offered for the gift, in the smallest units of TON Grams; the owner of the gift receives the full price if the offer is accepted
+  final int gramAmount;
+
+  /// The fee paid by the buyer in addition to the price, in basis points; 1 basis point is 0.01%
+  final int feeBasisPoints;
+
+  /// Point in time (Unix timestamp) when the offer will expire or has expired
+  final int expirationDate;
+
+  /// Identifier of the message with the offer if this message was received after the offer has ended; otherwise, 0. May be an identifier of a deleted message
+  final int offerMessageId;
+
+  /// Parse from a json
+  factory MessageUpgradedGiftOnChainPurchaseOffer.fromJson(
+          Map<String, dynamic> json) =>
+      MessageUpgradedGiftOnChainPurchaseOffer(
+        gift: UpgradedGift.fromJson(json['gift']),
+        isBuyer: json['is_buyer'],
+        state: GiftOnChainPurchaseOfferState.fromJson(json['state']),
+        offerAddress: json['offer_address'],
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
+        feeBasisPoints: json['fee_basis_points'],
+        expirationDate: json['expiration_date'],
+        offerMessageId: json['offer_message_id'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "gift": gift.toJson(),
+      "is_buyer": isBuyer,
+      "state": state.toJson(),
+      "offer_address": offerAddress,
+      "gram_amount": gramAmount,
+      "fee_basis_points": feeBasisPoints,
+      "expiration_date": expirationDate,
+      "offer_message_id": offerMessageId,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [gift]: The gift
+  /// * [is_buyer]: True, if the offer was sent by the current user; otherwise, the offer was received by the current user as the owner of the gift
+  /// * [state]: State of the offer
+  /// * [offer_address]: Address of the smart contract of the offer on the TON blockchain; can be used to match TON wallet transactions related to the offer
+  /// * [gram_amount]: The price offered for the gift, in the smallest units of TON Grams; the owner of the gift receives the full price if the offer is accepted
+  /// * [fee_basis_points]: The fee paid by the buyer in addition to the price, in basis points; 1 basis point is 0.01%
+  /// * [expiration_date]: Point in time (Unix timestamp) when the offer will expire or has expired
+  /// * [offer_message_id]: Identifier of the message with the offer if this message was received after the offer has ended; otherwise, 0. May be an identifier of a deleted message
+  @override
+  MessageUpgradedGiftOnChainPurchaseOffer copyWith({
+    UpgradedGift? gift,
+    bool? isBuyer,
+    GiftOnChainPurchaseOfferState? state,
+    String? offerAddress,
+    int? gramAmount,
+    int? feeBasisPoints,
+    int? expirationDate,
+    int? offerMessageId,
+  }) =>
+      MessageUpgradedGiftOnChainPurchaseOffer(
+        gift: gift ?? this.gift,
+        isBuyer: isBuyer ?? this.isBuyer,
+        state: state ?? this.state,
+        offerAddress: offerAddress ?? this.offerAddress,
+        gramAmount: gramAmount ?? this.gramAmount,
+        feeBasisPoints: feeBasisPoints ?? this.feeBasisPoints,
+        expirationDate: expirationDate ?? this.expirationDate,
+        offerMessageId: offerMessageId ?? this.offerMessageId,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId =
+      'messageUpgradedGiftOnChainPurchaseOffer';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override
@@ -7616,21 +8002,21 @@ final class MessagePaidMessagePriceChanged extends MessageContent {
 ///
 /// A price for direct messages was changed in the channel chat.
 ///
-/// * [isEnabled]: True, if direct messages group was enabled for the channel; false otherwise.
+/// * [isEnabled]: True, if the direct messages group was enabled for the channel; false otherwise.
 /// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid by non-administrator users of the channel chat for each message sent to the direct messages group;. 0 if the direct messages group was disabled or the messages are free.
 final class MessageDirectMessagePriceChanged extends MessageContent {
   /// **MessageDirectMessagePriceChanged** *(messageDirectMessagePriceChanged)* - child of MessageContent
   ///
   /// A price for direct messages was changed in the channel chat.
   ///
-  /// * [isEnabled]: True, if direct messages group was enabled for the channel; false otherwise.
+  /// * [isEnabled]: True, if the direct messages group was enabled for the channel; false otherwise.
   /// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid by non-administrator users of the channel chat for each message sent to the direct messages group;. 0 if the direct messages group was disabled or the messages are free.
   const MessageDirectMessagePriceChanged({
     required this.isEnabled,
     required this.paidMessageStarCount,
   });
 
-  /// True, if direct messages group was enabled for the channel; false otherwise
+  /// True, if the direct messages group was enabled for the channel; false otherwise
   final bool isEnabled;
 
   /// The new number of Telegram Stars that must be paid by non-administrator users of the channel chat for each message sent to the direct messages group;. 0 if the direct messages group was disabled or the messages are free
@@ -7657,7 +8043,7 @@ final class MessageDirectMessagePriceChanged extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [is_enabled]: True, if direct messages group was enabled for the channel; false otherwise
+  /// * [is_enabled]: True, if the direct messages group was enabled for the channel; false otherwise
   /// * [paid_message_star_count]: The new number of Telegram Stars that must be paid by non-administrator users of the channel chat for each message sent to the direct messages group;. 0 if the direct messages group was disabled or the messages are free
   @override
   MessageDirectMessagePriceChanged copyWith({
@@ -7683,11 +8069,11 @@ final class MessageDirectMessagePriceChanged extends MessageContent {
 
 /// **MessageUnpaidMessagesAllowedByLink** *(messageUnpaidMessagesAllowedByLink)* - child of MessageContent
 ///
-/// The sender of the message used a link of the other user, which allows sending unpaid messages to the user.
+/// The sender of the message used the other user's link that allows sending unpaid messages to them.
 final class MessageUnpaidMessagesAllowedByLink extends MessageContent {
   /// **MessageUnpaidMessagesAllowedByLink** *(messageUnpaidMessagesAllowedByLink)* - child of MessageContent
   ///
-  /// The sender of the message used a link of the other user, which allows sending unpaid messages to the user.
+  /// The sender of the message used the other user's link that allows sending unpaid messages to them.
   const MessageUnpaidMessagesAllowedByLink();
 
   /// Parse from a json
@@ -7879,14 +8265,14 @@ final class MessageChecklistTasksAdded extends MessageContent {
 
 /// **MessageSuggestedPostApprovalFailed** *(messageSuggestedPostApprovalFailed)* - child of MessageContent
 ///
-/// Approval of suggested post has failed, because the user who proposed the post didn't have enough funds.
+/// Approval of the suggested post has failed because the user who proposed the post didn't have enough funds.
 ///
 /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
 /// * [price]: Price of the suggested post.
 final class MessageSuggestedPostApprovalFailed extends MessageContent {
   /// **MessageSuggestedPostApprovalFailed** *(messageSuggestedPostApprovalFailed)* - child of MessageContent
   ///
-  /// Approval of suggested post has failed, because the user who proposed the post didn't have enough funds.
+  /// Approval of the suggested post has failed because the user who proposed the post didn't have enough funds.
   ///
   /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
   /// * [price]: Price of the suggested post.
@@ -8034,14 +8420,14 @@ final class MessageSuggestedPostApproved extends MessageContent {
 /// A suggested post was declined.
 ///
 /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
-/// * [comment]: Comment added by administrator of the channel when the post was declined.
+/// * [comment]: Comment added by an administrator of the channel when the post was declined.
 final class MessageSuggestedPostDeclined extends MessageContent {
   /// **MessageSuggestedPostDeclined** *(messageSuggestedPostDeclined)* - child of MessageContent
   ///
   /// A suggested post was declined.
   ///
   /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
-  /// * [comment]: Comment added by administrator of the channel when the post was declined.
+  /// * [comment]: Comment added by an administrator of the channel when the post was declined.
   const MessageSuggestedPostDeclined({
     required this.suggestedPostMessageId,
     required this.comment,
@@ -8050,7 +8436,7 @@ final class MessageSuggestedPostDeclined extends MessageContent {
   /// Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message
   final int suggestedPostMessageId;
 
-  /// Comment added by administrator of the channel when the post was declined
+  /// Comment added by an administrator of the channel when the post was declined
   final String comment;
 
   /// Parse from a json
@@ -8074,7 +8460,7 @@ final class MessageSuggestedPostDeclined extends MessageContent {
   ///
   /// Properties:
   /// * [suggested_post_message_id]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message
-  /// * [comment]: Comment added by administrator of the channel when the post was declined
+  /// * [comment]: Comment added by an administrator of the channel when the post was declined
   @override
   MessageSuggestedPostDeclined copyWith({
     int? suggestedPostMessageId,
@@ -8104,7 +8490,7 @@ final class MessageSuggestedPostDeclined extends MessageContent {
 ///
 /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
 /// * [starAmount]: The amount of received Telegram Stars.
-/// * [gramAmount]: The amount of received TON Grams; in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The received amount, in the smallest units of TON Grams.
 final class MessageSuggestedPostPaid extends MessageContent {
   /// **MessageSuggestedPostPaid** *(messageSuggestedPostPaid)* - child of MessageContent
   ///
@@ -8112,7 +8498,7 @@ final class MessageSuggestedPostPaid extends MessageContent {
   ///
   /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
   /// * [starAmount]: The amount of received Telegram Stars.
-  /// * [gramAmount]: The amount of received TON Grams; in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The received amount, in the smallest units of TON Grams.
   const MessageSuggestedPostPaid({
     required this.suggestedPostMessageId,
     required this.starAmount,
@@ -8125,7 +8511,7 @@ final class MessageSuggestedPostPaid extends MessageContent {
   /// The amount of received Telegram Stars
   final StarAmount starAmount;
 
-  /// The amount of received TON Grams; in the smallest units of the cryptocurrency
+  /// The received amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// Parse from a json
@@ -8152,7 +8538,7 @@ final class MessageSuggestedPostPaid extends MessageContent {
   /// Properties:
   /// * [suggested_post_message_id]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message
   /// * [star_amount]: The amount of received Telegram Stars
-  /// * [gram_amount]: The amount of received TON Grams; in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The received amount, in the smallest units of TON Grams
   @override
   MessageSuggestedPostPaid copyWith({
     int? suggestedPostMessageId,
@@ -8183,14 +8569,14 @@ final class MessageSuggestedPostPaid extends MessageContent {
 /// A suggested post was refunded.
 ///
 /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
-/// * [reason]: Reason of the refund.
+/// * [reason]: Reason for the refund.
 final class MessageSuggestedPostRefunded extends MessageContent {
   /// **MessageSuggestedPostRefunded** *(messageSuggestedPostRefunded)* - child of MessageContent
   ///
   /// A suggested post was refunded.
   ///
   /// * [suggestedPostMessageId]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
-  /// * [reason]: Reason of the refund.
+  /// * [reason]: Reason for the refund.
   const MessageSuggestedPostRefunded({
     required this.suggestedPostMessageId,
     required this.reason,
@@ -8199,7 +8585,7 @@ final class MessageSuggestedPostRefunded extends MessageContent {
   /// Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message
   final int suggestedPostMessageId;
 
-  /// Reason of the refund
+  /// Reason for the refund
   final SuggestedPostRefundReason reason;
 
   /// Parse from a json
@@ -8223,7 +8609,7 @@ final class MessageSuggestedPostRefunded extends MessageContent {
   ///
   /// Properties:
   /// * [suggested_post_message_id]: Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message
-  /// * [reason]: Reason of the refund
+  /// * [reason]: Reason for the refund
   @override
   MessageSuggestedPostRefunded copyWith({
     int? suggestedPostMessageId,
@@ -8356,14 +8742,14 @@ final class MessageUsersShared extends MessageContent {
 
 /// **MessageChatShared** *(messageChatShared)* - child of MessageContent
 ///
-/// The current user shared a chat, which was requested by the bot.
+/// The current user shared a chat that was requested by the bot.
 ///
 /// * [chat]: The shared chat.
 /// * [buttonId]: Identifier of the keyboard button with the request.
 final class MessageChatShared extends MessageContent {
   /// **MessageChatShared** *(messageChatShared)* - child of MessageContent
   ///
-  /// The current user shared a chat, which was requested by the bot.
+  /// The current user shared a chat that was requested by the bot.
   ///
   /// * [chat]: The shared chat.
   /// * [buttonId]: Identifier of the keyboard button with the request.
@@ -8483,18 +8869,18 @@ final class MessageBotWriteAccessAllowed extends MessageContent {
 ///
 /// Data from a Web App has been sent to a bot.
 ///
-/// * [buttonText]: Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+/// * [buttonText]: Text of the keyboardButtonTypeWebApp button that opened the Web App.
 final class MessageWebAppDataSent extends MessageContent {
   /// **MessageWebAppDataSent** *(messageWebAppDataSent)* - child of MessageContent
   ///
   /// Data from a Web App has been sent to a bot.
   ///
-  /// * [buttonText]: Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+  /// * [buttonText]: Text of the keyboardButtonTypeWebApp button that opened the Web App.
   const MessageWebAppDataSent({
     required this.buttonText,
   });
 
-  /// Text of the keyboardButtonTypeWebApp button, which opened the Web App
+  /// Text of the keyboardButtonTypeWebApp button that opened the Web App
   final String buttonText;
 
   /// Parse from a json
@@ -8515,7 +8901,7 @@ final class MessageWebAppDataSent extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [button_text]: Text of the keyboardButtonTypeWebApp button, which opened the Web App
+  /// * [button_text]: Text of the keyboardButtonTypeWebApp button that opened the Web App
   @override
   MessageWebAppDataSent copyWith({
     String? buttonText,
@@ -8540,21 +8926,21 @@ final class MessageWebAppDataSent extends MessageContent {
 ///
 /// Data from a Web App has been received; for bots only.
 ///
-/// * [buttonText]: Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+/// * [buttonText]: Text of the keyboardButtonTypeWebApp button that opened the Web App.
 /// * [data]: The data.
 final class MessageWebAppDataReceived extends MessageContent {
   /// **MessageWebAppDataReceived** *(messageWebAppDataReceived)* - child of MessageContent
   ///
   /// Data from a Web App has been received; for bots only.
   ///
-  /// * [buttonText]: Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+  /// * [buttonText]: Text of the keyboardButtonTypeWebApp button that opened the Web App.
   /// * [data]: The data.
   const MessageWebAppDataReceived({
     required this.buttonText,
     required this.data,
   });
 
-  /// Text of the keyboardButtonTypeWebApp button, which opened the Web App
+  /// Text of the keyboardButtonTypeWebApp button that opened the Web App
   final String buttonText;
 
   /// The data
@@ -8580,7 +8966,7 @@ final class MessageWebAppDataReceived extends MessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [button_text]: Text of the keyboardButtonTypeWebApp button, which opened the Web App
+  /// * [button_text]: Text of the keyboardButtonTypeWebApp button that opened the Web App
   /// * [data]: The data
   @override
   MessageWebAppDataReceived copyWith({
@@ -8735,18 +9121,18 @@ final class MessagePassportDataReceived extends MessageContent {
 
 /// **MessageProximityAlertTriggered** *(messageProximityAlertTriggered)* - child of MessageContent
 ///
-/// A user in the chat came within proximity alert range.
+/// A user in the chat came within the proximity alert range.
 ///
 /// * [travelerId]: The identifier of a user or chat that triggered the proximity alert.
-/// * [watcherId]: The identifier of a user or chat that subscribed for the proximity alert.
+/// * [watcherId]: The identifier of a user or chat that subscribed to the proximity alert.
 /// * [distance]: The distance between the users.
 final class MessageProximityAlertTriggered extends MessageContent {
   /// **MessageProximityAlertTriggered** *(messageProximityAlertTriggered)* - child of MessageContent
   ///
-  /// A user in the chat came within proximity alert range.
+  /// A user in the chat came within the proximity alert range.
   ///
   /// * [travelerId]: The identifier of a user or chat that triggered the proximity alert.
-  /// * [watcherId]: The identifier of a user or chat that subscribed for the proximity alert.
+  /// * [watcherId]: The identifier of a user or chat that subscribed to the proximity alert.
   /// * [distance]: The distance between the users.
   const MessageProximityAlertTriggered({
     required this.travelerId,
@@ -8757,7 +9143,7 @@ final class MessageProximityAlertTriggered extends MessageContent {
   /// The identifier of a user or chat that triggered the proximity alert
   final MessageSender travelerId;
 
-  /// The identifier of a user or chat that subscribed for the proximity alert
+  /// The identifier of a user or chat that subscribed to the proximity alert
   final MessageSender watcherId;
 
   /// The distance between the users
@@ -8786,7 +9172,7 @@ final class MessageProximityAlertTriggered extends MessageContent {
   ///
   /// Properties:
   /// * [traveler_id]: The identifier of a user or chat that triggered the proximity alert
-  /// * [watcher_id]: The identifier of a user or chat that subscribed for the proximity alert
+  /// * [watcher_id]: The identifier of a user or chat that subscribed to the proximity alert
   /// * [distance]: The distance between the users
   @override
   MessageProximityAlertTriggered copyWith({
@@ -8814,11 +9200,11 @@ final class MessageProximityAlertTriggered extends MessageContent {
 
 /// **MessageUnsupported** *(messageUnsupported)* - child of MessageContent
 ///
-/// A message content that is not supported in the current TDLib version.
+/// Message content that is not supported in the current TDLib version.
 final class MessageUnsupported extends MessageContent {
   /// **MessageUnsupported** *(messageUnsupported)* - child of MessageContent
   ///
-  /// A message content that is not supported in the current TDLib version.
+  /// Message content that is not supported in the current TDLib version.
   const MessageUnsupported();
 
   /// Parse from a json

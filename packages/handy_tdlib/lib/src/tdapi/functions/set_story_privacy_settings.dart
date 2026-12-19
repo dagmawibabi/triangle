@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetStoryPrivacySettings** *(setStoryPrivacySettings)* - TDLib function
 ///
-/// Changes privacy settings of a story. The method can be called only for stories posted on behalf of the current user and if story.can_set_privacy_settings == true.
+/// Changes the privacy settings of a story. The method can be called only for stories posted on behalf of the current user and if story.can_set_privacy_settings == true.
 ///
 /// * [storyId]: Identifier of the story.
 /// * [privacySettings]: The new privacy settings for the story.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetStoryPrivacySettings extends TdFunction {
   /// **SetStoryPrivacySettings** *(setStoryPrivacySettings)* - TDLib function
   ///
-  /// Changes privacy settings of a story. The method can be called only for stories posted on behalf of the current user and if story.can_set_privacy_settings == true.
+  /// Changes the privacy settings of a story. The method can be called only for stories posted on behalf of the current user and if story.can_set_privacy_settings == true.
   ///
   /// * [storyId]: Identifier of the story.
   /// * [privacySettings]: The new privacy settings for the story.

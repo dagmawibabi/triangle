@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **SendPassportAuthorizationForm** *(sendPassportAuthorizationForm)* - TDLib function
 ///
-/// Sends a Telegram Passport authorization form, effectively sharing data with the service. This method must be called after getPassportAuthorizationFormAvailableElements if some previously available elements are going to be reused.
+/// Sends a Telegram Passport authorization form, effectively sharing data with the service.. This method must be called after getPassportAuthorizationFormAvailableElements if some previously available elements are going to be reused.
 ///
 /// * [authorizationFormId]: Authorization form identifier.
-/// * [types]: Types of Telegram Passport elements chosen by user to complete the authorization form.
+/// * [types]: Types of Telegram Passport elements chosen by the user to complete the authorization form.
 ///
 /// [Ok] is returned on completion.
 final class SendPassportAuthorizationForm extends TdFunction {
   /// **SendPassportAuthorizationForm** *(sendPassportAuthorizationForm)* - TDLib function
   ///
-  /// Sends a Telegram Passport authorization form, effectively sharing data with the service. This method must be called after getPassportAuthorizationFormAvailableElements if some previously available elements are going to be reused.
+  /// Sends a Telegram Passport authorization form, effectively sharing data with the service.. This method must be called after getPassportAuthorizationFormAvailableElements if some previously available elements are going to be reused.
   ///
   /// * [authorizationFormId]: Authorization form identifier.
-  /// * [types]: Types of Telegram Passport elements chosen by user to complete the authorization form.
+  /// * [types]: Types of Telegram Passport elements chosen by the user to complete the authorization form.
   ///
   /// [Ok] is returned on completion.
   const SendPassportAuthorizationForm({
@@ -25,7 +25,7 @@ final class SendPassportAuthorizationForm extends TdFunction {
   /// Authorization form identifier
   final int authorizationFormId;
 
-  /// Types of Telegram Passport elements chosen by user to complete the authorization form
+  /// Types of Telegram Passport elements chosen by the user to complete the authorization form
   final List<PassportElementType> types;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SendPassportAuthorizationForm extends TdFunction {
   ///
   /// Properties:
   /// * [authorization_form_id]: Authorization form identifier
-  /// * [types]: Types of Telegram Passport elements chosen by user to complete the authorization form
+  /// * [types]: Types of Telegram Passport elements chosen by the user to complete the authorization form
   SendPassportAuthorizationForm copyWith({
     int? authorizationFormId,
     List<PassportElementType>? types,

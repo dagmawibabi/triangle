@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChatFolderChatCount** *(getChatFolderChatCount)* - TDLib function
 ///
-/// Returns approximate number of chats in a being created chat folder. Main and archive chat lists must be fully preloaded for this function to work correctly.
+/// Returns the approximate number of chats in a chat folder being created. Main and archive chat lists must be fully preloaded for this function to work correctly.
 ///
 /// * [folder]: The new chat folder.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetChatFolderChatCount extends TdFunction {
   /// **GetChatFolderChatCount** *(getChatFolderChatCount)* - TDLib function
   ///
-  /// Returns approximate number of chats in a being created chat folder. Main and archive chat lists must be fully preloaded for this function to work correctly.
+  /// Returns the approximate number of chats in a chat folder being created. Main and archive chat lists must be fully preloaded for this function to work correctly.
   ///
   /// * [folder]: The new chat folder.
   ///

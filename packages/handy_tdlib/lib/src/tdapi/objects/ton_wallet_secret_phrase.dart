@@ -4,20 +4,20 @@ part of '../tdapi.dart';
 ///
 /// Contains the secret phrase of a TON wallet.
 ///
-/// * [secretPhrase]: The secret phrase as a space separated list of words.
+/// * [secretPhrase]: The secret phrase as a space-separated list of words.
 final class TonWalletSecretPhrase extends TdObject {
   /// **TonWalletSecretPhrase** *(tonWalletSecretPhrase)* - basic class
   ///
   /// Contains the secret phrase of a TON wallet.
   ///
-  /// * [secretPhrase]: The secret phrase as a space separated list of words.
+  /// * [secretPhrase]: The secret phrase as a space-separated list of words.
   const TonWalletSecretPhrase({
     required this.secretPhrase,
     this.extra,
     this.clientId,
   });
 
-  /// The secret phrase as a space separated list of words
+  /// The secret phrase as a space-separated list of words
   final String secretPhrase;
 
   /// [extra] callback sign
@@ -48,7 +48,7 @@ final class TonWalletSecretPhrase extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [secret_phrase]: The secret phrase as a space separated list of words
+  /// * [secret_phrase]: The secret phrase as a space-separated list of words
   TonWalletSecretPhrase copyWith({
     String? secretPhrase,
     dynamic extra,

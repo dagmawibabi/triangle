@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Changes the theme of the screen for sharing a link to the current user or a chat. The chat must have a username.. Requires can_change_info administrator right in supergroups and channels.
 ///
-/// * [chatId]: Identifier of the chat with the current user, or identifier of a supergroup or a channel chat.
+/// * [chatId]: Identifier of the chat with the current user, or an identifier of a supergroup or a channel chat.
 /// * [theme]: The new theme; pass null to use the default theme *(optional)*.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class SetProfileShareTheme extends TdFunction {
   ///
   /// Changes the theme of the screen for sharing a link to the current user or a chat. The chat must have a username.. Requires can_change_info administrator right in supergroups and channels.
   ///
-  /// * [chatId]: Identifier of the chat with the current user, or identifier of a supergroup or a channel chat.
+  /// * [chatId]: Identifier of the chat with the current user, or an identifier of a supergroup or a channel chat.
   /// * [theme]: The new theme; pass null to use the default theme *(optional)*.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetProfileShareTheme extends TdFunction {
     this.theme,
   });
 
-  /// Identifier of the chat with the current user, or identifier of a supergroup or a channel chat
+  /// Identifier of the chat with the current user, or an identifier of a supergroup or a channel chat
   final int chatId;
 
   /// The new theme; pass null to use the default theme
@@ -42,7 +42,7 @@ final class SetProfileShareTheme extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the chat with the current user, or identifier of a supergroup or a channel chat
+  /// * [chat_id]: Identifier of the chat with the current user, or an identifier of a supergroup or a channel chat
   /// * [theme]: The new theme; pass null to use the default theme
   SetProfileShareTheme copyWith({
     int? chatId,

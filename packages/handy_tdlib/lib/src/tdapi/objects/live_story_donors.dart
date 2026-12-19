@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **LiveStoryDonors** *(liveStoryDonors)* - basic class
 ///
-/// Contains a list of users and chats that spend most money on paid messages and reactions in a live story.
+/// Contains a list of users and chats that spend the most money on paid messages and reactions in a live story.
 ///
 /// * [totalStarCount]: Total amount of spent Telegram Stars.
 /// * [topDonors]: List of top donors in the live story.
 final class LiveStoryDonors extends TdObject {
   /// **LiveStoryDonors** *(liveStoryDonors)* - basic class
   ///
-  /// Contains a list of users and chats that spend most money on paid messages and reactions in a live story.
+  /// Contains a list of users and chats that spend the most money on paid messages and reactions in a live story.
   ///
   /// * [totalStarCount]: Total amount of spent Telegram Stars.
   /// * [topDonors]: List of top donors in the live story.

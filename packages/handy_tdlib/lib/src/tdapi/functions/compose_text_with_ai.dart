@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes text using an AI model; must not be used in secret chats. May return an error with a message "AICOMPOSE_FLOOD_PREMIUM" if Telegram Premium is required to send further requests.
 ///
 /// * [text]: The original text.
-/// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values.
+/// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values.
 /// * [styleName]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text.
 /// * [addEmojis]: Pass true to add emoji to the text.
 ///
@@ -16,7 +16,7 @@ final class ComposeTextWithAi extends TdFunction {
   /// Changes text using an AI model; must not be used in secret chats. May return an error with a message "AICOMPOSE_FLOOD_PREMIUM" if Telegram Premium is required to send further requests.
   ///
   /// * [text]: The original text.
-  /// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values.
+  /// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values.
   /// * [styleName]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text.
   /// * [addEmojis]: Pass true to add emoji to the text.
   ///
@@ -31,7 +31,7 @@ final class ComposeTextWithAi extends TdFunction {
   /// The original text
   final FormattedText text;
 
-  /// Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values
+  /// Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values
   final String translateToLanguageCode;
 
   /// Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text
@@ -57,7 +57,7 @@ final class ComposeTextWithAi extends TdFunction {
   ///
   /// Properties:
   /// * [text]: The original text
-  /// * [translate_to_language_code]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values
+  /// * [translate_to_language_code]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values
   /// * [style_name]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text
   /// * [add_emojis]: Pass true to add emoji to the text
   ComposeTextWithAi copyWith({

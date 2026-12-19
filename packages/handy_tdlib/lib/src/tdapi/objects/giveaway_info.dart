@@ -51,7 +51,7 @@ sealed class GiveawayInfo extends TdObject {
 ///
 /// * [creationDate]: Point in time (Unix timestamp) when the giveaway was created.
 /// * [status]: Status of the current user in the giveaway.
-/// * [isEnded]: True, if the giveaway has ended and results are being prepared.
+/// * [isEnded]: True, if the giveaway has ended and the results are being prepared.
 final class GiveawayInfoOngoing extends GiveawayInfo {
   /// **GiveawayInfoOngoing** *(giveawayInfoOngoing)* - child of GiveawayInfo
   ///
@@ -59,7 +59,7 @@ final class GiveawayInfoOngoing extends GiveawayInfo {
   ///
   /// * [creationDate]: Point in time (Unix timestamp) when the giveaway was created.
   /// * [status]: Status of the current user in the giveaway.
-  /// * [isEnded]: True, if the giveaway has ended and results are being prepared.
+  /// * [isEnded]: True, if the giveaway has ended and the results are being prepared.
   const GiveawayInfoOngoing({
     required this.creationDate,
     required this.status,
@@ -74,7 +74,7 @@ final class GiveawayInfoOngoing extends GiveawayInfo {
   /// Status of the current user in the giveaway
   final GiveawayParticipantStatus status;
 
-  /// True, if the giveaway has ended and results are being prepared
+  /// True, if the giveaway has ended and the results are being prepared
   final bool isEnded;
 
   /// [extra] callback sign
@@ -111,7 +111,7 @@ final class GiveawayInfoOngoing extends GiveawayInfo {
   /// Properties:
   /// * [creation_date]: Point in time (Unix timestamp) when the giveaway was created
   /// * [status]: Status of the current user in the giveaway
-  /// * [is_ended]: True, if the giveaway has ended and results are being prepared
+  /// * [is_ended]: True, if the giveaway has ended and the results are being prepared
   @override
   GiveawayInfoOngoing copyWith({
     int? creationDate,
@@ -145,11 +145,11 @@ final class GiveawayInfoOngoing extends GiveawayInfo {
 /// Describes a completed giveaway.
 ///
 /// * [creationDate]: Point in time (Unix timestamp) when the giveaway was created.
-/// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway.
+/// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway.
 /// * [wasRefunded]: True, if the giveaway was canceled and was fully refunded.
 /// * [isWinner]: True, if the current user is a winner of the giveaway.
 /// * [winnerCount]: Number of winners in the giveaway.
-/// * [activationCount]: Number of winners, which activated their gift codes; for Telegram Premium giveaways only.
+/// * [activationCount]: Number of winners who activated their gift codes; for Telegram Premium giveaways only.
 /// * [giftCode]: Telegram Premium gift code that was received by the current user; empty if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Premium giveaway.
 /// * [wonStarCount]: The Telegram Star amount won by the current user; 0 if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Star giveaway.
 final class GiveawayInfoCompleted extends GiveawayInfo {
@@ -158,11 +158,11 @@ final class GiveawayInfoCompleted extends GiveawayInfo {
   /// Describes a completed giveaway.
   ///
   /// * [creationDate]: Point in time (Unix timestamp) when the giveaway was created.
-  /// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway.
+  /// * [actualWinnersSelectionDate]: Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway.
   /// * [wasRefunded]: True, if the giveaway was canceled and was fully refunded.
   /// * [isWinner]: True, if the current user is a winner of the giveaway.
   /// * [winnerCount]: Number of winners in the giveaway.
-  /// * [activationCount]: Number of winners, which activated their gift codes; for Telegram Premium giveaways only.
+  /// * [activationCount]: Number of winners who activated their gift codes; for Telegram Premium giveaways only.
   /// * [giftCode]: Telegram Premium gift code that was received by the current user; empty if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Premium giveaway.
   /// * [wonStarCount]: The Telegram Star amount won by the current user; 0 if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Star giveaway.
   const GiveawayInfoCompleted({
@@ -181,7 +181,7 @@ final class GiveawayInfoCompleted extends GiveawayInfo {
   /// Point in time (Unix timestamp) when the giveaway was created
   final int creationDate;
 
-  /// Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway
+  /// Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway
   final int actualWinnersSelectionDate;
 
   /// True, if the giveaway was canceled and was fully refunded
@@ -193,7 +193,7 @@ final class GiveawayInfoCompleted extends GiveawayInfo {
   /// Number of winners in the giveaway
   final int winnerCount;
 
-  /// Number of winners, which activated their gift codes; for Telegram Premium giveaways only
+  /// Number of winners who activated their gift codes; for Telegram Premium giveaways only
   final int activationCount;
 
   /// Telegram Premium gift code that was received by the current user; empty if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Premium giveaway
@@ -245,11 +245,11 @@ final class GiveawayInfoCompleted extends GiveawayInfo {
   ///
   /// Properties:
   /// * [creation_date]: Point in time (Unix timestamp) when the giveaway was created
-  /// * [actual_winners_selection_date]: Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway
+  /// * [actual_winners_selection_date]: Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway
   /// * [was_refunded]: True, if the giveaway was canceled and was fully refunded
   /// * [is_winner]: True, if the current user is a winner of the giveaway
   /// * [winner_count]: Number of winners in the giveaway
-  /// * [activation_count]: Number of winners, which activated their gift codes; for Telegram Premium giveaways only
+  /// * [activation_count]: Number of winners who activated their gift codes; for Telegram Premium giveaways only
   /// * [gift_code]: Telegram Premium gift code that was received by the current user; empty if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Premium giveaway
   /// * [won_star_count]: The Telegram Star amount won by the current user; 0 if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Star giveaway
   @override

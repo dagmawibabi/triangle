@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **QuickReplyMessage** *(quickReplyMessage)* - basic class
 ///
-/// Describes a message that can be used for quick reply.
+/// Describes a message that can be used for a quick reply.
 ///
 /// * [id]: Unique message identifier among all quick replies.
 /// * [sendingState]: The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent *(optional)*.
@@ -15,7 +15,7 @@ part of '../tdapi.dart';
 final class QuickReplyMessage extends TdObject {
   /// **QuickReplyMessage** *(quickReplyMessage)* - basic class
   ///
-  /// Describes a message that can be used for quick reply.
+  /// Describes a message that can be used for a quick reply.
   ///
   /// * [id]: Unique message identifier among all quick replies.
   /// * [sendingState]: The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent *(optional)*.

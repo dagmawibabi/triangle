@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **StarGiveawayPaymentOption** *(starGiveawayPaymentOption)* - basic class
 ///
-/// Describes an option for creating of Telegram Star giveaway. Use telegramPaymentPurposeStarGiveaway for out-of-store payments.
+/// Describes an option for creating a Telegram Star giveaway. Use telegramPaymentPurposeStarGiveaway for out-of-store payments.
 ///
 /// * [currency]: ISO 4217 currency code for the payment.
 /// * [amount]: The amount to pay, in the smallest units of the currency.
@@ -15,7 +15,7 @@ part of '../tdapi.dart';
 final class StarGiveawayPaymentOption extends TdObject {
   /// **StarGiveawayPaymentOption** *(starGiveawayPaymentOption)* - basic class
   ///
-  /// Describes an option for creating of Telegram Star giveaway. Use telegramPaymentPurposeStarGiveaway for out-of-store payments.
+  /// Describes an option for creating a Telegram Star giveaway. Use telegramPaymentPurposeStarGiveaway for out-of-store payments.
   ///
   /// * [currency]: ISO 4217 currency code for the payment.
   /// * [amount]: The amount to pay, in the smallest units of the currency.

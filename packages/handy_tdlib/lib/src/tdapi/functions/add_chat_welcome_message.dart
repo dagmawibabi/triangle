@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **AddChatWelcomeMessage** *(addChatWelcomeMessage)* - TDLib function
 ///
-/// Adds a message to the list of welcome messages of a chat; requires can_send_welcome_messages administrator right in the chat. There can be up to getOption("welcome_message_count_max") welcome messages in a chat.
+/// Adds a message to the list of welcome messages of a chat; requires can_send_welcome_messages administrator right in the chat.. There can be up to getOption("welcome_message_count_max") welcome messages in a chat.
 ///
 /// * [chatId]: The identifier of the chat.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact.
 ///
 /// [Ok] is returned on completion.
 final class AddChatWelcomeMessage extends TdFunction {
   /// **AddChatWelcomeMessage** *(addChatWelcomeMessage)* - TDLib function
   ///
-  /// Adds a message to the list of welcome messages of a chat; requires can_send_welcome_messages administrator right in the chat. There can be up to getOption("welcome_message_count_max") welcome messages in a chat.
+  /// Adds a message to the list of welcome messages of a chat; requires can_send_welcome_messages administrator right in the chat.. There can be up to getOption("welcome_message_count_max") welcome messages in a chat.
   ///
   /// * [chatId]: The identifier of the chat.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact.
   ///
   /// [Ok] is returned on completion.
   const AddChatWelcomeMessage({
@@ -25,7 +25,7 @@ final class AddChatWelcomeMessage extends TdFunction {
   /// The identifier of the chat
   final int chatId;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class AddChatWelcomeMessage extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: The identifier of the chat
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, inputMessageContact
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation,. inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote,. inputMessageLocation, inputMessageVenue, or inputMessageContact
   AddChatWelcomeMessage copyWith({
     int? chatId,
     InputMessageContent? inputMessageContent,

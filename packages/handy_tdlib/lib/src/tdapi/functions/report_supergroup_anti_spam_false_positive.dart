@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReportSupergroupAntiSpamFalsePositive** *(reportSupergroupAntiSpamFalsePositive)* - TDLib function
 ///
-/// Reports a false deletion of a message by aggressive anti-spam checks; requires administrator rights in the supergroup. Can be called only for messages from chatEventMessageDeleted with can_report_anti_spam_false_positive == true.
+/// Reports a false deletion of a message by aggressive anti-spam checks; requires administrator rights in the supergroup.. Can be called only for messages from chatEventMessageDeleted with can_report_anti_spam_false_positive == true.
 ///
 /// * [supergroupId]: Supergroup identifier.
 /// * [messageId]: Identifier of the erroneously deleted message from chatEventMessageDeleted.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ReportSupergroupAntiSpamFalsePositive extends TdFunction {
   /// **ReportSupergroupAntiSpamFalsePositive** *(reportSupergroupAntiSpamFalsePositive)* - TDLib function
   ///
-  /// Reports a false deletion of a message by aggressive anti-spam checks; requires administrator rights in the supergroup. Can be called only for messages from chatEventMessageDeleted with can_report_anti_spam_false_positive == true.
+  /// Reports a false deletion of a message by aggressive anti-spam checks; requires administrator rights in the supergroup.. Can be called only for messages from chatEventMessageDeleted with can_report_anti_spam_false_positive == true.
   ///
   /// * [supergroupId]: Supergroup identifier.
   /// * [messageId]: Identifier of the erroneously deleted message from chatEventMessageDeleted.

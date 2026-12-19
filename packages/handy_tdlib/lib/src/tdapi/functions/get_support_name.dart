@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetSupportName** *(getSupportName)* - TDLib function
 ///
-/// Returns localized name of the Telegram support user; for Telegram support only.
+/// Returns the localized name of the Telegram support user; for Telegram support only.
 ///
 /// [Text] is returned on completion.
 final class GetSupportName extends TdFunction {
   /// **GetSupportName** *(getSupportName)* - TDLib function
   ///
-  /// Returns localized name of the Telegram support user; for Telegram support only.
+  /// Returns the localized name of the Telegram support user; for Telegram support only.
   ///
   /// [Text] is returned on completion.
   const GetSupportName();

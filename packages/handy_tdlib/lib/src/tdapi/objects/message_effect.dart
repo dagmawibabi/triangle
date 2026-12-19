@@ -6,8 +6,8 @@ part of '../tdapi.dart';
 ///
 /// * [id]: Unique identifier of the effect.
 /// * [staticIcon]: Static icon for the effect in WEBP format; may be null if none *(optional)*.
-/// * [emoji]: Emoji corresponding to the effect that can be used if static icon isn't available.
-/// * [isPremium]: True, if Telegram Premium subscription is required to use the effect.
+/// * [emoji]: Emoji corresponding to the effect that can be used if the static icon isn't available.
+/// * [isPremium]: True, if a Telegram Premium subscription is required to use the effect.
 /// * [type]: Type of the effect.
 final class MessageEffect extends TdObject {
   /// **MessageEffect** *(messageEffect)* - basic class
@@ -16,8 +16,8 @@ final class MessageEffect extends TdObject {
   ///
   /// * [id]: Unique identifier of the effect.
   /// * [staticIcon]: Static icon for the effect in WEBP format; may be null if none *(optional)*.
-  /// * [emoji]: Emoji corresponding to the effect that can be used if static icon isn't available.
-  /// * [isPremium]: True, if Telegram Premium subscription is required to use the effect.
+  /// * [emoji]: Emoji corresponding to the effect that can be used if the static icon isn't available.
+  /// * [isPremium]: True, if a Telegram Premium subscription is required to use the effect.
   /// * [type]: Type of the effect.
   const MessageEffect({
     required this.id,
@@ -35,10 +35,10 @@ final class MessageEffect extends TdObject {
   /// Static icon for the effect in WEBP format; may be null if none
   final Sticker? staticIcon;
 
-  /// Emoji corresponding to the effect that can be used if static icon isn't available
+  /// Emoji corresponding to the effect that can be used if the static icon isn't available
   final String emoji;
 
-  /// True, if Telegram Premium subscription is required to use the effect
+  /// True, if a Telegram Premium subscription is required to use the effect
   final bool isPremium;
 
   /// Type of the effect
@@ -83,8 +83,8 @@ final class MessageEffect extends TdObject {
   /// Properties:
   /// * [id]: Unique identifier of the effect
   /// * [static_icon]: Static icon for the effect in WEBP format; may be null if none
-  /// * [emoji]: Emoji corresponding to the effect that can be used if static icon isn't available
-  /// * [is_premium]: True, if Telegram Premium subscription is required to use the effect
+  /// * [emoji]: Emoji corresponding to the effect that can be used if the static icon isn't available
+  /// * [is_premium]: True, if a Telegram Premium subscription is required to use the effect
   /// * [type]: Type of the effect
   MessageEffect copyWith({
     int? id,

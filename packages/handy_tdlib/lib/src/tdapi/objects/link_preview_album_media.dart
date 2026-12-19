@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **LinkPreviewAlbumMedia** *(linkPreviewAlbumMedia)* - parent
 ///
-/// Describes a media from a link preview album.
+/// Describes media from a link preview album.
 sealed class LinkPreviewAlbumMedia extends TdObject {
   /// **LinkPreviewAlbumMedia** *(linkPreviewAlbumMedia)* - parent
   ///
-  /// Describes a media from a link preview album.
+  /// Describes media from a link preview album.
   const LinkPreviewAlbumMedia();
 
   /// a LinkPreviewAlbumMedia return type can be :

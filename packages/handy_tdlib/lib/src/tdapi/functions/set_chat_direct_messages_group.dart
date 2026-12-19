@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Identifier of the channel chat.
 /// * [isEnabled]: Pass true if the direct messages group is enabled for the channel chat; pass false otherwise.
-/// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts.
+/// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat. unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts.
 ///
 /// [Ok] is returned on completion.
 final class SetChatDirectMessagesGroup extends TdFunction {
@@ -16,7 +16,7 @@ final class SetChatDirectMessagesGroup extends TdFunction {
   ///
   /// * [chatId]: Identifier of the channel chat.
   /// * [isEnabled]: Pass true if the direct messages group is enabled for the channel chat; pass false otherwise.
-  /// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts.
+  /// * [paidMessageStarCount]: The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat. unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts.
   ///
   /// [Ok] is returned on completion.
   const SetChatDirectMessagesGroup({
@@ -31,7 +31,7 @@ final class SetChatDirectMessagesGroup extends TdFunction {
   /// Pass true if the direct messages group is enabled for the channel chat; pass false otherwise
   final bool isEnabled;
 
-  /// The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts
+  /// The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat. unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts
   final int paidMessageStarCount;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class SetChatDirectMessagesGroup extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the channel chat
   /// * [is_enabled]: Pass true if the direct messages group is enabled for the channel chat; pass false otherwise
-  /// * [paid_message_star_count]: The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts
+  /// * [paid_message_star_count]: The new number of Telegram Stars that must be paid for each message that is sent to the direct messages chat. unless the sender is an administrator of the channel chat; 0-getOption("paid_message_star_count_max").. The channel will receive getOption("paid_message_earnings_per_mille") Telegram Stars for each 1000 Telegram Stars paid for message sending.. Requires supergroupFullInfo.can_enable_paid_messages for positive amounts
   SetChatDirectMessagesGroup copyWith({
     int? chatId,
     bool? isEnabled,

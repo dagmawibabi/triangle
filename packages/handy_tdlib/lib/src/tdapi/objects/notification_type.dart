@@ -53,14 +53,14 @@ sealed class NotificationType extends TdObject {
 
 /// **NotificationTypeNewMessage** *(notificationTypeNewMessage)* - child of NotificationType
 ///
-/// New message was received.
+/// A new message was received.
 ///
 /// * [message]: The message.
 /// * [showPreview]: True, if message content must be displayed in notifications.
 final class NotificationTypeNewMessage extends NotificationType {
   /// **NotificationTypeNewMessage** *(notificationTypeNewMessage)* - child of NotificationType
   ///
-  /// New message was received.
+  /// A new message was received.
   ///
   /// * [message]: The message.
   /// * [showPreview]: True, if message content must be displayed in notifications.
@@ -121,11 +121,11 @@ final class NotificationTypeNewMessage extends NotificationType {
 
 /// **NotificationTypeNewSecretChat** *(notificationTypeNewSecretChat)* - child of NotificationType
 ///
-/// New secret chat was created.
+/// A new secret chat was created.
 final class NotificationTypeNewSecretChat extends NotificationType {
   /// **NotificationTypeNewSecretChat** *(notificationTypeNewSecretChat)* - child of NotificationType
   ///
-  /// New secret chat was created.
+  /// A new secret chat was created.
   const NotificationTypeNewSecretChat();
 
   /// Parse from a json
@@ -159,13 +159,13 @@ final class NotificationTypeNewSecretChat extends NotificationType {
 
 /// **NotificationTypeNewCall** *(notificationTypeNewCall)* - child of NotificationType
 ///
-/// New call was received.
+/// A new call was received.
 ///
 /// * [callId]: Call identifier.
 final class NotificationTypeNewCall extends NotificationType {
   /// **NotificationTypeNewCall** *(notificationTypeNewCall)* - child of NotificationType
   ///
-  /// New call was received.
+  /// A new call was received.
   ///
   /// * [callId]: Call identifier.
   const NotificationTypeNewCall({
@@ -216,20 +216,20 @@ final class NotificationTypeNewCall extends NotificationType {
 
 /// **NotificationTypeNewPushMessage** *(notificationTypeNewPushMessage)* - child of NotificationType
 ///
-/// New message was received through a push notification.
+/// A new message was received through a push notification.
 ///
-/// * [messageId]: The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied in the same chat.
-/// * [senderId]: Identifier of the sender of the message. Corresponding user or chat may be inaccessible.
+/// * [messageId]: The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied to in the same chat.
+/// * [senderId]: Identifier of the sender of the message. The corresponding user or chat may be inaccessible.
 /// * [senderName]: Name of the sender.
 /// * [isOutgoing]: True, if the message is outgoing.
 /// * [content]: Push message content.
 final class NotificationTypeNewPushMessage extends NotificationType {
   /// **NotificationTypeNewPushMessage** *(notificationTypeNewPushMessage)* - child of NotificationType
   ///
-  /// New message was received through a push notification.
+  /// A new message was received through a push notification.
   ///
-  /// * [messageId]: The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied in the same chat.
-  /// * [senderId]: Identifier of the sender of the message. Corresponding user or chat may be inaccessible.
+  /// * [messageId]: The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied to in the same chat.
+  /// * [senderId]: Identifier of the sender of the message. The corresponding user or chat may be inaccessible.
   /// * [senderName]: Name of the sender.
   /// * [isOutgoing]: True, if the message is outgoing.
   /// * [content]: Push message content.
@@ -241,10 +241,10 @@ final class NotificationTypeNewPushMessage extends NotificationType {
     required this.content,
   });
 
-  /// The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied in the same chat
+  /// The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied to in the same chat
   final int messageId;
 
-  /// Identifier of the sender of the message. Corresponding user or chat may be inaccessible
+  /// Identifier of the sender of the message. The corresponding user or chat may be inaccessible
   final MessageSender senderId;
 
   /// Name of the sender
@@ -282,8 +282,8 @@ final class NotificationTypeNewPushMessage extends NotificationType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [message_id]: The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied in the same chat
-  /// * [sender_id]: Identifier of the sender of the message. Corresponding user or chat may be inaccessible
+  /// * [message_id]: The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied to in the same chat
+  /// * [sender_id]: Identifier of the sender of the message. The corresponding user or chat may be inaccessible
   /// * [sender_name]: Name of the sender
   /// * [is_outgoing]: True, if the message is outgoing
   /// * [content]: Push message content

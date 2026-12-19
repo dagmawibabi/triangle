@@ -56,11 +56,11 @@ sealed class ButtonStyle extends TdObject {
 
 /// **ButtonStyleDefault** *(buttonStyleDefault)* - child of ButtonStyle
 ///
-/// The button has default style.
+/// The button has the default style.
 final class ButtonStyleDefault extends ButtonStyle {
   /// **ButtonStyleDefault** *(buttonStyleDefault)* - child of ButtonStyle
   ///
-  /// The button has default style.
+  /// The button has the default style.
   const ButtonStyleDefault();
 
   /// Parse from a json
@@ -93,11 +93,11 @@ final class ButtonStyleDefault extends ButtonStyle {
 
 /// **ButtonStylePrimary** *(buttonStylePrimary)* - child of ButtonStyle
 ///
-/// The button has dark blue color.
+/// The button has a dark blue color.
 final class ButtonStylePrimary extends ButtonStyle {
   /// **ButtonStylePrimary** *(buttonStylePrimary)* - child of ButtonStyle
   ///
-  /// The button has dark blue color.
+  /// The button has a dark blue color.
   const ButtonStylePrimary();
 
   /// Parse from a json
@@ -130,11 +130,11 @@ final class ButtonStylePrimary extends ButtonStyle {
 
 /// **ButtonStyleDanger** *(buttonStyleDanger)* - child of ButtonStyle
 ///
-/// The button has red color.
+/// The button has a red color.
 final class ButtonStyleDanger extends ButtonStyle {
   /// **ButtonStyleDanger** *(buttonStyleDanger)* - child of ButtonStyle
   ///
-  /// The button has red color.
+  /// The button has a red color.
   const ButtonStyleDanger();
 
   /// Parse from a json
@@ -167,11 +167,11 @@ final class ButtonStyleDanger extends ButtonStyle {
 
 /// **ButtonStyleSuccess** *(buttonStyleSuccess)* - child of ButtonStyle
 ///
-/// The button has green color.
+/// The button has a green color.
 final class ButtonStyleSuccess extends ButtonStyle {
   /// **ButtonStyleSuccess** *(buttonStyleSuccess)* - child of ButtonStyle
   ///
-  /// The button has green color.
+  /// The button has a green color.
   const ButtonStyleSuccess();
 
   /// Parse from a json

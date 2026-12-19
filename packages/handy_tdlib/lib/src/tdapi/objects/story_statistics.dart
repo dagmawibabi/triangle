@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **StoryStatistics** *(storyStatistics)* - basic class
 ///
-/// A detailed statistics about a story.
+/// Detailed statistics about a story.
 ///
-/// * [storyInteractionGraph]: A graph containing number of story views and shares.
-/// * [storyReactionGraph]: A graph containing number of story reactions.
+/// * [storyInteractionGraph]: A graph containing the number of story views and shares.
+/// * [storyReactionGraph]: A graph containing the number of story reactions.
 final class StoryStatistics extends TdObject {
   /// **StoryStatistics** *(storyStatistics)* - basic class
   ///
-  /// A detailed statistics about a story.
+  /// Detailed statistics about a story.
   ///
-  /// * [storyInteractionGraph]: A graph containing number of story views and shares.
-  /// * [storyReactionGraph]: A graph containing number of story reactions.
+  /// * [storyInteractionGraph]: A graph containing the number of story views and shares.
+  /// * [storyReactionGraph]: A graph containing the number of story reactions.
   const StoryStatistics({
     required this.storyInteractionGraph,
     required this.storyReactionGraph,
@@ -20,10 +20,10 @@ final class StoryStatistics extends TdObject {
     this.clientId,
   });
 
-  /// A graph containing number of story views and shares
+  /// A graph containing the number of story views and shares
   final StatisticalGraph storyInteractionGraph;
 
-  /// A graph containing number of story reactions
+  /// A graph containing the number of story reactions
   final StatisticalGraph storyReactionGraph;
 
   /// [extra] callback sign
@@ -58,8 +58,8 @@ final class StoryStatistics extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [story_interaction_graph]: A graph containing number of story views and shares
-  /// * [story_reaction_graph]: A graph containing number of story reactions
+  /// * [story_interaction_graph]: A graph containing the number of story views and shares
+  /// * [story_reaction_graph]: A graph containing the number of story reactions
   StoryStatistics copyWith({
     StatisticalGraph? storyInteractionGraph,
     StatisticalGraph? storyReactionGraph,

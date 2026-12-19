@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **GetMessageAvailableReactions** *(getMessageAvailableReactions)* - TDLib function
 ///
-/// Returns reactions, which can be added to a message. The list can change after updateActiveEmojiReactions, updateChatAvailableReactions for the chat, or updateMessageInteractionInfo for the message.
+/// Returns reactions that can be added to a message.. The list can change after updateActiveEmojiReactions, updateChatAvailableReactions for the chat, or updateMessageInteractionInfo for the message.
 ///
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
-/// * [rowSize]: Number of reactions per row, 5-25.
+/// * [rowSize]: Number of reactions per row; 5-25.
 ///
 /// [AvailableReactions] is returned on completion.
 final class GetMessageAvailableReactions extends TdFunction {
   /// **GetMessageAvailableReactions** *(getMessageAvailableReactions)* - TDLib function
   ///
-  /// Returns reactions, which can be added to a message. The list can change after updateActiveEmojiReactions, updateChatAvailableReactions for the chat, or updateMessageInteractionInfo for the message.
+  /// Returns reactions that can be added to a message.. The list can change after updateActiveEmojiReactions, updateChatAvailableReactions for the chat, or updateMessageInteractionInfo for the message.
   ///
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.
-  /// * [rowSize]: Number of reactions per row, 5-25.
+  /// * [rowSize]: Number of reactions per row; 5-25.
   ///
   /// [AvailableReactions] is returned on completion.
   const GetMessageAvailableReactions({
@@ -31,7 +31,7 @@ final class GetMessageAvailableReactions extends TdFunction {
   /// Identifier of the message
   final int messageId;
 
-  /// Number of reactions per row, 5-25
+  /// Number of reactions per row; 5-25
   final int rowSize;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class GetMessageAvailableReactions extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat to which the message belongs
   /// * [message_id]: Identifier of the message
-  /// * [row_size]: Number of reactions per row, 5-25
+  /// * [row_size]: Number of reactions per row; 5-25
   GetMessageAvailableReactions copyWith({
     int? chatId,
     int? messageId,

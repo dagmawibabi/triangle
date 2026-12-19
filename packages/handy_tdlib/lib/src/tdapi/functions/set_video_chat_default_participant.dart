@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetVideoChatDefaultParticipant** *(setVideoChatDefaultParticipant)* - TDLib function
 ///
-/// Changes default participant identifier, on whose behalf a video chat in the chat will be joined.
+/// Changes the default participant identifier on whose behalf a video chat in the chat will be joined.
 ///
 /// * [chatId]: Chat identifier.
 /// * [defaultParticipantId]: Default group call participant identifier to join the video chats in the chat.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetVideoChatDefaultParticipant extends TdFunction {
   /// **SetVideoChatDefaultParticipant** *(setVideoChatDefaultParticipant)* - TDLib function
   ///
-  /// Changes default participant identifier, on whose behalf a video chat in the chat will be joined.
+  /// Changes the default participant identifier on whose behalf a video chat in the chat will be joined.
   ///
   /// * [chatId]: Chat identifier.
   /// * [defaultParticipantId]: Default group call participant identifier to join the video chats in the chat.

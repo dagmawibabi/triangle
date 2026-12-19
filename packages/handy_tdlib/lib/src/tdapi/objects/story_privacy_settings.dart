@@ -55,18 +55,18 @@ sealed class StoryPrivacySettings extends TdObject {
 ///
 /// The story can be viewed by everyone.
 ///
-/// * [exceptUserIds]: Identifiers of the users that can't see the story; always unknown and empty for non-owned stories.
+/// * [exceptUserIds]: Identifiers of the users who can't see the story; always unknown and empty for non-owned stories.
 final class StoryPrivacySettingsEveryone extends StoryPrivacySettings {
   /// **StoryPrivacySettingsEveryone** *(storyPrivacySettingsEveryone)* - child of StoryPrivacySettings
   ///
   /// The story can be viewed by everyone.
   ///
-  /// * [exceptUserIds]: Identifiers of the users that can't see the story; always unknown and empty for non-owned stories.
+  /// * [exceptUserIds]: Identifiers of the users who can't see the story; always unknown and empty for non-owned stories.
   const StoryPrivacySettingsEveryone({
     required this.exceptUserIds,
   });
 
-  /// Identifiers of the users that can't see the story; always unknown and empty for non-owned stories
+  /// Identifiers of the users who can't see the story; always unknown and empty for non-owned stories
   final List<int> exceptUserIds;
 
   /// Parse from a json
@@ -88,7 +88,7 @@ final class StoryPrivacySettingsEveryone extends StoryPrivacySettings {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [except_user_ids]: Identifiers of the users that can't see the story; always unknown and empty for non-owned stories
+  /// * [except_user_ids]: Identifiers of the users who can't see the story; always unknown and empty for non-owned stories
   @override
   StoryPrivacySettingsEveryone copyWith({
     List<int>? exceptUserIds,
@@ -113,18 +113,18 @@ final class StoryPrivacySettingsEveryone extends StoryPrivacySettings {
 ///
 /// The story can be viewed by all contacts except chosen users.
 ///
-/// * [exceptUserIds]: User identifiers of the contacts that can't see the story; always unknown and empty for non-owned stories.
+/// * [exceptUserIds]: User identifiers of the contacts who can't see the story; always unknown and empty for non-owned stories.
 final class StoryPrivacySettingsContacts extends StoryPrivacySettings {
   /// **StoryPrivacySettingsContacts** *(storyPrivacySettingsContacts)* - child of StoryPrivacySettings
   ///
   /// The story can be viewed by all contacts except chosen users.
   ///
-  /// * [exceptUserIds]: User identifiers of the contacts that can't see the story; always unknown and empty for non-owned stories.
+  /// * [exceptUserIds]: User identifiers of the contacts who can't see the story; always unknown and empty for non-owned stories.
   const StoryPrivacySettingsContacts({
     required this.exceptUserIds,
   });
 
-  /// User identifiers of the contacts that can't see the story; always unknown and empty for non-owned stories
+  /// User identifiers of the contacts who can't see the story; always unknown and empty for non-owned stories
   final List<int> exceptUserIds;
 
   /// Parse from a json
@@ -146,7 +146,7 @@ final class StoryPrivacySettingsContacts extends StoryPrivacySettings {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [except_user_ids]: User identifiers of the contacts that can't see the story; always unknown and empty for non-owned stories
+  /// * [except_user_ids]: User identifiers of the contacts who can't see the story; always unknown and empty for non-owned stories
   @override
   StoryPrivacySettingsContacts copyWith({
     List<int>? exceptUserIds,

@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns the list of revenue transactions for a chat. Currently, this method can be used only. for channels if supergroupFullInfo.can_get_revenue_statistics == true or bots if userFullInfo.bot_info.can_get_revenue_statistics == true.
 ///
 /// * [chatId]: Chat identifier.
-/// * [offset]: Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of transactions to be returned; up to 100.
 ///
 /// [ChatRevenueTransactions] is returned on completion.
@@ -15,7 +15,7 @@ final class GetChatRevenueTransactions extends TdFunction {
   /// Returns the list of revenue transactions for a chat. Currently, this method can be used only. for channels if supergroupFullInfo.can_get_revenue_statistics == true or bots if userFullInfo.bot_info.can_get_revenue_statistics == true.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [offset]: Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of transactions to be returned; up to 100.
   ///
   /// [ChatRevenueTransactions] is returned on completion.
@@ -28,7 +28,7 @@ final class GetChatRevenueTransactions extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of transactions to be returned; up to 100
@@ -50,7 +50,7 @@ final class GetChatRevenueTransactions extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [offset]: Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of transactions to be returned; up to 100
   GetChatRevenueTransactions copyWith({
     int? chatId,

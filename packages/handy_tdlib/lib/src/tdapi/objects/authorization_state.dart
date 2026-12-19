@@ -201,8 +201,8 @@ final class AuthorizationStateWaitPhoneNumber extends AuthorizationState {
 /// The user must buy Telegram Premium as an in-store purchase to log in. Call checkAuthenticationPremiumPurchase and then setAuthenticationPremiumPurchaseTransaction.
 ///
 /// * [storeProductId]: Identifier of the store product that must be bought.
-/// * [premiumDayCount]: Duration of the Telegram Premium subscription after the purchase; may be 0 if Telegram Premium subscription will not be granted.
-/// * [supportEmailAddress]: Email address to use for support if the user has issues with Telegram Premium purchase.
+/// * [premiumDayCount]: Duration of the Telegram Premium subscription after the purchase; may be 0 if a Telegram Premium subscription will not be granted.
+/// * [supportEmailAddress]: Email address to use for support if the user has issues with the Telegram Premium purchase.
 /// * [supportEmailSubject]: Subject for the email sent to the support email address.
 final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
   /// **AuthorizationStateWaitPremiumPurchase** *(authorizationStateWaitPremiumPurchase)* - child of AuthorizationState
@@ -210,8 +210,8 @@ final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
   /// The user must buy Telegram Premium as an in-store purchase to log in. Call checkAuthenticationPremiumPurchase and then setAuthenticationPremiumPurchaseTransaction.
   ///
   /// * [storeProductId]: Identifier of the store product that must be bought.
-  /// * [premiumDayCount]: Duration of the Telegram Premium subscription after the purchase; may be 0 if Telegram Premium subscription will not be granted.
-  /// * [supportEmailAddress]: Email address to use for support if the user has issues with Telegram Premium purchase.
+  /// * [premiumDayCount]: Duration of the Telegram Premium subscription after the purchase; may be 0 if a Telegram Premium subscription will not be granted.
+  /// * [supportEmailAddress]: Email address to use for support if the user has issues with the Telegram Premium purchase.
   /// * [supportEmailSubject]: Subject for the email sent to the support email address.
   const AuthorizationStateWaitPremiumPurchase({
     required this.storeProductId,
@@ -225,10 +225,10 @@ final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
   /// Identifier of the store product that must be bought
   final String storeProductId;
 
-  /// Duration of the Telegram Premium subscription after the purchase; may be 0 if Telegram Premium subscription will not be granted
+  /// Duration of the Telegram Premium subscription after the purchase; may be 0 if a Telegram Premium subscription will not be granted
   final int premiumDayCount;
 
-  /// Email address to use for support if the user has issues with Telegram Premium purchase
+  /// Email address to use for support if the user has issues with the Telegram Premium purchase
   final String supportEmailAddress;
 
   /// Subject for the email sent to the support email address
@@ -270,8 +270,8 @@ final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
   ///
   /// Properties:
   /// * [store_product_id]: Identifier of the store product that must be bought
-  /// * [premium_day_count]: Duration of the Telegram Premium subscription after the purchase; may be 0 if Telegram Premium subscription will not be granted
-  /// * [support_email_address]: Email address to use for support if the user has issues with Telegram Premium purchase
+  /// * [premium_day_count]: Duration of the Telegram Premium subscription after the purchase; may be 0 if a Telegram Premium subscription will not be granted
+  /// * [support_email_address]: Email address to use for support if the user has issues with the Telegram Premium purchase
   /// * [support_email_subject]: Subject for the email sent to the support email address
   @override
   AuthorizationStateWaitPremiumPurchase copyWith({
@@ -305,14 +305,14 @@ final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
 
 /// **AuthorizationStateWaitEmailAddress** *(authorizationStateWaitEmailAddress)* - child of AuthorizationState
 ///
-/// TDLib needs the user's email address to authorize. Call setAuthenticationEmailAddress to provide the email address, or directly call checkAuthenticationEmailCode with Apple authorizationStateWaitEmailAddress/Google authorizationStateWaitEmailAddress token if allowed.
+/// TDLib needs the user's email address to authorize.. Call setAuthenticationEmailAddress to provide the email address, or directly call checkAuthenticationEmailCode with an Apple authorizationStateWaitEmailAddress/Google authorizationStateWaitEmailAddress token if allowed.
 ///
 /// * [allowAppleId]: True, if authorization through Apple authorizationStateWaitEmailAddress is allowed.
 /// * [allowGoogleId]: True, if authorization through Google authorizationStateWaitEmailAddress is allowed.
 final class AuthorizationStateWaitEmailAddress extends AuthorizationState {
   /// **AuthorizationStateWaitEmailAddress** *(authorizationStateWaitEmailAddress)* - child of AuthorizationState
   ///
-  /// TDLib needs the user's email address to authorize. Call setAuthenticationEmailAddress to provide the email address, or directly call checkAuthenticationEmailCode with Apple authorizationStateWaitEmailAddress/Google authorizationStateWaitEmailAddress token if allowed.
+  /// TDLib needs the user's email address to authorize.. Call setAuthenticationEmailAddress to provide the email address, or directly call checkAuthenticationEmailCode with an Apple authorizationStateWaitEmailAddress/Google authorizationStateWaitEmailAddress token if allowed.
   ///
   /// * [allowAppleId]: True, if authorization through Apple authorizationStateWaitEmailAddress is allowed.
   /// * [allowGoogleId]: True, if authorization through Google authorizationStateWaitEmailAddress is allowed.
@@ -574,14 +574,14 @@ final class AuthorizationStateWaitCode extends AuthorizationState {
 
 /// **AuthorizationStateWaitOtherDeviceConfirmation** *(authorizationStateWaitOtherDeviceConfirmation)* - child of AuthorizationState
 ///
-/// The user needs to confirm authorization on another logged in device by scanning a QR code with the provided link.
+/// The user needs to confirm authorization on another logged-in device by scanning a QR code with the provided link.
 ///
 /// * [link]: A tg:// URL for the QR code. The link will be updated frequently.
 final class AuthorizationStateWaitOtherDeviceConfirmation
     extends AuthorizationState {
   /// **AuthorizationStateWaitOtherDeviceConfirmation** *(authorizationStateWaitOtherDeviceConfirmation)* - child of AuthorizationState
   ///
-  /// The user needs to confirm authorization on another logged in device by scanning a QR code with the provided link.
+  /// The user needs to confirm authorization on another logged-in device by scanning a QR code with the provided link.
   ///
   /// * [link]: A tg:// URL for the QR code. The link will be updated frequently.
   const AuthorizationStateWaitOtherDeviceConfirmation({
@@ -650,23 +650,23 @@ final class AuthorizationStateWaitOtherDeviceConfirmation
 
 /// **AuthorizationStateWaitRegistration** *(authorizationStateWaitRegistration)* - child of AuthorizationState
 ///
-/// The user is unregistered and needs to accept terms of service and enter their first name and last name to finish registration.. Call registerUser to accept the terms of service and provide the data.
+/// The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration.. Call registerUser to accept the terms of service and provide the data.
 ///
-/// * [termsOfService]: Telegram terms of service.
+/// * [termsOfService]: Telegram terms of service; may be null if there are no terms of service to accept *(optional)*.
 final class AuthorizationStateWaitRegistration extends AuthorizationState {
   /// **AuthorizationStateWaitRegistration** *(authorizationStateWaitRegistration)* - child of AuthorizationState
   ///
-  /// The user is unregistered and needs to accept terms of service and enter their first name and last name to finish registration.. Call registerUser to accept the terms of service and provide the data.
+  /// The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration.. Call registerUser to accept the terms of service and provide the data.
   ///
-  /// * [termsOfService]: Telegram terms of service.
+  /// * [termsOfService]: Telegram terms of service; may be null if there are no terms of service to accept *(optional)*.
   const AuthorizationStateWaitRegistration({
-    required this.termsOfService,
+    this.termsOfService,
     this.extra,
     this.clientId,
   });
 
-  /// Telegram terms of service
-  final TermsOfService termsOfService;
+  /// Telegram terms of service; may be null if there are no terms of service to accept
+  final TermsOfService? termsOfService;
 
   /// [extra] callback sign
   @override
@@ -680,7 +680,9 @@ final class AuthorizationStateWaitRegistration extends AuthorizationState {
   factory AuthorizationStateWaitRegistration.fromJson(
           Map<String, dynamic> json) =>
       AuthorizationStateWaitRegistration(
-        termsOfService: TermsOfService.fromJson(json['terms_of_service']),
+        termsOfService: json['terms_of_service'] == null
+            ? null
+            : TermsOfService.fromJson(json['terms_of_service']),
         extra: json['@extra'],
         clientId: json['@client_id'],
       );
@@ -690,14 +692,14 @@ final class AuthorizationStateWaitRegistration extends AuthorizationState {
   Map<String, dynamic> toJson() {
     return {
       "@type": defaultObjectId,
-      "terms_of_service": termsOfService.toJson(),
+      "terms_of_service": termsOfService?.toJson(),
     };
   }
 
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [terms_of_service]: Telegram terms of service
+  /// * [terms_of_service]: Telegram terms of service; may be null if there are no terms of service to accept
   @override
   AuthorizationStateWaitRegistration copyWith({
     TermsOfService? termsOfService,
@@ -948,11 +950,11 @@ final class AuthorizationStateLoggingOut extends AuthorizationState {
 
 /// **AuthorizationStateClosing** *(authorizationStateClosing)* - child of AuthorizationState
 ///
-/// TDLib is closing, all subsequent queries will be answered with the error 500. Note that closing TDLib can take a while. All resources will be freed only after authorizationStateClosed has been received.
+/// TDLib is closing; all subsequent queries will be answered with the error 500. Note that closing TDLib can take a while.. All resources will be freed only after authorizationStateClosed has been received.
 final class AuthorizationStateClosing extends AuthorizationState {
   /// **AuthorizationStateClosing** *(authorizationStateClosing)* - child of AuthorizationState
   ///
-  /// TDLib is closing, all subsequent queries will be answered with the error 500. Note that closing TDLib can take a while. All resources will be freed only after authorizationStateClosed has been received.
+  /// TDLib is closing; all subsequent queries will be answered with the error 500. Note that closing TDLib can take a while.. All resources will be freed only after authorizationStateClosed has been received.
   const AuthorizationStateClosing({
     this.extra,
     this.clientId,
@@ -1006,11 +1008,11 @@ final class AuthorizationStateClosing extends AuthorizationState {
 
 /// **AuthorizationStateClosed** *(authorizationStateClosed)* - child of AuthorizationState
 ///
-/// TDLib client is in its final state. All databases are closed and all resources are released. No other updates will be received after this. All queries will be responded to. with error code 500. To continue working, one must create a new instance of the TDLib client.
+/// The TDLib client is in its final state. All databases are closed and all resources are released. No other updates will be received after this. All queries will be responded to. with error code 500. To continue working, one must create a new instance of the TDLib client.
 final class AuthorizationStateClosed extends AuthorizationState {
   /// **AuthorizationStateClosed** *(authorizationStateClosed)* - child of AuthorizationState
   ///
-  /// TDLib client is in its final state. All databases are closed and all resources are released. No other updates will be received after this. All queries will be responded to. with error code 500. To continue working, one must create a new instance of the TDLib client.
+  /// The TDLib client is in its final state. All databases are closed and all resources are released. No other updates will be received after this. All queries will be responded to. with error code 500. To continue working, one must create a new instance of the TDLib client.
   const AuthorizationStateClosed({
     this.extra,
     this.clientId,

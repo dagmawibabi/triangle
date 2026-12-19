@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetManagedBotAccessSettings** *(getManagedBotAccessSettings)* - TDLib function
 ///
-/// Returns access settings of a managed bot; for bots only.
+/// Returns the access settings of a managed bot; for bots only.
 ///
 /// * [botUserId]: Identifier of the managed bot.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetManagedBotAccessSettings extends TdFunction {
   /// **GetManagedBotAccessSettings** *(getManagedBotAccessSettings)* - TDLib function
   ///
-  /// Returns access settings of a managed bot; for bots only.
+  /// Returns the access settings of a managed bot; for bots only.
   ///
   /// * [botUserId]: Identifier of the managed bot.
   ///

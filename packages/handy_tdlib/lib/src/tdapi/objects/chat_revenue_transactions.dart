@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Contains a list of chat revenue transactions.
 ///
-/// * [gramAmount]: The amount of owned TON Grams; in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The owned amount, in the smallest units of TON Grams.
 /// * [transactions]: List of transactions.
 /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
 final class ChatRevenueTransactions extends TdObject {
@@ -12,7 +12,7 @@ final class ChatRevenueTransactions extends TdObject {
   ///
   /// Contains a list of chat revenue transactions.
   ///
-  /// * [gramAmount]: The amount of owned TON Grams; in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The owned amount, in the smallest units of TON Grams.
   /// * [transactions]: List of transactions.
   /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
   const ChatRevenueTransactions({
@@ -23,7 +23,7 @@ final class ChatRevenueTransactions extends TdObject {
     this.clientId,
   });
 
-  /// The amount of owned TON Grams; in the smallest units of the cryptocurrency
+  /// The owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// List of transactions
@@ -67,7 +67,7 @@ final class ChatRevenueTransactions extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gram_amount]: The amount of owned TON Grams; in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The owned amount, in the smallest units of TON Grams
   /// * [transactions]: List of transactions
   /// * [next_offset]: The offset for the next request. If empty, then there are no more results
   ChatRevenueTransactions copyWith({

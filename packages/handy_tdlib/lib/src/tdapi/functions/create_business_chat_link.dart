@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **CreateBusinessChatLink** *(createBusinessChatLink)* - TDLib function
 ///
-/// Creates a business chat link for the current account. Requires Telegram Business subscription. There can be up to getOption("business_chat_link_count_max") links created. Returns the created link.
+/// Creates a business chat link for the current account. Requires a Telegram Business subscription.. There can be up to getOption("business_chat_link_count_max") links created. Returns the created link.
 ///
 /// * [linkInfo]: Information about the link to create.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class CreateBusinessChatLink extends TdFunction {
   /// **CreateBusinessChatLink** *(createBusinessChatLink)* - TDLib function
   ///
-  /// Creates a business chat link for the current account. Requires Telegram Business subscription. There can be up to getOption("business_chat_link_count_max") links created. Returns the created link.
+  /// Creates a business chat link for the current account. Requires a Telegram Business subscription.. There can be up to getOption("business_chat_link_count_max") links created. Returns the created link.
   ///
   /// * [linkInfo]: Information about the link to create.
   ///

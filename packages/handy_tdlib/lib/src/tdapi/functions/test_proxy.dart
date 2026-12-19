@@ -2,20 +2,20 @@ part of '../tdapi.dart';
 
 /// **TestProxy** *(testProxy)* - TDLib function
 ///
-/// Sends a simple network request to the Telegram servers via proxy; for testing only. Can be called before authorization.
+/// Sends a simple network request to the Telegram servers via a proxy; for testing only. Can be called before authorization.
 ///
 /// * [proxy]: The proxy to test.
-/// * [dcId]: Identifier of a datacenter with which to test connection.
+/// * [dcId]: Identifier of a datacenter with which to test the connection.
 /// * [timeout]: The maximum overall timeout for the request.
 ///
 /// [Ok] is returned on completion.
 final class TestProxy extends TdFunction {
   /// **TestProxy** *(testProxy)* - TDLib function
   ///
-  /// Sends a simple network request to the Telegram servers via proxy; for testing only. Can be called before authorization.
+  /// Sends a simple network request to the Telegram servers via a proxy; for testing only. Can be called before authorization.
   ///
   /// * [proxy]: The proxy to test.
-  /// * [dcId]: Identifier of a datacenter with which to test connection.
+  /// * [dcId]: Identifier of a datacenter with which to test the connection.
   /// * [timeout]: The maximum overall timeout for the request.
   ///
   /// [Ok] is returned on completion.
@@ -28,7 +28,7 @@ final class TestProxy extends TdFunction {
   /// The proxy to test
   final Proxy proxy;
 
-  /// Identifier of a datacenter with which to test connection
+  /// Identifier of a datacenter with which to test the connection
   final int dcId;
 
   /// The maximum overall timeout for the request
@@ -50,7 +50,7 @@ final class TestProxy extends TdFunction {
   ///
   /// Properties:
   /// * [proxy]: The proxy to test
-  /// * [dc_id]: Identifier of a datacenter with which to test connection
+  /// * [dc_id]: Identifier of a datacenter with which to test the connection
   /// * [timeout]: The maximum overall timeout for the request
   TestProxy copyWith({
     Proxy? proxy,

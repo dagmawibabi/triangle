@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [text]: Text of the button; only richTexts, richTextPlain, and richTextCustomEmoji are allowed.
 /// * [style]: Style of the button.
-/// * [type]: Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText.
+/// * [type]: Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, or inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText.
 final class InlineButton extends TdObject {
   /// **InlineButton** *(inlineButton)* - basic class
   ///
@@ -14,7 +14,7 @@ final class InlineButton extends TdObject {
   ///
   /// * [text]: Text of the button; only richTexts, richTextPlain, and richTextCustomEmoji are allowed.
   /// * [style]: Style of the button.
-  /// * [type]: Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText.
+  /// * [type]: Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, or inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText.
   const InlineButton({
     required this.text,
     required this.style,
@@ -27,7 +27,7 @@ final class InlineButton extends TdObject {
   /// Style of the button
   final ButtonStyle style;
 
-  /// Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText
+  /// Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, or inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText
   final InlineKeyboardButtonType type;
 
   /// Parse from a json
@@ -53,7 +53,7 @@ final class InlineButton extends TdObject {
   /// Properties:
   /// * [text]: Text of the button; only richTexts, richTextPlain, and richTextCustomEmoji are allowed
   /// * [style]: Style of the button
-  /// * [type]: Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText
+  /// * [type]: Type of the button; must be one of inlineKeyboardButtonTypeUrl, inlineKeyboardButtonTypeLoginUrl, inlineKeyboardButtonTypeWebApp, inlineKeyboardButtonTypeCallback,. inlineKeyboardButtonTypeSwitchInline, inlineKeyboardButtonTypeUser, or inlineKeyboardButtonTypeCopyText. Additionally,. inlineKeyboardButtonTypeCallbackWithPassword and inlineKeyboardButtonTypeDisabled may be received in incoming messages. Regular users may use only inlineKeyboardButtonTypeUrl,. inlineKeyboardButtonTypeUser and inlineKeyboardButtonTypeCopyText
   InlineButton copyWith({
     RichText? text,
     ButtonStyle? style,

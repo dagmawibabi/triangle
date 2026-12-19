@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **CheckQuickReplyShortcutName** *(checkQuickReplyShortcutName)* - TDLib function
 ///
-/// Checks validness of a name for a quick reply shortcut. Can be called synchronously.
+/// Checks the validity of a name for a quick reply shortcut. Can be called synchronously.
 ///
 /// * [name]: The name of the shortcut; 1-32 characters.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class CheckQuickReplyShortcutName extends TdFunction {
   /// **CheckQuickReplyShortcutName** *(checkQuickReplyShortcutName)* - TDLib function
   ///
-  /// Checks validness of a name for a quick reply shortcut. Can be called synchronously.
+  /// Checks the validity of a name for a quick reply shortcut. Can be called synchronously.
   ///
   /// * [name]: The name of the shortcut; 1-32 characters.
   ///

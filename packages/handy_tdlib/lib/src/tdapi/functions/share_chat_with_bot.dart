@@ -7,7 +7,7 @@ part of '../tdapi.dart';
 /// * [source]: Source of the button.
 /// * [buttonId]: Identifier of the button.
 /// * [sharedChatId]: Identifier of the shared chat.
-/// * [onlyCheck]: Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats, where the user can add the bot, are suitable. In the latter case the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats, where the bot already has requested rights or can be added to administrators by the user, are suitable. In the latter case the bot will be automatically granted requested rights.
+/// * [onlyCheck]: Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats where the user can add the bot are suitable. In the latter case, the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats where the bot already has the requested rights or can be added to administrators by the user are suitable.. In the latter case, the bot will be automatically granted the requested rights.
 ///
 /// [Ok] is returned on completion.
 final class ShareChatWithBot extends TdFunction {
@@ -18,7 +18,7 @@ final class ShareChatWithBot extends TdFunction {
   /// * [source]: Source of the button.
   /// * [buttonId]: Identifier of the button.
   /// * [sharedChatId]: Identifier of the shared chat.
-  /// * [onlyCheck]: Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats, where the user can add the bot, are suitable. In the latter case the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats, where the bot already has requested rights or can be added to administrators by the user, are suitable. In the latter case the bot will be automatically granted requested rights.
+  /// * [onlyCheck]: Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats where the user can add the bot are suitable. In the latter case, the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats where the bot already has the requested rights or can be added to administrators by the user are suitable.. In the latter case, the bot will be automatically granted the requested rights.
   ///
   /// [Ok] is returned on completion.
   const ShareChatWithBot({
@@ -37,7 +37,7 @@ final class ShareChatWithBot extends TdFunction {
   /// Identifier of the shared chat
   final int sharedChatId;
 
-  /// Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats, where the user can add the bot, are suitable. In the latter case the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats, where the bot already has requested rights or can be added to administrators by the user, are suitable. In the latter case the bot will be automatically granted requested rights
+  /// Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats where the user can add the bot are suitable. In the latter case, the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats where the bot already has the requested rights or can be added to administrators by the user are suitable.. In the latter case, the bot will be automatically granted the requested rights
   final bool onlyCheck;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class ShareChatWithBot extends TdFunction {
   /// * [source]: Source of the button
   /// * [button_id]: Identifier of the button
   /// * [shared_chat_id]: Identifier of the shared chat
-  /// * [only_check]: Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats, where the user can add the bot, are suitable. In the latter case the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats, where the bot already has requested rights or can be added to administrators by the user, are suitable. In the latter case the bot will be automatically granted requested rights
+  /// * [only_check]: Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check bot_is_member and bot_administrator_rights restrictions.. If the bot must be a member, then all chats from getGroupsInCommon and all chats where the user can add the bot are suitable. In the latter case, the bot will be automatically added to the chat.. If the bot must be an administrator, then all chats where the bot already has the requested rights or can be added to administrators by the user are suitable.. In the latter case, the bot will be automatically granted the requested rights
   ShareChatWithBot copyWith({
     KeyboardButtonSource? source,
     int? buttonId,

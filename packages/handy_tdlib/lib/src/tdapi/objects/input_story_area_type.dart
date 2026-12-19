@@ -2,16 +2,15 @@ part of '../tdapi.dart';
 
 /// **InputStoryAreaType** *(inputStoryAreaType)* - parent
 ///
-/// Describes type of clickable area on a story media to be added.
+/// Describes type of clickable area on story media to be added.
 sealed class InputStoryAreaType extends TdObject {
   /// **InputStoryAreaType** *(inputStoryAreaType)* - parent
   ///
-  /// Describes type of clickable area on a story media to be added.
+  /// Describes type of clickable area on story media to be added.
   const InputStoryAreaType();
 
   /// a InputStoryAreaType return type can be :
   /// * [InputStoryAreaTypeLocation]
-  /// * [InputStoryAreaTypeFoundVenue]
   /// * [InputStoryAreaTypePreviousVenue]
   /// * [InputStoryAreaTypeSuggestedReaction]
   /// * [InputStoryAreaTypeMessage]
@@ -22,8 +21,6 @@ sealed class InputStoryAreaType extends TdObject {
     switch (json["@type"]) {
       case InputStoryAreaTypeLocation.defaultObjectId:
         return InputStoryAreaTypeLocation.fromJson(json);
-      case InputStoryAreaTypeFoundVenue.defaultObjectId:
-        return InputStoryAreaTypeFoundVenue.fromJson(json);
       case InputStoryAreaTypePreviousVenue.defaultObjectId:
         return InputStoryAreaTypePreviousVenue.fromJson(json);
       case InputStoryAreaTypeSuggestedReaction.defaultObjectId:
@@ -133,76 +130,6 @@ final class InputStoryAreaTypeLocation extends InputStoryAreaType {
   String get currentObjectId => defaultObjectId;
 }
 
-/// **InputStoryAreaTypeFoundVenue** *(inputStoryAreaTypeFoundVenue)* - child of InputStoryAreaType
-///
-/// An area pointing to a venue found by the bot getOption("venue_search_bot_username").
-///
-/// * [queryId]: Identifier of the inline query, used to find the venue.
-/// * [resultId]: Identifier of the inline query result.
-final class InputStoryAreaTypeFoundVenue extends InputStoryAreaType {
-  /// **InputStoryAreaTypeFoundVenue** *(inputStoryAreaTypeFoundVenue)* - child of InputStoryAreaType
-  ///
-  /// An area pointing to a venue found by the bot getOption("venue_search_bot_username").
-  ///
-  /// * [queryId]: Identifier of the inline query, used to find the venue.
-  /// * [resultId]: Identifier of the inline query result.
-  const InputStoryAreaTypeFoundVenue({
-    required this.queryId,
-    required this.resultId,
-  });
-
-  /// Identifier of the inline query, used to find the venue
-  final int queryId;
-
-  /// Identifier of the inline query result
-  final String resultId;
-
-  /// Parse from a json
-  factory InputStoryAreaTypeFoundVenue.fromJson(Map<String, dynamic> json) =>
-      InputStoryAreaTypeFoundVenue(
-        queryId: json['query_id'] is int
-            ? json['query_id']
-            : int.parse(json['query_id']),
-        resultId: json['result_id'],
-      );
-
-  /// Convert model to TDLib JSON format
-  @override
-  Map<String, dynamic> toJson() {
-    return {
-      "@type": defaultObjectId,
-      "query_id": queryId,
-      "result_id": resultId,
-    };
-  }
-
-  /// Copy model with modified properties.
-  ///
-  /// Properties:
-  /// * [query_id]: Identifier of the inline query, used to find the venue
-  /// * [result_id]: Identifier of the inline query result
-  @override
-  InputStoryAreaTypeFoundVenue copyWith({
-    int? queryId,
-    String? resultId,
-  }) =>
-      InputStoryAreaTypeFoundVenue(
-        queryId: queryId ?? this.queryId,
-        resultId: resultId ?? this.resultId,
-      );
-
-  /// TDLib object type
-  static const String defaultObjectId = 'inputStoryAreaTypeFoundVenue';
-
-  /// Convert model to TDLib JSON format, encoded into String.
-  @override
-  String toString() => jsonEncode(toJson());
-
-  /// TDLib object type for current class instance
-  @override
-  String get currentObjectId => defaultObjectId;
-}
-
 /// **InputStoryAreaTypePreviousVenue** *(inputStoryAreaTypePreviousVenue)* - child of InputStoryAreaType
 ///
 /// An area pointing to a venue already added to the story.
@@ -276,16 +203,16 @@ final class InputStoryAreaTypePreviousVenue extends InputStoryAreaType {
 /// An area pointing to a suggested reaction.
 ///
 /// * [reactionType]: Type of the reaction.
-/// * [isDark]: True, if reaction has a dark background.
-/// * [isFlipped]: True, if reaction corner is flipped.
+/// * [isDark]: True, if the reaction has a dark background.
+/// * [isFlipped]: True, if the reaction corner is flipped.
 final class InputStoryAreaTypeSuggestedReaction extends InputStoryAreaType {
   /// **InputStoryAreaTypeSuggestedReaction** *(inputStoryAreaTypeSuggestedReaction)* - child of InputStoryAreaType
   ///
   /// An area pointing to a suggested reaction.
   ///
   /// * [reactionType]: Type of the reaction.
-  /// * [isDark]: True, if reaction has a dark background.
-  /// * [isFlipped]: True, if reaction corner is flipped.
+  /// * [isDark]: True, if the reaction has a dark background.
+  /// * [isFlipped]: True, if the reaction corner is flipped.
   const InputStoryAreaTypeSuggestedReaction({
     required this.reactionType,
     required this.isDark,
@@ -295,10 +222,10 @@ final class InputStoryAreaTypeSuggestedReaction extends InputStoryAreaType {
   /// Type of the reaction
   final ReactionType reactionType;
 
-  /// True, if reaction has a dark background
+  /// True, if the reaction has a dark background
   final bool isDark;
 
-  /// True, if reaction corner is flipped
+  /// True, if the reaction corner is flipped
   final bool isFlipped;
 
   /// Parse from a json
@@ -325,8 +252,8 @@ final class InputStoryAreaTypeSuggestedReaction extends InputStoryAreaType {
   ///
   /// Properties:
   /// * [reaction_type]: Type of the reaction
-  /// * [is_dark]: True, if reaction has a dark background
-  /// * [is_flipped]: True, if reaction corner is flipped
+  /// * [is_dark]: True, if the reaction has a dark background
+  /// * [is_flipped]: True, if the reaction corner is flipped
   @override
   InputStoryAreaTypeSuggestedReaction copyWith({
     ReactionType? reactionType,
@@ -480,7 +407,7 @@ final class InputStoryAreaTypeLink extends InputStoryAreaType {
 ///
 /// An area with information about weather.
 ///
-/// * [temperature]: Temperature, in degree Celsius.
+/// * [temperature]: Temperature, in degrees Celsius.
 /// * [emoji]: Emoji representing the weather.
 /// * [backgroundColor]: A color of the area background in the ARGB format.
 final class InputStoryAreaTypeWeather extends InputStoryAreaType {
@@ -488,7 +415,7 @@ final class InputStoryAreaTypeWeather extends InputStoryAreaType {
   ///
   /// An area with information about weather.
   ///
-  /// * [temperature]: Temperature, in degree Celsius.
+  /// * [temperature]: Temperature, in degrees Celsius.
   /// * [emoji]: Emoji representing the weather.
   /// * [backgroundColor]: A color of the area background in the ARGB format.
   const InputStoryAreaTypeWeather({
@@ -497,7 +424,7 @@ final class InputStoryAreaTypeWeather extends InputStoryAreaType {
     required this.backgroundColor,
   });
 
-  /// Temperature, in degree Celsius
+  /// Temperature, in degrees Celsius
   final double temperature;
 
   /// Emoji representing the weather
@@ -528,7 +455,7 @@ final class InputStoryAreaTypeWeather extends InputStoryAreaType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [temperature]: Temperature, in degree Celsius
+  /// * [temperature]: Temperature, in degrees Celsius
   /// * [emoji]: Emoji representing the weather
   /// * [background_color]: A color of the area background in the ARGB format
   @override

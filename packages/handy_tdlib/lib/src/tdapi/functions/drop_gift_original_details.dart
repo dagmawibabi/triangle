@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **DropGiftOriginalDetails** *(dropGiftOriginalDetails)* - TDLib function
 ///
-/// Drops original details for an upgraded gift.
+/// Drops the original details for an upgraded gift.
 ///
 /// * [receivedGiftId]: Identifier of the gift.
-/// * [starCount]: The Telegram Star amount required to pay for the operation.
+/// * [starCount]: The Telegram Star amount that must be paid for the operation.
 ///
 /// [Ok] is returned on completion.
 final class DropGiftOriginalDetails extends TdFunction {
   /// **DropGiftOriginalDetails** *(dropGiftOriginalDetails)* - TDLib function
   ///
-  /// Drops original details for an upgraded gift.
+  /// Drops the original details for an upgraded gift.
   ///
   /// * [receivedGiftId]: Identifier of the gift.
-  /// * [starCount]: The Telegram Star amount required to pay for the operation.
+  /// * [starCount]: The Telegram Star amount that must be paid for the operation.
   ///
   /// [Ok] is returned on completion.
   const DropGiftOriginalDetails({
@@ -25,7 +25,7 @@ final class DropGiftOriginalDetails extends TdFunction {
   /// Identifier of the gift
   final String receivedGiftId;
 
-  /// The Telegram Star amount required to pay for the operation
+  /// The Telegram Star amount that must be paid for the operation
   final int starCount;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class DropGiftOriginalDetails extends TdFunction {
   ///
   /// Properties:
   /// * [received_gift_id]: Identifier of the gift
-  /// * [star_count]: The Telegram Star amount required to pay for the operation
+  /// * [star_count]: The Telegram Star amount that must be paid for the operation
   DropGiftOriginalDetails copyWith({
     String? receivedGiftId,
     int? starCount,

@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **StoryRepostInfo** *(storyRepostInfo)* - basic class
 ///
-/// Contains information about original story that was reposted.
+/// Contains information about the original story that was reposted.
 ///
 /// * [origin]: Origin of the story that was reposted.
-/// * [isContentModified]: True, if story content was modified during reposting; otherwise, story wasn't modified.
+/// * [isContentModified]: True, if the story content was modified during reposting; otherwise, the story wasn't modified.
 final class StoryRepostInfo extends TdObject {
   /// **StoryRepostInfo** *(storyRepostInfo)* - basic class
   ///
-  /// Contains information about original story that was reposted.
+  /// Contains information about the original story that was reposted.
   ///
   /// * [origin]: Origin of the story that was reposted.
-  /// * [isContentModified]: True, if story content was modified during reposting; otherwise, story wasn't modified.
+  /// * [isContentModified]: True, if the story content was modified during reposting; otherwise, the story wasn't modified.
   const StoryRepostInfo({
     required this.origin,
     required this.isContentModified,
@@ -21,7 +21,7 @@ final class StoryRepostInfo extends TdObject {
   /// Origin of the story that was reposted
   final StoryOrigin origin;
 
-  /// True, if story content was modified during reposting; otherwise, story wasn't modified
+  /// True, if the story content was modified during reposting; otherwise, the story wasn't modified
   final bool isContentModified;
 
   /// Parse from a json
@@ -45,7 +45,7 @@ final class StoryRepostInfo extends TdObject {
   ///
   /// Properties:
   /// * [origin]: Origin of the story that was reposted
-  /// * [is_content_modified]: True, if story content was modified during reposting; otherwise, story wasn't modified
+  /// * [is_content_modified]: True, if the story content was modified during reposting; otherwise, the story wasn't modified
   StoryRepostInfo copyWith({
     StoryOrigin? origin,
     bool? isContentModified,

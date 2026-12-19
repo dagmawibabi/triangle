@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetJsonValue** *(getJsonValue)* - TDLib function
 ///
-/// Converts a JSON-serialized string to corresponding JsonValue object. Can be called synchronously.
+/// Converts a JSON-serialized string to the corresponding JsonValue object. Can be called synchronously.
 ///
 /// * [json]: The JSON-serialized string.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetJsonValue extends TdFunction {
   /// **GetJsonValue** *(getJsonValue)* - TDLib function
   ///
-  /// Converts a JSON-serialized string to corresponding JsonValue object. Can be called synchronously.
+  /// Converts a JSON-serialized string to the corresponding JsonValue object. Can be called synchronously.
   ///
   /// * [json]: The JSON-serialized string.
   ///

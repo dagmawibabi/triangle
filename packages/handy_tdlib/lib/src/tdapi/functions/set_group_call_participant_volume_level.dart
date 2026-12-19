@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **SetGroupCallParticipantVolumeLevel** *(setGroupCallParticipantVolumeLevel)* - TDLib function
 ///
-/// Changes volume level of a participant of an active group call; not supported for live stories. If the current user can manage the group call or is the owner of the group call,. then the participant's volume level will be changed for all users with the default volume level.
+/// Changes the volume level of a participant of an active group call; not supported for live stories. If the current user can manage the group call or is the owner of the group call,. then the participant's volume level will be changed for all users with the default volume level.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [participantId]: Participant identifier.
-/// * [volumeLevel]: New participant's volume level; 1-20000 in hundreds of percents.
+/// * [volumeLevel]: New participant's volume level; 1-20000 in hundredths of a percent.
 ///
 /// [Ok] is returned on completion.
 final class SetGroupCallParticipantVolumeLevel extends TdFunction {
   /// **SetGroupCallParticipantVolumeLevel** *(setGroupCallParticipantVolumeLevel)* - TDLib function
   ///
-  /// Changes volume level of a participant of an active group call; not supported for live stories. If the current user can manage the group call or is the owner of the group call,. then the participant's volume level will be changed for all users with the default volume level.
+  /// Changes the volume level of a participant of an active group call; not supported for live stories. If the current user can manage the group call or is the owner of the group call,. then the participant's volume level will be changed for all users with the default volume level.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [participantId]: Participant identifier.
-  /// * [volumeLevel]: New participant's volume level; 1-20000 in hundreds of percents.
+  /// * [volumeLevel]: New participant's volume level; 1-20000 in hundredths of a percent.
   ///
   /// [Ok] is returned on completion.
   const SetGroupCallParticipantVolumeLevel({
@@ -31,7 +31,7 @@ final class SetGroupCallParticipantVolumeLevel extends TdFunction {
   /// Participant identifier
   final MessageSender participantId;
 
-  /// New participant's volume level; 1-20000 in hundreds of percents
+  /// New participant's volume level; 1-20000 in hundredths of a percent
   final int volumeLevel;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class SetGroupCallParticipantVolumeLevel extends TdFunction {
   /// Properties:
   /// * [group_call_id]: Group call identifier
   /// * [participant_id]: Participant identifier
-  /// * [volume_level]: New participant's volume level; 1-20000 in hundreds of percents
+  /// * [volume_level]: New participant's volume level; 1-20000 in hundredths of a percent
   SetGroupCallParticipantVolumeLevel copyWith({
     int? groupCallId,
     MessageSender? participantId,

@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **SearchMessagesChatTypeFilter** *(searchMessagesChatTypeFilter)* - parent
 ///
-/// Represents a filter for type of the chats in which to search for messages.
+/// Represents a filter for the type of the chats in which to search for messages.
 sealed class SearchMessagesChatTypeFilter extends TdObject {
   /// **SearchMessagesChatTypeFilter** *(searchMessagesChatTypeFilter)* - parent
   ///
-  /// Represents a filter for type of the chats in which to search for messages.
+  /// Represents a filter for the type of the chats in which to search for messages.
   const SearchMessagesChatTypeFilter();
 
   /// a SearchMessagesChatTypeFilter return type can be :

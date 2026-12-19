@@ -2,26 +2,26 @@ part of '../tdapi.dart';
 
 /// **EditChatInviteLink** *(editChatInviteLink)* - TDLib function
 ///
-/// Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels.. If the link creates a subscription, then expiration_date, member_limit and creates_join_request must not be used.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+/// Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels.. If the link creates a subscription, then expiration_date, member_limit, and creates_join_request must not be used.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
 ///
 /// * [chatId]: Chat identifier.
 /// * [inviteLink]: Invite link to be edited.
 /// * [name]: Invite link name; 0-32 characters.
 /// * [expirationDate]: Point in time (Unix timestamp) when the link will expire; pass 0 if never.
-/// * [memberLimit]: The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
+/// * [memberLimit]: The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
 /// * [createsJoinRequest]: Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, member_limit must be 0.
 ///
 /// [ChatInviteLink] is returned on completion.
 final class EditChatInviteLink extends TdFunction {
   /// **EditChatInviteLink** *(editChatInviteLink)* - TDLib function
   ///
-  /// Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels.. If the link creates a subscription, then expiration_date, member_limit and creates_join_request must not be used.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+  /// Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels.. If the link creates a subscription, then expiration_date, member_limit, and creates_join_request must not be used.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
   ///
   /// * [chatId]: Chat identifier.
   /// * [inviteLink]: Invite link to be edited.
   /// * [name]: Invite link name; 0-32 characters.
   /// * [expirationDate]: Point in time (Unix timestamp) when the link will expire; pass 0 if never.
-  /// * [memberLimit]: The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
+  /// * [memberLimit]: The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
   /// * [createsJoinRequest]: Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, member_limit must be 0.
   ///
   /// [ChatInviteLink] is returned on completion.
@@ -46,7 +46,7 @@ final class EditChatInviteLink extends TdFunction {
   /// Point in time (Unix timestamp) when the link will expire; pass 0 if never
   final int expirationDate;
 
-  /// The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited
+  /// The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited
   final int memberLimit;
 
   /// Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, member_limit must be 0
@@ -74,7 +74,7 @@ final class EditChatInviteLink extends TdFunction {
   /// * [invite_link]: Invite link to be edited
   /// * [name]: Invite link name; 0-32 characters
   /// * [expiration_date]: Point in time (Unix timestamp) when the link will expire; pass 0 if never
-  /// * [member_limit]: The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited
+  /// * [member_limit]: The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited
   /// * [creates_join_request]: Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, member_limit must be 0
   EditChatInviteLink copyWith({
     int? chatId,

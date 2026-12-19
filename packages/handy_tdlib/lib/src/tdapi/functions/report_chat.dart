@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier.
 /// * [optionId]: Option identifier chosen by the user; leave empty for the initial request.
-/// * [messageIds]: Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported.
+/// * [messageIds]: Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported. Ephemeral messages must be reported separately.
 /// * [text]: Additional report details if asked by the server; 0-1024 characters; leave empty for the initial request.
 ///
 /// [ReportChatResult] is returned on completion.
@@ -17,7 +17,7 @@ final class ReportChat extends TdFunction {
   ///
   /// * [chatId]: Chat identifier.
   /// * [optionId]: Option identifier chosen by the user; leave empty for the initial request.
-  /// * [messageIds]: Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported.
+  /// * [messageIds]: Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported. Ephemeral messages must be reported separately.
   /// * [text]: Additional report details if asked by the server; 0-1024 characters; leave empty for the initial request.
   ///
   /// [ReportChatResult] is returned on completion.
@@ -34,7 +34,7 @@ final class ReportChat extends TdFunction {
   /// Option identifier chosen by the user; leave empty for the initial request
   final String optionId;
 
-  /// Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported
+  /// Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported. Ephemeral messages must be reported separately
   final List<int> messageIds;
 
   /// Additional report details if asked by the server; 0-1024 characters; leave empty for the initial request
@@ -58,7 +58,7 @@ final class ReportChat extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [option_id]: Option identifier chosen by the user; leave empty for the initial request
-  /// * [message_ids]: Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported
+  /// * [message_ids]: Identifiers of reported messages. Use messageProperties.can_report_chat to check whether the message can be reported. Ephemeral messages must be reported separately
   /// * [text]: Additional report details if asked by the server; 0-1024 characters; leave empty for the initial request
   ReportChat copyWith({
     int? chatId,

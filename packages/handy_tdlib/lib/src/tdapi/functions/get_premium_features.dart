@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetPremiumFeatures** *(getPremiumFeatures)* - TDLib function
 ///
-/// Returns information about features, available to Premium users.
+/// Returns information about features available to Premium users.
 ///
 /// * [source]: Source of the request; pass null if the method is called from some non-standard source *(optional)*.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetPremiumFeatures extends TdFunction {
   /// **GetPremiumFeatures** *(getPremiumFeatures)* - TDLib function
   ///
-  /// Returns information about features, available to Premium users.
+  /// Returns information about features available to Premium users.
   ///
   /// * [source]: Source of the request; pass null if the method is called from some non-standard source *(optional)*.
   ///

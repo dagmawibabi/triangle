@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SendTonCenterApiRequest** *(sendTonCenterApiRequest)* - TDLib function
 ///
-/// Sends a request to TON Center API and returns its response in JSON format.
+/// Sends a request to the TON Center API and returns its response in JSON format.
 ///
 /// * [endpoint]: The path of the requested endpoint. See https://toncenter.com/api/v3/index.html for the list of supported endpoints.
 /// * [type]: Type of the request.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SendTonCenterApiRequest extends TdFunction {
   /// **SendTonCenterApiRequest** *(sendTonCenterApiRequest)* - TDLib function
   ///
-  /// Sends a request to TON Center API and returns its response in JSON format.
+  /// Sends a request to the TON Center API and returns its response in JSON format.
   ///
   /// * [endpoint]: The path of the requested endpoint. See https://toncenter.com/api/v3/index.html for the list of supported endpoints.
   /// * [type]: Type of the request.

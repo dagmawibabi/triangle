@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Deletes all messages between the specified dates in a Saved Messages topic. Messages sent in the last 30 seconds will not be deleted.
 ///
-/// * [savedMessagesTopicId]: Identifier of Saved Messages topic which messages will be deleted.
+/// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose messages will be deleted.
 /// * [minDate]: The minimum date of the messages to delete.
 /// * [maxDate]: The maximum date of the messages to delete.
 ///
@@ -14,7 +14,7 @@ final class DeleteSavedMessagesTopicMessagesByDate extends TdFunction {
   ///
   /// Deletes all messages between the specified dates in a Saved Messages topic. Messages sent in the last 30 seconds will not be deleted.
   ///
-  /// * [savedMessagesTopicId]: Identifier of Saved Messages topic which messages will be deleted.
+  /// * [savedMessagesTopicId]: Identifier of the Saved Messages topic whose messages will be deleted.
   /// * [minDate]: The minimum date of the messages to delete.
   /// * [maxDate]: The maximum date of the messages to delete.
   ///
@@ -25,7 +25,7 @@ final class DeleteSavedMessagesTopicMessagesByDate extends TdFunction {
     required this.maxDate,
   });
 
-  /// Identifier of Saved Messages topic which messages will be deleted
+  /// Identifier of the Saved Messages topic whose messages will be deleted
   final int savedMessagesTopicId;
 
   /// The minimum date of the messages to delete
@@ -49,7 +49,7 @@ final class DeleteSavedMessagesTopicMessagesByDate extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [saved_messages_topic_id]: Identifier of Saved Messages topic which messages will be deleted
+  /// * [saved_messages_topic_id]: Identifier of the Saved Messages topic whose messages will be deleted
   /// * [min_date]: The minimum date of the messages to delete
   /// * [max_date]: The maximum date of the messages to delete
   DeleteSavedMessagesTopicMessagesByDate copyWith({

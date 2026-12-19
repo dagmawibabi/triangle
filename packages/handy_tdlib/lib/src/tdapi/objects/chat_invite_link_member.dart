@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **ChatInviteLinkMember** *(chatInviteLinkMember)* - basic class
 ///
-/// Describes a chat member joined a chat via an invite link.
+/// Describes a chat member who joined a chat via an invite link.
 ///
 /// * [userId]: User identifier.
 /// * [joinedChatDate]: Point in time (Unix timestamp) when the user joined the chat.
 /// * [viaChatFolderInviteLink]: True, if the user has joined the chat using an invite link for a chat folder.
-/// * [approverUserId]: User identifier of the chat administrator, approved user join request.
+/// * [approverUserId]: User identifier of the chat administrator who approved the user join request.
 final class ChatInviteLinkMember extends TdObject {
   /// **ChatInviteLinkMember** *(chatInviteLinkMember)* - basic class
   ///
-  /// Describes a chat member joined a chat via an invite link.
+  /// Describes a chat member who joined a chat via an invite link.
   ///
   /// * [userId]: User identifier.
   /// * [joinedChatDate]: Point in time (Unix timestamp) when the user joined the chat.
   /// * [viaChatFolderInviteLink]: True, if the user has joined the chat using an invite link for a chat folder.
-  /// * [approverUserId]: User identifier of the chat administrator, approved user join request.
+  /// * [approverUserId]: User identifier of the chat administrator who approved the user join request.
   const ChatInviteLinkMember({
     required this.userId,
     required this.joinedChatDate,
@@ -33,7 +33,7 @@ final class ChatInviteLinkMember extends TdObject {
   /// True, if the user has joined the chat using an invite link for a chat folder
   final bool viaChatFolderInviteLink;
 
-  /// User identifier of the chat administrator, approved user join request
+  /// User identifier of the chat administrator who approved the user join request
   final int approverUserId;
 
   /// Parse from a json
@@ -63,7 +63,7 @@ final class ChatInviteLinkMember extends TdObject {
   /// * [user_id]: User identifier
   /// * [joined_chat_date]: Point in time (Unix timestamp) when the user joined the chat
   /// * [via_chat_folder_invite_link]: True, if the user has joined the chat using an invite link for a chat folder
-  /// * [approver_user_id]: User identifier of the chat administrator, approved user join request
+  /// * [approver_user_id]: User identifier of the chat administrator who approved the user join request
   ChatInviteLinkMember copyWith({
     int? userId,
     int? joinedChatDate,

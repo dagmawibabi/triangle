@@ -18,7 +18,7 @@ part of '../tdapi.dart';
 /// * [isAllowedAsChatEmojiStatus]: True, if stickers in the sticker set are custom emoji that can be used as chat emoji status; for custom emoji sticker sets only.
 /// * [isViewed]: True for already viewed trending sticker sets.
 /// * [size]: Total number of stickers in the set.
-/// * [covers]: Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers the full sticker set needs to be requested.
+/// * [covers]: Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers, the full sticker set needs to be requested.
 final class StickerSetInfo extends TdObject {
   /// **StickerSetInfo** *(stickerSetInfo)* - basic class
   ///
@@ -38,7 +38,7 @@ final class StickerSetInfo extends TdObject {
   /// * [isAllowedAsChatEmojiStatus]: True, if stickers in the sticker set are custom emoji that can be used as chat emoji status; for custom emoji sticker sets only.
   /// * [isViewed]: True for already viewed trending sticker sets.
   /// * [size]: Total number of stickers in the set.
-  /// * [covers]: Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers the full sticker set needs to be requested.
+  /// * [covers]: Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers, the full sticker set needs to be requested.
   const StickerSetInfo({
     required this.id,
     required this.title,
@@ -99,7 +99,7 @@ final class StickerSetInfo extends TdObject {
   /// Total number of stickers in the set
   final int size;
 
-  /// Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers the full sticker set needs to be requested
+  /// Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers, the full sticker set needs to be requested
   final List<Sticker> covers;
 
   /// Parse from a json
@@ -167,7 +167,7 @@ final class StickerSetInfo extends TdObject {
   /// * [is_allowed_as_chat_emoji_status]: True, if stickers in the sticker set are custom emoji that can be used as chat emoji status; for custom emoji sticker sets only
   /// * [is_viewed]: True for already viewed trending sticker sets
   /// * [size]: Total number of stickers in the set
-  /// * [covers]: Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers the full sticker set needs to be requested
+  /// * [covers]: Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers, the full sticker set needs to be requested
   StickerSetInfo copyWith({
     int? id,
     String? title,

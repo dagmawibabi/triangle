@@ -616,18 +616,18 @@ final class SettingsSectionInAppBrowser extends SettingsSection {
 ///
 /// The application language section.
 ///
-/// * [subsection]: Subsection of the section; may be one of "", "show-button" for Show Translate Button toggle,. "translate-chats" for Translate Entire Chats toggle, "do-not-translate" - for Do Not Translate language list.
+/// * [subsection]: Subsection of the section; may be one of "", "show-button" for the Show Translate Button toggle,. "translate-chats" for the Translate Entire Chats toggle, "do-not-translate" for the Do Not Translate language list.
 final class SettingsSectionLanguage extends SettingsSection {
   /// **SettingsSectionLanguage** *(settingsSectionLanguage)* - child of SettingsSection
   ///
   /// The application language section.
   ///
-  /// * [subsection]: Subsection of the section; may be one of "", "show-button" for Show Translate Button toggle,. "translate-chats" for Translate Entire Chats toggle, "do-not-translate" - for Do Not Translate language list.
+  /// * [subsection]: Subsection of the section; may be one of "", "show-button" for the Show Translate Button toggle,. "translate-chats" for the Translate Entire Chats toggle, "do-not-translate" for the Do Not Translate language list.
   const SettingsSectionLanguage({
     required this.subsection,
   });
 
-  /// Subsection of the section; may be one of "", "show-button" for Show Translate Button toggle,. "translate-chats" for Translate Entire Chats toggle, "do-not-translate" - for Do Not Translate language list
+  /// Subsection of the section; may be one of "", "show-button" for the Show Translate Button toggle,. "translate-chats" for the Translate Entire Chats toggle, "do-not-translate" for the Do Not Translate language list
   final String subsection;
 
   /// Parse from a json
@@ -648,7 +648,7 @@ final class SettingsSectionLanguage extends SettingsSection {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [subsection]: Subsection of the section; may be one of "", "show-button" for Show Translate Button toggle,. "translate-chats" for Translate Entire Chats toggle, "do-not-translate" - for Do Not Translate language list
+  /// * [subsection]: Subsection of the section; may be one of "", "show-button" for the Show Translate Button toggle,. "translate-chats" for the Translate Entire Chats toggle, "do-not-translate" for the Do Not Translate language list
   @override
   SettingsSectionLanguage copyWith({
     String? subsection,

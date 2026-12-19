@@ -447,14 +447,14 @@ final class PageBlockSubheader extends PageBlock {
 /// A section heading.
 ///
 /// * [text]: Text of the section heading.
-/// * [size]: Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest.
+/// * [size]: Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest.
 final class PageBlockSectionHeading extends PageBlock {
   /// **PageBlockSectionHeading** *(pageBlockSectionHeading)* - child of PageBlock
   ///
   /// A section heading.
   ///
   /// * [text]: Text of the section heading.
-  /// * [size]: Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest.
+  /// * [size]: Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest.
   const PageBlockSectionHeading({
     required this.text,
     required this.size,
@@ -463,7 +463,7 @@ final class PageBlockSectionHeading extends PageBlock {
   /// Text of the section heading
   final RichText text;
 
-  /// Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+  /// Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest
   final int size;
 
   /// Parse from a json
@@ -487,7 +487,7 @@ final class PageBlockSectionHeading extends PageBlock {
   ///
   /// Properties:
   /// * [text]: Text of the section heading
-  /// * [size]: Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+  /// * [size]: Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest
   @override
   PageBlockSectionHeading copyWith({
     RichText? text,
@@ -1090,22 +1090,22 @@ final class PageBlockBlockQuote extends PageBlock {
 ///
 /// An expandable block quote.
 ///
-/// * [text]: Text of the quote.
+/// * [blocks]: Quote blocks.
 /// * [credit]: Quote credit; may be null if none *(optional)*.
 final class PageBlockExpandableBlockQuote extends PageBlock {
   /// **PageBlockExpandableBlockQuote** *(pageBlockExpandableBlockQuote)* - child of PageBlock
   ///
   /// An expandable block quote.
   ///
-  /// * [text]: Text of the quote.
+  /// * [blocks]: Quote blocks.
   /// * [credit]: Quote credit; may be null if none *(optional)*.
   const PageBlockExpandableBlockQuote({
-    required this.text,
+    required this.blocks,
     this.credit,
   });
 
-  /// Text of the quote
-  final RichText text;
+  /// Quote blocks
+  final List<PageBlock> blocks;
 
   /// Quote credit; may be null if none
   final RichText? credit;
@@ -1113,7 +1113,9 @@ final class PageBlockExpandableBlockQuote extends PageBlock {
   /// Parse from a json
   factory PageBlockExpandableBlockQuote.fromJson(Map<String, dynamic> json) =>
       PageBlockExpandableBlockQuote(
-        text: RichText.fromJson(json['text']),
+        blocks: List<PageBlock>.from((json['blocks'] ?? [])
+            .map((item) => PageBlock.fromJson(item))
+            .toList()),
         credit:
             json['credit'] == null ? null : RichText.fromJson(json['credit']),
       );
@@ -1123,7 +1125,7 @@ final class PageBlockExpandableBlockQuote extends PageBlock {
   Map<String, dynamic> toJson() {
     return {
       "@type": defaultObjectId,
-      "text": text.toJson(),
+      "blocks": blocks.map((i) => i.toJson()).toList(),
       "credit": credit?.toJson(),
     };
   }
@@ -1131,15 +1133,15 @@ final class PageBlockExpandableBlockQuote extends PageBlock {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [text]: Text of the quote
+  /// * [blocks]: Quote blocks
   /// * [credit]: Quote credit; may be null if none
   @override
   PageBlockExpandableBlockQuote copyWith({
-    RichText? text,
+    List<PageBlock>? blocks,
     RichText? credit,
   }) =>
       PageBlockExpandableBlockQuote(
-        text: text ?? this.text,
+        blocks: blocks ?? this.blocks,
         credit: credit ?? this.credit,
       );
 
@@ -1781,7 +1783,7 @@ final class PageBlockCover extends PageBlock {
 /// An embedded web page; instant view only.
 ///
 /// * [url]: URL of the embedded page, if available.
-/// * [html]: HTML-markup of the embedded page.
+/// * [html]: HTML markup of the embedded page.
 /// * [posterPhoto]: Poster photo, if available; may be null *(optional)*.
 /// * [width]: Block width; 0 if unknown.
 /// * [height]: Block height; 0 if unknown.
@@ -1794,7 +1796,7 @@ final class PageBlockEmbedded extends PageBlock {
   /// An embedded web page; instant view only.
   ///
   /// * [url]: URL of the embedded page, if available.
-  /// * [html]: HTML-markup of the embedded page.
+  /// * [html]: HTML markup of the embedded page.
   /// * [posterPhoto]: Poster photo, if available; may be null *(optional)*.
   /// * [width]: Block width; 0 if unknown.
   /// * [height]: Block height; 0 if unknown.
@@ -1815,7 +1817,7 @@ final class PageBlockEmbedded extends PageBlock {
   /// URL of the embedded page, if available
   final String url;
 
-  /// HTML-markup of the embedded page
+  /// HTML markup of the embedded page
   final String html;
 
   /// Poster photo, if available; may be null
@@ -1873,7 +1875,7 @@ final class PageBlockEmbedded extends PageBlock {
   ///
   /// Properties:
   /// * [url]: URL of the embedded page, if available
-  /// * [html]: HTML-markup of the embedded page
+  /// * [html]: HTML markup of the embedded page
   /// * [poster_photo]: Poster photo, if available; may be null
   /// * [width]: Block width; 0 if unknown
   /// * [height]: Block height; 0 if unknown

@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **BusinessFeatures** *(businessFeatures)* - basic class
 ///
-/// Contains information about features, available to Business user accounts.
+/// Contains information about features available to Business user accounts.
 ///
 /// * [features]: The list of available business features.
 final class BusinessFeatures extends TdObject {
   /// **BusinessFeatures** *(businessFeatures)* - basic class
   ///
-  /// Contains information about features, available to Business user accounts.
+  /// Contains information about features available to Business user accounts.
   ///
   /// * [features]: The list of available business features.
   const BusinessFeatures({

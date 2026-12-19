@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetChatActiveStoriesList** *(setChatActiveStoriesList)* - TDLib function
 ///
-/// Changes story list in which stories from the chat are shown.
+/// Changes the story list in which stories from the chat are shown.
 ///
 /// * [chatId]: Identifier of the chat that posted stories.
 /// * [storyList]: New list for active stories posted by the chat.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetChatActiveStoriesList extends TdFunction {
   /// **SetChatActiveStoriesList** *(setChatActiveStoriesList)* - TDLib function
   ///
-  /// Changes story list in which stories from the chat are shown.
+  /// Changes the story list in which stories from the chat are shown.
   ///
   /// * [chatId]: Identifier of the chat that posted stories.
   /// * [storyList]: New list for active stories posted by the chat.

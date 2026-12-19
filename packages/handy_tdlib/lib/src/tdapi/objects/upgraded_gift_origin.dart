@@ -17,6 +17,8 @@ sealed class UpgradedGiftOrigin extends TdObject {
   /// * [UpgradedGiftOriginPrepaidUpgrade]
   /// * [UpgradedGiftOriginOffer]
   /// * [UpgradedGiftOriginCraft]
+  /// * [UpgradedGiftOriginOnChainResale]
+  /// * [UpgradedGiftOriginOnChainOffer]
   factory UpgradedGiftOrigin.fromJson(Map<String, dynamic> json) {
     switch (json["@type"]) {
       case UpgradedGiftOriginUpgrade.defaultObjectId:
@@ -33,6 +35,10 @@ sealed class UpgradedGiftOrigin extends TdObject {
         return UpgradedGiftOriginOffer.fromJson(json);
       case UpgradedGiftOriginCraft.defaultObjectId:
         return UpgradedGiftOriginCraft.fromJson(json);
+      case UpgradedGiftOriginOnChainResale.defaultObjectId:
+        return UpgradedGiftOriginOnChainResale.fromJson(json);
+      case UpgradedGiftOriginOnChainOffer.defaultObjectId:
+        return UpgradedGiftOriginOnChainOffer.fromJson(json);
       default:
         throw FormatException(
           "Unknown object ${json["@type"]} (expected child of UpgradedGiftOrigin)",
@@ -62,13 +68,13 @@ sealed class UpgradedGiftOrigin extends TdObject {
 
 /// **UpgradedGiftOriginUpgrade** *(upgradedGiftOriginUpgrade)* - child of UpgradedGiftOrigin
 ///
-/// The gift was obtained by upgrading of a previously received gift.
+/// The gift was obtained by upgrading a previously received gift.
 ///
 /// * [giftMessageId]: Identifier of the message with the regular gift that was upgraded; may be 0 or an identifier of a deleted message.
 final class UpgradedGiftOriginUpgrade extends UpgradedGiftOrigin {
   /// **UpgradedGiftOriginUpgrade** *(upgradedGiftOriginUpgrade)* - child of UpgradedGiftOrigin
   ///
-  /// The gift was obtained by upgrading of a previously received gift.
+  /// The gift was obtained by upgrading a previously received gift.
   ///
   /// * [giftMessageId]: Identifier of the message with the regular gift that was upgraded; may be 0 or an identifier of a deleted message.
   const UpgradedGiftOriginUpgrade({
@@ -213,11 +219,11 @@ final class UpgradedGiftOriginResale extends UpgradedGiftOrigin {
 
 /// **UpgradedGiftOriginBlockchain** *(upgradedGiftOriginBlockchain)* - child of UpgradedGiftOrigin
 ///
-/// The gift was assigned from blockchain and isn't owned by the current user. The gift can't be transferred, resold, or withdrawn to blockchain.
+/// The minted gift was linked to a user or a chat and isn't owned by the current user. The gift can't be transferred or resold.
 final class UpgradedGiftOriginBlockchain extends UpgradedGiftOrigin {
   /// **UpgradedGiftOriginBlockchain** *(upgradedGiftOriginBlockchain)* - child of UpgradedGiftOrigin
   ///
-  /// The gift was assigned from blockchain and isn't owned by the current user. The gift can't be transferred, resold, or withdrawn to blockchain.
+  /// The minted gift was linked to a user or a chat and isn't owned by the current user. The gift can't be transferred or resold.
   const UpgradedGiftOriginBlockchain();
 
   /// Parse from a json
@@ -251,11 +257,11 @@ final class UpgradedGiftOriginBlockchain extends UpgradedGiftOrigin {
 
 /// **UpgradedGiftOriginPrepaidUpgrade** *(upgradedGiftOriginPrepaidUpgrade)* - child of UpgradedGiftOrigin
 ///
-/// The sender or receiver of the message has paid for upgrade of the gift, which has been completed.
+/// The sender or receiver of the message has paid for the upgrade of the gift, which has been completed.
 final class UpgradedGiftOriginPrepaidUpgrade extends UpgradedGiftOrigin {
   /// **UpgradedGiftOriginPrepaidUpgrade** *(upgradedGiftOriginPrepaidUpgrade)* - child of UpgradedGiftOrigin
   ///
-  /// The sender or receiver of the message has paid for upgrade of the gift, which has been completed.
+  /// The sender or receiver of the message has paid for the upgrade of the gift, which has been completed.
   const UpgradedGiftOriginPrepaidUpgrade();
 
   /// Parse from a json
@@ -372,6 +378,124 @@ final class UpgradedGiftOriginCraft extends UpgradedGiftOrigin {
 
   /// TDLib object type
   static const String defaultObjectId = 'upgradedGiftOriginCraft';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **UpgradedGiftOriginOnChainResale** *(upgradedGiftOriginOnChainResale)* - child of UpgradedGiftOrigin
+///
+/// The gift was bought on the TON blockchain using a fixed-price sale contract.
+///
+/// * [gramAmount]: Price paid for the gift, in the smallest units of TON Grams.
+final class UpgradedGiftOriginOnChainResale extends UpgradedGiftOrigin {
+  /// **UpgradedGiftOriginOnChainResale** *(upgradedGiftOriginOnChainResale)* - child of UpgradedGiftOrigin
+  ///
+  /// The gift was bought on the TON blockchain using a fixed-price sale contract.
+  ///
+  /// * [gramAmount]: Price paid for the gift, in the smallest units of TON Grams.
+  const UpgradedGiftOriginOnChainResale({
+    required this.gramAmount,
+  });
+
+  /// Price paid for the gift, in the smallest units of TON Grams
+  final int gramAmount;
+
+  /// Parse from a json
+  factory UpgradedGiftOriginOnChainResale.fromJson(Map<String, dynamic> json) =>
+      UpgradedGiftOriginOnChainResale(
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "gram_amount": gramAmount,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [gram_amount]: Price paid for the gift, in the smallest units of TON Grams
+  @override
+  UpgradedGiftOriginOnChainResale copyWith({
+    int? gramAmount,
+  }) =>
+      UpgradedGiftOriginOnChainResale(
+        gramAmount: gramAmount ?? this.gramAmount,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'upgradedGiftOriginOnChainResale';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **UpgradedGiftOriginOnChainOffer** *(upgradedGiftOriginOnChainOffer)* - child of UpgradedGiftOrigin
+///
+/// The gift was bought through an on-chain purchase offer.
+///
+/// * [gramAmount]: Price paid for the gift, in the smallest units of TON Grams.
+final class UpgradedGiftOriginOnChainOffer extends UpgradedGiftOrigin {
+  /// **UpgradedGiftOriginOnChainOffer** *(upgradedGiftOriginOnChainOffer)* - child of UpgradedGiftOrigin
+  ///
+  /// The gift was bought through an on-chain purchase offer.
+  ///
+  /// * [gramAmount]: Price paid for the gift, in the smallest units of TON Grams.
+  const UpgradedGiftOriginOnChainOffer({
+    required this.gramAmount,
+  });
+
+  /// Price paid for the gift, in the smallest units of TON Grams
+  final int gramAmount;
+
+  /// Parse from a json
+  factory UpgradedGiftOriginOnChainOffer.fromJson(Map<String, dynamic> json) =>
+      UpgradedGiftOriginOnChainOffer(
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "gram_amount": gramAmount,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [gram_amount]: Price paid for the gift, in the smallest units of TON Grams
+  @override
+  UpgradedGiftOriginOnChainOffer copyWith({
+    int? gramAmount,
+  }) =>
+      UpgradedGiftOriginOnChainOffer(
+        gramAmount: gramAmount ?? this.gramAmount,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'upgradedGiftOriginOnChainOffer';
 
   /// Convert model to TDLib JSON format, encoded into String.
   @override

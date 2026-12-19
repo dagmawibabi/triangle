@@ -9,7 +9,7 @@ part of '../tdapi.dart';
 /// * [background]: The background to be used in chats; may be null *(optional)*.
 /// * [outgoingMessageFill]: The fill to be used as a background for outgoing messages; may be null if the fill from the base theme must be used instead *(optional)*.
 /// * [animateOutgoingMessageFill]: If true, the freeform gradient fill needs to be animated on every sent message.
-/// * [hasOutgoingMessageAccentColor]: True, if there is chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings.
+/// * [hasOutgoingMessageAccentColor]: True, if there is a chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings.
 /// * [outgoingMessageAccentColor]: Accent color of outgoing messages in ARGB format; must be ignored if has_outgoing_message_accent_color is false.
 final class ThemeSettings extends TdObject {
   /// **ThemeSettings** *(themeSettings)* - basic class
@@ -21,7 +21,7 @@ final class ThemeSettings extends TdObject {
   /// * [background]: The background to be used in chats; may be null *(optional)*.
   /// * [outgoingMessageFill]: The fill to be used as a background for outgoing messages; may be null if the fill from the base theme must be used instead *(optional)*.
   /// * [animateOutgoingMessageFill]: If true, the freeform gradient fill needs to be animated on every sent message.
-  /// * [hasOutgoingMessageAccentColor]: True, if there is chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings.
+  /// * [hasOutgoingMessageAccentColor]: True, if there is a chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings.
   /// * [outgoingMessageAccentColor]: Accent color of outgoing messages in ARGB format; must be ignored if has_outgoing_message_accent_color is false.
   const ThemeSettings({
     required this.baseTheme,
@@ -48,7 +48,7 @@ final class ThemeSettings extends TdObject {
   /// If true, the freeform gradient fill needs to be animated on every sent message
   final bool animateOutgoingMessageFill;
 
-  /// True, if there is chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings
+  /// True, if there is a chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings
   final bool hasOutgoingMessageAccentColor;
 
   /// Accent color of outgoing messages in ARGB format; must be ignored if has_outgoing_message_accent_color is false
@@ -93,7 +93,7 @@ final class ThemeSettings extends TdObject {
   /// * [background]: The background to be used in chats; may be null
   /// * [outgoing_message_fill]: The fill to be used as a background for outgoing messages; may be null if the fill from the base theme must be used instead
   /// * [animate_outgoing_message_fill]: If true, the freeform gradient fill needs to be animated on every sent message
-  /// * [has_outgoing_message_accent_color]: True, if there is chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings
+  /// * [has_outgoing_message_accent_color]: True, if there is a chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings
   /// * [outgoing_message_accent_color]: Accent color of outgoing messages in ARGB format; must be ignored if has_outgoing_message_accent_color is false
   ThemeSettings copyWith({
     BuiltInTheme? baseTheme,

@@ -5,8 +5,8 @@ part of '../tdapi.dart';
 /// Returns pending join requests in a chat.
 ///
 /// * [chatId]: Chat identifier.
-/// * [inviteLink]: Invite link for which to return join requests. If empty, all join requests will be returned. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
-/// * [query]: A query to search for in the first names, last names and usernames of the users to return.
+/// * [inviteLink]: Invite link for which to return join requests. If empty, all join requests will be returned.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+/// * [query]: A query to search for in the first names, last names, and usernames of the users to return.
 /// * [offsetRequest]: A chat join request from which to return next requests; pass null to get results from the beginning *(optional)*.
 /// * [limit]: The maximum number of requests to join the chat to return.
 ///
@@ -17,8 +17,8 @@ final class GetChatJoinRequests extends TdFunction {
   /// Returns pending join requests in a chat.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [inviteLink]: Invite link for which to return join requests. If empty, all join requests will be returned. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
-  /// * [query]: A query to search for in the first names, last names and usernames of the users to return.
+  /// * [inviteLink]: Invite link for which to return join requests. If empty, all join requests will be returned.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links.
+  /// * [query]: A query to search for in the first names, last names, and usernames of the users to return.
   /// * [offsetRequest]: A chat join request from which to return next requests; pass null to get results from the beginning *(optional)*.
   /// * [limit]: The maximum number of requests to join the chat to return.
   ///
@@ -34,10 +34,10 @@ final class GetChatJoinRequests extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// Invite link for which to return join requests. If empty, all join requests will be returned. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links
+  /// Invite link for which to return join requests. If empty, all join requests will be returned.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links
   final String inviteLink;
 
-  /// A query to search for in the first names, last names and usernames of the users to return
+  /// A query to search for in the first names, last names, and usernames of the users to return
   final String query;
 
   /// A chat join request from which to return next requests; pass null to get results from the beginning
@@ -64,8 +64,8 @@ final class GetChatJoinRequests extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [invite_link]: Invite link for which to return join requests. If empty, all join requests will be returned. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links
-  /// * [query]: A query to search for in the first names, last names and usernames of the users to return
+  /// * [invite_link]: Invite link for which to return join requests. If empty, all join requests will be returned.. Requires administrator privileges and can_invite_users right in the chat for own links and owner privileges for other links
+  /// * [query]: A query to search for in the first names, last names, and usernames of the users to return
   /// * [offset_request]: A chat join request from which to return next requests; pass null to get results from the beginning
   /// * [limit]: The maximum number of requests to join the chat to return
   GetChatJoinRequests copyWith({

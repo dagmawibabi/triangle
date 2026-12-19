@@ -47,13 +47,13 @@ sealed class StoreTransaction extends TdObject {
 
 /// **StoreTransactionAppStore** *(storeTransactionAppStore)* - child of StoreTransaction
 ///
-/// A purchase through App Store.
+/// A purchase through the App Store.
 ///
 /// * [receipt]: App Store receipt.
 final class StoreTransactionAppStore extends StoreTransaction {
   /// **StoreTransactionAppStore** *(storeTransactionAppStore)* - child of StoreTransaction
   ///
-  /// A purchase through App Store.
+  /// A purchase through the App Store.
   ///
   /// * [receipt]: App Store receipt.
   const StoreTransactionAppStore({

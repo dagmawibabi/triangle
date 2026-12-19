@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Changes the mask position of a mask sticker. The sticker must belong to a mask sticker set that is owned by the current user.
 ///
 /// * [sticker]: Sticker.
-/// * [maskPosition]: Position where the mask is placed; pass null to remove mask position *(optional)*.
+/// * [maskPosition]: Position where the mask is placed; pass null to remove the mask position *(optional)*.
 ///
 /// [Ok] is returned on completion.
 final class SetStickerMaskPosition extends TdFunction {
@@ -14,7 +14,7 @@ final class SetStickerMaskPosition extends TdFunction {
   /// Changes the mask position of a mask sticker. The sticker must belong to a mask sticker set that is owned by the current user.
   ///
   /// * [sticker]: Sticker.
-  /// * [maskPosition]: Position where the mask is placed; pass null to remove mask position *(optional)*.
+  /// * [maskPosition]: Position where the mask is placed; pass null to remove the mask position *(optional)*.
   ///
   /// [Ok] is returned on completion.
   const SetStickerMaskPosition({
@@ -25,7 +25,7 @@ final class SetStickerMaskPosition extends TdFunction {
   /// Sticker
   final InputFile sticker;
 
-  /// Position where the mask is placed; pass null to remove mask position
+  /// Position where the mask is placed; pass null to remove the mask position
   final MaskPosition? maskPosition;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetStickerMaskPosition extends TdFunction {
   ///
   /// Properties:
   /// * [sticker]: Sticker
-  /// * [mask_position]: Position where the mask is placed; pass null to remove mask position
+  /// * [mask_position]: Position where the mask is placed; pass null to remove the mask position
   SetStickerMaskPosition copyWith({
     InputFile? sticker,
     MaskPosition? maskPosition,

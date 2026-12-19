@@ -5,8 +5,8 @@ part of '../tdapi.dart';
 /// Changes a rich message using an AI model. May return an error with a message "AICOMPOSE_FLOOD_PREMIUM" if Telegram Premium is required to send further requests.
 ///
 /// * [message]: The original message.
-/// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values.
-/// * [styleName]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text or if a custom prompt is used.
+/// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values.
+/// * [styleName]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles;. pass an empty string to keep the current style of the text or if a custom prompt is used.
 /// * [customPrompt]: Custom prompt that will be used instead of style_name; 0-getOption("text_composition_style_prompt_length_max") characters.
 /// * [addEmojis]: Pass true to add emoji to the text.
 ///
@@ -17,8 +17,8 @@ final class ComposeRichMessageWithAi extends TdFunction {
   /// Changes a rich message using an AI model. May return an error with a message "AICOMPOSE_FLOOD_PREMIUM" if Telegram Premium is required to send further requests.
   ///
   /// * [message]: The original message.
-  /// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values.
-  /// * [styleName]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text or if a custom prompt is used.
+  /// * [translateToLanguageCode]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values.
+  /// * [styleName]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles;. pass an empty string to keep the current style of the text or if a custom prompt is used.
   /// * [customPrompt]: Custom prompt that will be used instead of style_name; 0-getOption("text_composition_style_prompt_length_max") characters.
   /// * [addEmojis]: Pass true to add emoji to the text.
   ///
@@ -34,10 +34,10 @@ final class ComposeRichMessageWithAi extends TdFunction {
   /// The original message
   final InputRichMessage message;
 
-  /// Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values
+  /// Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values
   final String translateToLanguageCode;
 
-  /// Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text or if a custom prompt is used
+  /// Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles;. pass an empty string to keep the current style of the text or if a custom prompt is used
   final String styleName;
 
   /// Custom prompt that will be used instead of style_name; 0-getOption("text_composition_style_prompt_length_max") characters
@@ -64,8 +64,8 @@ final class ComposeRichMessageWithAi extends TdFunction {
   ///
   /// Properties:
   /// * [message]: The original message
-  /// * [translate_to_language_code]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed. See translateText.to_language_code for the list of supported values
-  /// * [style_name]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles; pass an empty string to keep the current style of the text or if a custom prompt is used
+  /// * [translate_to_language_code]: Pass a language code to which the text will be translated; pass an empty string if translation isn't needed.. See translateText.to_language_code for the list of supported values
+  /// * [style_name]: Name of the style of the resulting text; handle updateTextCompositionStyles to get the list of supported styles;. pass an empty string to keep the current style of the text or if a custom prompt is used
   /// * [custom_prompt]: Custom prompt that will be used instead of style_name; 0-getOption("text_composition_style_prompt_length_max") characters
   /// * [add_emojis]: Pass true to add emoji to the text
   ComposeRichMessageWithAi copyWith({

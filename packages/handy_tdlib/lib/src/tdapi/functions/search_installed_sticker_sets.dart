@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchInstalledStickerSets** *(searchInstalledStickerSets)* - TDLib function
 ///
-/// Searches for installed sticker sets by looking for specified query in their title and name.
+/// Searches for installed sticker sets by looking for the specified query in their title and name.
 ///
 /// * [stickerType]: Type of the sticker sets to search for.
 /// * [query]: Query to search for.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SearchInstalledStickerSets extends TdFunction {
   /// **SearchInstalledStickerSets** *(searchInstalledStickerSets)* - TDLib function
   ///
-  /// Searches for installed sticker sets by looking for specified query in their title and name.
+  /// Searches for installed sticker sets by looking for the specified query in their title and name.
   ///
   /// * [stickerType]: Type of the sticker sets to search for.
   /// * [query]: Query to search for.

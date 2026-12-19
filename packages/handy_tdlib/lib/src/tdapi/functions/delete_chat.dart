@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteChat** *(deleteChat)* - TDLib function
 ///
-/// Deletes a chat along with all messages in the corresponding chat for all chat members. For group chats this will release the usernames and remove all members.. Use the field chat.can_be_deleted_for_all_users to find whether the method can be applied to the chat.
+/// Deletes a chat along with all messages in the corresponding chat for all chat members. For group chats, this will release the usernames and remove all members.. Use the field chat.can_be_deleted_for_all_users to find whether the method can be applied to the chat.
 ///
 /// * [chatId]: Chat identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class DeleteChat extends TdFunction {
   /// **DeleteChat** *(deleteChat)* - TDLib function
   ///
-  /// Deletes a chat along with all messages in the corresponding chat for all chat members. For group chats this will release the usernames and remove all members.. Use the field chat.can_be_deleted_for_all_users to find whether the method can be applied to the chat.
+  /// Deletes a chat along with all messages in the corresponding chat for all chat members. For group chats, this will release the usernames and remove all members.. Use the field chat.can_be_deleted_for_all_users to find whether the method can be applied to the chat.
   ///
   /// * [chatId]: Chat identifier.
   ///

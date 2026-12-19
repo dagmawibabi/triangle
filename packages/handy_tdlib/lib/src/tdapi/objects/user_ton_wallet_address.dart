@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Contains TON wallet address of a user.
 ///
 /// * [userId]: Identifier of the user; 0 if unknown.
-/// * [walletAddress]: Address of the user's wallet in the TON blockchain.
+/// * [walletAddress]: Address of the user's wallet on the TON blockchain.
 /// * [publicKey]: Public key of the user.
 final class UserTonWalletAddress extends TdObject {
   /// **UserTonWalletAddress** *(userTonWalletAddress)* - basic class
@@ -13,7 +13,7 @@ final class UserTonWalletAddress extends TdObject {
   /// Contains TON wallet address of a user.
   ///
   /// * [userId]: Identifier of the user; 0 if unknown.
-  /// * [walletAddress]: Address of the user's wallet in the TON blockchain.
+  /// * [walletAddress]: Address of the user's wallet on the TON blockchain.
   /// * [publicKey]: Public key of the user.
   const UserTonWalletAddress({
     required this.userId,
@@ -26,7 +26,7 @@ final class UserTonWalletAddress extends TdObject {
   /// Identifier of the user; 0 if unknown
   final int userId;
 
-  /// Address of the user's wallet in the TON blockchain
+  /// Address of the user's wallet on the TON blockchain
   final String walletAddress;
 
   /// Public key of the user
@@ -65,7 +65,7 @@ final class UserTonWalletAddress extends TdObject {
   ///
   /// Properties:
   /// * [user_id]: Identifier of the user; 0 if unknown
-  /// * [wallet_address]: Address of the user's wallet in the TON blockchain
+  /// * [wallet_address]: Address of the user's wallet on the TON blockchain
   /// * [public_key]: Public key of the user
   UserTonWalletAddress copyWith({
     int? userId,

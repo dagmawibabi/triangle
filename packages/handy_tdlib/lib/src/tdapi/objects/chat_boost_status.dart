@@ -4,30 +4,30 @@ part of '../tdapi.dart';
 ///
 /// Describes current boost status of a chat.
 ///
-/// * [boostUrl]: An HTTP URL, which can be used to boost the chat.
+/// * [boostUrl]: An HTTP URL that can be used to boost the chat.
 /// * [appliedSlotIds]: Identifiers of boost slots of the current user applied to the chat.
 /// * [level]: Current boost level of the chat.
 /// * [giftCodeBoostCount]: The number of boosts received by the chat from created Telegram Premium gift codes and giveaways; always 0 if the current user isn't an administrator in the chat.
 /// * [boostCount]: The number of boosts received by the chat.
 /// * [currentLevelBoostCount]: The number of boosts added to reach the current level.
 /// * [nextLevelBoostCount]: The number of boosts needed to reach the next level; 0 if the next level isn't available.
-/// * [premiumMemberCount]: Approximate number of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat.
-/// * [premiumMemberPercentage]: A percentage of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat.
+/// * [premiumMemberCount]: Approximate number of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat.
+/// * [premiumMemberPercentage]: A percentage of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat.
 /// * [prepaidGiveaways]: The list of prepaid giveaways available for the chat; only for chat administrators.
 final class ChatBoostStatus extends TdObject {
   /// **ChatBoostStatus** *(chatBoostStatus)* - basic class
   ///
   /// Describes current boost status of a chat.
   ///
-  /// * [boostUrl]: An HTTP URL, which can be used to boost the chat.
+  /// * [boostUrl]: An HTTP URL that can be used to boost the chat.
   /// * [appliedSlotIds]: Identifiers of boost slots of the current user applied to the chat.
   /// * [level]: Current boost level of the chat.
   /// * [giftCodeBoostCount]: The number of boosts received by the chat from created Telegram Premium gift codes and giveaways; always 0 if the current user isn't an administrator in the chat.
   /// * [boostCount]: The number of boosts received by the chat.
   /// * [currentLevelBoostCount]: The number of boosts added to reach the current level.
   /// * [nextLevelBoostCount]: The number of boosts needed to reach the next level; 0 if the next level isn't available.
-  /// * [premiumMemberCount]: Approximate number of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat.
-  /// * [premiumMemberPercentage]: A percentage of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat.
+  /// * [premiumMemberCount]: Approximate number of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat.
+  /// * [premiumMemberPercentage]: A percentage of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat.
   /// * [prepaidGiveaways]: The list of prepaid giveaways available for the chat; only for chat administrators.
   const ChatBoostStatus({
     required this.boostUrl,
@@ -44,7 +44,7 @@ final class ChatBoostStatus extends TdObject {
     this.clientId,
   });
 
-  /// An HTTP URL, which can be used to boost the chat
+  /// An HTTP URL that can be used to boost the chat
   final String boostUrl;
 
   /// Identifiers of boost slots of the current user applied to the chat
@@ -65,10 +65,10 @@ final class ChatBoostStatus extends TdObject {
   /// The number of boosts needed to reach the next level; 0 if the next level isn't available
   final int nextLevelBoostCount;
 
-  /// Approximate number of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat
+  /// Approximate number of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat
   final int premiumMemberCount;
 
-  /// A percentage of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat
+  /// A percentage of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat
   final double premiumMemberPercentage;
 
   /// The list of prepaid giveaways available for the chat; only for chat administrators
@@ -124,15 +124,15 @@ final class ChatBoostStatus extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [boost_url]: An HTTP URL, which can be used to boost the chat
+  /// * [boost_url]: An HTTP URL that can be used to boost the chat
   /// * [applied_slot_ids]: Identifiers of boost slots of the current user applied to the chat
   /// * [level]: Current boost level of the chat
   /// * [gift_code_boost_count]: The number of boosts received by the chat from created Telegram Premium gift codes and giveaways; always 0 if the current user isn't an administrator in the chat
   /// * [boost_count]: The number of boosts received by the chat
   /// * [current_level_boost_count]: The number of boosts added to reach the current level
   /// * [next_level_boost_count]: The number of boosts needed to reach the next level; 0 if the next level isn't available
-  /// * [premium_member_count]: Approximate number of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat
-  /// * [premium_member_percentage]: A percentage of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat
+  /// * [premium_member_count]: Approximate number of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat
+  /// * [premium_member_percentage]: A percentage of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat
   /// * [prepaid_giveaways]: The list of prepaid giveaways available for the chat; only for chat administrators
   ChatBoostStatus copyWith({
     String? boostUrl,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ProductInfo** *(productInfo)* - basic class
 ///
-/// Contains information about a product that can be paid with invoice.
+/// Contains information about a product that can be paid for with an invoice.
 ///
 /// * [title]: Product title.
 /// * [description]: Product description.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ProductInfo extends TdObject {
   /// **ProductInfo** *(productInfo)* - basic class
   ///
-  /// Contains information about a product that can be paid with invoice.
+  /// Contains information about a product that can be paid for with an invoice.
   ///
   /// * [title]: Product title.
   /// * [description]: Product description.

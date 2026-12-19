@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **GetStatisticalGraph** *(getStatisticalGraph)* - TDLib function
 ///
-/// Loads an asynchronous or a zoomed in statistical graph.
+/// Loads an asynchronous or a zoomed-in statistical graph.
 ///
 /// * [chatId]: Chat identifier.
 /// * [token]: The token for graph loading.
-/// * [x]: X-value for zoomed in graph or 0 otherwise.
+/// * [x]: X-value for a zoomed-in graph or 0 otherwise.
 ///
 /// [StatisticalGraph] is returned on completion.
 final class GetStatisticalGraph extends TdFunction {
   /// **GetStatisticalGraph** *(getStatisticalGraph)* - TDLib function
   ///
-  /// Loads an asynchronous or a zoomed in statistical graph.
+  /// Loads an asynchronous or a zoomed-in statistical graph.
   ///
   /// * [chatId]: Chat identifier.
   /// * [token]: The token for graph loading.
-  /// * [x]: X-value for zoomed in graph or 0 otherwise.
+  /// * [x]: X-value for a zoomed-in graph or 0 otherwise.
   ///
   /// [StatisticalGraph] is returned on completion.
   const GetStatisticalGraph({
@@ -31,7 +31,7 @@ final class GetStatisticalGraph extends TdFunction {
   /// The token for graph loading
   final String token;
 
-  /// X-value for zoomed in graph or 0 otherwise
+  /// X-value for a zoomed-in graph or 0 otherwise
   final int x;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class GetStatisticalGraph extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [token]: The token for graph loading
-  /// * [x]: X-value for zoomed in graph or 0 otherwise
+  /// * [x]: X-value for a zoomed-in graph or 0 otherwise
   GetStatisticalGraph copyWith({
     int? chatId,
     String? token,

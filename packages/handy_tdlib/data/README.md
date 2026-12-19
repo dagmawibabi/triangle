@@ -1,7 +1,7 @@
 ### TDLib build information
 |                 |                                                           |
 |:----------------|----------------------------------------------------------:|
-| **Build date**  | Sep 06 2024 23:57 MSK                                     |
-| **Version**     | 1.8.36                                                    |
-| **Commit**      | 87d881071                                                 |
+| **Build date**  | Dec 10 2026 22:09 MSK                                     |
+| **Version**     | 1.8.72                                                    |
+| **Commit**      | ba53e6aef                                                 |
 | **Repository**  | [tdlib/td.git](https://github.com/tdlib/td.git)           |

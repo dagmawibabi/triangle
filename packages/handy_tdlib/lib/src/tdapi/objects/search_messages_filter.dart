@@ -98,11 +98,11 @@ sealed class SearchMessagesFilter extends TdObject {
 
 /// **SearchMessagesFilterEmpty** *(searchMessagesFilterEmpty)* - child of SearchMessagesFilter
 ///
-/// Returns all found messages, no filter is applied.
+/// Returns all found messages; no filter is applied.
 final class SearchMessagesFilterEmpty extends SearchMessagesFilter {
   /// **SearchMessagesFilterEmpty** *(searchMessagesFilterEmpty)* - child of SearchMessagesFilter
   ///
-  /// Returns all found messages, no filter is applied.
+  /// Returns all found messages; no filter is applied.
   const SearchMessagesFilterEmpty();
 
   /// Parse from a json
@@ -625,11 +625,11 @@ final class SearchMessagesFilterMention extends SearchMessagesFilter {
 
 /// **SearchMessagesFilterUnreadMention** *(searchMessagesFilterUnreadMention)* - child of SearchMessagesFilter
 ///
-/// Returns only messages with unread mentions of the current user, or messages that are replies to their messages. When using this filter the results can't be additionally filtered by a query or by the sending user.
+/// Returns only messages with unread mentions of the current user, or messages that are replies to their messages.. When using this filter, the results can't be additionally filtered by a query or by the sending user.
 final class SearchMessagesFilterUnreadMention extends SearchMessagesFilter {
   /// **SearchMessagesFilterUnreadMention** *(searchMessagesFilterUnreadMention)* - child of SearchMessagesFilter
   ///
-  /// Returns only messages with unread mentions of the current user, or messages that are replies to their messages. When using this filter the results can't be additionally filtered by a query or by the sending user.
+  /// Returns only messages with unread mentions of the current user, or messages that are replies to their messages.. When using this filter, the results can't be additionally filtered by a query or by the sending user.
   const SearchMessagesFilterUnreadMention();
 
   /// Parse from a json
@@ -664,11 +664,11 @@ final class SearchMessagesFilterUnreadMention extends SearchMessagesFilter {
 
 /// **SearchMessagesFilterUnreadReaction** *(searchMessagesFilterUnreadReaction)* - child of SearchMessagesFilter
 ///
-/// Returns only messages with unread reactions for the current user. When using this filter the results can't be additionally filtered by a query or by the sending user.
+/// Returns only messages with unread reactions for the current user. When using this filter, the results can't be additionally filtered by a query or by the sending user.
 final class SearchMessagesFilterUnreadReaction extends SearchMessagesFilter {
   /// **SearchMessagesFilterUnreadReaction** *(searchMessagesFilterUnreadReaction)* - child of SearchMessagesFilter
   ///
-  /// Returns only messages with unread reactions for the current user. When using this filter the results can't be additionally filtered by a query or by the sending user.
+  /// Returns only messages with unread reactions for the current user. When using this filter, the results can't be additionally filtered by a query or by the sending user.
   const SearchMessagesFilterUnreadReaction();
 
   /// Parse from a json
@@ -703,11 +703,11 @@ final class SearchMessagesFilterUnreadReaction extends SearchMessagesFilter {
 
 /// **SearchMessagesFilterUnreadPollVote** *(searchMessagesFilterUnreadPollVote)* - child of SearchMessagesFilter
 ///
-/// Returns only messages with unread poll votes for the current user. When using this filter the results can't be additionally filtered by a query or by the sending user.
+/// Returns only messages with unread poll votes for the current user. When using this filter, the results can't be additionally filtered by a query or by the sending user.
 final class SearchMessagesFilterUnreadPollVote extends SearchMessagesFilter {
   /// **SearchMessagesFilterUnreadPollVote** *(searchMessagesFilterUnreadPollVote)* - child of SearchMessagesFilter
   ///
-  /// Returns only messages with unread poll votes for the current user. When using this filter the results can't be additionally filtered by a query or by the sending user.
+  /// Returns only messages with unread poll votes for the current user. When using this filter, the results can't be additionally filtered by a query or by the sending user.
   const SearchMessagesFilterUnreadPollVote();
 
   /// Parse from a json
@@ -742,11 +742,11 @@ final class SearchMessagesFilterUnreadPollVote extends SearchMessagesFilter {
 
 /// **SearchMessagesFilterFailedToSend** *(searchMessagesFilterFailedToSend)* - child of SearchMessagesFilter
 ///
-/// Returns only failed to send messages. This filter can be used only if the message database is used.
+/// Returns only messages that failed to send. This filter can be used only if the message database is used.
 final class SearchMessagesFilterFailedToSend extends SearchMessagesFilter {
   /// **SearchMessagesFilterFailedToSend** *(searchMessagesFilterFailedToSend)* - child of SearchMessagesFilter
   ///
-  /// Returns only failed to send messages. This filter can be used only if the message database is used.
+  /// Returns only messages that failed to send. This filter can be used only if the message database is used.
   const SearchMessagesFilterFailedToSend();
 
   /// Parse from a json

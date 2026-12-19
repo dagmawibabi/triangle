@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **UserLink** *(userLink)* - basic class
 ///
-/// Contains an HTTPS URL, which can be used to get information about a user.
+/// Contains an HTTPS URL that can be used to get information about a user.
 ///
 /// * [url]: The URL.
-/// * [expiresIn]: Left time for which the link is valid, in seconds; 0 if the link is permanent.
+/// * [expiresIn]: Remaining time for which the link is valid, in seconds; 0 if the link is permanent.
 /// * [canGetPermanentLink]: True, if a permanent link to the current user can be received; false if all links to the current user expire.
 final class UserLink extends TdObject {
   /// **UserLink** *(userLink)* - basic class
   ///
-  /// Contains an HTTPS URL, which can be used to get information about a user.
+  /// Contains an HTTPS URL that can be used to get information about a user.
   ///
   /// * [url]: The URL.
-  /// * [expiresIn]: Left time for which the link is valid, in seconds; 0 if the link is permanent.
+  /// * [expiresIn]: Remaining time for which the link is valid, in seconds; 0 if the link is permanent.
   /// * [canGetPermanentLink]: True, if a permanent link to the current user can be received; false if all links to the current user expire.
   const UserLink({
     required this.url,
@@ -26,7 +26,7 @@ final class UserLink extends TdObject {
   /// The URL
   final String url;
 
-  /// Left time for which the link is valid, in seconds; 0 if the link is permanent
+  /// Remaining time for which the link is valid, in seconds; 0 if the link is permanent
   final int expiresIn;
 
   /// True, if a permanent link to the current user can be received; false if all links to the current user expire
@@ -64,7 +64,7 @@ final class UserLink extends TdObject {
   ///
   /// Properties:
   /// * [url]: The URL
-  /// * [expires_in]: Left time for which the link is valid, in seconds; 0 if the link is permanent
+  /// * [expires_in]: Remaining time for which the link is valid, in seconds; 0 if the link is permanent
   /// * [can_get_permanent_link]: True, if a permanent link to the current user can be received; false if all links to the current user expire
   UserLink copyWith({
     String? url,

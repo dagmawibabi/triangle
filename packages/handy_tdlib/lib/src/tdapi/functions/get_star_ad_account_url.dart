@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns a URL for a Telegram Ad platform account that can be used to set up advertisements for the chat paid in the owned Telegram Stars.
 ///
-/// * [ownerId]: Identifier of the owner of the Telegram Stars; can be identifier of an owned bot, or identifier of an owned channel chat.
+/// * [ownerId]: Identifier of the owner of the Telegram Stars; can be an identifier of an owned bot, or an identifier of an owned channel chat.
 ///
 /// [HttpUrl] is returned on completion.
 final class GetStarAdAccountUrl extends TdFunction {
@@ -12,14 +12,14 @@ final class GetStarAdAccountUrl extends TdFunction {
   ///
   /// Returns a URL for a Telegram Ad platform account that can be used to set up advertisements for the chat paid in the owned Telegram Stars.
   ///
-  /// * [ownerId]: Identifier of the owner of the Telegram Stars; can be identifier of an owned bot, or identifier of an owned channel chat.
+  /// * [ownerId]: Identifier of the owner of the Telegram Stars; can be an identifier of an owned bot, or an identifier of an owned channel chat.
   ///
   /// [HttpUrl] is returned on completion.
   const GetStarAdAccountUrl({
     required this.ownerId,
   });
 
-  /// Identifier of the owner of the Telegram Stars; can be identifier of an owned bot, or identifier of an owned channel chat
+  /// Identifier of the owner of the Telegram Stars; can be an identifier of an owned bot, or an identifier of an owned channel chat
   final MessageSender ownerId;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class GetStarAdAccountUrl extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [owner_id]: Identifier of the owner of the Telegram Stars; can be identifier of an owned bot, or identifier of an owned channel chat
+  /// * [owner_id]: Identifier of the owner of the Telegram Stars; can be an identifier of an owned bot, or an identifier of an owned channel chat
   GetStarAdAccountUrl copyWith({
     MessageSender? ownerId,
   }) =>

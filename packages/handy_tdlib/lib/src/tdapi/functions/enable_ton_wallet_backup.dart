@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Enables backup of the TON wallet of the user. Works only if tonWalletState.can_enable_backup is true.
 ///
-/// * [secretPhrase]: The secret phrase of the user's TON wallet as a space separated list of words.
+/// * [secretPhrase]: The secret phrase of the user's TON wallet as a space-separated list of words.
 /// * [proof]: Proof of the TON wallet ownership; use getTonWalletOwnershipProofChallenge to get a challenge for the proof.
 ///
 /// [Ok] is returned on completion.
@@ -13,7 +13,7 @@ final class EnableTonWalletBackup extends TdFunction {
   ///
   /// Enables backup of the TON wallet of the user. Works only if tonWalletState.can_enable_backup is true.
   ///
-  /// * [secretPhrase]: The secret phrase of the user's TON wallet as a space separated list of words.
+  /// * [secretPhrase]: The secret phrase of the user's TON wallet as a space-separated list of words.
   /// * [proof]: Proof of the TON wallet ownership; use getTonWalletOwnershipProofChallenge to get a challenge for the proof.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class EnableTonWalletBackup extends TdFunction {
     required this.proof,
   });
 
-  /// The secret phrase of the user's TON wallet as a space separated list of words
+  /// The secret phrase of the user's TON wallet as a space-separated list of words
   final String secretPhrase;
 
   /// Proof of the TON wallet ownership; use getTonWalletOwnershipProofChallenge to get a challenge for the proof
@@ -42,7 +42,7 @@ final class EnableTonWalletBackup extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [secret_phrase]: The secret phrase of the user's TON wallet as a space separated list of words
+  /// * [secret_phrase]: The secret phrase of the user's TON wallet as a space-separated list of words
   /// * [proof]: Proof of the TON wallet ownership; use getTonWalletOwnershipProofChallenge to get a challenge for the proof
   EnableTonWalletBackup copyWith({
     String? secretPhrase,

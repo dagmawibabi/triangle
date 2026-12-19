@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **CheckWalletBotBalance** *(checkWalletBotBalance)* - TDLib function
 ///
-/// Returns information about balance of the current user in the bot https://t.me/walt; can be used only if getOption("can_use_ton_wallet").
+/// Returns information about the balance of the current user in the bot https://t.me/walt; can be used only if getOption("can_use_ton_wallet").
 ///
 /// [WalletBotBalance] is returned on completion.
 final class CheckWalletBotBalance extends TdFunction {
   /// **CheckWalletBotBalance** *(checkWalletBotBalance)* - TDLib function
   ///
-  /// Returns information about balance of the current user in the bot https://t.me/walt; can be used only if getOption("can_use_ton_wallet").
+  /// Returns information about the balance of the current user in the bot https://t.me/walt; can be used only if getOption("can_use_ton_wallet").
   ///
   /// [WalletBotBalance] is returned on completion.
   const CheckWalletBotBalance();

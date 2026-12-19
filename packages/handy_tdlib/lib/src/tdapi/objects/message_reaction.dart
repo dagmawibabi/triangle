@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [totalCount]: Number of times the reaction was added.
 /// * [isChosen]: True, if the reaction is chosen by the current user.
 /// * [usedSenderId]: Identifier of the message sender used by the current user to add the reaction; may be null if unknown or the reaction isn't chosen *(optional)*.
-/// * [recentSenderIds]: Identifiers of at most 3 recent message senders, added the reaction; available in private, basic group and supergroup chats.
+/// * [recentSenderIds]: Identifiers of at most 3 recent message senders who added the reaction; available in private, basic group and supergroup chats.
 final class MessageReaction extends TdObject {
   /// **MessageReaction** *(messageReaction)* - basic class
   ///
@@ -18,7 +18,7 @@ final class MessageReaction extends TdObject {
   /// * [totalCount]: Number of times the reaction was added.
   /// * [isChosen]: True, if the reaction is chosen by the current user.
   /// * [usedSenderId]: Identifier of the message sender used by the current user to add the reaction; may be null if unknown or the reaction isn't chosen *(optional)*.
-  /// * [recentSenderIds]: Identifiers of at most 3 recent message senders, added the reaction; available in private, basic group and supergroup chats.
+  /// * [recentSenderIds]: Identifiers of at most 3 recent message senders who added the reaction; available in private, basic group and supergroup chats.
   const MessageReaction({
     required this.type,
     required this.totalCount,
@@ -39,7 +39,7 @@ final class MessageReaction extends TdObject {
   /// Identifier of the message sender used by the current user to add the reaction; may be null if unknown or the reaction isn't chosen
   final MessageSender? usedSenderId;
 
-  /// Identifiers of at most 3 recent message senders, added the reaction; available in private, basic group and supergroup chats
+  /// Identifiers of at most 3 recent message senders who added the reaction; available in private, basic group and supergroup chats
   final List<MessageSender> recentSenderIds;
 
   /// Parse from a json
@@ -77,7 +77,7 @@ final class MessageReaction extends TdObject {
   /// * [total_count]: Number of times the reaction was added
   /// * [is_chosen]: True, if the reaction is chosen by the current user
   /// * [used_sender_id]: Identifier of the message sender used by the current user to add the reaction; may be null if unknown or the reaction isn't chosen
-  /// * [recent_sender_ids]: Identifiers of at most 3 recent message senders, added the reaction; available in private, basic group and supergroup chats
+  /// * [recent_sender_ids]: Identifiers of at most 3 recent message senders who added the reaction; available in private, basic group and supergroup chats
   MessageReaction copyWith({
     ReactionType? type,
     int? totalCount,

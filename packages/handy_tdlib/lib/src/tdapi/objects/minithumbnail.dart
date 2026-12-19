@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **Minithumbnail** *(minithumbnail)* - basic class
 ///
-/// Thumbnail image of a very poor quality and low resolution.
+/// Thumbnail image of very poor quality and low resolution.
 ///
-/// * [width]: Thumbnail width, usually doesn't exceed 40.
-/// * [height]: Thumbnail height, usually doesn't exceed 40.
+/// * [width]: Thumbnail width; usually doesn't exceed 40.
+/// * [height]: Thumbnail height; usually doesn't exceed 40.
 /// * [data]: The thumbnail in JPEG format.
 final class Minithumbnail extends TdObject {
   /// **Minithumbnail** *(minithumbnail)* - basic class
   ///
-  /// Thumbnail image of a very poor quality and low resolution.
+  /// Thumbnail image of very poor quality and low resolution.
   ///
-  /// * [width]: Thumbnail width, usually doesn't exceed 40.
-  /// * [height]: Thumbnail height, usually doesn't exceed 40.
+  /// * [width]: Thumbnail width; usually doesn't exceed 40.
+  /// * [height]: Thumbnail height; usually doesn't exceed 40.
   /// * [data]: The thumbnail in JPEG format.
   const Minithumbnail({
     required this.width,
@@ -21,10 +21,10 @@ final class Minithumbnail extends TdObject {
     required this.data,
   });
 
-  /// Thumbnail width, usually doesn't exceed 40
+  /// Thumbnail width; usually doesn't exceed 40
   final int width;
 
-  /// Thumbnail height, usually doesn't exceed 40
+  /// Thumbnail height; usually doesn't exceed 40
   final int height;
 
   /// The thumbnail in JPEG format
@@ -51,8 +51,8 @@ final class Minithumbnail extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [width]: Thumbnail width, usually doesn't exceed 40
-  /// * [height]: Thumbnail height, usually doesn't exceed 40
+  /// * [width]: Thumbnail width; usually doesn't exceed 40
+  /// * [height]: Thumbnail height; usually doesn't exceed 40
   /// * [data]: The thumbnail in JPEG format
   Minithumbnail copyWith({
     int? width,

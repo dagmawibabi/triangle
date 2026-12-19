@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Target chat; channel direct messages chats aren't supported.
 /// * [senderId]: Identifier of the sender of the message.
-/// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+/// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
 /// * [disableNotification]: Pass true to disable notification for the message.
 /// * [inputMessageContent]: The content of the message to be added.
 ///
@@ -18,7 +18,7 @@ final class AddLocalMessage extends TdFunction {
   ///
   /// * [chatId]: Target chat; channel direct messages chats aren't supported.
   /// * [senderId]: Identifier of the sender of the message.
-  /// * [replyTo]: Information about the message or story to be replied; pass null if none *(optional)*.
+  /// * [replyTo]: Information about the message or story to be replied to; pass null if none *(optional)*.
   /// * [disableNotification]: Pass true to disable notification for the message.
   /// * [inputMessageContent]: The content of the message to be added.
   ///
@@ -37,7 +37,7 @@ final class AddLocalMessage extends TdFunction {
   /// Identifier of the sender of the message
   final MessageSender senderId;
 
-  /// Information about the message or story to be replied; pass null if none
+  /// Information about the message or story to be replied to; pass null if none
   final InputMessageReplyTo? replyTo;
 
   /// Pass true to disable notification for the message
@@ -65,7 +65,7 @@ final class AddLocalMessage extends TdFunction {
   /// Properties:
   /// * [chat_id]: Target chat; channel direct messages chats aren't supported
   /// * [sender_id]: Identifier of the sender of the message
-  /// * [reply_to]: Information about the message or story to be replied; pass null if none
+  /// * [reply_to]: Information about the message or story to be replied to; pass null if none
   /// * [disable_notification]: Pass true to disable notification for the message
   /// * [input_message_content]: The content of the message to be added
   AddLocalMessage copyWith({

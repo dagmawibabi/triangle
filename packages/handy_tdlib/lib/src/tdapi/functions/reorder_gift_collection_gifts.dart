@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **ReorderGiftCollectionGifts** *(reorderGiftCollectionGifts)* - TDLib function
 ///
-/// Changes order of gifts in a collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
+/// Changes the order of gifts in a collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat.. Returns the changed collection.
 ///
 /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
 /// * [collectionId]: Identifier of the gift collection.
-/// * [receivedGiftIds]: Identifier of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts.
+/// * [receivedGiftIds]: Identifiers of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts.
 ///
 /// [GiftCollection] is returned on completion.
 final class ReorderGiftCollectionGifts extends TdFunction {
   /// **ReorderGiftCollectionGifts** *(reorderGiftCollectionGifts)* - TDLib function
   ///
-  /// Changes order of gifts in a collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat. Returns the changed collection.
+  /// Changes the order of gifts in a collection. If the collection is owned by a channel chat, then requires can_post_messages administrator right in the channel chat.. Returns the changed collection.
   ///
   /// * [ownerId]: Identifier of the user or the channel chat that owns the collection.
   /// * [collectionId]: Identifier of the gift collection.
-  /// * [receivedGiftIds]: Identifier of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts.
+  /// * [receivedGiftIds]: Identifiers of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts.
   ///
   /// [GiftCollection] is returned on completion.
   const ReorderGiftCollectionGifts({
@@ -31,7 +31,7 @@ final class ReorderGiftCollectionGifts extends TdFunction {
   /// Identifier of the gift collection
   final int collectionId;
 
-  /// Identifier of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts
+  /// Identifiers of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts
   final List<String> receivedGiftIds;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class ReorderGiftCollectionGifts extends TdFunction {
   /// Properties:
   /// * [owner_id]: Identifier of the user or the channel chat that owns the collection
   /// * [collection_id]: Identifier of the gift collection
-  /// * [received_gift_ids]: Identifier of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts
+  /// * [received_gift_ids]: Identifiers of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts
   ReorderGiftCollectionGifts copyWith({
     MessageSender? ownerId,
     int? collectionId,

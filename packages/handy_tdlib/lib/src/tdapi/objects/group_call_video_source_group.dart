@@ -4,21 +4,21 @@ part of '../tdapi.dart';
 ///
 /// Describes a group of video synchronization source identifiers.
 ///
-/// * [semantics]: The semantics of sources, one of "SIM" or "FgroupCallVideoSourceGroup".
+/// * [semantics]: The semantics of sources; one of "SIM" or "FgroupCallVideoSourceGroup".
 /// * [sourceIds]: The list of synchronization source identifiers.
 final class GroupCallVideoSourceGroup extends TdObject {
   /// **GroupCallVideoSourceGroup** *(groupCallVideoSourceGroup)* - basic class
   ///
   /// Describes a group of video synchronization source identifiers.
   ///
-  /// * [semantics]: The semantics of sources, one of "SIM" or "FgroupCallVideoSourceGroup".
+  /// * [semantics]: The semantics of sources; one of "SIM" or "FgroupCallVideoSourceGroup".
   /// * [sourceIds]: The list of synchronization source identifiers.
   const GroupCallVideoSourceGroup({
     required this.semantics,
     required this.sourceIds,
   });
 
-  /// The semantics of sources, one of "SIM" or "FgroupCallVideoSourceGroup"
+  /// The semantics of sources; one of "SIM" or "FgroupCallVideoSourceGroup"
   final String semantics;
 
   /// The list of synchronization source identifiers
@@ -45,7 +45,7 @@ final class GroupCallVideoSourceGroup extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [semantics]: The semantics of sources, one of "SIM" or "FgroupCallVideoSourceGroup"
+  /// * [semantics]: The semantics of sources; one of "SIM" or "FgroupCallVideoSourceGroup"
   /// * [source_ids]: The list of synchronization source identifiers
   GroupCallVideoSourceGroup copyWith({
     String? semantics,

@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [storyReactionSource]: Source of story reactions for which notifications are shown.
 /// * [pollVoteSource]: Source of poll votes for which notifications are shown.
 /// * [soundId]: Identifier of the notification sound to be played; 0 if sound is disabled; pass -1 to use the app-dependent default sound.
-/// * [showPreview]: True, if reaction sender and emoji must be displayed in notifications.
+/// * [showPreview]: True, if the reaction sender and emoji must be displayed in notifications.
 final class ReactionNotificationSettings extends TdObject {
   /// **ReactionNotificationSettings** *(reactionNotificationSettings)* - basic class
   ///
@@ -18,7 +18,7 @@ final class ReactionNotificationSettings extends TdObject {
   /// * [storyReactionSource]: Source of story reactions for which notifications are shown.
   /// * [pollVoteSource]: Source of poll votes for which notifications are shown.
   /// * [soundId]: Identifier of the notification sound to be played; 0 if sound is disabled; pass -1 to use the app-dependent default sound.
-  /// * [showPreview]: True, if reaction sender and emoji must be displayed in notifications.
+  /// * [showPreview]: True, if the reaction sender and emoji must be displayed in notifications.
   const ReactionNotificationSettings({
     required this.messageReactionSource,
     required this.storyReactionSource,
@@ -39,7 +39,7 @@ final class ReactionNotificationSettings extends TdObject {
   /// Identifier of the notification sound to be played; 0 if sound is disabled; pass -1 to use the app-dependent default sound
   final int soundId;
 
-  /// True, if reaction sender and emoji must be displayed in notifications
+  /// True, if the reaction sender and emoji must be displayed in notifications
   final bool showPreview;
 
   /// Parse from a json
@@ -77,7 +77,7 @@ final class ReactionNotificationSettings extends TdObject {
   /// * [story_reaction_source]: Source of story reactions for which notifications are shown
   /// * [poll_vote_source]: Source of poll votes for which notifications are shown
   /// * [sound_id]: Identifier of the notification sound to be played; 0 if sound is disabled; pass -1 to use the app-dependent default sound
-  /// * [show_preview]: True, if reaction sender and emoji must be displayed in notifications
+  /// * [show_preview]: True, if the reaction sender and emoji must be displayed in notifications
   ReactionNotificationSettings copyWith({
     ReactionNotificationSource? messageReactionSource,
     ReactionNotificationSource? storyReactionSource,

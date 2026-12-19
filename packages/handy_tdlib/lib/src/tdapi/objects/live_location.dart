@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// A live location.
 ///
 /// * [location]: The current location.
-/// * [livePeriod]: Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then location can be updated forever.
+/// * [livePeriod]: Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then the location can be updated forever.
 /// * [heading]: The direction in which the location moves, in degrees; 1-360; 0 if unknown.
 /// * [proximityAlertRadius]: The maximum distance to another chat member for proximity alerts, in meters (0-100000). 0 if the notification is disabled.. Can't be enabled in direct messages chats, channels and Saved Messages. Available only to the message sender.
 final class LiveLocation extends TdObject {
@@ -14,7 +14,7 @@ final class LiveLocation extends TdObject {
   /// A live location.
   ///
   /// * [location]: The current location.
-  /// * [livePeriod]: Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then location can be updated forever.
+  /// * [livePeriod]: Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then the location can be updated forever.
   /// * [heading]: The direction in which the location moves, in degrees; 1-360; 0 if unknown.
   /// * [proximityAlertRadius]: The maximum distance to another chat member for proximity alerts, in meters (0-100000). 0 if the notification is disabled.. Can't be enabled in direct messages chats, channels and Saved Messages. Available only to the message sender.
   const LiveLocation({
@@ -27,7 +27,7 @@ final class LiveLocation extends TdObject {
   /// The current location
   final Location location;
 
-  /// Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then location can be updated forever
+  /// Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then the location can be updated forever
   final int livePeriod;
 
   /// The direction in which the location moves, in degrees; 1-360; 0 if unknown
@@ -60,7 +60,7 @@ final class LiveLocation extends TdObject {
   ///
   /// Properties:
   /// * [location]: The current location
-  /// * [live_period]: Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then location can be updated forever
+  /// * [live_period]: Time relative to the message send date, for which the location can be updated, in seconds; if 0x7FFFFFFF, then the location can be updated forever
   /// * [heading]: The direction in which the location moves, in degrees; 1-360; 0 if unknown
   /// * [proximity_alert_radius]: The maximum distance to another chat member for proximity alerts, in meters (0-100000). 0 if the notification is disabled.. Can't be enabled in direct messages chats, channels and Saved Messages. Available only to the message sender
   LiveLocation copyWith({

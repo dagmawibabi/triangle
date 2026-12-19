@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [botUserId]: Identifier of the bot that provided the verification.
 /// * [iconCustomEmojiId]: Identifier of the custom emoji that is used as the verification sign.
-/// * [customDescription]: Custom description of verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities.
+/// * [customDescription]: Custom description of the verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities.
 final class BotVerification extends TdObject {
   /// **BotVerification** *(botVerification)* - basic class
   ///
@@ -14,7 +14,7 @@ final class BotVerification extends TdObject {
   ///
   /// * [botUserId]: Identifier of the bot that provided the verification.
   /// * [iconCustomEmojiId]: Identifier of the custom emoji that is used as the verification sign.
-  /// * [customDescription]: Custom description of verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities.
+  /// * [customDescription]: Custom description of the verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities.
   const BotVerification({
     required this.botUserId,
     required this.iconCustomEmojiId,
@@ -27,7 +27,7 @@ final class BotVerification extends TdObject {
   /// Identifier of the custom emoji that is used as the verification sign
   final int iconCustomEmojiId;
 
-  /// Custom description of verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities
+  /// Custom description of the verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities
   final FormattedText customDescription;
 
   /// Parse from a json
@@ -56,7 +56,7 @@ final class BotVerification extends TdObject {
   /// Properties:
   /// * [bot_user_id]: Identifier of the bot that provided the verification
   /// * [icon_custom_emoji_id]: Identifier of the custom emoji that is used as the verification sign
-  /// * [custom_description]: Custom description of verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities
+  /// * [custom_description]: Custom description of the verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities
   BotVerification copyWith({
     int? botUserId,
     int? iconCustomEmojiId,

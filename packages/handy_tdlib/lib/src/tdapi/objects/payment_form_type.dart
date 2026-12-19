@@ -59,7 +59,7 @@ sealed class PaymentFormType extends TdObject {
 /// * [savedOrderInfo]: Saved server-side order information; may be null *(optional)*.
 /// * [savedCredentials]: The list of saved payment credentials.
 /// * [canSaveCredentials]: True, if the user can choose to save credentials.
-/// * [needPassword]: True, if the user will be able to save credentials, if sets up a 2-step verification password.
+/// * [needPassword]: True, if the user will be able to save credentials if they set up a 2-step verification password.
 final class PaymentFormTypeRegular extends PaymentFormType {
   /// **PaymentFormTypeRegular** *(paymentFormTypeRegular)* - child of PaymentFormType
   ///
@@ -72,7 +72,7 @@ final class PaymentFormTypeRegular extends PaymentFormType {
   /// * [savedOrderInfo]: Saved server-side order information; may be null *(optional)*.
   /// * [savedCredentials]: The list of saved payment credentials.
   /// * [canSaveCredentials]: True, if the user can choose to save credentials.
-  /// * [needPassword]: True, if the user will be able to save credentials, if sets up a 2-step verification password.
+  /// * [needPassword]: True, if the user will be able to save credentials if they set up a 2-step verification password.
   const PaymentFormTypeRegular({
     required this.invoice,
     required this.paymentProviderUserId,
@@ -105,7 +105,7 @@ final class PaymentFormTypeRegular extends PaymentFormType {
   /// True, if the user can choose to save credentials
   final bool canSaveCredentials;
 
-  /// True, if the user will be able to save credentials, if sets up a 2-step verification password
+  /// True, if the user will be able to save credentials if they set up a 2-step verification password
   final bool needPassword;
 
   /// Parse from a json
@@ -156,7 +156,7 @@ final class PaymentFormTypeRegular extends PaymentFormType {
   /// * [saved_order_info]: Saved server-side order information; may be null
   /// * [saved_credentials]: The list of saved payment credentials
   /// * [can_save_credentials]: True, if the user can choose to save credentials
-  /// * [need_password]: True, if the user will be able to save credentials, if sets up a 2-step verification password
+  /// * [need_password]: True, if the user will be able to save credentials if they set up a 2-step verification password
   @override
   PaymentFormTypeRegular copyWith({
     Invoice? invoice,
@@ -252,20 +252,20 @@ final class PaymentFormTypeStars extends PaymentFormType {
 
 /// **PaymentFormTypeStarSubscription** *(paymentFormTypeStarSubscription)* - child of PaymentFormType
 ///
-/// The payment form is for a payment in Telegram Stars for subscription.
+/// The payment form is for a payment in Telegram Stars for a subscription.
 ///
-/// * [pricing]: Information about subscription plan.
+/// * [pricing]: Information about the subscription plan.
 final class PaymentFormTypeStarSubscription extends PaymentFormType {
   /// **PaymentFormTypeStarSubscription** *(paymentFormTypeStarSubscription)* - child of PaymentFormType
   ///
-  /// The payment form is for a payment in Telegram Stars for subscription.
+  /// The payment form is for a payment in Telegram Stars for a subscription.
   ///
-  /// * [pricing]: Information about subscription plan.
+  /// * [pricing]: Information about the subscription plan.
   const PaymentFormTypeStarSubscription({
     required this.pricing,
   });
 
-  /// Information about subscription plan
+  /// Information about the subscription plan
   final StarSubscriptionPricing pricing;
 
   /// Parse from a json
@@ -286,7 +286,7 @@ final class PaymentFormTypeStarSubscription extends PaymentFormType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [pricing]: Information about subscription plan
+  /// * [pricing]: Information about the subscription plan
   @override
   PaymentFormTypeStarSubscription copyWith({
     StarSubscriptionPricing? pricing,

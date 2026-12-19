@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **PollVoteRestrictionReason** *(pollVoteRestrictionReason)* - parent
 ///
-/// Reason of vote restriction in the poll for the current user.
+/// Reason for vote restriction in the poll for the current user.
 sealed class PollVoteRestrictionReason extends TdObject {
   /// **PollVoteRestrictionReason** *(pollVoteRestrictionReason)* - parent
   ///
-  /// Reason of vote restriction in the poll for the current user.
+  /// Reason for vote restriction in the poll for the current user.
   const PollVoteRestrictionReason();
 
   /// a PollVoteRestrictionReason return type can be :
@@ -177,14 +177,14 @@ final class PollVoteRestrictionReasonScheduled
 
 /// **PollVoteRestrictionReasonCountryRestricted** *(pollVoteRestrictionReasonCountryRestricted)* - child of PollVoteRestrictionReason
 ///
-/// The user is from a country, users from which aren't allowed to vote.
+/// The user is from a country whose users aren't allowed to vote.
 ///
 /// * [countryCode]: Two-letter ISO 3166-1 alpha-2 code of the current user's country.
 final class PollVoteRestrictionReasonCountryRestricted
     extends PollVoteRestrictionReason {
   /// **PollVoteRestrictionReasonCountryRestricted** *(pollVoteRestrictionReasonCountryRestricted)* - child of PollVoteRestrictionReason
   ///
-  /// The user is from a country, users from which aren't allowed to vote.
+  /// The user is from a country whose users aren't allowed to vote.
   ///
   /// * [countryCode]: Two-letter ISO 3166-1 alpha-2 code of the current user's country.
   const PollVoteRestrictionReasonCountryRestricted({
@@ -237,21 +237,21 @@ final class PollVoteRestrictionReasonCountryRestricted
 
 /// **PollVoteRestrictionReasonMembershipRequired** *(pollVoteRestrictionReasonMembershipRequired)* - child of PollVoteRestrictionReason
 ///
-/// The user must be a member of the chat for at least a day to vote.
+/// The user must have been a member of the chat for at least a day to vote.
 ///
-/// * [chatId]: Identifier of the chat which must be joined for at least a day before the user can vote.
+/// * [chatId]: Identifier of the chat that must be joined for at least a day before the user can vote.
 final class PollVoteRestrictionReasonMembershipRequired
     extends PollVoteRestrictionReason {
   /// **PollVoteRestrictionReasonMembershipRequired** *(pollVoteRestrictionReasonMembershipRequired)* - child of PollVoteRestrictionReason
   ///
-  /// The user must be a member of the chat for at least a day to vote.
+  /// The user must have been a member of the chat for at least a day to vote.
   ///
-  /// * [chatId]: Identifier of the chat which must be joined for at least a day before the user can vote.
+  /// * [chatId]: Identifier of the chat that must be joined for at least a day before the user can vote.
   const PollVoteRestrictionReasonMembershipRequired({
     required this.chatId,
   });
 
-  /// Identifier of the chat which must be joined for at least a day before the user can vote
+  /// Identifier of the chat that must be joined for at least a day before the user can vote
   final int chatId;
 
   /// Parse from a json
@@ -273,7 +273,7 @@ final class PollVoteRestrictionReasonMembershipRequired
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the chat which must be joined for at least a day before the user can vote
+  /// * [chat_id]: Identifier of the chat that must be joined for at least a day before the user can vote
   @override
   PollVoteRestrictionReasonMembershipRequired copyWith({
     int? chatId,
@@ -297,11 +297,11 @@ final class PollVoteRestrictionReasonMembershipRequired
 
 /// **PollVoteRestrictionReasonOther** *(pollVoteRestrictionReasonOther)* - child of PollVoteRestrictionReason
 ///
-/// The poll can't be voted by the user due to some other reason.
+/// The user can't vote in the poll due to some other reason.
 final class PollVoteRestrictionReasonOther extends PollVoteRestrictionReason {
   /// **PollVoteRestrictionReasonOther** *(pollVoteRestrictionReasonOther)* - child of PollVoteRestrictionReason
   ///
-  /// The poll can't be voted by the user due to some other reason.
+  /// The user can't vote in the poll due to some other reason.
   const PollVoteRestrictionReasonOther();
 
   /// Parse from a json

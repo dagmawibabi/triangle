@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReportAuthenticationCodeMissing** *(reportAuthenticationCodeMissing)* - TDLib function
 ///
-/// Reports that authentication code wasn't delivered via SMS; for official mobile applications only. Works only when the current authorization state is authorizationStateWaitCode.
+/// Reports that the authentication code wasn't delivered via SMS; for official mobile applications only. Works only when the current authorization state is authorizationStateWaitCode.
 ///
 /// * [mobileNetworkCode]: Current mobile network code.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class ReportAuthenticationCodeMissing extends TdFunction {
   /// **ReportAuthenticationCodeMissing** *(reportAuthenticationCodeMissing)* - TDLib function
   ///
-  /// Reports that authentication code wasn't delivered via SMS; for official mobile applications only. Works only when the current authorization state is authorizationStateWaitCode.
+  /// Reports that the authentication code wasn't delivered via SMS; for official mobile applications only. Works only when the current authorization state is authorizationStateWaitCode.
   ///
   /// * [mobileNetworkCode]: Current mobile network code.
   ///

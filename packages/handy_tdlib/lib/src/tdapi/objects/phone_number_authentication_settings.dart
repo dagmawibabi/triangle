@@ -7,8 +7,8 @@ part of '../tdapi.dart';
 /// * [allowFlashCall]: Pass true if the authentication code may be sent via a flash call to the specified phone number.
 /// * [allowMissedCall]: Pass true if the authentication code may be sent via a missed call to the specified phone number.
 /// * [isCurrentPhoneNumber]: Pass true if the authenticated phone number is used on the current device.
-/// * [hasUnknownPhoneNumber]: Pass true if there is a SIM card in the current device, but it is not possible to check whether phone number matches.
-/// * [allowSmsRetrieverApi]: For official applications only. True, if the application can use Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details.
+/// * [hasUnknownPhoneNumber]: Pass true if there is a SIM card in the current device, but it is not possible to check whether the phone number matches.
+/// * [allowSmsRetrieverApi]: For official applications only. True, if the application can use the Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details.
 /// * [firebaseAuthenticationSettings]: For official Android and iOS applications only; pass null otherwise. Settings for Firebase Authentication *(optional)*.
 /// * [authenticationTokens]: List of up to 20 authentication tokens, recently received in updateOption("authentication_token") in previously logged out sessions; for setAuthenticationPhoneNumber only.
 final class PhoneNumberAuthenticationSettings extends TdObject {
@@ -19,8 +19,8 @@ final class PhoneNumberAuthenticationSettings extends TdObject {
   /// * [allowFlashCall]: Pass true if the authentication code may be sent via a flash call to the specified phone number.
   /// * [allowMissedCall]: Pass true if the authentication code may be sent via a missed call to the specified phone number.
   /// * [isCurrentPhoneNumber]: Pass true if the authenticated phone number is used on the current device.
-  /// * [hasUnknownPhoneNumber]: Pass true if there is a SIM card in the current device, but it is not possible to check whether phone number matches.
-  /// * [allowSmsRetrieverApi]: For official applications only. True, if the application can use Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details.
+  /// * [hasUnknownPhoneNumber]: Pass true if there is a SIM card in the current device, but it is not possible to check whether the phone number matches.
+  /// * [allowSmsRetrieverApi]: For official applications only. True, if the application can use the Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details.
   /// * [firebaseAuthenticationSettings]: For official Android and iOS applications only; pass null otherwise. Settings for Firebase Authentication *(optional)*.
   /// * [authenticationTokens]: List of up to 20 authentication tokens, recently received in updateOption("authentication_token") in previously logged out sessions; for setAuthenticationPhoneNumber only.
   const PhoneNumberAuthenticationSettings({
@@ -42,10 +42,10 @@ final class PhoneNumberAuthenticationSettings extends TdObject {
   /// Pass true if the authenticated phone number is used on the current device
   final bool isCurrentPhoneNumber;
 
-  /// Pass true if there is a SIM card in the current device, but it is not possible to check whether phone number matches
+  /// Pass true if there is a SIM card in the current device, but it is not possible to check whether the phone number matches
   final bool hasUnknownPhoneNumber;
 
-  /// For official applications only. True, if the application can use Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details
+  /// For official applications only. True, if the application can use the Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details
   final bool allowSmsRetrieverApi;
 
   /// For official Android and iOS applications only; pass null otherwise. Settings for Firebase Authentication
@@ -94,8 +94,8 @@ final class PhoneNumberAuthenticationSettings extends TdObject {
   /// * [allow_flash_call]: Pass true if the authentication code may be sent via a flash call to the specified phone number
   /// * [allow_missed_call]: Pass true if the authentication code may be sent via a missed call to the specified phone number
   /// * [is_current_phone_number]: Pass true if the authenticated phone number is used on the current device
-  /// * [has_unknown_phone_number]: Pass true if there is a SIM card in the current device, but it is not possible to check whether phone number matches
-  /// * [allow_sms_retriever_api]: For official applications only. True, if the application can use Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details
+  /// * [has_unknown_phone_number]: Pass true if there is a SIM card in the current device, but it is not possible to check whether the phone number matches
+  /// * [allow_sms_retriever_api]: For official applications only. True, if the application can use the Android SMS Retriever API. (requires Google Play Services. See https://developers.google.com/identity/sms-retriever/ for more details
   /// * [firebase_authentication_settings]: For official Android and iOS applications only; pass null otherwise. Settings for Firebase Authentication
   /// * [authentication_tokens]: List of up to 20 authentication tokens, recently received in updateOption("authentication_token") in previously logged out sessions; for setAuthenticationPhoneNumber only
   PhoneNumberAuthenticationSettings copyWith({

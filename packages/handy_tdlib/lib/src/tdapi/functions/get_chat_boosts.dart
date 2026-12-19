@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [onlyGiftCodes]: Pass true to receive only boosts received from gift codes and giveaways created by the chat.
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of boosts to be returned; up to 100. For optimal performance, the number of returned boosts can be smaller than the specified limit.
 ///
 /// [FoundChatBoosts] is returned on completion.
@@ -17,7 +17,7 @@ final class GetChatBoosts extends TdFunction {
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [onlyGiftCodes]: Pass true to receive only boosts received from gift codes and giveaways created by the chat.
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of boosts to be returned; up to 100. For optimal performance, the number of returned boosts can be smaller than the specified limit.
   ///
   /// [FoundChatBoosts] is returned on completion.
@@ -34,7 +34,7 @@ final class GetChatBoosts extends TdFunction {
   /// Pass true to receive only boosts received from gift codes and giveaways created by the chat
   final bool onlyGiftCodes;
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of boosts to be returned; up to 100. For optimal performance, the number of returned boosts can be smaller than the specified limit
@@ -58,7 +58,7 @@ final class GetChatBoosts extends TdFunction {
   /// Properties:
   /// * [chat_id]: Identifier of the chat
   /// * [only_gift_codes]: Pass true to receive only boosts received from gift codes and giveaways created by the chat
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of boosts to be returned; up to 100. For optimal performance, the number of returned boosts can be smaller than the specified limit
   GetChatBoosts copyWith({
     int? chatId,

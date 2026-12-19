@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetChatDescription** *(setChatDescription)* - TDLib function
 ///
-/// Changes information about a chat. Available for basic groups, supergroups, and channels. Requires can_change_info member right.
+/// Changes information about a chat. Available in basic groups, supergroups, and channels. Requires can_change_info member right.
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [description]: New chat description; 0-255 characters.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetChatDescription extends TdFunction {
   /// **SetChatDescription** *(setChatDescription)* - TDLib function
   ///
-  /// Changes information about a chat. Available for basic groups, supergroups, and channels. Requires can_change_info member right.
+  /// Changes information about a chat. Available in basic groups, supergroups, and channels. Requires can_change_info member right.
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [description]: New chat description; 0-255 characters.

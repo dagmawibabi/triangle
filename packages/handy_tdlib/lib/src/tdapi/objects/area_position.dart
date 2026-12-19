@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AreaPosition** *(areaPosition)* - basic class
 ///
-/// Describes position of a rectangle area on a story media or a TON wallet card.
+/// Describes position of a rectangular area on story media or a TON wallet card.
 ///
 /// * [xPercentage]: The abscissa of the rectangle's center, as a percentage of the media or the card width.
 /// * [yPercentage]: The ordinate of the rectangle's center, as a percentage of the media or the card height.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class AreaPosition extends TdObject {
   /// **AreaPosition** *(areaPosition)* - basic class
   ///
-  /// Describes position of a rectangle area on a story media or a TON wallet card.
+  /// Describes position of a rectangular area on story media or a TON wallet card.
   ///
   /// * [xPercentage]: The abscissa of the rectangle's center, as a percentage of the media or the card width.
   /// * [yPercentage]: The ordinate of the rectangle's center, as a percentage of the media or the card height.

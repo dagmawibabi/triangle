@@ -2,22 +2,22 @@ part of '../tdapi.dart';
 
 /// **FailedToAddMembers** *(failedToAddMembers)* - basic class
 ///
-/// Represents a list of users that has failed to be added to a chat.
+/// Represents a list of users who have failed to be added to a chat.
 ///
-/// * [failedToAddMembers]: Information about users that weren't added to the chat.
+/// * [failedToAddMembers]: Information about users who weren't added to the chat.
 final class FailedToAddMembers extends TdObject {
   /// **FailedToAddMembers** *(failedToAddMembers)* - basic class
   ///
-  /// Represents a list of users that has failed to be added to a chat.
+  /// Represents a list of users who have failed to be added to a chat.
   ///
-  /// * [failedToAddMembers]: Information about users that weren't added to the chat.
+  /// * [failedToAddMembers]: Information about users who weren't added to the chat.
   const FailedToAddMembers({
     required this.failedToAddMembers,
     this.extra,
     this.clientId,
   });
 
-  /// Information about users that weren't added to the chat
+  /// Information about users who weren't added to the chat
   final List<FailedToAddMember> failedToAddMembers;
 
   /// [extra] callback sign
@@ -52,7 +52,7 @@ final class FailedToAddMembers extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [failed_to_add_members]: Information about users that weren't added to the chat
+  /// * [failed_to_add_members]: Information about users who weren't added to the chat
   FailedToAddMembers copyWith({
     List<FailedToAddMember>? failedToAddMembers,
     dynamic extra,

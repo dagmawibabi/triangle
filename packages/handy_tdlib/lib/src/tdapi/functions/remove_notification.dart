@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **RemoveNotification** *(removeNotification)* - TDLib function
 ///
-/// Removes an active notification from notification list. Needs to be called only if the notification is removed by the current user.
+/// Removes an active notification from the notification list. Needs to be called only if the notification is removed by the current user.
 ///
-/// * [notificationGroupId]: Identifier of notification group to which the notification belongs.
-/// * [notificationId]: Identifier of removed notification.
+/// * [notificationGroupId]: Identifier of the notification group to which the notification belongs.
+/// * [notificationId]: Identifier of the removed notification.
 ///
 /// [Ok] is returned on completion.
 final class RemoveNotification extends TdFunction {
   /// **RemoveNotification** *(removeNotification)* - TDLib function
   ///
-  /// Removes an active notification from notification list. Needs to be called only if the notification is removed by the current user.
+  /// Removes an active notification from the notification list. Needs to be called only if the notification is removed by the current user.
   ///
-  /// * [notificationGroupId]: Identifier of notification group to which the notification belongs.
-  /// * [notificationId]: Identifier of removed notification.
+  /// * [notificationGroupId]: Identifier of the notification group to which the notification belongs.
+  /// * [notificationId]: Identifier of the removed notification.
   ///
   /// [Ok] is returned on completion.
   const RemoveNotification({
@@ -22,10 +22,10 @@ final class RemoveNotification extends TdFunction {
     required this.notificationId,
   });
 
-  /// Identifier of notification group to which the notification belongs
+  /// Identifier of the notification group to which the notification belongs
   final int notificationGroupId;
 
-  /// Identifier of removed notification
+  /// Identifier of the removed notification
   final int notificationId;
 
   /// Convert model to TDLib JSON format
@@ -42,8 +42,8 @@ final class RemoveNotification extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [notification_group_id]: Identifier of notification group to which the notification belongs
-  /// * [notification_id]: Identifier of removed notification
+  /// * [notification_group_id]: Identifier of the notification group to which the notification belongs
+  /// * [notification_id]: Identifier of the removed notification
   RemoveNotification copyWith({
     int? notificationGroupId,
     int? notificationId,

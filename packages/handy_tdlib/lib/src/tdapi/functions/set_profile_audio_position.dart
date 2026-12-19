@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **SetProfileAudioPosition** *(setProfileAudioPosition)* - TDLib function
 ///
-/// Changes position of an audio file in the profile audio files of the current user.
+/// Changes the position of an audio file in the profile audio files of the current user.
 ///
-/// * [fileId]: Identifier of the file from profile audio files, which position will be changed.
+/// * [fileId]: Identifier of the file from profile audio files whose position will be changed.
 /// * [afterFileId]: Identifier of the file from profile audio files after which the file will be positioned; pass 0 to move the file to the beginning of the list.
 ///
 /// [Ok] is returned on completion.
 final class SetProfileAudioPosition extends TdFunction {
   /// **SetProfileAudioPosition** *(setProfileAudioPosition)* - TDLib function
   ///
-  /// Changes position of an audio file in the profile audio files of the current user.
+  /// Changes the position of an audio file in the profile audio files of the current user.
   ///
-  /// * [fileId]: Identifier of the file from profile audio files, which position will be changed.
+  /// * [fileId]: Identifier of the file from profile audio files whose position will be changed.
   /// * [afterFileId]: Identifier of the file from profile audio files after which the file will be positioned; pass 0 to move the file to the beginning of the list.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SetProfileAudioPosition extends TdFunction {
     required this.afterFileId,
   });
 
-  /// Identifier of the file from profile audio files, which position will be changed
+  /// Identifier of the file from profile audio files whose position will be changed
   final int fileId;
 
   /// Identifier of the file from profile audio files after which the file will be positioned; pass 0 to move the file to the beginning of the list
@@ -42,7 +42,7 @@ final class SetProfileAudioPosition extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [file_id]: Identifier of the file from profile audio files, which position will be changed
+  /// * [file_id]: Identifier of the file from profile audio files whose position will be changed
   /// * [after_file_id]: Identifier of the file from profile audio files after which the file will be positioned; pass 0 to move the file to the beginning of the list
   SetProfileAudioPosition copyWith({
     int? fileId,

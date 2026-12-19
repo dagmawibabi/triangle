@@ -4,11 +4,11 @@ part of '../tdapi.dart';
 ///
 /// Edits the caption of a message sent on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-/// * [caption]: New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+/// * [caption]: New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters *(optional)*.
 /// * [showCaptionAboveMedia]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
 ///
 /// [BusinessMessage] is returned on completion.
@@ -17,11 +17,11 @@ final class EditBusinessMessageCaption extends TdFunction {
   ///
   /// Edits the caption of a message sent on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-  /// * [caption]: New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+  /// * [caption]: New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters *(optional)*.
   /// * [showCaptionAboveMedia]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
   ///
   /// [BusinessMessage] is returned on completion.
@@ -34,7 +34,7 @@ final class EditBusinessMessageCaption extends TdFunction {
     required this.showCaptionAboveMedia,
   });
 
-  /// Unique identifier of business connection on behalf of which the message was sent
+  /// Unique identifier of the business connection on behalf of which the message was sent
   final String businessConnectionId;
 
   /// The chat the message belongs to
@@ -46,7 +46,7 @@ final class EditBusinessMessageCaption extends TdFunction {
   /// The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters
+  /// New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters
   final FormattedText? caption;
 
   /// Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
@@ -70,11 +70,11 @@ final class EditBusinessMessageCaption extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which the message was sent
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which the message was sent
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message
   /// * [reply_markup]: The new message reply markup; pass null if none
-  /// * [caption]: New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters
+  /// * [caption]: New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters
   /// * [show_caption_above_media]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
   EditBusinessMessageCaption copyWith({
     String? businessConnectionId,

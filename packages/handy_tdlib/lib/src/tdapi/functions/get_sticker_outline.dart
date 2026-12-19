@@ -2,21 +2,21 @@ part of '../tdapi.dart';
 
 /// **GetStickerOutline** *(getStickerOutline)* - TDLib function
 ///
-/// Returns outline of a sticker. This is an offline method. Returns a 404 error if the outline isn't known.
+/// Returns the outline of a sticker. This is an offline method. Returns a 404 error if the outline isn't known.
 ///
 /// * [stickerFileId]: File identifier of the sticker.
 /// * [forAnimatedEmoji]: Pass true to get the outline scaled for animated emoji.
-/// * [forClickedAnimatedEmojiMessage]: Pass true to get the outline scaled for clicked animated emoji message.
+/// * [forClickedAnimatedEmojiMessage]: Pass true to get the outline scaled for a clicked animated emoji message.
 ///
 /// [Outline] is returned on completion.
 final class GetStickerOutline extends TdFunction {
   /// **GetStickerOutline** *(getStickerOutline)* - TDLib function
   ///
-  /// Returns outline of a sticker. This is an offline method. Returns a 404 error if the outline isn't known.
+  /// Returns the outline of a sticker. This is an offline method. Returns a 404 error if the outline isn't known.
   ///
   /// * [stickerFileId]: File identifier of the sticker.
   /// * [forAnimatedEmoji]: Pass true to get the outline scaled for animated emoji.
-  /// * [forClickedAnimatedEmojiMessage]: Pass true to get the outline scaled for clicked animated emoji message.
+  /// * [forClickedAnimatedEmojiMessage]: Pass true to get the outline scaled for a clicked animated emoji message.
   ///
   /// [Outline] is returned on completion.
   const GetStickerOutline({
@@ -31,7 +31,7 @@ final class GetStickerOutline extends TdFunction {
   /// Pass true to get the outline scaled for animated emoji
   final bool forAnimatedEmoji;
 
-  /// Pass true to get the outline scaled for clicked animated emoji message
+  /// Pass true to get the outline scaled for a clicked animated emoji message
   final bool forClickedAnimatedEmojiMessage;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class GetStickerOutline extends TdFunction {
   /// Properties:
   /// * [sticker_file_id]: File identifier of the sticker
   /// * [for_animated_emoji]: Pass true to get the outline scaled for animated emoji
-  /// * [for_clicked_animated_emoji_message]: Pass true to get the outline scaled for clicked animated emoji message
+  /// * [for_clicked_animated_emoji_message]: Pass true to get the outline scaled for a clicked animated emoji message
   GetStickerOutline copyWith({
     int? stickerFileId,
     bool? forAnimatedEmoji,

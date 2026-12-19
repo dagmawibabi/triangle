@@ -5,14 +5,14 @@ part of '../tdapi.dart';
 /// Represents the result of an importContacts request.
 ///
 /// * [userIds]: User identifiers of the imported contacts in the same order as they were specified in the request; 0 if the contact is not yet a registered user.
-/// * [importerCount]: The number of users that imported the corresponding contact; 0 for already registered users or if unavailable.
+/// * [importerCount]: The number of users who imported the corresponding contact; 0 for already registered users or if unavailable.
 final class ImportedContacts extends TdObject {
   /// **ImportedContacts** *(importedContacts)* - basic class
   ///
   /// Represents the result of an importContacts request.
   ///
   /// * [userIds]: User identifiers of the imported contacts in the same order as they were specified in the request; 0 if the contact is not yet a registered user.
-  /// * [importerCount]: The number of users that imported the corresponding contact; 0 for already registered users or if unavailable.
+  /// * [importerCount]: The number of users who imported the corresponding contact; 0 for already registered users or if unavailable.
   const ImportedContacts({
     required this.userIds,
     required this.importerCount,
@@ -23,7 +23,7 @@ final class ImportedContacts extends TdObject {
   /// User identifiers of the imported contacts in the same order as they were specified in the request; 0 if the contact is not yet a registered user
   final List<int> userIds;
 
-  /// The number of users that imported the corresponding contact; 0 for already registered users or if unavailable
+  /// The number of users who imported the corresponding contact; 0 for already registered users or if unavailable
   final List<int> importerCount;
 
   /// [extra] callback sign
@@ -59,7 +59,7 @@ final class ImportedContacts extends TdObject {
   ///
   /// Properties:
   /// * [user_ids]: User identifiers of the imported contacts in the same order as they were specified in the request; 0 if the contact is not yet a registered user
-  /// * [importer_count]: The number of users that imported the corresponding contact; 0 for already registered users or if unavailable
+  /// * [importer_count]: The number of users who imported the corresponding contact; 0 for already registered users or if unavailable
   ImportedContacts copyWith({
     List<int>? userIds,
     List<int>? importerCount,

@@ -12,20 +12,22 @@ part of '../tdapi.dart';
 /// * [boostLevel]: Approximate boost level for the chat.
 /// * [hasAutomaticTranslation]: True, if automatic translation of messages is enabled in the channel.
 /// * [hasLinkedChat]: True, if the channel has a discussion group, or the supergroup is the designated discussion group for a channel.
-/// * [hasLocation]: True, if the supergroup is connected to a location, i.e. the supergroup is a location-based supergroup.
-/// * [signMessages]: True, if messages sent to the channel contains name of the sender. This field is only applicable to channels.
+/// * [hasLocation]: True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup.
+/// * [signMessages]: True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels.
 /// * [showMessageSender]: True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
+/// * [isHiddenFromChatLists]: True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
 /// * [joinToSendMessages]: True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
 /// * [joinByRequest]: True, if all users directly joining the supergroup need to be approved by supergroup administrators.
 /// * [isSlowModeEnabled]: True, if the slow mode is enabled in the supergroup.
 /// * [isChannel]: True, if the supergroup is a channel, which can have an unlimited number of subscribers, but only administrators can post there and see the list of subscribers.
-/// * [isBroadcastGroup]: True, if the supergroup is a broadcast group, i.e. only administrators can send messages and there is no limit on the number of members.
+/// * [isBroadcastGroup]: True, if the supergroup is a broadcast group, i.e., only administrators can send messages and there is no limit on the number of members.
 /// * [isForum]: True, if the supergroup is a forum with topics.
-/// * [isDirectMessagesGroup]: True, if the supergroup is a direct message group for a channel chat.
+/// * [isDirectMessagesGroup]: True, if the supergroup is a direct messages group for a channel chat.
 /// * [isAdministeredDirectMessagesGroup]: True, if the supergroup is a direct messages group for a channel chat that is administered by the current user.
-/// * [verificationStatus]: Information about verification status of the supergroup or channel; may be null if none *(optional)*.
-/// * [hasDirectMessagesGroup]: True, if the channel has direct messages group.
-/// * [hasForumTabs]: True, if the supergroup is a forum, which topics are shown in the same way as in channel direct messages groups.
+/// * [verificationStatus]: Information about the verification status of the supergroup or channel; may be null if none *(optional)*.
+/// * [hasDirectMessagesGroup]: True, if the channel has a direct messages group.
+/// * [hasForumTabs]: True, if the supergroup is a forum whose topics are shown in the same way as in channel direct messages groups.
+/// * [hasForumSidebar]: True, if the supergroup is a forum whose topics are shown in a sidebar. If true, then has_forum_tabs is false.
 /// * [restrictionInfo]: Information about the restrictions that must be applied to the corresponding supergroup or channel chat; may be null if none *(optional)*.
 /// * [paidMessageStarCount]: Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message.
 /// * [activeStoryState]: State of active stories of the supergroup or channel; may be null if there are no active stories *(optional)*.
@@ -42,20 +44,22 @@ final class Supergroup extends TdObject {
   /// * [boostLevel]: Approximate boost level for the chat.
   /// * [hasAutomaticTranslation]: True, if automatic translation of messages is enabled in the channel.
   /// * [hasLinkedChat]: True, if the channel has a discussion group, or the supergroup is the designated discussion group for a channel.
-  /// * [hasLocation]: True, if the supergroup is connected to a location, i.e. the supergroup is a location-based supergroup.
-  /// * [signMessages]: True, if messages sent to the channel contains name of the sender. This field is only applicable to channels.
+  /// * [hasLocation]: True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup.
+  /// * [signMessages]: True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels.
   /// * [showMessageSender]: True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
+  /// * [isHiddenFromChatLists]: True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
   /// * [joinToSendMessages]: True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
   /// * [joinByRequest]: True, if all users directly joining the supergroup need to be approved by supergroup administrators.
   /// * [isSlowModeEnabled]: True, if the slow mode is enabled in the supergroup.
   /// * [isChannel]: True, if the supergroup is a channel, which can have an unlimited number of subscribers, but only administrators can post there and see the list of subscribers.
-  /// * [isBroadcastGroup]: True, if the supergroup is a broadcast group, i.e. only administrators can send messages and there is no limit on the number of members.
+  /// * [isBroadcastGroup]: True, if the supergroup is a broadcast group, i.e., only administrators can send messages and there is no limit on the number of members.
   /// * [isForum]: True, if the supergroup is a forum with topics.
-  /// * [isDirectMessagesGroup]: True, if the supergroup is a direct message group for a channel chat.
+  /// * [isDirectMessagesGroup]: True, if the supergroup is a direct messages group for a channel chat.
   /// * [isAdministeredDirectMessagesGroup]: True, if the supergroup is a direct messages group for a channel chat that is administered by the current user.
-  /// * [verificationStatus]: Information about verification status of the supergroup or channel; may be null if none *(optional)*.
-  /// * [hasDirectMessagesGroup]: True, if the channel has direct messages group.
-  /// * [hasForumTabs]: True, if the supergroup is a forum, which topics are shown in the same way as in channel direct messages groups.
+  /// * [verificationStatus]: Information about the verification status of the supergroup or channel; may be null if none *(optional)*.
+  /// * [hasDirectMessagesGroup]: True, if the channel has a direct messages group.
+  /// * [hasForumTabs]: True, if the supergroup is a forum whose topics are shown in the same way as in channel direct messages groups.
+  /// * [hasForumSidebar]: True, if the supergroup is a forum whose topics are shown in a sidebar. If true, then has_forum_tabs is false.
   /// * [restrictionInfo]: Information about the restrictions that must be applied to the corresponding supergroup or channel chat; may be null if none *(optional)*.
   /// * [paidMessageStarCount]: Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message.
   /// * [activeStoryState]: State of active stories of the supergroup or channel; may be null if there are no active stories *(optional)*.
@@ -71,6 +75,7 @@ final class Supergroup extends TdObject {
     required this.hasLocation,
     required this.signMessages,
     required this.showMessageSender,
+    required this.isHiddenFromChatLists,
     required this.joinToSendMessages,
     required this.joinByRequest,
     required this.isSlowModeEnabled,
@@ -82,6 +87,7 @@ final class Supergroup extends TdObject {
     this.verificationStatus,
     required this.hasDirectMessagesGroup,
     required this.hasForumTabs,
+    required this.hasForumSidebar,
     this.restrictionInfo,
     required this.paidMessageStarCount,
     this.activeStoryState,
@@ -113,14 +119,17 @@ final class Supergroup extends TdObject {
   /// True, if the channel has a discussion group, or the supergroup is the designated discussion group for a channel
   final bool hasLinkedChat;
 
-  /// True, if the supergroup is connected to a location, i.e. the supergroup is a location-based supergroup
+  /// True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup
   final bool hasLocation;
 
-  /// True, if messages sent to the channel contains name of the sender. This field is only applicable to channels
+  /// True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels
   final bool signMessages;
 
   /// True, if messages sent to the channel have information about the sender user. This field is only applicable to channels
   final bool showMessageSender;
+
+  /// True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels
+  final bool isHiddenFromChatLists;
 
   /// True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups
   final bool joinToSendMessages;
@@ -134,26 +143,29 @@ final class Supergroup extends TdObject {
   /// True, if the supergroup is a channel, which can have an unlimited number of subscribers, but only administrators can post there and see the list of subscribers
   final bool isChannel;
 
-  /// True, if the supergroup is a broadcast group, i.e. only administrators can send messages and there is no limit on the number of members
+  /// True, if the supergroup is a broadcast group, i.e., only administrators can send messages and there is no limit on the number of members
   final bool isBroadcastGroup;
 
   /// True, if the supergroup is a forum with topics
   final bool isForum;
 
-  /// True, if the supergroup is a direct message group for a channel chat
+  /// True, if the supergroup is a direct messages group for a channel chat
   final bool isDirectMessagesGroup;
 
   /// True, if the supergroup is a direct messages group for a channel chat that is administered by the current user
   final bool isAdministeredDirectMessagesGroup;
 
-  /// Information about verification status of the supergroup or channel; may be null if none
+  /// Information about the verification status of the supergroup or channel; may be null if none
   final VerificationStatus? verificationStatus;
 
-  /// True, if the channel has direct messages group
+  /// True, if the channel has a direct messages group
   final bool hasDirectMessagesGroup;
 
-  /// True, if the supergroup is a forum, which topics are shown in the same way as in channel direct messages groups
+  /// True, if the supergroup is a forum whose topics are shown in the same way as in channel direct messages groups
   final bool hasForumTabs;
+
+  /// True, if the supergroup is a forum whose topics are shown in a sidebar. If true, then has_forum_tabs is false
+  final bool hasForumSidebar;
 
   /// Information about the restrictions that must be applied to the corresponding supergroup or channel chat; may be null if none
   final RestrictionInfo? restrictionInfo;
@@ -187,6 +199,7 @@ final class Supergroup extends TdObject {
         hasLocation: json['has_location'],
         signMessages: json['sign_messages'],
         showMessageSender: json['show_message_sender'],
+        isHiddenFromChatLists: json['is_hidden_from_chat_lists'],
         joinToSendMessages: json['join_to_send_messages'],
         joinByRequest: json['join_by_request'],
         isSlowModeEnabled: json['is_slow_mode_enabled'],
@@ -201,6 +214,7 @@ final class Supergroup extends TdObject {
             : VerificationStatus.fromJson(json['verification_status']),
         hasDirectMessagesGroup: json['has_direct_messages_group'],
         hasForumTabs: json['has_forum_tabs'],
+        hasForumSidebar: json['has_forum_sidebar'],
         restrictionInfo: json['restriction_info'] == null
             ? null
             : RestrictionInfo.fromJson(json['restriction_info']),
@@ -228,6 +242,7 @@ final class Supergroup extends TdObject {
       "has_location": hasLocation,
       "sign_messages": signMessages,
       "show_message_sender": showMessageSender,
+      "is_hidden_from_chat_lists": isHiddenFromChatLists,
       "join_to_send_messages": joinToSendMessages,
       "join_by_request": joinByRequest,
       "is_slow_mode_enabled": isSlowModeEnabled,
@@ -240,6 +255,7 @@ final class Supergroup extends TdObject {
       "verification_status": verificationStatus?.toJson(),
       "has_direct_messages_group": hasDirectMessagesGroup,
       "has_forum_tabs": hasForumTabs,
+      "has_forum_sidebar": hasForumSidebar,
       "restriction_info": restrictionInfo?.toJson(),
       "paid_message_star_count": paidMessageStarCount,
       "active_story_state": activeStoryState?.toJson(),
@@ -257,20 +273,22 @@ final class Supergroup extends TdObject {
   /// * [boost_level]: Approximate boost level for the chat
   /// * [has_automatic_translation]: True, if automatic translation of messages is enabled in the channel
   /// * [has_linked_chat]: True, if the channel has a discussion group, or the supergroup is the designated discussion group for a channel
-  /// * [has_location]: True, if the supergroup is connected to a location, i.e. the supergroup is a location-based supergroup
-  /// * [sign_messages]: True, if messages sent to the channel contains name of the sender. This field is only applicable to channels
+  /// * [has_location]: True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup
+  /// * [sign_messages]: True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels
   /// * [show_message_sender]: True, if messages sent to the channel have information about the sender user. This field is only applicable to channels
+  /// * [is_hidden_from_chat_lists]: True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels
   /// * [join_to_send_messages]: True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups
   /// * [join_by_request]: True, if all users directly joining the supergroup need to be approved by supergroup administrators
   /// * [is_slow_mode_enabled]: True, if the slow mode is enabled in the supergroup
   /// * [is_channel]: True, if the supergroup is a channel, which can have an unlimited number of subscribers, but only administrators can post there and see the list of subscribers
-  /// * [is_broadcast_group]: True, if the supergroup is a broadcast group, i.e. only administrators can send messages and there is no limit on the number of members
+  /// * [is_broadcast_group]: True, if the supergroup is a broadcast group, i.e., only administrators can send messages and there is no limit on the number of members
   /// * [is_forum]: True, if the supergroup is a forum with topics
-  /// * [is_direct_messages_group]: True, if the supergroup is a direct message group for a channel chat
+  /// * [is_direct_messages_group]: True, if the supergroup is a direct messages group for a channel chat
   /// * [is_administered_direct_messages_group]: True, if the supergroup is a direct messages group for a channel chat that is administered by the current user
-  /// * [verification_status]: Information about verification status of the supergroup or channel; may be null if none
-  /// * [has_direct_messages_group]: True, if the channel has direct messages group
-  /// * [has_forum_tabs]: True, if the supergroup is a forum, which topics are shown in the same way as in channel direct messages groups
+  /// * [verification_status]: Information about the verification status of the supergroup or channel; may be null if none
+  /// * [has_direct_messages_group]: True, if the channel has a direct messages group
+  /// * [has_forum_tabs]: True, if the supergroup is a forum whose topics are shown in the same way as in channel direct messages groups
+  /// * [has_forum_sidebar]: True, if the supergroup is a forum whose topics are shown in a sidebar. If true, then has_forum_tabs is false
   /// * [restriction_info]: Information about the restrictions that must be applied to the corresponding supergroup or channel chat; may be null if none
   /// * [paid_message_star_count]: Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message
   /// * [active_story_state]: State of active stories of the supergroup or channel; may be null if there are no active stories
@@ -286,6 +304,7 @@ final class Supergroup extends TdObject {
     bool? hasLocation,
     bool? signMessages,
     bool? showMessageSender,
+    bool? isHiddenFromChatLists,
     bool? joinToSendMessages,
     bool? joinByRequest,
     bool? isSlowModeEnabled,
@@ -297,6 +316,7 @@ final class Supergroup extends TdObject {
     VerificationStatus? verificationStatus,
     bool? hasDirectMessagesGroup,
     bool? hasForumTabs,
+    bool? hasForumSidebar,
     RestrictionInfo? restrictionInfo,
     int? paidMessageStarCount,
     ActiveStoryState? activeStoryState,
@@ -316,6 +336,8 @@ final class Supergroup extends TdObject {
         hasLocation: hasLocation ?? this.hasLocation,
         signMessages: signMessages ?? this.signMessages,
         showMessageSender: showMessageSender ?? this.showMessageSender,
+        isHiddenFromChatLists:
+            isHiddenFromChatLists ?? this.isHiddenFromChatLists,
         joinToSendMessages: joinToSendMessages ?? this.joinToSendMessages,
         joinByRequest: joinByRequest ?? this.joinByRequest,
         isSlowModeEnabled: isSlowModeEnabled ?? this.isSlowModeEnabled,
@@ -330,6 +352,7 @@ final class Supergroup extends TdObject {
         hasDirectMessagesGroup:
             hasDirectMessagesGroup ?? this.hasDirectMessagesGroup,
         hasForumTabs: hasForumTabs ?? this.hasForumTabs,
+        hasForumSidebar: hasForumSidebar ?? this.hasForumSidebar,
         restrictionInfo: restrictionInfo ?? this.restrictionInfo,
         paidMessageStarCount: paidMessageStarCount ?? this.paidMessageStarCount,
         activeStoryState: activeStoryState ?? this.activeStoryState,

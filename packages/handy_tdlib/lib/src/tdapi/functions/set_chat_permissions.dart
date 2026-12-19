@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **SetChatPermissions** *(setChatPermissions)* - TDLib function
 ///
-/// Changes the chat members permissions. Supported only for basic groups and supergroups. Requires can_restrict_members administrator right.
+/// Changes the chat members' permissions. Supported only for basic groups and supergroups. Requires can_restrict_members administrator right.
 ///
 /// * [chatId]: Chat identifier.
-/// * [permissions]: New non-administrator members permissions in the chat.
+/// * [permissions]: New non-administrator members' permissions in the chat.
 ///
 /// [Ok] is returned on completion.
 final class SetChatPermissions extends TdFunction {
   /// **SetChatPermissions** *(setChatPermissions)* - TDLib function
   ///
-  /// Changes the chat members permissions. Supported only for basic groups and supergroups. Requires can_restrict_members administrator right.
+  /// Changes the chat members' permissions. Supported only for basic groups and supergroups. Requires can_restrict_members administrator right.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [permissions]: New non-administrator members permissions in the chat.
+  /// * [permissions]: New non-administrator members' permissions in the chat.
   ///
   /// [Ok] is returned on completion.
   const SetChatPermissions({
@@ -25,7 +25,7 @@ final class SetChatPermissions extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// New non-administrator members permissions in the chat
+  /// New non-administrator members' permissions in the chat
   final ChatPermissions permissions;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetChatPermissions extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [permissions]: New non-administrator members permissions in the chat
+  /// * [permissions]: New non-administrator members' permissions in the chat
   SetChatPermissions copyWith({
     int? chatId,
     ChatPermissions? permissions,

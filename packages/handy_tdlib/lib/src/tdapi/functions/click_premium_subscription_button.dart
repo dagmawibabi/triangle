@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ClickPremiumSubscriptionButton** *(clickPremiumSubscriptionButton)* - TDLib function
 ///
-/// Informs TDLib that the user clicked Premium subscription button on the Premium features screen.
+/// Informs TDLib that the user clicked the Premium subscription button on the Premium features screen.
 ///
 /// [Ok] is returned on completion.
 final class ClickPremiumSubscriptionButton extends TdFunction {
   /// **ClickPremiumSubscriptionButton** *(clickPremiumSubscriptionButton)* - TDLib function
   ///
-  /// Informs TDLib that the user clicked Premium subscription button on the Premium features screen.
+  /// Informs TDLib that the user clicked the Premium subscription button on the Premium features screen.
   ///
   /// [Ok] is returned on completion.
   const ClickPremiumSubscriptionButton();

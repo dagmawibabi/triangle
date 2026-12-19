@@ -12,6 +12,8 @@ part 'objects/email_address_authentication.dart';
 part 'objects/email_address_reset_state.dart';
 part 'objects/text_entity.dart';
 part 'objects/text_entities.dart';
+part 'objects/text_range.dart';
+part 'objects/text_ranges.dart';
 part 'objects/formatted_text.dart';
 part 'objects/rich_message.dart';
 part 'objects/input_rich_message_media.dart';
@@ -22,6 +24,7 @@ part 'objects/diff_text.dart';
 part 'objects/fixed_text.dart';
 part 'objects/text_composition_style_example.dart';
 part 'objects/text_composition_style.dart';
+part 'objects/text_composition_parameters.dart';
 part 'objects/terms_of_service.dart';
 part 'objects/passkey.dart';
 part 'objects/passkeys.dart';
@@ -85,6 +88,8 @@ part 'objects/bot_command.dart';
 part 'objects/bot_commands.dart';
 part 'objects/bot_menu_button.dart';
 part 'objects/bot_access_settings.dart';
+part 'objects/bot_callback_query_mode.dart';
+part 'objects/bot_setting.dart';
 part 'objects/bot_verification_parameters.dart';
 part 'objects/bot_verification.dart';
 part 'objects/verification_status.dart';
@@ -126,6 +131,7 @@ part 'objects/web_app_open_parameters.dart';
 part 'objects/area_position.dart';
 part 'objects/gift_resale_price.dart';
 part 'objects/gift_purchase_offer_state.dart';
+part 'objects/gift_on_chain_purchase_offer_state.dart';
 part 'objects/suggested_post_price.dart';
 part 'objects/suggested_post_state.dart';
 part 'objects/suggested_post_info.dart';
@@ -179,6 +185,10 @@ part 'objects/gift.dart';
 part 'objects/upgraded_gift.dart';
 part 'objects/upgraded_gift_value_info.dart';
 part 'objects/upgraded_gift_deposit_info.dart';
+part 'objects/ton_smart_contract_initial_state.dart';
+part 'objects/ton_wallet_message.dart';
+part 'objects/gift_on_chain_purchase_offer_transaction.dart';
+part 'objects/gift_on_chain_sale_transaction.dart';
 part 'objects/upgrade_gift_result.dart';
 part 'objects/craft_gift_result.dart';
 part 'objects/available_gift.dart';
@@ -239,6 +249,8 @@ part 'objects/ton_nft.dart';
 part 'objects/ton_nfts.dart';
 part 'objects/ton_wallet_card_sticker.dart';
 part 'objects/ton_wallet_card.dart';
+part 'objects/ton_wallet_staking_info.dart';
+part 'objects/ton_wallet_staking_transaction.dart';
 part 'objects/input_ton_wallet_card_sticker.dart';
 part 'objects/upgraded_gift_collection_names.dart';
 part 'objects/ton_wallet_transaction_state.dart';
@@ -266,6 +278,11 @@ part 'objects/link_preview_options.dart';
 part 'objects/accent_color.dart';
 part 'objects/profile_accent_colors.dart';
 part 'objects/profile_accent_color.dart';
+part 'objects/notification_settings_scope.dart';
+part 'objects/chat_notification_settings.dart';
+part 'objects/scope_notification_settings.dart';
+part 'objects/reaction_notification_source.dart';
+part 'objects/reaction_notification_settings.dart';
 part 'objects/community_id.dart';
 part 'objects/community_permissions.dart';
 part 'objects/community_administrator_rights.dart';
@@ -273,6 +290,14 @@ part 'objects/community_member_status.dart';
 part 'objects/community.dart';
 part 'objects/community_chat.dart';
 part 'objects/community_full_info.dart';
+part 'objects/communities.dart';
+part 'objects/community_add_chat_request.dart';
+part 'objects/community_add_chat_requests.dart';
+part 'objects/community_member_chats.dart';
+part 'objects/community_administrator.dart';
+part 'objects/community_administrators.dart';
+part 'objects/community_banned_member.dart';
+part 'objects/community_banned_members.dart';
 part 'objects/user_rating.dart';
 part 'objects/restriction_info.dart';
 part 'objects/emoji_status_type.dart';
@@ -281,6 +306,7 @@ part 'objects/emoji_statuses.dart';
 part 'objects/emoji_status_custom_emojis.dart';
 part 'objects/usernames.dart';
 part 'objects/user.dart';
+part 'objects/bot_profile_widget.dart';
 part 'objects/bot_info.dart';
 part 'objects/user_full_info.dart';
 part 'objects/users.dart';
@@ -354,12 +380,21 @@ part 'objects/message_position.dart';
 part 'objects/message_positions.dart';
 part 'objects/message_calendar_day.dart';
 part 'objects/message_calendar.dart';
+part 'objects/chat_message_counts.dart';
+part 'objects/newsfeed_position.dart';
+part 'objects/newsfeed_item.dart';
+part 'objects/newsfeed_recommendations.dart';
+part 'objects/newsfeed_recommendation.dart';
+part 'objects/newsfeed_interest_category.dart';
+part 'objects/newsfeed_interest_categories.dart';
+part 'objects/newsfeed_action.dart';
 part 'objects/business_message.dart';
 part 'objects/business_messages.dart';
 part 'objects/message_source.dart';
 part 'objects/advertisement_sponsor.dart';
 part 'objects/sponsored_message.dart';
 part 'objects/sponsored_messages.dart';
+part 'objects/newsfeed_sponsored_messages.dart';
 part 'objects/sponsored_chat.dart';
 part 'objects/sponsored_chats.dart';
 part 'objects/video_message_advertisement.dart';
@@ -369,11 +404,6 @@ part 'objects/report_sponsored_result.dart';
 part 'objects/file_download.dart';
 part 'objects/downloaded_file_counts.dart';
 part 'objects/found_file_downloads.dart';
-part 'objects/notification_settings_scope.dart';
-part 'objects/chat_notification_settings.dart';
-part 'objects/scope_notification_settings.dart';
-part 'objects/reaction_notification_source.dart';
-part 'objects/reaction_notification_settings.dart';
 part 'objects/draft_message_content.dart';
 part 'objects/draft_message.dart';
 part 'objects/chat_type.dart';
@@ -582,6 +612,7 @@ part 'objects/call_discard_reason.dart';
 part 'objects/call_protocol.dart';
 part 'objects/call_server_type.dart';
 part 'objects/call_server.dart';
+part 'objects/call_packet_recovery_model.dart';
 part 'objects/call_id.dart';
 part 'objects/group_call_id.dart';
 part 'objects/input_call.dart';
@@ -618,6 +649,9 @@ part 'objects/dice_stickers.dart';
 part 'objects/imported_contact.dart';
 part 'objects/imported_contacts.dart';
 part 'objects/speech_recognition_result.dart';
+part 'objects/speech_recognition_languages.dart';
+part 'objects/speech_recognition_model.dart';
+part 'objects/speech_recognition_models.dart';
 part 'objects/business_connection.dart';
 part 'objects/attachment_menu_bot_color.dart';
 part 'objects/attachment_menu_bot.dart';
@@ -636,6 +670,10 @@ part 'objects/prepared_inline_message_id.dart';
 part 'objects/prepared_inline_message.dart';
 part 'objects/callback_query_payload.dart';
 part 'objects/callback_query_answer.dart';
+part 'objects/widget_query_wallet.dart';
+part 'objects/widget_query_type.dart';
+part 'objects/widget_query_answer.dart';
+part 'objects/widget_public_data.dart';
 part 'objects/custom_request_result.dart';
 part 'objects/game_high_score.dart';
 part 'objects/game_high_scores.dart';
@@ -896,6 +934,7 @@ part 'functions/check_created_public_chats_limit.dart';
 part 'functions/get_suitable_discussion_chats.dart';
 part 'functions/get_inactive_supergroup_chats.dart';
 part 'functions/get_suitable_personal_chats.dart';
+part 'functions/get_suitable_community_chats.dart';
 part 'functions/load_direct_messages_chat_topics.dart';
 part 'functions/get_direct_messages_chat_topic.dart';
 part 'functions/get_direct_messages_chat_topic_history.dart';
@@ -915,13 +954,34 @@ part 'functions/delete_saved_messages_topic_messages_by_date.dart';
 part 'functions/toggle_saved_messages_topic_is_pinned.dart';
 part 'functions/set_pinned_saved_messages_topics.dart';
 part 'functions/get_community_full_info.dart';
+part 'functions/get_joined_communities.dart';
 part 'functions/create_community.dart';
 part 'functions/set_community_name.dart';
 part 'functions/set_community_photo.dart';
 part 'functions/set_community_permissions.dart';
+part 'functions/set_community_notification_settings.dart';
+part 'functions/add_community_chat.dart';
+part 'functions/remove_community_chat.dart';
+part 'functions/get_community_add_chat_requests.dart';
+part 'functions/process_community_add_chat_request.dart';
+part 'functions/process_community_add_chat_requests.dart';
+part 'functions/toggle_community_are_chats_collapsed.dart';
+part 'functions/toggle_community_member_is_banned.dart';
+part 'functions/set_community_member_administrator_rights.dart';
+part 'functions/get_community_member_chats.dart';
+part 'functions/get_community_administrators.dart';
+part 'functions/get_community_banned_members.dart';
 part 'functions/delete_community.dart';
 part 'functions/get_groups_in_common.dart';
 part 'functions/get_chat_history.dart';
+part 'functions/get_newsfeed.dart';
+part 'functions/read_newsfeed.dart';
+part 'functions/get_recommended_newsfeed.dart';
+part 'functions/search_recommended_newsfeed.dart';
+part 'functions/get_newsfeed_interest_categories.dart';
+part 'functions/set_newsfeed_interest_categories.dart';
+part 'functions/set_newsfeed_message_interest.dart';
+part 'functions/send_newsfeed_event.dart';
 part 'functions/get_message_thread_history.dart';
 part 'functions/delete_chat_history.dart';
 part 'functions/delete_chat.dart';
@@ -946,6 +1006,7 @@ part 'functions/get_chat_message_by_date.dart';
 part 'functions/get_chat_sparse_message_positions.dart';
 part 'functions/get_chat_message_calendar.dart';
 part 'functions/get_chat_message_count.dart';
+part 'functions/get_chat_message_counts.dart';
 part 'functions/get_chat_message_position.dart';
 part 'functions/get_chat_scheduled_messages.dart';
 part 'functions/get_chat_sponsored_messages.dart';
@@ -959,6 +1020,10 @@ part 'functions/get_video_message_advertisements.dart';
 part 'functions/view_video_message_advertisement.dart';
 part 'functions/click_video_message_advertisement.dart';
 part 'functions/report_video_message_advertisement.dart';
+part 'functions/get_newsfeed_sponsored_messages.dart';
+part 'functions/view_newsfeed_sponsored_message.dart';
+part 'functions/click_newsfeed_sponsored_message.dart';
+part 'functions/report_newsfeed_sponsored_message.dart';
 part 'functions/remove_notification.dart';
 part 'functions/remove_notification_group.dart';
 part 'functions/get_message_link.dart';
@@ -981,8 +1046,13 @@ part 'functions/compose_rich_message_with_ai.dart';
 part 'functions/create_rich_message_with_ai.dart';
 part 'functions/fix_text_with_ai.dart';
 part 'functions/fix_rich_message_with_ai.dart';
+part 'functions/fix_recognized_text_with_ai.dart';
+part 'functions/fix_recognized_rich_message_with_ai.dart';
 part 'functions/recognize_speech.dart';
 part 'functions/rate_speech_recognition.dart';
+part 'functions/recognize_speech_in_file.dart';
+part 'functions/get_speech_recognition_languages.dart';
+part 'functions/get_speech_recognition_models.dart';
 part 'functions/get_chat_available_message_senders.dart';
 part 'functions/set_chat_message_sender.dart';
 part 'functions/send_message.dart';
@@ -1004,11 +1074,16 @@ part 'functions/edit_message_checklist.dart';
 part 'functions/edit_message_media.dart';
 part 'functions/edit_message_caption.dart';
 part 'functions/edit_message_reply_markup.dart';
+part 'functions/edit_message_widget_data.dart';
 part 'functions/edit_inline_message_text.dart';
 part 'functions/edit_inline_message_live_location.dart';
 part 'functions/edit_inline_message_media.dart';
 part 'functions/edit_inline_message_caption.dart';
 part 'functions/edit_inline_message_reply_markup.dart';
+part 'functions/edit_inline_message_widget_data.dart';
+part 'functions/edit_widget_data.dart';
+part 'functions/edit_bot_profile_widget_data.dart';
+part 'functions/edit_bot_profile_widget_chat_data.dart';
 part 'functions/edit_ephemeral_message.dart';
 part 'functions/edit_ephemeral_message_caption.dart';
 part 'functions/reply_to_callback_query_with_ephemeral_message.dart';
@@ -1060,6 +1135,7 @@ part 'functions/get_forum_topic.dart';
 part 'functions/get_forum_topic_history.dart';
 part 'functions/get_forum_topic_link.dart';
 part 'functions/get_forum_topics.dart';
+part 'functions/get_forum_topic_popular_icons.dart';
 part 'functions/set_forum_topic_notification_settings.dart';
 part 'functions/toggle_forum_topic_is_closed.dart';
 part 'functions/toggle_general_forum_topic_is_hidden.dart';
@@ -1095,6 +1171,7 @@ part 'functions/set_saved_messages_tag_label.dart';
 part 'functions/get_message_effect.dart';
 part 'functions/search_quote.dart';
 part 'functions/get_text_entities.dart';
+part 'functions/get_text_emoji_ranges.dart';
 part 'functions/parse_text_entities.dart';
 part 'functions/parse_markdown.dart';
 part 'functions/get_markdown_text.dart';
@@ -1143,6 +1220,11 @@ part 'functions/check_web_app_file_download.dart';
 part 'functions/answer_chat_join_request_query.dart';
 part 'functions/get_callback_query_answer.dart';
 part 'functions/answer_callback_query.dart';
+part 'functions/answer_widget_query.dart';
+part 'functions/get_widget_query_answer.dart';
+part 'functions/get_widget_public_data.dart';
+part 'functions/get_bot_profile_widget_query_answer.dart';
+part 'functions/get_bot_profile_widget_public_data.dart';
 part 'functions/answer_shipping_query.dart';
 part 'functions/answer_pre_checkout_query.dart';
 part 'functions/set_game_score.dart';
@@ -1216,6 +1298,7 @@ part 'functions/delete_chat_background.dart';
 part 'functions/get_gift_chat_themes.dart';
 part 'functions/set_chat_theme.dart';
 part 'functions/set_chat_draft_message.dart';
+part 'functions/set_chat_text_composition_parameters.dart';
 part 'functions/set_chat_notification_settings.dart';
 part 'functions/toggle_chat_has_protected_content.dart';
 part 'functions/process_chat_has_protected_content_disable_request.dart';
@@ -1235,6 +1318,7 @@ part 'functions/unpin_chat_message.dart';
 part 'functions/unpin_all_chat_messages.dart';
 part 'functions/join_chat.dart';
 part 'functions/leave_chat.dart';
+part 'functions/toggle_chat_is_hidden_from_chat_lists.dart';
 part 'functions/add_chat_member.dart';
 part 'functions/add_chat_members.dart';
 part 'functions/set_chat_member_status.dart';
@@ -1268,6 +1352,7 @@ part 'functions/post_story.dart';
 part 'functions/start_live_story.dart';
 part 'functions/edit_story.dart';
 part 'functions/edit_story_cover.dart';
+part 'functions/edit_story_music.dart';
 part 'functions/set_story_privacy_settings.dart';
 part 'functions/toggle_story_is_posted_to_chat_page.dart';
 part 'functions/delete_story.dart';
@@ -1363,6 +1448,7 @@ part 'functions/discard_call.dart';
 part 'functions/send_call_rating.dart';
 part 'functions/send_call_debug_information.dart';
 part 'functions/send_call_log.dart';
+part 'functions/get_call_packet_recovery_model.dart';
 part 'functions/get_video_chat_available_participants.dart';
 part 'functions/set_video_chat_default_participant.dart';
 part 'functions/create_video_chat.dart';
@@ -1549,6 +1635,8 @@ part 'functions/create_bot.dart';
 part 'functions/get_managed_bot_token.dart';
 part 'functions/get_managed_bot_access_settings.dart';
 part 'functions/set_managed_bot_access_settings.dart';
+part 'functions/invite_users_to_bot.dart';
+part 'functions/set_bot_settings.dart';
 part 'functions/set_bot_name.dart';
 part 'functions/get_bot_name.dart';
 part 'functions/set_bot_profile_photo.dart';
@@ -1628,13 +1716,20 @@ part 'functions/drop_gift_original_details.dart';
 part 'functions/send_resold_gift.dart';
 part 'functions/send_gift_purchase_offer.dart';
 part 'functions/process_gift_purchase_offer.dart';
+part 'functions/send_gift_on_chain_purchase_offer.dart';
+part 'functions/cancel_gift_on_chain_purchase_offer.dart';
+part 'functions/accept_gift_on_chain_purchase_offer.dart';
+part 'functions/decline_gift_on_chain_purchase_offer.dart';
+part 'functions/get_gift_on_chain_purchase_transaction.dart';
+part 'functions/get_gift_on_chain_listing_transaction.dart';
+part 'functions/get_gift_on_chain_delisting_transaction.dart';
 part 'functions/get_received_gifts.dart';
 part 'functions/get_received_gift.dart';
 part 'functions/get_gifts_for_crafting.dart';
 part 'functions/get_upgraded_gift.dart';
 part 'functions/get_upgraded_gift_value_info.dart';
-part 'functions/get_upgraded_gift_withdrawal_url.dart';
-part 'functions/withdraw_upgraded_gift.dart';
+part 'functions/get_gift_minting_url.dart';
+part 'functions/mint_gift.dart';
 part 'functions/get_upgraded_gift_deposit_info.dart';
 part 'functions/display_upgraded_gift.dart';
 part 'functions/get_upgraded_gifts_promotional_animation.dart';
@@ -1691,6 +1786,7 @@ part 'functions/delete_account.dart';
 part 'functions/set_default_message_auto_delete_time.dart';
 part 'functions/get_default_message_auto_delete_time.dart';
 part 'functions/remove_chat_action_bar.dart';
+part 'functions/mark_chat_as_not_spam.dart';
 part 'functions/report_chat.dart';
 part 'functions/report_chat_photo.dart';
 part 'functions/report_message_reactions.dart';
@@ -1713,12 +1809,16 @@ part 'functions/enable_ton_wallet_backup.dart';
 part 'functions/disable_ton_wallet_backup.dart';
 part 'functions/disable_ton_wallet_backup_with_proof.dart';
 part 'functions/send_ton_wallet_transfer.dart';
+part 'functions/send_ton_wallet_transaction.dart';
 part 'functions/delete_ton_wallet.dart';
 part 'functions/replace_ton_wallet.dart';
 part 'functions/get_currency_exchange_rates.dart';
 part 'functions/get_ton_wallet_nfts.dart';
 part 'functions/get_ton_wallet_card_background_gift_collection_names.dart';
 part 'functions/set_ton_wallet_card_stickers.dart';
+part 'functions/get_ton_wallet_staking_info.dart';
+part 'functions/get_ton_wallet_stake_transaction.dart';
+part 'functions/get_ton_wallet_unstake_transaction.dart';
 part 'functions/get_ton_connect_sessions.dart';
 part 'functions/create_ton_connect_session.dart';
 part 'functions/set_ton_connect_session_wallet_client_id.dart';
@@ -1742,6 +1842,7 @@ part 'functions/get_star_withdrawal_url.dart';
 part 'functions/get_star_ad_account_url.dart';
 part 'functions/get_gram_revenue_statistics.dart';
 part 'functions/get_gram_withdrawal_url.dart';
+part 'functions/withdraw_grams.dart';
 part 'functions/get_chat_statistics.dart';
 part 'functions/get_message_statistics.dart';
 part 'functions/get_message_public_forwards.dart';
@@ -1923,6 +2024,10 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return TextEntity.fromJson(parsed);
     case 'textEntities':
       return TextEntities.fromJson(parsed);
+    case 'textRange':
+      return TextRange.fromJson(parsed);
+    case 'textRanges':
+      return TextRanges.fromJson(parsed);
     case 'formattedText':
       return FormattedText.fromJson(parsed);
     case 'richMessage':
@@ -1947,6 +2052,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return TextCompositionStyleExample.fromJson(parsed);
     case 'textCompositionStyle':
       return TextCompositionStyle.fromJson(parsed);
+    case 'textCompositionParameters':
+      return TextCompositionParameters.fromJson(parsed);
     case 'termsOfService':
       return TermsOfService.fromJson(parsed);
     case 'passkey':
@@ -2169,6 +2276,42 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return BotMenuButton.fromJson(parsed);
     case 'botAccessSettings':
       return BotAccessSettings.fromJson(parsed);
+    case 'botCallbackQueryModeDefault':
+      return BotCallbackQueryModeDefault.fromJson(parsed);
+    case 'botCallbackQueryModeAuto':
+      return BotCallbackQueryModeAuto.fromJson(parsed);
+    case 'botCallbackQueryModeInline':
+      return BotCallbackQueryModeInline.fromJson(parsed);
+    case 'botSettingIsInline':
+      return BotSettingIsInline.fromJson(parsed);
+    case 'botSettingInlineQueryPlaceholder':
+      return BotSettingInlineQueryPlaceholder.fromJson(parsed);
+    case 'botSettingNeedLocation':
+      return BotSettingNeedLocation.fromJson(parsed);
+    case 'botSettingInlineFeedback':
+      return BotSettingInlineFeedback.fromJson(parsed);
+    case 'botSettingCanJoinGroups':
+      return BotSettingCanJoinGroups.fromJson(parsed);
+    case 'botSettingCanReadAllGroupMessages':
+      return BotSettingCanReadAllGroupMessages.fromJson(parsed);
+    case 'botSettingCanConnectToBusiness':
+      return BotSettingCanConnectToBusiness.fromJson(parsed);
+    case 'botSettingCanManageBots':
+      return BotSettingCanManageBots.fromJson(parsed);
+    case 'botSettingSupportsGuestQueries':
+      return BotSettingSupportsGuestQueries.fromJson(parsed);
+    case 'botSettingIsGuard':
+      return BotSettingIsGuard.fromJson(parsed);
+    case 'botSettingHasTopics':
+      return BotSettingHasTopics.fromJson(parsed);
+    case 'botSettingAllowsUsersToCreateTopics':
+      return BotSettingAllowsUsersToCreateTopics.fromJson(parsed);
+    case 'botSettingHasTopicSidebar':
+      return BotSettingHasTopicSidebar.fromJson(parsed);
+    case 'botSettingCanCommunicateWithBots':
+      return BotSettingCanCommunicateWithBots.fromJson(parsed);
+    case 'botSettingCallbackQueryMode':
+      return BotSettingCallbackQueryMode.fromJson(parsed);
     case 'botVerificationParameters':
       return BotVerificationParameters.fromJson(parsed);
     case 'botVerification':
@@ -2273,6 +2416,20 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return GiftPurchaseOfferStateAccepted.fromJson(parsed);
     case 'giftPurchaseOfferStateRejected':
       return GiftPurchaseOfferStateRejected.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStatePending':
+      return GiftOnChainPurchaseOfferStatePending.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStateSettled':
+      return GiftOnChainPurchaseOfferStateSettled.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStateAccepted':
+      return GiftOnChainPurchaseOfferStateAccepted.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStateCanceling':
+      return GiftOnChainPurchaseOfferStateCanceling.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStateDeclined':
+      return GiftOnChainPurchaseOfferStateDeclined.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStateCanceled':
+      return GiftOnChainPurchaseOfferStateCanceled.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferStateExpired':
+      return GiftOnChainPurchaseOfferStateExpired.fromJson(parsed);
     case 'suggestedPostPriceStar':
       return SuggestedPostPriceStar.fromJson(parsed);
     case 'suggestedPostPriceGram':
@@ -2389,6 +2546,10 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpgradedGiftOriginOffer.fromJson(parsed);
     case 'upgradedGiftOriginCraft':
       return UpgradedGiftOriginCraft.fromJson(parsed);
+    case 'upgradedGiftOriginOnChainResale':
+      return UpgradedGiftOriginOnChainResale.fromJson(parsed);
+    case 'upgradedGiftOriginOnChainOffer':
+      return UpgradedGiftOriginOnChainOffer.fromJson(parsed);
     case 'upgradedGiftAttributeRarityPerMille':
       return UpgradedGiftAttributeRarityPerMille.fromJson(parsed);
     case 'upgradedGiftAttributeRarityUncommon':
@@ -2419,6 +2580,16 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpgradedGiftValueInfo.fromJson(parsed);
     case 'upgradedGiftDepositInfo':
       return UpgradedGiftDepositInfo.fromJson(parsed);
+    case 'tonSmartContractInitialState':
+      return TonSmartContractInitialState.fromJson(parsed);
+    case 'tonWalletMessage':
+      return TonWalletMessage.fromJson(parsed);
+    case 'giftOnChainPurchaseOfferTransaction':
+      return GiftOnChainPurchaseOfferTransaction.fromJson(parsed);
+    case 'giftOnChainSaleTransactionFragment':
+      return GiftOnChainSaleTransactionFragment.fromJson(parsed);
+    case 'giftOnChainSaleTransactionFixedPrice':
+      return GiftOnChainSaleTransactionFixedPrice.fromJson(parsed);
     case 'upgradeGiftResult':
       return UpgradeGiftResult.fromJson(parsed);
     case 'craftGiftResultSuccess':
@@ -2669,6 +2840,10 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return TonWalletCardSticker.fromJson(parsed);
     case 'tonWalletCard':
       return TonWalletCard.fromJson(parsed);
+    case 'tonWalletStakingInfo':
+      return TonWalletStakingInfo.fromJson(parsed);
+    case 'tonWalletStakingTransaction':
+      return TonWalletStakingTransaction.fromJson(parsed);
     case 'inputTonWalletCardSticker':
       return InputTonWalletCardSticker.fromJson(parsed);
     case 'upgradedGiftCollectionNames':
@@ -2685,6 +2860,33 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return TonWalletTransactionTypeNftTransfer.fromJson(parsed);
     case 'tonWalletTransactionTypeTelegramGiftTransfer':
       return TonWalletTransactionTypeTelegramGiftTransfer.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftPurchase':
+      return TonWalletTransactionTypeTelegramGiftPurchase.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftSale':
+      return TonWalletTransactionTypeTelegramGiftSale.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftListing':
+      return TonWalletTransactionTypeTelegramGiftListing.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftDelisting':
+      return TonWalletTransactionTypeTelegramGiftDelisting.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftOfferCreation':
+      return TonWalletTransactionTypeTelegramGiftOfferCreation.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftOfferAcceptance':
+      return TonWalletTransactionTypeTelegramGiftOfferAcceptance.fromJson(
+          parsed);
+    case 'tonWalletTransactionTypeTelegramGiftOfferCancellation':
+      return TonWalletTransactionTypeTelegramGiftOfferCancellation.fromJson(
+          parsed);
+    case 'tonWalletTransactionTypeTelegramGiftOfferDecline':
+      return TonWalletTransactionTypeTelegramGiftOfferDecline.fromJson(parsed);
+    case 'tonWalletTransactionTypeTelegramGiftOfferExpiration':
+      return TonWalletTransactionTypeTelegramGiftOfferExpiration.fromJson(
+          parsed);
+    case 'tonWalletTransactionTypeStakingDeposit':
+      return TonWalletTransactionTypeStakingDeposit.fromJson(parsed);
+    case 'tonWalletTransactionTypeStakingWithdrawal':
+      return TonWalletTransactionTypeStakingWithdrawal.fromJson(parsed);
+    case 'tonWalletTransactionTypeStakingWithdrawalRequest':
+      return TonWalletTransactionTypeStakingWithdrawalRequest.fromJson(parsed);
     case 'tonWalletTransactionTypeKeyChange':
       return TonWalletTransactionTypeKeyChange.fromJson(parsed);
     case 'tonWalletTransaction':
@@ -2767,6 +2969,24 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return ProfileAccentColors.fromJson(parsed);
     case 'profileAccentColor':
       return ProfileAccentColor.fromJson(parsed);
+    case 'notificationSettingsScopePrivateChats':
+      return NotificationSettingsScopePrivateChats.fromJson(parsed);
+    case 'notificationSettingsScopeGroupChats':
+      return NotificationSettingsScopeGroupChats.fromJson(parsed);
+    case 'notificationSettingsScopeChannelChats':
+      return NotificationSettingsScopeChannelChats.fromJson(parsed);
+    case 'chatNotificationSettings':
+      return ChatNotificationSettings.fromJson(parsed);
+    case 'scopeNotificationSettings':
+      return ScopeNotificationSettings.fromJson(parsed);
+    case 'reactionNotificationSourceNone':
+      return ReactionNotificationSourceNone.fromJson(parsed);
+    case 'reactionNotificationSourceContacts':
+      return ReactionNotificationSourceContacts.fromJson(parsed);
+    case 'reactionNotificationSourceAll':
+      return ReactionNotificationSourceAll.fromJson(parsed);
+    case 'reactionNotificationSettings':
+      return ReactionNotificationSettings.fromJson(parsed);
     case 'communityId':
       return CommunityId.fromJson(parsed);
     case 'communityPermissions':
@@ -2789,6 +3009,22 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return CommunityChat.fromJson(parsed);
     case 'communityFullInfo':
       return CommunityFullInfo.fromJson(parsed);
+    case 'communities':
+      return Communities.fromJson(parsed);
+    case 'communityAddChatRequest':
+      return CommunityAddChatRequest.fromJson(parsed);
+    case 'communityAddChatRequests':
+      return CommunityAddChatRequests.fromJson(parsed);
+    case 'communityMemberChats':
+      return CommunityMemberChats.fromJson(parsed);
+    case 'communityAdministrator':
+      return CommunityAdministrator.fromJson(parsed);
+    case 'communityAdministrators':
+      return CommunityAdministrators.fromJson(parsed);
+    case 'communityBannedMember':
+      return CommunityBannedMember.fromJson(parsed);
+    case 'communityBannedMembers':
+      return CommunityBannedMembers.fromJson(parsed);
     case 'userRating':
       return UserRating.fromJson(parsed);
     case 'restrictionInfo':
@@ -2807,6 +3043,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return Usernames.fromJson(parsed);
     case 'user':
       return User.fromJson(parsed);
+    case 'botProfileWidget':
+      return BotProfileWidget.fromJson(parsed);
     case 'botInfo':
       return BotInfo.fromJson(parsed);
     case 'userFullInfo':
@@ -3049,6 +3287,40 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return MessageCalendarDay.fromJson(parsed);
     case 'messageCalendar':
       return MessageCalendar.fromJson(parsed);
+    case 'chatMessageCounts':
+      return ChatMessageCounts.fromJson(parsed);
+    case 'newsfeedPosition':
+      return NewsfeedPosition.fromJson(parsed);
+    case 'newsfeedItemMessage':
+      return NewsfeedItemMessage.fromJson(parsed);
+    case 'newsfeedItemMessageAlbum':
+      return NewsfeedItemMessageAlbum.fromJson(parsed);
+    case 'newsfeedItemInterestCategories':
+      return NewsfeedItemInterestCategories.fromJson(parsed);
+    case 'newsfeedRecommendations':
+      return NewsfeedRecommendations.fromJson(parsed);
+    case 'newsfeedRecommendation':
+      return NewsfeedRecommendation.fromJson(parsed);
+    case 'newsfeedInterestCategory':
+      return NewsfeedInterestCategory.fromJson(parsed);
+    case 'newsfeedInterestCategories':
+      return NewsfeedInterestCategories.fromJson(parsed);
+    case 'newsfeedActionShareMessage':
+      return NewsfeedActionShareMessage.fromJson(parsed);
+    case 'newsfeedActionCopyMessageLink':
+      return NewsfeedActionCopyMessageLink.fromJson(parsed);
+    case 'newsfeedActionOpenLink':
+      return NewsfeedActionOpenLink.fromJson(parsed);
+    case 'newsfeedActionOpenMedia':
+      return NewsfeedActionOpenMedia.fromJson(parsed);
+    case 'newsfeedActionHideChat':
+      return NewsfeedActionHideChat.fromJson(parsed);
+    case 'newsfeedActionOpenChat':
+      return NewsfeedActionOpenChat.fromJson(parsed);
+    case 'newsfeedActionOpenMessage':
+      return NewsfeedActionOpenMessage.fromJson(parsed);
+    case 'newsfeedActionOpenInstantView':
+      return NewsfeedActionOpenInstantView.fromJson(parsed);
     case 'businessMessage':
       return BusinessMessage.fromJson(parsed);
     case 'businessMessages':
@@ -3073,6 +3345,10 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return MessageSourceNotification.fromJson(parsed);
     case 'messageSourceScreenshot':
       return MessageSourceScreenshot.fromJson(parsed);
+    case 'messageSourceNewsfeed':
+      return MessageSourceNewsfeed.fromJson(parsed);
+    case 'messageSourceStory':
+      return MessageSourceStory.fromJson(parsed);
     case 'messageSourceOther':
       return MessageSourceOther.fromJson(parsed);
     case 'advertisementSponsor':
@@ -3081,6 +3357,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return SponsoredMessage.fromJson(parsed);
     case 'sponsoredMessages':
       return SponsoredMessages.fromJson(parsed);
+    case 'newsfeedSponsoredMessages':
+      return NewsfeedSponsoredMessages.fromJson(parsed);
     case 'sponsoredChat':
       return SponsoredChat.fromJson(parsed);
     case 'sponsoredChats':
@@ -3107,24 +3385,6 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return DownloadedFileCounts.fromJson(parsed);
     case 'foundFileDownloads':
       return FoundFileDownloads.fromJson(parsed);
-    case 'notificationSettingsScopePrivateChats':
-      return NotificationSettingsScopePrivateChats.fromJson(parsed);
-    case 'notificationSettingsScopeGroupChats':
-      return NotificationSettingsScopeGroupChats.fromJson(parsed);
-    case 'notificationSettingsScopeChannelChats':
-      return NotificationSettingsScopeChannelChats.fromJson(parsed);
-    case 'chatNotificationSettings':
-      return ChatNotificationSettings.fromJson(parsed);
-    case 'scopeNotificationSettings':
-      return ScopeNotificationSettings.fromJson(parsed);
-    case 'reactionNotificationSourceNone':
-      return ReactionNotificationSourceNone.fromJson(parsed);
-    case 'reactionNotificationSourceContacts':
-      return ReactionNotificationSourceContacts.fromJson(parsed);
-    case 'reactionNotificationSourceAll':
-      return ReactionNotificationSourceAll.fromJson(parsed);
-    case 'reactionNotificationSettings':
-      return ReactionNotificationSettings.fromJson(parsed);
     case 'draftMessageContentText':
       return DraftMessageContentText.fromJson(parsed);
     case 'draftMessageContentRichMessage':
@@ -3219,6 +3479,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return ChatActionBarSharePhoneNumber.fromJson(parsed);
     case 'chatActionBarJoinRequest':
       return ChatActionBarJoinRequest.fromJson(parsed);
+    case 'chatActionBarBotInvite':
+      return ChatActionBarBotInvite.fromJson(parsed);
     case 'buttonStyleDefault':
       return ButtonStyleDefault.fromJson(parsed);
     case 'buttonStylePrimary':
@@ -3517,6 +3779,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return LinkPreviewTypeAudio.fromJson(parsed);
     case 'linkPreviewTypeBackground':
       return LinkPreviewTypeBackground.fromJson(parsed);
+    case 'linkPreviewTypeBotInvite':
+      return LinkPreviewTypeBotInvite.fromJson(parsed);
     case 'linkPreviewTypeChannelBoost':
       return LinkPreviewTypeChannelBoost.fromJson(parsed);
     case 'linkPreviewTypeChat':
@@ -3881,6 +4145,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return MessageStakeDice.fromJson(parsed);
     case 'messageStory':
       return MessageStory.fromJson(parsed);
+    case 'messageWidget':
+      return MessageWidget.fromJson(parsed);
     case 'messageChecklist':
       return MessageChecklist.fromJson(parsed);
     case 'messageInvoice':
@@ -3967,6 +4233,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return MessageGameScore.fromJson(parsed);
     case 'messageManagedBotCreated':
       return MessageManagedBotCreated.fromJson(parsed);
+    case 'messageBotInvite':
+      return MessageBotInvite.fromJson(parsed);
     case 'messagePaymentSuccessful':
       return MessagePaymentSuccessful.fromJson(parsed);
     case 'messagePaymentSuccessfulBot':
@@ -4005,6 +4273,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return MessageUpgradedGiftPurchaseOffer.fromJson(parsed);
     case 'messageUpgradedGiftPurchaseOfferRejected':
       return MessageUpgradedGiftPurchaseOfferRejected.fromJson(parsed);
+    case 'messageUpgradedGiftOnChainPurchaseOffer':
+      return MessageUpgradedGiftOnChainPurchaseOffer.fromJson(parsed);
     case 'messagePaidMessagesRefunded':
       return MessagePaidMessagesRefunded.fromJson(parsed);
     case 'messagePaidMessagePriceChanged':
@@ -4259,6 +4529,10 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return InputMessageStory.fromJson(parsed);
     case 'inputMessageChecklist':
       return InputMessageChecklist.fromJson(parsed);
+    case 'inputMessageWidget':
+      return InputMessageWidget.fromJson(parsed);
+    case 'inputMessageSharedWidget':
+      return InputMessageSharedWidget.fromJson(parsed);
     case 'inputMessageForwarded':
       return InputMessageForwarded.fromJson(parsed);
     case 'messageProperties':
@@ -4409,8 +4683,6 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return StoryArea.fromJson(parsed);
     case 'inputStoryAreaTypeLocation':
       return InputStoryAreaTypeLocation.fromJson(parsed);
-    case 'inputStoryAreaTypeFoundVenue':
-      return InputStoryAreaTypeFoundVenue.fromJson(parsed);
     case 'inputStoryAreaTypePreviousVenue':
       return InputStoryAreaTypePreviousVenue.fromJson(parsed);
     case 'inputStoryAreaTypeSuggestedReaction':
@@ -4553,6 +4825,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return CallServerTypeWebrtc.fromJson(parsed);
     case 'callServer':
       return CallServer.fromJson(parsed);
+    case 'callPacketRecoveryModel':
+      return CallPacketRecoveryModel.fromJson(parsed);
     case 'callId':
       return CallId.fromJson(parsed);
     case 'groupCallId':
@@ -4682,6 +4956,12 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return SpeechRecognitionResultText.fromJson(parsed);
     case 'speechRecognitionResultError':
       return SpeechRecognitionResultError.fromJson(parsed);
+    case 'speechRecognitionLanguages':
+      return SpeechRecognitionLanguages.fromJson(parsed);
+    case 'speechRecognitionModel':
+      return SpeechRecognitionModel.fromJson(parsed);
+    case 'speechRecognitionModels':
+      return SpeechRecognitionModels.fromJson(parsed);
     case 'businessConnection':
       return BusinessConnection.fromJson(parsed);
     case 'attachmentMenuBotColor':
@@ -4778,6 +5058,18 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return CallbackQueryPayloadGame.fromJson(parsed);
     case 'callbackQueryAnswer':
       return CallbackQueryAnswer.fromJson(parsed);
+    case 'widgetQueryWallet':
+      return WidgetQueryWallet.fromJson(parsed);
+    case 'widgetQueryTypeData':
+      return WidgetQueryTypeData.fromJson(parsed);
+    case 'widgetQueryTypeSignData':
+      return WidgetQueryTypeSignData.fromJson(parsed);
+    case 'widgetQueryTypeSentTransaction':
+      return WidgetQueryTypeSentTransaction.fromJson(parsed);
+    case 'widgetQueryAnswer':
+      return WidgetQueryAnswer.fromJson(parsed);
+    case 'widgetPublicData':
+      return WidgetPublicData.fromJson(parsed);
     case 'customRequestResult':
       return CustomRequestResult.fromJson(parsed);
     case 'gameHighScore':
@@ -5579,6 +5871,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return InternalLinkTypeBackground.fromJson(parsed);
     case 'internalLinkTypeBotAddToChannel':
       return InternalLinkTypeBotAddToChannel.fromJson(parsed);
+    case 'internalLinkTypeBotInvite':
+      return InternalLinkTypeBotInvite.fromJson(parsed);
     case 'internalLinkTypeBotStart':
       return InternalLinkTypeBotStart.fromJson(parsed);
     case 'internalLinkTypeBotStartInGroup':
@@ -6090,6 +6384,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpdateChatAvailableReactions.fromJson(parsed);
     case 'updateChatDraftMessage':
       return UpdateChatDraftMessage.fromJson(parsed);
+    case 'updateChatTextCompositionParameters':
+      return UpdateChatTextCompositionParameters.fromJson(parsed);
     case 'updateChatEmojiStatus':
       return UpdateChatEmojiStatus.fromJson(parsed);
     case 'updateChatMessageSender':
@@ -6122,6 +6418,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpdateChatIsTranslatable.fromJson(parsed);
     case 'updateChatIsMarkedAsUnread':
       return UpdateChatIsMarkedAsUnread.fromJson(parsed);
+    case 'updateChatIsMarkedAsSpam':
+      return UpdateChatIsMarkedAsSpam.fromJson(parsed);
     case 'updateChatViewAsTopics':
       return UpdateChatViewAsTopics.fromJson(parsed);
     case 'updateChatBlockList':
@@ -6132,6 +6430,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpdateChatHasWelcomeMessages.fromJson(parsed);
     case 'updateChatFolders':
       return UpdateChatFolders.fromJson(parsed);
+    case 'updateNewsfeedReadPosition':
+      return UpdateNewsfeedReadPosition.fromJson(parsed);
     case 'updateChatOnlineMemberCount':
       return UpdateChatOnlineMemberCount.fromJson(parsed);
     case 'updateSavedMessagesTopic':
@@ -6351,6 +6651,8 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpdateGramRevenueStatus.fromJson(parsed);
     case 'updateSpeechRecognitionTrial':
       return UpdateSpeechRecognitionTrial.fromJson(parsed);
+    case 'updateSpeechRecognitionInFile':
+      return UpdateSpeechRecognitionInFile.fromJson(parsed);
     case 'updateGroupCallMessageLevels':
       return UpdateGroupCallMessageLevels.fromJson(parsed);
     case 'updateDiceEmojis':
@@ -6391,6 +6693,14 @@ TdObject? convertMapToObject(final Map<String, dynamic>? parsed) {
       return UpdateNewInlineCallbackQuery.fromJson(parsed);
     case 'updateNewBusinessCallbackQuery':
       return UpdateNewBusinessCallbackQuery.fromJson(parsed);
+    case 'updateNewWidgetQuery':
+      return UpdateNewWidgetQuery.fromJson(parsed);
+    case 'updateNewInlineWidgetQuery':
+      return UpdateNewInlineWidgetQuery.fromJson(parsed);
+    case 'updateNewWidgetCopyQuery':
+      return UpdateNewWidgetCopyQuery.fromJson(parsed);
+    case 'updateNewBotProfileWidgetQuery':
+      return UpdateNewBotProfileWidgetQuery.fromJson(parsed);
     case 'updateNewShippingQuery':
       return UpdateNewShippingQuery.fromJson(parsed);
     case 'updateNewPreCheckoutQuery':

@@ -55,24 +55,24 @@ sealed class BackgroundType extends TdObject {
 ///
 /// A wallpaper in JPEG format.
 ///
-/// * [isBlurred]: True, if the wallpaper must be downscaled to fit in 450x450 square and then box-blurred with radius 12.
-/// * [isMoving]: True, if the background needs to be slightly moved when device is tilted.
+/// * [isBlurred]: True, if the wallpaper must be downscaled to fit in a 450x450 square and then box-blurred with a radius of 12.
+/// * [isMoving]: True, if the background needs to be slightly moved when the device is tilted.
 final class BackgroundTypeWallpaper extends BackgroundType {
   /// **BackgroundTypeWallpaper** *(backgroundTypeWallpaper)* - child of BackgroundType
   ///
   /// A wallpaper in JPEG format.
   ///
-  /// * [isBlurred]: True, if the wallpaper must be downscaled to fit in 450x450 square and then box-blurred with radius 12.
-  /// * [isMoving]: True, if the background needs to be slightly moved when device is tilted.
+  /// * [isBlurred]: True, if the wallpaper must be downscaled to fit in a 450x450 square and then box-blurred with a radius of 12.
+  /// * [isMoving]: True, if the background needs to be slightly moved when the device is tilted.
   const BackgroundTypeWallpaper({
     required this.isBlurred,
     required this.isMoving,
   });
 
-  /// True, if the wallpaper must be downscaled to fit in 450x450 square and then box-blurred with radius 12
+  /// True, if the wallpaper must be downscaled to fit in a 450x450 square and then box-blurred with a radius of 12
   final bool isBlurred;
 
-  /// True, if the background needs to be slightly moved when device is tilted
+  /// True, if the background needs to be slightly moved when the device is tilted
   final bool isMoving;
 
   /// Parse from a json
@@ -95,8 +95,8 @@ final class BackgroundTypeWallpaper extends BackgroundType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [is_blurred]: True, if the wallpaper must be downscaled to fit in 450x450 square and then box-blurred with radius 12
-  /// * [is_moving]: True, if the background needs to be slightly moved when device is tilted
+  /// * [is_blurred]: True, if the wallpaper must be downscaled to fit in a 450x450 square and then box-blurred with a radius of 12
+  /// * [is_moving]: True, if the background needs to be slightly moved when the device is tilted
   @override
   BackgroundTypeWallpaper copyWith({
     bool? isBlurred,
@@ -126,7 +126,7 @@ final class BackgroundTypeWallpaper extends BackgroundType {
 /// * [fill]: Fill of the background.
 /// * [intensity]: Intensity of the pattern when it is shown above the filled background; 0-100.
 /// * [isInverted]: True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only.
-/// * [isMoving]: True, if the background needs to be slightly moved when device is tilted.
+/// * [isMoving]: True, if the background needs to be slightly moved when the device is tilted.
 final class BackgroundTypePattern extends BackgroundType {
   /// **BackgroundTypePattern** *(backgroundTypePattern)* - child of BackgroundType
   ///
@@ -135,7 +135,7 @@ final class BackgroundTypePattern extends BackgroundType {
   /// * [fill]: Fill of the background.
   /// * [intensity]: Intensity of the pattern when it is shown above the filled background; 0-100.
   /// * [isInverted]: True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only.
-  /// * [isMoving]: True, if the background needs to be slightly moved when device is tilted.
+  /// * [isMoving]: True, if the background needs to be slightly moved when the device is tilted.
   const BackgroundTypePattern({
     required this.fill,
     required this.intensity,
@@ -152,7 +152,7 @@ final class BackgroundTypePattern extends BackgroundType {
   /// True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only
   final bool isInverted;
 
-  /// True, if the background needs to be slightly moved when device is tilted
+  /// True, if the background needs to be slightly moved when the device is tilted
   final bool isMoving;
 
   /// Parse from a json
@@ -182,7 +182,7 @@ final class BackgroundTypePattern extends BackgroundType {
   /// * [fill]: Fill of the background
   /// * [intensity]: Intensity of the pattern when it is shown above the filled background; 0-100
   /// * [is_inverted]: True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only
-  /// * [is_moving]: True, if the background needs to be slightly moved when device is tilted
+  /// * [is_moving]: True, if the background needs to be slightly moved when the device is tilted
   @override
   BackgroundTypePattern copyWith({
     BackgroundFill? fill,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetMenuButton** *(getMenuButton)* - TDLib function
 ///
-/// Returns menu button set by the bot for the given user; for bots only.
+/// Returns the menu button set by the bot for the given user; for bots only.
 ///
 /// * [userId]: Identifier of the user or 0 to get the default menu button.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetMenuButton extends TdFunction {
   /// **GetMenuButton** *(getMenuButton)* - TDLib function
   ///
-  /// Returns menu button set by the bot for the given user; for bots only.
+  /// Returns the menu button set by the bot for the given user; for bots only.
   ///
   /// * [userId]: Identifier of the user or 0 to get the default menu button.
   ///

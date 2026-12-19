@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Connects an affiliate program to the given affiliate. Returns information about the connected affiliate program.
 ///
 /// * [affiliate]: The affiliate to which the affiliate program will be connected.
-/// * [botUserId]: Identifier of the bot, which affiliate program is connected.
+/// * [botUserId]: Identifier of the bot whose affiliate program is connected.
 ///
 /// [ConnectedAffiliateProgram] is returned on completion.
 final class ConnectAffiliateProgram extends TdFunction {
@@ -14,7 +14,7 @@ final class ConnectAffiliateProgram extends TdFunction {
   /// Connects an affiliate program to the given affiliate. Returns information about the connected affiliate program.
   ///
   /// * [affiliate]: The affiliate to which the affiliate program will be connected.
-  /// * [botUserId]: Identifier of the bot, which affiliate program is connected.
+  /// * [botUserId]: Identifier of the bot whose affiliate program is connected.
   ///
   /// [ConnectedAffiliateProgram] is returned on completion.
   const ConnectAffiliateProgram({
@@ -25,7 +25,7 @@ final class ConnectAffiliateProgram extends TdFunction {
   /// The affiliate to which the affiliate program will be connected
   final AffiliateType affiliate;
 
-  /// Identifier of the bot, which affiliate program is connected
+  /// Identifier of the bot whose affiliate program is connected
   final int botUserId;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class ConnectAffiliateProgram extends TdFunction {
   ///
   /// Properties:
   /// * [affiliate]: The affiliate to which the affiliate program will be connected
-  /// * [bot_user_id]: Identifier of the bot, which affiliate program is connected
+  /// * [bot_user_id]: Identifier of the bot whose affiliate program is connected
   ConnectAffiliateProgram copyWith({
     AffiliateType? affiliate,
     int? botUserId,

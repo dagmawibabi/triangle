@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ChatMessageSenders** *(chatMessageSenders)* - basic class
 ///
-/// Represents a list of message senders, which can be used to send messages in a chat.
+/// Represents a list of message senders that can be used to send messages in a chat.
 ///
 /// * [senders]: List of available message senders.
 final class ChatMessageSenders extends TdObject {
   /// **ChatMessageSenders** *(chatMessageSenders)* - basic class
   ///
-  /// Represents a list of message senders, which can be used to send messages in a chat.
+  /// Represents a list of message senders that can be used to send messages in a chat.
   ///
   /// * [senders]: List of available message senders.
   const ChatMessageSenders({

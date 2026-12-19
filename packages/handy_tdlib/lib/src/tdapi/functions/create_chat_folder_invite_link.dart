@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatFolderId]: Chat folder identifier.
 /// * [name]: Name of the link; 0-32 characters.
-/// * [chatIds]: Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link creation.
+/// * [chatIds]: Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link creation.
 ///
 /// [ChatFolderInviteLink] is returned on completion.
 final class CreateChatFolderInviteLink extends TdFunction {
@@ -16,7 +16,7 @@ final class CreateChatFolderInviteLink extends TdFunction {
   ///
   /// * [chatFolderId]: Chat folder identifier.
   /// * [name]: Name of the link; 0-32 characters.
-  /// * [chatIds]: Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link creation.
+  /// * [chatIds]: Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link creation.
   ///
   /// [ChatFolderInviteLink] is returned on completion.
   const CreateChatFolderInviteLink({
@@ -31,7 +31,7 @@ final class CreateChatFolderInviteLink extends TdFunction {
   /// Name of the link; 0-32 characters
   final String name;
 
-  /// Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link creation
+  /// Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link creation
   final List<int> chatIds;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class CreateChatFolderInviteLink extends TdFunction {
   /// Properties:
   /// * [chat_folder_id]: Chat folder identifier
   /// * [name]: Name of the link; 0-32 characters
-  /// * [chat_ids]: Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats. Basic groups will be automatically converted to supergroups before link creation
+  /// * [chat_ids]: Identifiers of chats to be accessible by the invite link. Use getChatsForChatFolderInviteLink to get suitable chats.. Basic groups will be automatically converted to supergroups before link creation
   CreateChatFolderInviteLink copyWith({
     int? chatFolderId,
     String? name,

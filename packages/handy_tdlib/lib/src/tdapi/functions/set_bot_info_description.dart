@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [botUserId]: Identifier of the target bot.
 /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the description will be shown to all users for whose languages there is no dedicated description.
-/// * [description]: New bot's description on the specified language.
+/// * [description]: New bot's description in the specified language.
 ///
 /// [Ok] is returned on completion.
 final class SetBotInfoDescription extends TdFunction {
@@ -16,7 +16,7 @@ final class SetBotInfoDescription extends TdFunction {
   ///
   /// * [botUserId]: Identifier of the target bot.
   /// * [languageCode]: A two-letter ISO 639-1 language code. If empty, the description will be shown to all users for whose languages there is no dedicated description.
-  /// * [description]: New bot's description on the specified language.
+  /// * [description]: New bot's description in the specified language.
   ///
   /// [Ok] is returned on completion.
   const SetBotInfoDescription({
@@ -31,7 +31,7 @@ final class SetBotInfoDescription extends TdFunction {
   /// A two-letter ISO 639-1 language code. If empty, the description will be shown to all users for whose languages there is no dedicated description
   final String languageCode;
 
-  /// New bot's description on the specified language
+  /// New bot's description in the specified language
   final String description;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class SetBotInfoDescription extends TdFunction {
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot
   /// * [language_code]: A two-letter ISO 639-1 language code. If empty, the description will be shown to all users for whose languages there is no dedicated description
-  /// * [description]: New bot's description on the specified language
+  /// * [description]: New bot's description in the specified language
   SetBotInfoDescription copyWith({
     int? botUserId,
     String? languageCode,

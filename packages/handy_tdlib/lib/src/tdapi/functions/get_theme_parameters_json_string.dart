@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetThemeParametersJsonString** *(getThemeParametersJsonString)* - TDLib function
 ///
-/// Converts a themeParameters object to corresponding JSON-serialized string. Can be called synchronously.
+/// Converts a themeParameters object to the corresponding JSON-serialized string. Can be called synchronously.
 ///
 /// * [theme]: Theme parameters to convert to JSON.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class GetThemeParametersJsonString extends TdFunction {
   /// **GetThemeParametersJsonString** *(getThemeParametersJsonString)* - TDLib function
   ///
-  /// Converts a themeParameters object to corresponding JSON-serialized string. Can be called synchronously.
+  /// Converts a themeParameters object to the corresponding JSON-serialized string. Can be called synchronously.
   ///
   /// * [theme]: Theme parameters to convert to JSON.
   ///

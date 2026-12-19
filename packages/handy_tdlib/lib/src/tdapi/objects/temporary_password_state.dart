@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **TemporaryPasswordState** *(temporaryPasswordState)* - basic class
 ///
-/// Contains information about the availability of a temporary password, which can be used for payments and withdrawal of upgraded gifts.
+/// Contains information about the availability of a temporary password.
 ///
 /// * [hasPassword]: True, if a temporary password is available.
 /// * [validFor]: Time left before the temporary password expires, in seconds.
 final class TemporaryPasswordState extends TdObject {
   /// **TemporaryPasswordState** *(temporaryPasswordState)* - basic class
   ///
-  /// Contains information about the availability of a temporary password, which can be used for payments and withdrawal of upgraded gifts.
+  /// Contains information about the availability of a temporary password.
   ///
   /// * [hasPassword]: True, if a temporary password is available.
   /// * [validFor]: Time left before the temporary password expires, in seconds.

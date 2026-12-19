@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns sticker sets owned by the current user.
 ///
 /// * [offsetStickerSetId]: Identifier of the sticker set from which to return owned sticker sets; use 0 to get results from the beginning.
-/// * [limit]: The maximum number of sticker sets to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
+/// * [limit]: The maximum number of sticker sets to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
 ///
 /// [StickerSets] is returned on completion.
 final class GetOwnedStickerSets extends TdFunction {
@@ -14,7 +14,7 @@ final class GetOwnedStickerSets extends TdFunction {
   /// Returns sticker sets owned by the current user.
   ///
   /// * [offsetStickerSetId]: Identifier of the sticker set from which to return owned sticker sets; use 0 to get results from the beginning.
-  /// * [limit]: The maximum number of sticker sets to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
+  /// * [limit]: The maximum number of sticker sets to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
   ///
   /// [StickerSets] is returned on completion.
   const GetOwnedStickerSets({
@@ -25,7 +25,7 @@ final class GetOwnedStickerSets extends TdFunction {
   /// Identifier of the sticker set from which to return owned sticker sets; use 0 to get results from the beginning
   final int offsetStickerSetId;
 
-  /// The maximum number of sticker sets to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
+  /// The maximum number of sticker sets to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
   final int limit;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class GetOwnedStickerSets extends TdFunction {
   ///
   /// Properties:
   /// * [offset_sticker_set_id]: Identifier of the sticker set from which to return owned sticker sets; use 0 to get results from the beginning
-  /// * [limit]: The maximum number of sticker sets to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
+  /// * [limit]: The maximum number of sticker sets to be returned; must be positive and can't be greater than 100.. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit
   GetOwnedStickerSets copyWith({
     int? offsetStickerSetId,
     int? limit,

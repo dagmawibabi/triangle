@@ -4,8 +4,8 @@ part of '../tdapi.dart';
 ///
 /// Describes a call.
 ///
-/// * [id]: Call identifier, not persistent.
-/// * [uniqueId]: Persistent unique call identifier; 0 if isn't assigned yet by the server.
+/// * [id]: Call identifier; not persistent.
+/// * [uniqueId]: Persistent unique call identifier; 0 if it isn't assigned yet by the server.
 /// * [userId]: User identifier of the other call participant.
 /// * [isOutgoing]: True, if the call is outgoing.
 /// * [isVideo]: True, if the call is a video call.
@@ -15,8 +15,8 @@ final class Call extends TdObject {
   ///
   /// Describes a call.
   ///
-  /// * [id]: Call identifier, not persistent.
-  /// * [uniqueId]: Persistent unique call identifier; 0 if isn't assigned yet by the server.
+  /// * [id]: Call identifier; not persistent.
+  /// * [uniqueId]: Persistent unique call identifier; 0 if it isn't assigned yet by the server.
   /// * [userId]: User identifier of the other call participant.
   /// * [isOutgoing]: True, if the call is outgoing.
   /// * [isVideo]: True, if the call is a video call.
@@ -30,10 +30,10 @@ final class Call extends TdObject {
     required this.state,
   });
 
-  /// Call identifier, not persistent
+  /// Call identifier; not persistent
   final int id;
 
-  /// Persistent unique call identifier; 0 if isn't assigned yet by the server
+  /// Persistent unique call identifier; 0 if it isn't assigned yet by the server
   final int uniqueId;
 
   /// User identifier of the other call participant
@@ -77,8 +77,8 @@ final class Call extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [id]: Call identifier, not persistent
-  /// * [unique_id]: Persistent unique call identifier; 0 if isn't assigned yet by the server
+  /// * [id]: Call identifier; not persistent
+  /// * [unique_id]: Persistent unique call identifier; 0 if it isn't assigned yet by the server
   /// * [user_id]: User identifier of the other call participant
   /// * [is_outgoing]: True, if the call is outgoing
   /// * [is_video]: True, if the call is a video call

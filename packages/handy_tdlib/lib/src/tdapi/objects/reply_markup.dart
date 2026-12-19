@@ -53,13 +53,13 @@ sealed class ReplyMarkup extends TdObject {
 
 /// **ReplyMarkupRemoveKeyboard** *(replyMarkupRemoveKeyboard)* - child of ReplyMarkup
 ///
-/// Instructs application to remove the keyboard once this message has been received. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with reply_markup_message == null will be sent.
+/// Instructs the application to remove the keyboard once this message has been received.. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with reply_markup_message == null will be sent.
 ///
 /// * [isPersonal]: True, if the keyboard is removed only for the mentioned users or the target user of a reply.
 final class ReplyMarkupRemoveKeyboard extends ReplyMarkup {
   /// **ReplyMarkupRemoveKeyboard** *(replyMarkupRemoveKeyboard)* - child of ReplyMarkup
   ///
-  /// Instructs application to remove the keyboard once this message has been received. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with reply_markup_message == null will be sent.
+  /// Instructs the application to remove the keyboard once this message has been received.. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with reply_markup_message == null will be sent.
   ///
   /// * [isPersonal]: True, if the keyboard is removed only for the mentioned users or the target user of a reply.
   const ReplyMarkupRemoveKeyboard({
@@ -110,23 +110,23 @@ final class ReplyMarkupRemoveKeyboard extends ReplyMarkup {
 
 /// **ReplyMarkupForceReply** *(replyMarkupForceReply)* - child of ReplyMarkup
 ///
-/// Instructs application to force a reply to this message.
+/// Instructs the application to force a reply to this message.
 ///
-/// * [isPersonal]: True, if a forced reply must automatically be shown to the current user. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply.
+/// * [isPersonal]: True, if a forced reply must automatically be shown to the current user.. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply.
 /// * [inputFieldPlaceholder]: If non-empty, the placeholder to be shown in the input field when the reply is active; 0-64 characters.
 final class ReplyMarkupForceReply extends ReplyMarkup {
   /// **ReplyMarkupForceReply** *(replyMarkupForceReply)* - child of ReplyMarkup
   ///
-  /// Instructs application to force a reply to this message.
+  /// Instructs the application to force a reply to this message.
   ///
-  /// * [isPersonal]: True, if a forced reply must automatically be shown to the current user. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply.
+  /// * [isPersonal]: True, if a forced reply must automatically be shown to the current user.. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply.
   /// * [inputFieldPlaceholder]: If non-empty, the placeholder to be shown in the input field when the reply is active; 0-64 characters.
   const ReplyMarkupForceReply({
     required this.isPersonal,
     required this.inputFieldPlaceholder,
   });
 
-  /// True, if a forced reply must automatically be shown to the current user. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply
+  /// True, if a forced reply must automatically be shown to the current user.. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply
   final bool isPersonal;
 
   /// If non-empty, the placeholder to be shown in the input field when the reply is active; 0-64 characters
@@ -152,7 +152,7 @@ final class ReplyMarkupForceReply extends ReplyMarkup {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [is_personal]: True, if a forced reply must automatically be shown to the current user. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply
+  /// * [is_personal]: True, if a forced reply must automatically be shown to the current user.. For outgoing messages, specify true to show the forced reply only for the mentioned users and for the target user of a reply
   /// * [input_field_placeholder]: If non-empty, the placeholder to be shown in the input field when the reply is active; 0-64 characters
   @override
   ReplyMarkupForceReply copyWith({
@@ -185,8 +185,8 @@ final class ReplyMarkupForceReply extends ReplyMarkup {
 /// * [isPersistent]: True, if the keyboard is expected to always be shown when the ordinary keyboard is hidden.
 /// * [resizeKeyboard]: True, if the application needs to resize the keyboard vertically.
 /// * [oneTime]: True, if the application needs to hide the keyboard after use.
-/// * [isPersonal]: True, if the keyboard must automatically be shown to the current user. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply.
-/// * [forceReply]: True, if the keyboard must force reply to the message with the keyboard.
+/// * [isPersonal]: True, if the keyboard must automatically be shown to the current user.. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply.
+/// * [forceReply]: True, if the keyboard must force a reply to the message with the keyboard.
 /// * [inputFieldPlaceholder]: If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters.
 final class ReplyMarkupShowKeyboard extends ReplyMarkup {
   /// **ReplyMarkupShowKeyboard** *(replyMarkupShowKeyboard)* - child of ReplyMarkup
@@ -197,8 +197,8 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
   /// * [isPersistent]: True, if the keyboard is expected to always be shown when the ordinary keyboard is hidden.
   /// * [resizeKeyboard]: True, if the application needs to resize the keyboard vertically.
   /// * [oneTime]: True, if the application needs to hide the keyboard after use.
-  /// * [isPersonal]: True, if the keyboard must automatically be shown to the current user. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply.
-  /// * [forceReply]: True, if the keyboard must force reply to the message with the keyboard.
+  /// * [isPersonal]: True, if the keyboard must automatically be shown to the current user.. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply.
+  /// * [forceReply]: True, if the keyboard must force a reply to the message with the keyboard.
   /// * [inputFieldPlaceholder]: If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters.
   const ReplyMarkupShowKeyboard({
     required this.rows,
@@ -222,10 +222,10 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
   /// True, if the application needs to hide the keyboard after use
   final bool oneTime;
 
-  /// True, if the keyboard must automatically be shown to the current user. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply
+  /// True, if the keyboard must automatically be shown to the current user.. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply
   final bool isPersonal;
 
-  /// True, if the keyboard must force reply to the message with the keyboard
+  /// True, if the keyboard must force a reply to the message with the keyboard
   final bool forceReply;
 
   /// If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters
@@ -269,8 +269,8 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
   /// * [is_persistent]: True, if the keyboard is expected to always be shown when the ordinary keyboard is hidden
   /// * [resize_keyboard]: True, if the application needs to resize the keyboard vertically
   /// * [one_time]: True, if the application needs to hide the keyboard after use
-  /// * [is_personal]: True, if the keyboard must automatically be shown to the current user. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply
-  /// * [force_reply]: True, if the keyboard must force reply to the message with the keyboard
+  /// * [is_personal]: True, if the keyboard must automatically be shown to the current user.. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply
+  /// * [force_reply]: True, if the keyboard must force a reply to the message with the keyboard
   /// * [input_field_placeholder]: If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters
   @override
   ReplyMarkupShowKeyboard copyWith({

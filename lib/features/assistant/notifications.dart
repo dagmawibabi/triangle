@@ -22,8 +22,32 @@ class AppNotifier {
   bool _ready = false;
   int _nextId = 100;
 
-  /// Conversation ids from tapped notifications, for the chat screen.
+  /// Conversation ids from tapped notifications, for the chat screen:
+  /// a conversation id, `chat:<id>@<account>` for a Telegram chat, or
+  /// `brief:<id>` for a brief.
   final taps = StreamController<String>.broadcast();
+
+  /// The last tap nobody has handled yet: one that started the app, or
+  /// came while the chat screen wasn't listening (signing in, say). The
+  /// chat screen takes it with [takePendingTap] once it is up.
+  String? _pendingTap;
+
+  /// Hands [payload] to the chat screen now if it listens, and keeps it
+  /// for [takePendingTap] otherwise.
+  void _tapped(String payload) {
+    if (taps.hasListener) {
+      taps.add(payload);
+    } else {
+      _pendingTap = payload;
+    }
+  }
+
+  /// The tap that came before anything listened, once.
+  String? takePendingTap() {
+    final t = _pendingTap;
+    _pendingTap = null;
+    return t;
+  }
 
   /// Buttons pressed on the player's notification: prev, toggle, next, stop.
   final mediaActions = StreamController<String>.broadcast();
@@ -53,15 +77,13 @@ class AppNotifier {
           mediaTaps.add(null);
           return;
         }
-        if (id != null && id.isNotEmpty) taps.add(id);
+        if (id != null && id.isNotEmpty) _tapped(id);
       },
     );
     // A tap that started the app.
     final launch = await _plugin.getNotificationAppLaunchDetails();
     final payload = launch?.notificationResponse?.payload;
-    if (launch?.didNotificationLaunchApp == true && payload != null && payload.isNotEmpty) {
-      Future<void>.delayed(const Duration(seconds: 2), () => taps.add(payload));
-    }
+    if (launch?.didNotificationLaunchApp == true && payload != null && payload.isNotEmpty) _tapped(payload);
   }
 
   /// Whether Android lets the app post notifications; null off Android.

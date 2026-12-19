@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetPollVoters** *(getPollVoters)* - TDLib function
 ///
-/// Returns message senders voted for the specified option in a poll; use poll.can_get_voters to check whether the method can be used.. For optimal performance, the number of returned users is chosen by TDLib.
+/// Returns message senders who voted for the specified option in a poll; use poll.can_get_voters to check whether the method can be used.. For optimal performance, the number of returned users is chosen by TDLib.
 ///
 /// * [chatId]: Identifier of the chat to which the poll belongs.
 /// * [messageId]: Identifier of the message containing the poll.
@@ -14,7 +14,7 @@ part of '../tdapi.dart';
 final class GetPollVoters extends TdFunction {
   /// **GetPollVoters** *(getPollVoters)* - TDLib function
   ///
-  /// Returns message senders voted for the specified option in a poll; use poll.can_get_voters to check whether the method can be used.. For optimal performance, the number of returned users is chosen by TDLib.
+  /// Returns message senders who voted for the specified option in a poll; use poll.can_get_voters to check whether the method can be used.. For optimal performance, the number of returned users is chosen by TDLib.
   ///
   /// * [chatId]: Identifier of the chat to which the poll belongs.
   /// * [messageId]: Identifier of the message containing the poll.

@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Sets a custom emoji sticker set thumbnail.
 ///
 /// * [name]: Sticker set name. The sticker set must be owned by the current user.
-/// * [customEmojiId]: Identifier of the custom emoji from the sticker set, which will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail.
+/// * [customEmojiId]: Identifier of the custom emoji from the sticker set that will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail.
 ///
 /// [Ok] is returned on completion.
 final class SetCustomEmojiStickerSetThumbnail extends TdFunction {
@@ -14,7 +14,7 @@ final class SetCustomEmojiStickerSetThumbnail extends TdFunction {
   /// Sets a custom emoji sticker set thumbnail.
   ///
   /// * [name]: Sticker set name. The sticker set must be owned by the current user.
-  /// * [customEmojiId]: Identifier of the custom emoji from the sticker set, which will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail.
+  /// * [customEmojiId]: Identifier of the custom emoji from the sticker set that will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail.
   ///
   /// [Ok] is returned on completion.
   const SetCustomEmojiStickerSetThumbnail({
@@ -25,7 +25,7 @@ final class SetCustomEmojiStickerSetThumbnail extends TdFunction {
   /// Sticker set name. The sticker set must be owned by the current user
   final String name;
 
-  /// Identifier of the custom emoji from the sticker set, which will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail
+  /// Identifier of the custom emoji from the sticker set that will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail
   final int customEmojiId;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class SetCustomEmojiStickerSetThumbnail extends TdFunction {
   ///
   /// Properties:
   /// * [name]: Sticker set name. The sticker set must be owned by the current user
-  /// * [custom_emoji_id]: Identifier of the custom emoji from the sticker set, which will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail
+  /// * [custom_emoji_id]: Identifier of the custom emoji from the sticker set that will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail
   SetCustomEmojiStickerSetThumbnail copyWith({
     String? name,
     int? customEmojiId,

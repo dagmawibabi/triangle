@@ -432,11 +432,11 @@ final class PremiumFeatureCustomEmoji extends PremiumFeature {
 
 /// **PremiumFeatureAdvancedChatManagement** *(premiumFeatureAdvancedChatManagement)* - child of PremiumFeature
 ///
-/// Ability to change position of the main chat list, archive and mute all new chats from non-contacts, and completely disable notifications about the user's contacts joined Telegram.
+/// Ability to change the position of the main chat list, archive and mute all new chats from non-contacts, and completely disable notifications about the user's contacts joining Telegram.
 final class PremiumFeatureAdvancedChatManagement extends PremiumFeature {
   /// **PremiumFeatureAdvancedChatManagement** *(premiumFeatureAdvancedChatManagement)* - child of PremiumFeature
   ///
-  /// Ability to change position of the main chat list, archive and mute all new chats from non-contacts, and completely disable notifications about the user's contacts joined Telegram.
+  /// Ability to change the position of the main chat list, archive and mute all new chats from non-contacts, and completely disable notifications about the user's contacts joining Telegram.
   const PremiumFeatureAdvancedChatManagement();
 
   /// Parse from a json
@@ -659,11 +659,11 @@ final class PremiumFeatureAppIcons extends PremiumFeature {
 
 /// **PremiumFeatureRealTimeChatTranslation** *(premiumFeatureRealTimeChatTranslation)* - child of PremiumFeature
 ///
-/// Allowed to translate chat messages real-time.
+/// Allowed to translate chat messages in real time.
 final class PremiumFeatureRealTimeChatTranslation extends PremiumFeature {
   /// **PremiumFeatureRealTimeChatTranslation** *(premiumFeatureRealTimeChatTranslation)* - child of PremiumFeature
   ///
-  /// Allowed to translate chat messages real-time.
+  /// Allowed to translate chat messages in real time.
   const PremiumFeatureRealTimeChatTranslation();
 
   /// Parse from a json
@@ -773,11 +773,11 @@ final class PremiumFeatureChatBoost extends PremiumFeature {
 
 /// **PremiumFeatureAccentColor** *(premiumFeatureAccentColor)* - child of PremiumFeature
 ///
-/// The ability to choose accent color for replies and user profile.
+/// The ability to choose an accent color for replies and the user profile.
 final class PremiumFeatureAccentColor extends PremiumFeature {
   /// **PremiumFeatureAccentColor** *(premiumFeatureAccentColor)* - child of PremiumFeature
   ///
-  /// The ability to choose accent color for replies and user profile.
+  /// The ability to choose an accent color for replies and the user profile.
   const PremiumFeatureAccentColor();
 
   /// Parse from a json
@@ -810,11 +810,11 @@ final class PremiumFeatureAccentColor extends PremiumFeature {
 
 /// **PremiumFeatureBackgroundForBoth** *(premiumFeatureBackgroundForBoth)* - child of PremiumFeature
 ///
-/// The ability to set private chat background for both users.
+/// The ability to set a private chat background for both users.
 final class PremiumFeatureBackgroundForBoth extends PremiumFeature {
   /// **PremiumFeatureBackgroundForBoth** *(premiumFeatureBackgroundForBoth)* - child of PremiumFeature
   ///
-  /// The ability to set private chat background for both users.
+  /// The ability to set a private chat background for both users.
   const PremiumFeatureBackgroundForBoth();
 
   /// Parse from a json

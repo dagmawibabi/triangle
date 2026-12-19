@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **TranslateMessageText** *(translateMessageText)* - TDLib function
 ///
-/// Extracts text or caption of the given message and translates it to the given language; must not be used in secret chats. If the current user is a Telegram Premium user, then text formatting is preserved.
+/// Extracts the text or caption of the given message and translates it to the given language; must not be used in secret chats.. If the current user is a Telegram Premium user, then text formatting is preserved.
 ///
 /// * [chatId]: Identifier of the chat to which the message belongs.
 /// * [messageId]: Identifier of the message.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class TranslateMessageText extends TdFunction {
   /// **TranslateMessageText** *(translateMessageText)* - TDLib function
   ///
-  /// Extracts text or caption of the given message and translates it to the given language; must not be used in secret chats. If the current user is a Telegram Premium user, then text formatting is preserved.
+  /// Extracts the text or caption of the given message and translates it to the given language; must not be used in secret chats.. If the current user is a Telegram Premium user, then text formatting is preserved.
   ///
   /// * [chatId]: Identifier of the chat to which the message belongs.
   /// * [messageId]: Identifier of the message.

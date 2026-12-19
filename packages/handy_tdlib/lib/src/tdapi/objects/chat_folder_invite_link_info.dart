@@ -4,17 +4,17 @@ part of '../tdapi.dart';
 ///
 /// Contains information about an invite link to a chat folder.
 ///
-/// * [chatFolderInfo]: Basic information about the chat folder; chat folder identifier will be 0 if the user didn't have the chat folder yet.
-/// * [missingChatIds]: Identifiers of the chats from the link, which aren't added to the folder yet.
-/// * [addedChatIds]: Identifiers of the chats from the link, which are added to the folder already.
+/// * [chatFolderInfo]: Basic information about the chat folder; the chat folder identifier will be 0 if the user doesn't have the chat folder yet.
+/// * [missingChatIds]: Identifiers of the chats from the link that aren't added to the folder yet.
+/// * [addedChatIds]: Identifiers of the chats from the link that are added to the folder already.
 final class ChatFolderInviteLinkInfo extends TdObject {
   /// **ChatFolderInviteLinkInfo** *(chatFolderInviteLinkInfo)* - basic class
   ///
   /// Contains information about an invite link to a chat folder.
   ///
-  /// * [chatFolderInfo]: Basic information about the chat folder; chat folder identifier will be 0 if the user didn't have the chat folder yet.
-  /// * [missingChatIds]: Identifiers of the chats from the link, which aren't added to the folder yet.
-  /// * [addedChatIds]: Identifiers of the chats from the link, which are added to the folder already.
+  /// * [chatFolderInfo]: Basic information about the chat folder; the chat folder identifier will be 0 if the user doesn't have the chat folder yet.
+  /// * [missingChatIds]: Identifiers of the chats from the link that aren't added to the folder yet.
+  /// * [addedChatIds]: Identifiers of the chats from the link that are added to the folder already.
   const ChatFolderInviteLinkInfo({
     required this.chatFolderInfo,
     required this.missingChatIds,
@@ -23,13 +23,13 @@ final class ChatFolderInviteLinkInfo extends TdObject {
     this.clientId,
   });
 
-  /// Basic information about the chat folder; chat folder identifier will be 0 if the user didn't have the chat folder yet
+  /// Basic information about the chat folder; the chat folder identifier will be 0 if the user doesn't have the chat folder yet
   final ChatFolderInfo chatFolderInfo;
 
-  /// Identifiers of the chats from the link, which aren't added to the folder yet
+  /// Identifiers of the chats from the link that aren't added to the folder yet
   final List<int> missingChatIds;
 
-  /// Identifiers of the chats from the link, which are added to the folder already
+  /// Identifiers of the chats from the link that are added to the folder already
   final List<int> addedChatIds;
 
   /// [extra] callback sign
@@ -66,9 +66,9 @@ final class ChatFolderInviteLinkInfo extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_folder_info]: Basic information about the chat folder; chat folder identifier will be 0 if the user didn't have the chat folder yet
-  /// * [missing_chat_ids]: Identifiers of the chats from the link, which aren't added to the folder yet
-  /// * [added_chat_ids]: Identifiers of the chats from the link, which are added to the folder already
+  /// * [chat_folder_info]: Basic information about the chat folder; the chat folder identifier will be 0 if the user doesn't have the chat folder yet
+  /// * [missing_chat_ids]: Identifiers of the chats from the link that aren't added to the folder yet
+  /// * [added_chat_ids]: Identifiers of the chats from the link that are added to the folder already
   ChatFolderInviteLinkInfo copyWith({
     ChatFolderInfo? chatFolderInfo,
     List<int>? missingChatIds,

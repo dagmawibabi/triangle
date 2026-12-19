@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **ChatPhotoStickerType** *(chatPhotoStickerType)* - parent
 ///
-/// Describes type of sticker, which was used to create a chat photo.
+/// Describes type of sticker that was used to create a chat photo.
 sealed class ChatPhotoStickerType extends TdObject {
   /// **ChatPhotoStickerType** *(chatPhotoStickerType)* - parent
   ///
-  /// Describes type of sticker, which was used to create a chat photo.
+  /// Describes type of sticker that was used to create a chat photo.
   const ChatPhotoStickerType();
 
   /// a ChatPhotoStickerType return type can be :
@@ -47,14 +47,14 @@ sealed class ChatPhotoStickerType extends TdObject {
 
 /// **ChatPhotoStickerTypeRegularOrMask** *(chatPhotoStickerTypeRegularOrMask)* - child of ChatPhotoStickerType
 ///
-/// Information about the sticker, which was used to create the chat photo.
+/// Information about the sticker that was used to create the chat photo.
 ///
 /// * [stickerSetId]: Sticker set identifier.
 /// * [stickerId]: Identifier of the sticker in the set.
 final class ChatPhotoStickerTypeRegularOrMask extends ChatPhotoStickerType {
   /// **ChatPhotoStickerTypeRegularOrMask** *(chatPhotoStickerTypeRegularOrMask)* - child of ChatPhotoStickerType
   ///
-  /// Information about the sticker, which was used to create the chat photo.
+  /// Information about the sticker that was used to create the chat photo.
   ///
   /// * [stickerSetId]: Sticker set identifier.
   /// * [stickerId]: Identifier of the sticker in the set.
@@ -120,13 +120,13 @@ final class ChatPhotoStickerTypeRegularOrMask extends ChatPhotoStickerType {
 
 /// **ChatPhotoStickerTypeCustomEmoji** *(chatPhotoStickerTypeCustomEmoji)* - child of ChatPhotoStickerType
 ///
-/// Information about the custom emoji, which was used to create the chat photo.
+/// Information about the custom emoji that was used to create the chat photo.
 ///
 /// * [customEmojiId]: Identifier of the custom emoji.
 final class ChatPhotoStickerTypeCustomEmoji extends ChatPhotoStickerType {
   /// **ChatPhotoStickerTypeCustomEmoji** *(chatPhotoStickerTypeCustomEmoji)* - child of ChatPhotoStickerType
   ///
-  /// Information about the custom emoji, which was used to create the chat photo.
+  /// Information about the custom emoji that was used to create the chat photo.
   ///
   /// * [customEmojiId]: Identifier of the custom emoji.
   const ChatPhotoStickerTypeCustomEmoji({

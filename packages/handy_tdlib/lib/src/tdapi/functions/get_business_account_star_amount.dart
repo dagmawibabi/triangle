@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns the Telegram Star amount owned by a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 ///
 /// [StarAmount] is returned on completion.
 final class GetBusinessAccountStarAmount extends TdFunction {
@@ -12,14 +12,14 @@ final class GetBusinessAccountStarAmount extends TdFunction {
   ///
   /// Returns the Telegram Star amount owned by a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   ///
   /// [StarAmount] is returned on completion.
   const GetBusinessAccountStarAmount({
     required this.businessConnectionId,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class GetBusinessAccountStarAmount extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   GetBusinessAccountStarAmount copyWith({
     String? businessConnectionId,
   }) =>

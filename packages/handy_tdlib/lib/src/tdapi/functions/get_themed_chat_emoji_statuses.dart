@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **GetThemedChatEmojiStatuses** *(getThemedChatEmojiStatuses)* - TDLib function
 ///
-/// Returns up to 8 emoji statuses, which must be shown in the emoji status list for chats.
+/// Returns up to 8 emoji statuses that must be shown in the emoji status list for chats.
 ///
 /// [EmojiStatusCustomEmojis] is returned on completion.
 final class GetThemedChatEmojiStatuses extends TdFunction {
   /// **GetThemedChatEmojiStatuses** *(getThemedChatEmojiStatuses)* - TDLib function
   ///
-  /// Returns up to 8 emoji statuses, which must be shown in the emoji status list for chats.
+  /// Returns up to 8 emoji statuses that must be shown in the emoji status list for chats.
   ///
   /// [EmojiStatusCustomEmojis] is returned on completion.
   const GetThemedChatEmojiStatuses();

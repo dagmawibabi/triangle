@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Validates the order information provided by a user and returns the available shipping options for a flexible invoice.
 ///
 /// * [inputInvoice]: The invoice.
-/// * [orderInfo]: The order information, provided by the user; pass null if empty *(optional)*.
+/// * [orderInfo]: The order information provided by the user; pass null if empty *(optional)*.
 /// * [allowSave]: Pass true to save the order information.
 ///
 /// [ValidatedOrderInfo] is returned on completion.
@@ -15,7 +15,7 @@ final class ValidateOrderInfo extends TdFunction {
   /// Validates the order information provided by a user and returns the available shipping options for a flexible invoice.
   ///
   /// * [inputInvoice]: The invoice.
-  /// * [orderInfo]: The order information, provided by the user; pass null if empty *(optional)*.
+  /// * [orderInfo]: The order information provided by the user; pass null if empty *(optional)*.
   /// * [allowSave]: Pass true to save the order information.
   ///
   /// [ValidatedOrderInfo] is returned on completion.
@@ -28,7 +28,7 @@ final class ValidateOrderInfo extends TdFunction {
   /// The invoice
   final InputInvoice inputInvoice;
 
-  /// The order information, provided by the user; pass null if empty
+  /// The order information provided by the user; pass null if empty
   final OrderInfo? orderInfo;
 
   /// Pass true to save the order information
@@ -50,7 +50,7 @@ final class ValidateOrderInfo extends TdFunction {
   ///
   /// Properties:
   /// * [input_invoice]: The invoice
-  /// * [order_info]: The order information, provided by the user; pass null if empty
+  /// * [order_info]: The order information provided by the user; pass null if empty
   /// * [allow_save]: Pass true to save the order information
   ValidateOrderInfo copyWith({
     InputInvoice? inputInvoice,

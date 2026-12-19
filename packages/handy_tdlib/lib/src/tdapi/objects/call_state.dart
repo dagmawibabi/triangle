@@ -171,7 +171,7 @@ final class CallStateExchangingKeys extends CallState {
 /// * [config]: A JSON-encoded call config.
 /// * [encryptionKey]: Call encryption key.
 /// * [emojis]: Encryption key fingerprint represented as 4 emoji.
-/// * [allowP2p]: True, if peer-to-peer connection is allowed by users privacy settings.
+/// * [allowP2p]: True, if a peer-to-peer connection is allowed by users' privacy settings.
 /// * [isGroupCallSupported]: True, if the other party supports upgrading of the call to a group call.
 /// * [customParameters]: Custom JSON-encoded call parameters to be passed to tgcalls.
 final class CallStateReady extends CallState {
@@ -184,7 +184,7 @@ final class CallStateReady extends CallState {
   /// * [config]: A JSON-encoded call config.
   /// * [encryptionKey]: Call encryption key.
   /// * [emojis]: Encryption key fingerprint represented as 4 emoji.
-  /// * [allowP2p]: True, if peer-to-peer connection is allowed by users privacy settings.
+  /// * [allowP2p]: True, if a peer-to-peer connection is allowed by users' privacy settings.
   /// * [isGroupCallSupported]: True, if the other party supports upgrading of the call to a group call.
   /// * [customParameters]: Custom JSON-encoded call parameters to be passed to tgcalls.
   const CallStateReady({
@@ -213,7 +213,7 @@ final class CallStateReady extends CallState {
   /// Encryption key fingerprint represented as 4 emoji
   final List<String> emojis;
 
-  /// True, if peer-to-peer connection is allowed by users privacy settings
+  /// True, if a peer-to-peer connection is allowed by users' privacy settings
   final bool allowP2p;
 
   /// True, if the other party supports upgrading of the call to a group call
@@ -261,7 +261,7 @@ final class CallStateReady extends CallState {
   /// * [config]: A JSON-encoded call config
   /// * [encryption_key]: Call encryption key
   /// * [emojis]: Encryption key fingerprint represented as 4 emoji
-  /// * [allow_p2p]: True, if peer-to-peer connection is allowed by users privacy settings
+  /// * [allow_p2p]: True, if a peer-to-peer connection is allowed by users' privacy settings
   /// * [is_group_call_supported]: True, if the other party supports upgrading of the call to a group call
   /// * [custom_parameters]: Custom JSON-encoded call parameters to be passed to tgcalls
   @override

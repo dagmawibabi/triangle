@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetAccentColor** *(setAccentColor)* - TDLib function
 ///
-/// Changes accent color and background custom emoji for the current user; for Telegram Premium users only.
+/// Changes the accent color and background custom emoji for the current user; for Telegram Premium users only.
 ///
 /// * [accentColorId]: Identifier of the accent color to use.
 /// * [backgroundCustomEmojiId]: Identifier of a custom emoji to be shown on the reply header and link preview background; 0 if none.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class SetAccentColor extends TdFunction {
   /// **SetAccentColor** *(setAccentColor)* - TDLib function
   ///
-  /// Changes accent color and background custom emoji for the current user; for Telegram Premium users only.
+  /// Changes the accent color and background custom emoji for the current user; for Telegram Premium users only.
   ///
   /// * [accentColorId]: Identifier of the accent color to use.
   /// * [backgroundCustomEmojiId]: Identifier of a custom emoji to be shown on the reply header and link preview background; 0 if none.

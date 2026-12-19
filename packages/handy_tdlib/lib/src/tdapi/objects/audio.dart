@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 /// * [fileName]: Original name of the file; as defined by the sender.
 /// * [mimeType]: The MIME type of the file; as defined by the sender.
 /// * [albumCoverMinithumbnail]: The minithumbnail of the album cover; may be null *(optional)*.
-/// * [albumCoverThumbnail]: The thumbnail of the album cover in JPEG format; as defined by the sender. The full size thumbnail is expected to be extracted from the downloaded audio file; may be null *(optional)*.
+/// * [albumCoverThumbnail]: The thumbnail of the album cover in JPEG format; as defined by the sender. The full-size thumbnail is expected to be extracted from the downloaded audio file; may be null *(optional)*.
 /// * [externalAlbumCovers]: Album cover variants to use if the downloaded audio file contains no album cover. Provided thumbnail dimensions are approximate.
 /// * [audio]: File containing the audio.
 final class Audio extends TdObject {
@@ -24,7 +24,7 @@ final class Audio extends TdObject {
   /// * [fileName]: Original name of the file; as defined by the sender.
   /// * [mimeType]: The MIME type of the file; as defined by the sender.
   /// * [albumCoverMinithumbnail]: The minithumbnail of the album cover; may be null *(optional)*.
-  /// * [albumCoverThumbnail]: The thumbnail of the album cover in JPEG format; as defined by the sender. The full size thumbnail is expected to be extracted from the downloaded audio file; may be null *(optional)*.
+  /// * [albumCoverThumbnail]: The thumbnail of the album cover in JPEG format; as defined by the sender. The full-size thumbnail is expected to be extracted from the downloaded audio file; may be null *(optional)*.
   /// * [externalAlbumCovers]: Album cover variants to use if the downloaded audio file contains no album cover. Provided thumbnail dimensions are approximate.
   /// * [audio]: File containing the audio.
   const Audio({
@@ -57,7 +57,7 @@ final class Audio extends TdObject {
   /// The minithumbnail of the album cover; may be null
   final Minithumbnail? albumCoverMinithumbnail;
 
-  /// The thumbnail of the album cover in JPEG format; as defined by the sender. The full size thumbnail is expected to be extracted from the downloaded audio file; may be null
+  /// The thumbnail of the album cover in JPEG format; as defined by the sender. The full-size thumbnail is expected to be extracted from the downloaded audio file; may be null
   final Thumbnail? albumCoverThumbnail;
 
   /// Album cover variants to use if the downloaded audio file contains no album cover. Provided thumbnail dimensions are approximate
@@ -113,7 +113,7 @@ final class Audio extends TdObject {
   /// * [file_name]: Original name of the file; as defined by the sender
   /// * [mime_type]: The MIME type of the file; as defined by the sender
   /// * [album_cover_minithumbnail]: The minithumbnail of the album cover; may be null
-  /// * [album_cover_thumbnail]: The thumbnail of the album cover in JPEG format; as defined by the sender. The full size thumbnail is expected to be extracted from the downloaded audio file; may be null
+  /// * [album_cover_thumbnail]: The thumbnail of the album cover in JPEG format; as defined by the sender. The full-size thumbnail is expected to be extracted from the downloaded audio file; may be null
   /// * [external_album_covers]: Album cover variants to use if the downloaded audio file contains no album cover. Provided thumbnail dimensions are approximate
   /// * [audio]: File containing the audio
   Audio copyWith({

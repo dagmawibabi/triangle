@@ -49,18 +49,18 @@ sealed class TonConnectConnectItem extends TdObject {
 ///
 /// Address of the wallet.
 ///
-/// * [network]: Stringified TON network global_id (e.g. "-239" for mainnet); may be empty.
+/// * [network]: Stringified TON network global_id (e.g., "-239" for mainnet); may be empty.
 final class TonConnectConnectItemAddress extends TonConnectConnectItem {
   /// **TonConnectConnectItemAddress** *(tonConnectConnectItemAddress)* - child of TonConnectConnectItem
   ///
   /// Address of the wallet.
   ///
-  /// * [network]: Stringified TON network global_id (e.g. "-239" for mainnet); may be empty.
+  /// * [network]: Stringified TON network global_id (e.g., "-239" for mainnet); may be empty.
   const TonConnectConnectItemAddress({
     required this.network,
   });
 
-  /// Stringified TON network global_id (e.g. "-239" for mainnet); may be empty
+  /// Stringified TON network global_id (e.g., "-239" for mainnet); may be empty
   final String network;
 
   /// Parse from a json
@@ -81,7 +81,7 @@ final class TonConnectConnectItemAddress extends TonConnectConnectItem {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [network]: Stringified TON network global_id (e.g. "-239" for mainnet); may be empty
+  /// * [network]: Stringified TON network global_id (e.g., "-239" for mainnet); may be empty
   @override
   TonConnectConnectItemAddress copyWith({
     String? network,
@@ -106,18 +106,18 @@ final class TonConnectConnectItemAddress extends TonConnectConnectItem {
 ///
 /// Proof of the wallet ownership.
 ///
-/// * [payload]: Payload to be used for the proof (e.g. nonce + expiration timestamp).
+/// * [payload]: Payload to be used for the proof (e.g., nonce + expiration timestamp).
 final class TonConnectConnectItemProof extends TonConnectConnectItem {
   /// **TonConnectConnectItemProof** *(tonConnectConnectItemProof)* - child of TonConnectConnectItem
   ///
   /// Proof of the wallet ownership.
   ///
-  /// * [payload]: Payload to be used for the proof (e.g. nonce + expiration timestamp).
+  /// * [payload]: Payload to be used for the proof (e.g., nonce + expiration timestamp).
   const TonConnectConnectItemProof({
     required this.payload,
   });
 
-  /// Payload to be used for the proof (e.g. nonce + expiration timestamp)
+  /// Payload to be used for the proof (e.g., nonce + expiration timestamp)
   final String payload;
 
   /// Parse from a json
@@ -138,7 +138,7 @@ final class TonConnectConnectItemProof extends TonConnectConnectItem {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [payload]: Payload to be used for the proof (e.g. nonce + expiration timestamp)
+  /// * [payload]: Payload to be used for the proof (e.g., nonce + expiration timestamp)
   @override
   TonConnectConnectItemProof copyWith({
     String? payload,

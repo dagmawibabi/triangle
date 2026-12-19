@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChatEventLog** *(getChatEventLog)* - TDLib function
 ///
-/// Returns a list of service actions taken by chat members and administrators in the last 48 hours. Available only in supergroups and channels.. Requires administrator rights. Returns results in reverse chronological order (i.e., in order of decreasing event_id).
+/// Returns a list of service actions taken by chat members and administrators in the last 48 hours. Available only in supergroups and channels.. Requires administrator rights. Returns results in reverse chronological order (i.e., in order of decreasing chatEvent.id).
 ///
 /// * [chatId]: Chat identifier.
 /// * [query]: Search query by which to filter events.
@@ -15,7 +15,7 @@ part of '../tdapi.dart';
 final class GetChatEventLog extends TdFunction {
   /// **GetChatEventLog** *(getChatEventLog)* - TDLib function
   ///
-  /// Returns a list of service actions taken by chat members and administrators in the last 48 hours. Available only in supergroups and channels.. Requires administrator rights. Returns results in reverse chronological order (i.e., in order of decreasing event_id).
+  /// Returns a list of service actions taken by chat members and administrators in the last 48 hours. Available only in supergroups and channels.. Requires administrator rights. Returns results in reverse chronological order (i.e., in order of decreasing chatEvent.id).
   ///
   /// * [chatId]: Chat identifier.
   /// * [query]: Search query by which to filter events.

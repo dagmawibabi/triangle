@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Describes a chat or user profile photo.
 ///
 /// * [id]: Unique photo identifier.
-/// * [addedDate]: Point in time (Unix timestamp) when the photo has been added.
+/// * [addedDate]: Point in time (Unix timestamp) when the photo was added.
 /// * [minithumbnail]: Photo minithumbnail; may be null *(optional)*.
 /// * [sizes]: Available variants of the photo in JPEG format, in different sizes.
 /// * [animation]: A big (up to 1280x1280) animated variant of the photo in MPEG4 format; may be null *(optional)*.
@@ -17,7 +17,7 @@ final class ChatPhoto extends TdObject {
   /// Describes a chat or user profile photo.
   ///
   /// * [id]: Unique photo identifier.
-  /// * [addedDate]: Point in time (Unix timestamp) when the photo has been added.
+  /// * [addedDate]: Point in time (Unix timestamp) when the photo was added.
   /// * [minithumbnail]: Photo minithumbnail; may be null *(optional)*.
   /// * [sizes]: Available variants of the photo in JPEG format, in different sizes.
   /// * [animation]: A big (up to 1280x1280) animated variant of the photo in MPEG4 format; may be null *(optional)*.
@@ -36,7 +36,7 @@ final class ChatPhoto extends TdObject {
   /// Unique photo identifier
   final int id;
 
-  /// Point in time (Unix timestamp) when the photo has been added
+  /// Point in time (Unix timestamp) when the photo was added
   final int addedDate;
 
   /// Photo minithumbnail; may be null
@@ -94,7 +94,7 @@ final class ChatPhoto extends TdObject {
   ///
   /// Properties:
   /// * [id]: Unique photo identifier
-  /// * [added_date]: Point in time (Unix timestamp) when the photo has been added
+  /// * [added_date]: Point in time (Unix timestamp) when the photo was added
   /// * [minithumbnail]: Photo minithumbnail; may be null
   /// * [sizes]: Available variants of the photo in JPEG format, in different sizes
   /// * [animation]: A big (up to 1280x1280) animated variant of the photo in MPEG4 format; may be null

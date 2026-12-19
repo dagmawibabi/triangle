@@ -2,20 +2,20 @@ part of '../tdapi.dart';
 
 /// **AccentColor** *(accentColor)* - basic class
 ///
-/// Contains information about supported accent color for user/chat name, background of empty chat photo, replies to messages and link previews.
+/// Contains information about a supported accent color for user/chat name, background of empty chat photo, replies to messages, and link previews.
 ///
 /// * [id]: Accent color identifier.
-/// * [builtInAccentColorId]: Identifier of a built-in color to use in places, where only one color is needed; 0-6.
+/// * [builtInAccentColorId]: Identifier of a built-in color to use in places where only one color is needed; 0-6.
 /// * [lightThemeColors]: The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in light themes.
 /// * [darkThemeColors]: The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in dark themes.
 /// * [minChannelChatBoostLevel]: The minimum chat boost level required to use the color in a channel chat.
 final class AccentColor extends TdObject {
   /// **AccentColor** *(accentColor)* - basic class
   ///
-  /// Contains information about supported accent color for user/chat name, background of empty chat photo, replies to messages and link previews.
+  /// Contains information about a supported accent color for user/chat name, background of empty chat photo, replies to messages, and link previews.
   ///
   /// * [id]: Accent color identifier.
-  /// * [builtInAccentColorId]: Identifier of a built-in color to use in places, where only one color is needed; 0-6.
+  /// * [builtInAccentColorId]: Identifier of a built-in color to use in places where only one color is needed; 0-6.
   /// * [lightThemeColors]: The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in light themes.
   /// * [darkThemeColors]: The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in dark themes.
   /// * [minChannelChatBoostLevel]: The minimum chat boost level required to use the color in a channel chat.
@@ -30,7 +30,7 @@ final class AccentColor extends TdObject {
   /// Accent color identifier
   final int id;
 
-  /// Identifier of a built-in color to use in places, where only one color is needed; 0-6
+  /// Identifier of a built-in color to use in places where only one color is needed; 0-6
   final int builtInAccentColorId;
 
   /// The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in light themes
@@ -70,7 +70,7 @@ final class AccentColor extends TdObject {
   ///
   /// Properties:
   /// * [id]: Accent color identifier
-  /// * [built_in_accent_color_id]: Identifier of a built-in color to use in places, where only one color is needed; 0-6
+  /// * [built_in_accent_color_id]: Identifier of a built-in color to use in places where only one color is needed; 0-6
   /// * [light_theme_colors]: The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in light themes
   /// * [dark_theme_colors]: The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in dark themes
   /// * [min_channel_chat_boost_level]: The minimum chat boost level required to use the color in a channel chat

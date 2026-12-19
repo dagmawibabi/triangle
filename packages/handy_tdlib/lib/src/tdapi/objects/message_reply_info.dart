@@ -4,8 +4,8 @@ part of '../tdapi.dart';
 ///
 /// Contains information about replies to a message.
 ///
-/// * [replyCount]: Number of times the message was directly or indirectly replied.
-/// * [recentReplierIds]: Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup. The users and chats are expected to be inaccessible: only their photo and name will be available.
+/// * [replyCount]: Number of times the message was directly or indirectly replied to.
+/// * [recentReplierIds]: Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup.. The users and chats are expected to be inaccessible: only their photo and name will be available.
 /// * [lastReadInboxMessageId]: Identifier of the last read incoming reply to the message.
 /// * [lastReadOutboxMessageId]: Identifier of the last read outgoing reply to the message.
 /// * [lastMessageId]: Identifier of the last reply to the message.
@@ -14,8 +14,8 @@ final class MessageReplyInfo extends TdObject {
   ///
   /// Contains information about replies to a message.
   ///
-  /// * [replyCount]: Number of times the message was directly or indirectly replied.
-  /// * [recentReplierIds]: Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup. The users and chats are expected to be inaccessible: only their photo and name will be available.
+  /// * [replyCount]: Number of times the message was directly or indirectly replied to.
+  /// * [recentReplierIds]: Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup.. The users and chats are expected to be inaccessible: only their photo and name will be available.
   /// * [lastReadInboxMessageId]: Identifier of the last read incoming reply to the message.
   /// * [lastReadOutboxMessageId]: Identifier of the last read outgoing reply to the message.
   /// * [lastMessageId]: Identifier of the last reply to the message.
@@ -27,10 +27,10 @@ final class MessageReplyInfo extends TdObject {
     required this.lastMessageId,
   });
 
-  /// Number of times the message was directly or indirectly replied
+  /// Number of times the message was directly or indirectly replied to
   final int replyCount;
 
-  /// Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup. The users and chats are expected to be inaccessible: only their photo and name will be available
+  /// Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup.. The users and chats are expected to be inaccessible: only their photo and name will be available
   final List<MessageSender> recentReplierIds;
 
   /// Identifier of the last read incoming reply to the message
@@ -71,8 +71,8 @@ final class MessageReplyInfo extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [reply_count]: Number of times the message was directly or indirectly replied
-  /// * [recent_replier_ids]: Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup. The users and chats are expected to be inaccessible: only their photo and name will be available
+  /// * [reply_count]: Number of times the message was directly or indirectly replied to
+  /// * [recent_replier_ids]: Identifiers of at most 3 recent repliers to the message; available in channels with a discussion supergroup.. The users and chats are expected to be inaccessible: only their photo and name will be available
   /// * [last_read_inbox_message_id]: Identifier of the last read incoming reply to the message
   /// * [last_read_outbox_message_id]: Identifier of the last read outgoing reply to the message
   /// * [last_message_id]: Identifier of the last reply to the message

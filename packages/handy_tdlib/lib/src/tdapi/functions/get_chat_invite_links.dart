@@ -2,26 +2,26 @@ part of '../tdapi.dart';
 
 /// **GetChatInviteLinks** *(getChatInviteLinks)* - TDLib function
 ///
-/// Returns invite links for a chat created by specified administrator. Requires administrator privileges and can_invite_users right in the chat to get own links and owner privileges to get other links.
+/// Returns invite links for a chat created by the specified administrator.. Requires administrator privileges and can_invite_users right in the chat to get own links and owner privileges to get other links.
 ///
 /// * [chatId]: Chat identifier.
-/// * [creatorUserId]: User identifier of a chat administrator. Must be an identifier of the current user for non-owner.
+/// * [creatorUserId]: User identifier of a chat administrator. Must be an identifier of the current user for non-owners.
 /// * [isRevoked]: Pass true if revoked links need to be returned instead of active or expired.
 /// * [offsetDate]: Creation date of an invite link starting after which to return invite links; use 0 to get results from the beginning.
-/// * [offsetInviteLink]: Invite link starting after which to return invite links; use empty string to get results from the beginning.
+/// * [offsetInviteLink]: Invite link starting after which to return invite links; use an empty string to get results from the beginning.
 /// * [limit]: The maximum number of invite links to return; up to 100.
 ///
 /// [ChatInviteLinks] is returned on completion.
 final class GetChatInviteLinks extends TdFunction {
   /// **GetChatInviteLinks** *(getChatInviteLinks)* - TDLib function
   ///
-  /// Returns invite links for a chat created by specified administrator. Requires administrator privileges and can_invite_users right in the chat to get own links and owner privileges to get other links.
+  /// Returns invite links for a chat created by the specified administrator.. Requires administrator privileges and can_invite_users right in the chat to get own links and owner privileges to get other links.
   ///
   /// * [chatId]: Chat identifier.
-  /// * [creatorUserId]: User identifier of a chat administrator. Must be an identifier of the current user for non-owner.
+  /// * [creatorUserId]: User identifier of a chat administrator. Must be an identifier of the current user for non-owners.
   /// * [isRevoked]: Pass true if revoked links need to be returned instead of active or expired.
   /// * [offsetDate]: Creation date of an invite link starting after which to return invite links; use 0 to get results from the beginning.
-  /// * [offsetInviteLink]: Invite link starting after which to return invite links; use empty string to get results from the beginning.
+  /// * [offsetInviteLink]: Invite link starting after which to return invite links; use an empty string to get results from the beginning.
   /// * [limit]: The maximum number of invite links to return; up to 100.
   ///
   /// [ChatInviteLinks] is returned on completion.
@@ -37,7 +37,7 @@ final class GetChatInviteLinks extends TdFunction {
   /// Chat identifier
   final int chatId;
 
-  /// User identifier of a chat administrator. Must be an identifier of the current user for non-owner
+  /// User identifier of a chat administrator. Must be an identifier of the current user for non-owners
   final int creatorUserId;
 
   /// Pass true if revoked links need to be returned instead of active or expired
@@ -46,7 +46,7 @@ final class GetChatInviteLinks extends TdFunction {
   /// Creation date of an invite link starting after which to return invite links; use 0 to get results from the beginning
   final int offsetDate;
 
-  /// Invite link starting after which to return invite links; use empty string to get results from the beginning
+  /// Invite link starting after which to return invite links; use an empty string to get results from the beginning
   final String offsetInviteLink;
 
   /// The maximum number of invite links to return; up to 100
@@ -71,10 +71,10 @@ final class GetChatInviteLinks extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier
-  /// * [creator_user_id]: User identifier of a chat administrator. Must be an identifier of the current user for non-owner
+  /// * [creator_user_id]: User identifier of a chat administrator. Must be an identifier of the current user for non-owners
   /// * [is_revoked]: Pass true if revoked links need to be returned instead of active or expired
   /// * [offset_date]: Creation date of an invite link starting after which to return invite links; use 0 to get results from the beginning
-  /// * [offset_invite_link]: Invite link starting after which to return invite links; use empty string to get results from the beginning
+  /// * [offset_invite_link]: Invite link starting after which to return invite links; use an empty string to get results from the beginning
   /// * [limit]: The maximum number of invite links to return; up to 100
   GetChatInviteLinks copyWith({
     int? chatId,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DisconnectWebsite** *(disconnectWebsite)* - TDLib function
 ///
-/// Disconnects website from the current user's Telegram account.
+/// Disconnects a website from the current user's Telegram account.
 ///
 /// * [websiteId]: Website identifier.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class DisconnectWebsite extends TdFunction {
   /// **DisconnectWebsite** *(disconnectWebsite)* - TDLib function
   ///
-  /// Disconnects website from the current user's Telegram account.
+  /// Disconnects a website from the current user's Telegram account.
   ///
   /// * [websiteId]: Website identifier.
   ///

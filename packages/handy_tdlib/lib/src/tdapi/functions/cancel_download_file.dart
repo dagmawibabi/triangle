@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Stops the downloading of a file. If a file has already been downloaded, does nothing.
 ///
 /// * [fileId]: Identifier of a file to stop downloading.
-/// * [onlyIfPending]: Pass true to stop downloading only if it hasn't been started, i.e. request hasn't been sent to server.
+/// * [onlyIfPending]: Pass true to stop downloading only if it hasn't been started, i.e., the request hasn't been sent to the server.
 ///
 /// [Ok] is returned on completion.
 final class CancelDownloadFile extends TdFunction {
@@ -14,7 +14,7 @@ final class CancelDownloadFile extends TdFunction {
   /// Stops the downloading of a file. If a file has already been downloaded, does nothing.
   ///
   /// * [fileId]: Identifier of a file to stop downloading.
-  /// * [onlyIfPending]: Pass true to stop downloading only if it hasn't been started, i.e. request hasn't been sent to server.
+  /// * [onlyIfPending]: Pass true to stop downloading only if it hasn't been started, i.e., the request hasn't been sent to the server.
   ///
   /// [Ok] is returned on completion.
   const CancelDownloadFile({
@@ -25,7 +25,7 @@ final class CancelDownloadFile extends TdFunction {
   /// Identifier of a file to stop downloading
   final int fileId;
 
-  /// Pass true to stop downloading only if it hasn't been started, i.e. request hasn't been sent to server
+  /// Pass true to stop downloading only if it hasn't been started, i.e., the request hasn't been sent to the server
   final bool onlyIfPending;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class CancelDownloadFile extends TdFunction {
   ///
   /// Properties:
   /// * [file_id]: Identifier of a file to stop downloading
-  /// * [only_if_pending]: Pass true to stop downloading only if it hasn't been started, i.e. request hasn't been sent to server
+  /// * [only_if_pending]: Pass true to stop downloading only if it hasn't been started, i.e., the request hasn't been sent to the server
   CancelDownloadFile copyWith({
     int? fileId,
     bool? onlyIfPending,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ConnectedWebsite** *(connectedWebsite)* - basic class
 ///
-/// Contains information about one website the current user is logged in with Telegram.
+/// Contains information about one website the current user is logged in to with Telegram.
 ///
 /// * [id]: Website identifier.
 /// * [domainName]: The domain name of the website.
@@ -10,13 +10,13 @@ part of '../tdapi.dart';
 /// * [browser]: The version of a browser used to log in.
 /// * [platform]: Operating system the browser is running on.
 /// * [logInDate]: Point in time (Unix timestamp) when the user was logged in.
-/// * [lastActiveDate]: Point in time (Unix timestamp) when obtained authorization was last used.
+/// * [lastActiveDate]: Point in time (Unix timestamp) when the obtained authorization was last used.
 /// * [ipAddress]: IP address from which the user was logged in, in human-readable format.
 /// * [location]: Human-readable description of a country and a region from which the user was logged in, based on the IP address.
 final class ConnectedWebsite extends TdObject {
   /// **ConnectedWebsite** *(connectedWebsite)* - basic class
   ///
-  /// Contains information about one website the current user is logged in with Telegram.
+  /// Contains information about one website the current user is logged in to with Telegram.
   ///
   /// * [id]: Website identifier.
   /// * [domainName]: The domain name of the website.
@@ -24,7 +24,7 @@ final class ConnectedWebsite extends TdObject {
   /// * [browser]: The version of a browser used to log in.
   /// * [platform]: Operating system the browser is running on.
   /// * [logInDate]: Point in time (Unix timestamp) when the user was logged in.
-  /// * [lastActiveDate]: Point in time (Unix timestamp) when obtained authorization was last used.
+  /// * [lastActiveDate]: Point in time (Unix timestamp) when the obtained authorization was last used.
   /// * [ipAddress]: IP address from which the user was logged in, in human-readable format.
   /// * [location]: Human-readable description of a country and a region from which the user was logged in, based on the IP address.
   const ConnectedWebsite({
@@ -57,7 +57,7 @@ final class ConnectedWebsite extends TdObject {
   /// Point in time (Unix timestamp) when the user was logged in
   final int logInDate;
 
-  /// Point in time (Unix timestamp) when obtained authorization was last used
+  /// Point in time (Unix timestamp) when the obtained authorization was last used
   final int lastActiveDate;
 
   /// IP address from which the user was logged in, in human-readable format
@@ -106,7 +106,7 @@ final class ConnectedWebsite extends TdObject {
   /// * [browser]: The version of a browser used to log in
   /// * [platform]: Operating system the browser is running on
   /// * [log_in_date]: Point in time (Unix timestamp) when the user was logged in
-  /// * [last_active_date]: Point in time (Unix timestamp) when obtained authorization was last used
+  /// * [last_active_date]: Point in time (Unix timestamp) when the obtained authorization was last used
   /// * [ip_address]: IP address from which the user was logged in, in human-readable format
   /// * [location]: Human-readable description of a country and a region from which the user was logged in, based on the IP address
   ConnectedWebsite copyWith({

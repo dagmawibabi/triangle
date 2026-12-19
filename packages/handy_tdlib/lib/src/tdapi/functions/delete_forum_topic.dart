@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **DeleteForumTopic** *(deleteForumTopic)* - TDLib function
 ///
-/// Deletes all messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires can_delete_messages administrator right in the supergroup. unless the user is creator of the topic, the topic has no messages from other users and has at most 11 messages.
+/// Deletes all messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires can_delete_messages administrator right in the supergroup. unless the user is the creator of the topic, the topic has no messages from other users and has at most 11 messages.
 ///
 /// * [chatId]: Identifier of the chat.
 /// * [forumTopicId]: Forum topic identifier.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class DeleteForumTopic extends TdFunction {
   /// **DeleteForumTopic** *(deleteForumTopic)* - TDLib function
   ///
-  /// Deletes all messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires can_delete_messages administrator right in the supergroup. unless the user is creator of the topic, the topic has no messages from other users and has at most 11 messages.
+  /// Deletes all messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires can_delete_messages administrator right in the supergroup. unless the user is the creator of the topic, the topic has no messages from other users and has at most 11 messages.
   ///
   /// * [chatId]: Identifier of the chat.
   /// * [forumTopicId]: Forum topic identifier.

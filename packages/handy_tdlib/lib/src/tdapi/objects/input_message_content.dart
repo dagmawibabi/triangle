@@ -32,6 +32,8 @@ sealed class InputMessageContent extends TdObject {
   /// * [InputMessageStakeDice]
   /// * [InputMessageStory]
   /// * [InputMessageChecklist]
+  /// * [InputMessageWidget]
+  /// * [InputMessageSharedWidget]
   /// * [InputMessageForwarded]
   factory InputMessageContent.fromJson(Map<String, dynamic> json) {
     switch (json["@type"]) {
@@ -79,6 +81,10 @@ sealed class InputMessageContent extends TdObject {
         return InputMessageStory.fromJson(json);
       case InputMessageChecklist.defaultObjectId:
         return InputMessageChecklist.fromJson(json);
+      case InputMessageWidget.defaultObjectId:
+        return InputMessageWidget.fromJson(json);
+      case InputMessageSharedWidget.defaultObjectId:
+        return InputMessageSharedWidget.fromJson(json);
       case InputMessageForwarded.defaultObjectId:
         return InputMessageForwarded.fromJson(json);
       default:
@@ -114,7 +120,7 @@ sealed class InputMessageContent extends TdObject {
 ///
 /// * [text]: Formatted text to be sent; 0-getOption("message_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, BlockQuote, ExpandableBlockQuote,. Code, Pre, PreCode, TextUrl, MentionName, and DateTime entities are allowed to be specified manually.
 /// * [linkPreviewOptions]: Options to be used for generation of a link preview; may be null if none; pass null to use default link preview options *(optional)*.
-/// * [clearDraft]: Pass true to delete message draft in the chat.
+/// * [clearDraft]: Pass true to delete the message draft in the chat.
 final class InputMessageText extends InputMessageContent {
   /// **InputMessageText** *(inputMessageText)* - child of InputMessageContent
   ///
@@ -122,7 +128,7 @@ final class InputMessageText extends InputMessageContent {
   ///
   /// * [text]: Formatted text to be sent; 0-getOption("message_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, BlockQuote, ExpandableBlockQuote,. Code, Pre, PreCode, TextUrl, MentionName, and DateTime entities are allowed to be specified manually.
   /// * [linkPreviewOptions]: Options to be used for generation of a link preview; may be null if none; pass null to use default link preview options *(optional)*.
-  /// * [clearDraft]: Pass true to delete message draft in the chat.
+  /// * [clearDraft]: Pass true to delete the message draft in the chat.
   const InputMessageText({
     required this.text,
     this.linkPreviewOptions,
@@ -135,7 +141,7 @@ final class InputMessageText extends InputMessageContent {
   /// Options to be used for generation of a link preview; may be null if none; pass null to use default link preview options
   final LinkPreviewOptions? linkPreviewOptions;
 
-  /// Pass true to delete message draft in the chat
+  /// Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   /// Parse from a json
@@ -164,7 +170,7 @@ final class InputMessageText extends InputMessageContent {
   /// Properties:
   /// * [text]: Formatted text to be sent; 0-getOption("message_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, BlockQuote, ExpandableBlockQuote,. Code, Pre, PreCode, TextUrl, MentionName, and DateTime entities are allowed to be specified manually
   /// * [link_preview_options]: Options to be used for generation of a link preview; may be null if none; pass null to use default link preview options
-  /// * [clear_draft]: Pass true to delete message draft in the chat
+  /// * [clear_draft]: Pass true to delete the message draft in the chat
   @override
   InputMessageText copyWith({
     FormattedText? text,
@@ -194,14 +200,14 @@ final class InputMessageText extends InputMessageContent {
 /// A rich message.
 ///
 /// * [message]: The rich message to send.
-/// * [clearDraft]: Pass true to delete message draft in the chat.
+/// * [clearDraft]: Pass true to delete the message draft in the chat.
 final class InputMessageRichMessage extends InputMessageContent {
   /// **InputMessageRichMessage** *(inputMessageRichMessage)* - child of InputMessageContent
   ///
   /// A rich message.
   ///
   /// * [message]: The rich message to send.
-  /// * [clearDraft]: Pass true to delete message draft in the chat.
+  /// * [clearDraft]: Pass true to delete the message draft in the chat.
   const InputMessageRichMessage({
     required this.message,
     required this.clearDraft,
@@ -210,7 +216,7 @@ final class InputMessageRichMessage extends InputMessageContent {
   /// The rich message to send
   final InputRichMessage message;
 
-  /// Pass true to delete message draft in the chat
+  /// Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   /// Parse from a json
@@ -234,7 +240,7 @@ final class InputMessageRichMessage extends InputMessageContent {
   ///
   /// Properties:
   /// * [message]: The rich message to send
-  /// * [clear_draft]: Pass true to delete message draft in the chat
+  /// * [clear_draft]: Pass true to delete the message draft in the chat
   @override
   InputMessageRichMessage copyWith({
     InputRichMessage? message,
@@ -1033,18 +1039,18 @@ final class InputMessageVoiceNote extends InputMessageContent {
 ///
 /// A message with a live location.
 ///
-/// * [location]: Initial state of the live location to be sent. Live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400.
+/// * [location]: Initial state of the live location to be sent. The live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400.
 final class InputMessageLiveLocation extends InputMessageContent {
   /// **InputMessageLiveLocation** *(inputMessageLiveLocation)* - child of InputMessageContent
   ///
   /// A message with a live location.
   ///
-  /// * [location]: Initial state of the live location to be sent. Live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400.
+  /// * [location]: Initial state of the live location to be sent. The live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400.
   const InputMessageLiveLocation({
     required this.location,
   });
 
-  /// Initial state of the live location to be sent. Live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400
+  /// Initial state of the live location to be sent. The live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400
   final LiveLocation location;
 
   /// Parse from a json
@@ -1065,7 +1071,7 @@ final class InputMessageLiveLocation extends InputMessageContent {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [location]: Initial state of the live location to be sent. Live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400
+  /// * [location]: Initial state of the live location to be sent. The live period must be equal to 0x7FFFFFFF for permanent live locations, or between 60 and 86400
   @override
   InputMessageLiveLocation copyWith({
     LiveLocation? location,
@@ -1262,14 +1268,14 @@ final class InputMessageContact extends InputMessageContent {
 /// A dice message.
 ///
 /// * [emoji]: Emoji on which the dice throw animation is based.
-/// * [clearDraft]: Pass true to delete message draft in the chat.
+/// * [clearDraft]: Pass true to delete the message draft in the chat.
 final class InputMessageDice extends InputMessageContent {
   /// **InputMessageDice** *(inputMessageDice)* - child of InputMessageContent
   ///
   /// A dice message.
   ///
   /// * [emoji]: Emoji on which the dice throw animation is based.
-  /// * [clearDraft]: Pass true to delete message draft in the chat.
+  /// * [clearDraft]: Pass true to delete the message draft in the chat.
   const InputMessageDice({
     required this.emoji,
     required this.clearDraft,
@@ -1278,7 +1284,7 @@ final class InputMessageDice extends InputMessageContent {
   /// Emoji on which the dice throw animation is based
   final String emoji;
 
-  /// Pass true to delete message draft in the chat
+  /// Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   /// Parse from a json
@@ -1302,7 +1308,7 @@ final class InputMessageDice extends InputMessageContent {
   ///
   /// Properties:
   /// * [emoji]: Emoji on which the dice throw animation is based
-  /// * [clear_draft]: Pass true to delete message draft in the chat
+  /// * [clear_draft]: Pass true to delete the message draft in the chat
   @override
   InputMessageDice copyWith({
     String? emoji,
@@ -1588,7 +1594,7 @@ final class InputMessageInvoice extends InputMessageContent {
 
 /// **InputMessagePoll** *(inputMessagePoll)* - child of InputMessageContent
 ///
-/// A message with a poll. Polls can't be sent to secret chats and channel direct messages chats. Polls can be sent to a private chat only if the chat is a chat with a bot or the Saved Messages chat.
+/// A message with a poll. Polls can't be sent to secret chats and channel direct messages chats.. Polls can be sent to a private chat only if the chat is a chat with a bot or the Saved Messages chat.
 ///
 /// * [question]: Poll question; 1-255 characters (up to 300 characters for bots). Only custom emoji entities are allowed to be added and only by Premium users.
 /// * [options]: List of poll answer options; 1-getOption("poll_answer_count_max") options.
@@ -1597,8 +1603,8 @@ final class InputMessageInvoice extends InputMessageContent {
 /// * [isAnonymous]: True, if the poll voters are anonymous. Non-anonymous polls can't be sent or forwarded to channels.
 /// * [allowsMultipleAnswers]: True, if multiple answer options can be chosen simultaneously.
 /// * [allowsRevoting]: True, if the poll can be answered multiple times.
-/// * [membersOnly]: True, if only the users that are members of the chat for more than a day will be able to vote; for channel chats only.
-/// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries.
+/// * [membersOnly]: True, if only the users who have been members of the chat for more than a day will be able to vote; for channel chats only.
+/// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries.
 /// * [shuffleOptions]: True, if poll options must be shown in a fixed random order.
 /// * [hideResultsUntilCloses]: True, if the poll results will appear only after the poll closes.
 /// * [type]: Type of the poll.
@@ -1608,7 +1614,7 @@ final class InputMessageInvoice extends InputMessageContent {
 final class InputMessagePoll extends InputMessageContent {
   /// **InputMessagePoll** *(inputMessagePoll)* - child of InputMessageContent
   ///
-  /// A message with a poll. Polls can't be sent to secret chats and channel direct messages chats. Polls can be sent to a private chat only if the chat is a chat with a bot or the Saved Messages chat.
+  /// A message with a poll. Polls can't be sent to secret chats and channel direct messages chats.. Polls can be sent to a private chat only if the chat is a chat with a bot or the Saved Messages chat.
   ///
   /// * [question]: Poll question; 1-255 characters (up to 300 characters for bots). Only custom emoji entities are allowed to be added and only by Premium users.
   /// * [options]: List of poll answer options; 1-getOption("poll_answer_count_max") options.
@@ -1617,8 +1623,8 @@ final class InputMessagePoll extends InputMessageContent {
   /// * [isAnonymous]: True, if the poll voters are anonymous. Non-anonymous polls can't be sent or forwarded to channels.
   /// * [allowsMultipleAnswers]: True, if multiple answer options can be chosen simultaneously.
   /// * [allowsRevoting]: True, if the poll can be answered multiple times.
-  /// * [membersOnly]: True, if only the users that are members of the chat for more than a day will be able to vote; for channel chats only.
-  /// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries.
+  /// * [membersOnly]: True, if only the users who have been members of the chat for more than a day will be able to vote; for channel chats only.
+  /// * [countryCodes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries.
   /// * [shuffleOptions]: True, if poll options must be shown in a fixed random order.
   /// * [hideResultsUntilCloses]: True, if the poll results will appear only after the poll closes.
   /// * [type]: Type of the poll.
@@ -1664,10 +1670,10 @@ final class InputMessagePoll extends InputMessageContent {
   /// True, if the poll can be answered multiple times
   final bool allowsRevoting;
 
-  /// True, if only the users that are members of the chat for more than a day will be able to vote; for channel chats only
+  /// True, if only the users who have been members of the chat for more than a day will be able to vote; for channel chats only
   final bool membersOnly;
 
-  /// The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries
+  /// The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries
   final List<String> countryCodes;
 
   /// True, if poll options must be shown in a fixed random order
@@ -1748,8 +1754,8 @@ final class InputMessagePoll extends InputMessageContent {
   /// * [is_anonymous]: True, if the poll voters are anonymous. Non-anonymous polls can't be sent or forwarded to channels
   /// * [allows_multiple_answers]: True, if multiple answer options can be chosen simultaneously
   /// * [allows_revoting]: True, if the poll can be answered multiple times
-  /// * [members_only]: True, if only the users that are members of the chat for more than a day will be able to vote; for channel chats only
-  /// * [country_codes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries
+  /// * [members_only]: True, if only the users who have been members of the chat for more than a day will be able to vote; for channel chats only
+  /// * [country_codes]: The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote; for channel chats only. If empty, then all users can participate in the poll.. There can be up to getOption("poll_country_count_max") chosen countries
   /// * [shuffle_options]: True, if poll options must be shown in a fixed random order
   /// * [hide_results_until_closes]: True, if the poll results will appear only after the poll closes
   /// * [type]: Type of the poll
@@ -1811,16 +1817,16 @@ final class InputMessagePoll extends InputMessageContent {
 /// A stake dice message.
 ///
 /// * [stateHash]: Hash of the stake dice state. The state hash can be used only if it was received recently enough. Otherwise, a new state must be requested using getStakeDiceState.
-/// * [stakeGramAmount]: The TON Gram amount that will be staked; in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max").
-/// * [clearDraft]: Pass true to delete message draft in the chat.
+/// * [stakeGramAmount]: The TON Gram amount that will be staked, in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max").
+/// * [clearDraft]: Pass true to delete the message draft in the chat.
 final class InputMessageStakeDice extends InputMessageContent {
   /// **InputMessageStakeDice** *(inputMessageStakeDice)* - child of InputMessageContent
   ///
   /// A stake dice message.
   ///
   /// * [stateHash]: Hash of the stake dice state. The state hash can be used only if it was received recently enough. Otherwise, a new state must be requested using getStakeDiceState.
-  /// * [stakeGramAmount]: The TON Gram amount that will be staked; in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max").
-  /// * [clearDraft]: Pass true to delete message draft in the chat.
+  /// * [stakeGramAmount]: The TON Gram amount that will be staked, in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max").
+  /// * [clearDraft]: Pass true to delete the message draft in the chat.
   const InputMessageStakeDice({
     required this.stateHash,
     required this.stakeGramAmount,
@@ -1830,10 +1836,10 @@ final class InputMessageStakeDice extends InputMessageContent {
   /// Hash of the stake dice state. The state hash can be used only if it was received recently enough. Otherwise, a new state must be requested using getStakeDiceState
   final String stateHash;
 
-  /// The TON Gram amount that will be staked; in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
+  /// The TON Gram amount that will be staked, in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
   final int stakeGramAmount;
 
-  /// Pass true to delete message draft in the chat
+  /// Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   /// Parse from a json
@@ -1859,8 +1865,8 @@ final class InputMessageStakeDice extends InputMessageContent {
   ///
   /// Properties:
   /// * [state_hash]: Hash of the stake dice state. The state hash can be used only if it was received recently enough. Otherwise, a new state must be requested using getStakeDiceState
-  /// * [stake_gram_amount]: The TON Gram amount that will be staked; in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
-  /// * [clear_draft]: Pass true to delete message draft in the chat
+  /// * [stake_gram_amount]: The TON Gram amount that will be staked, in the smallest units of the currency. Must be in the range. getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
+  /// * [clear_draft]: Pass true to delete the message draft in the chat
   @override
   InputMessageStakeDice copyWith({
     String? stateHash,
@@ -2010,6 +2016,249 @@ final class InputMessageChecklist extends InputMessageContent {
   String get currentObjectId => defaultObjectId;
 }
 
+/// **InputMessageWidget** *(inputMessageWidget)* - child of InputMessageContent
+///
+/// A message with an HTML widget; for bots only.
+///
+/// * [width]: Width of the widget; 0 if the widget must occupy the whole width of the message bubble.
+/// * [height]: Height of the widget; 0 if the height of the widget isn't fixed.
+/// * [html]: HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes when compressed by zlib with the maximal compression level.
+/// * [publicData]: Public data of the widget, which will be available in copies and forwards of the message.
+/// * [chatData]: Data of the widget that is specific to the chat.
+/// * [caption]: Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+/// * [showCaptionAboveMedia]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
+/// * [allowQueries]: Pass true to allow the widget to send queries to the bot.
+/// * [isShared]: Pass true to create a shared widget, which can be sent again by its identifier.
+final class InputMessageWidget extends InputMessageContent {
+  /// **InputMessageWidget** *(inputMessageWidget)* - child of InputMessageContent
+  ///
+  /// A message with an HTML widget; for bots only.
+  ///
+  /// * [width]: Width of the widget; 0 if the widget must occupy the whole width of the message bubble.
+  /// * [height]: Height of the widget; 0 if the height of the widget isn't fixed.
+  /// * [html]: HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes when compressed by zlib with the maximal compression level.
+  /// * [publicData]: Public data of the widget, which will be available in copies and forwards of the message.
+  /// * [chatData]: Data of the widget that is specific to the chat.
+  /// * [caption]: Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+  /// * [showCaptionAboveMedia]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
+  /// * [allowQueries]: Pass true to allow the widget to send queries to the bot.
+  /// * [isShared]: Pass true to create a shared widget, which can be sent again by its identifier.
+  const InputMessageWidget({
+    required this.width,
+    required this.height,
+    required this.html,
+    required this.publicData,
+    required this.chatData,
+    this.caption,
+    required this.showCaptionAboveMedia,
+    required this.allowQueries,
+    required this.isShared,
+  });
+
+  /// Width of the widget; 0 if the widget must occupy the whole width of the message bubble
+  final int width;
+
+  /// Height of the widget; 0 if the height of the widget isn't fixed
+  final int height;
+
+  /// HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes when compressed by zlib with the maximal compression level
+  final String html;
+
+  /// Public data of the widget, which will be available in copies and forwards of the message
+  final String publicData;
+
+  /// Data of the widget that is specific to the chat
+  final String chatData;
+
+  /// Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
+  final FormattedText? caption;
+
+  /// True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
+  final bool showCaptionAboveMedia;
+
+  /// Pass true to allow the widget to send queries to the bot
+  final bool allowQueries;
+
+  /// Pass true to create a shared widget, which can be sent again by its identifier
+  final bool isShared;
+
+  /// Parse from a json
+  factory InputMessageWidget.fromJson(Map<String, dynamic> json) =>
+      InputMessageWidget(
+        width: json['width'],
+        height: json['height'],
+        html: json['html'],
+        publicData: json['public_data'],
+        chatData: json['chat_data'],
+        caption: json['caption'] == null
+            ? null
+            : FormattedText.fromJson(json['caption']),
+        showCaptionAboveMedia: json['show_caption_above_media'],
+        allowQueries: json['allow_queries'],
+        isShared: json['is_shared'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "width": width,
+      "height": height,
+      "html": html,
+      "public_data": publicData,
+      "chat_data": chatData,
+      "caption": caption?.toJson(),
+      "show_caption_above_media": showCaptionAboveMedia,
+      "allow_queries": allowQueries,
+      "is_shared": isShared,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [width]: Width of the widget; 0 if the widget must occupy the whole width of the message bubble
+  /// * [height]: Height of the widget; 0 if the height of the widget isn't fixed
+  /// * [html]: HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes when compressed by zlib with the maximal compression level
+  /// * [public_data]: Public data of the widget, which will be available in copies and forwards of the message
+  /// * [chat_data]: Data of the widget that is specific to the chat
+  /// * [caption]: Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
+  /// * [show_caption_above_media]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
+  /// * [allow_queries]: Pass true to allow the widget to send queries to the bot
+  /// * [is_shared]: Pass true to create a shared widget, which can be sent again by its identifier
+  @override
+  InputMessageWidget copyWith({
+    int? width,
+    int? height,
+    String? html,
+    String? publicData,
+    String? chatData,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+    bool? allowQueries,
+    bool? isShared,
+  }) =>
+      InputMessageWidget(
+        width: width ?? this.width,
+        height: height ?? this.height,
+        html: html ?? this.html,
+        publicData: publicData ?? this.publicData,
+        chatData: chatData ?? this.chatData,
+        caption: caption ?? this.caption,
+        showCaptionAboveMedia:
+            showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+        allowQueries: allowQueries ?? this.allowQueries,
+        isShared: isShared ?? this.isShared,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'inputMessageWidget';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
+/// **InputMessageSharedWidget** *(inputMessageSharedWidget)* - child of InputMessageContent
+///
+/// A message with an existing shared widget; for bots only.
+///
+/// * [widgetId]: Identifier of the shared widget.
+/// * [chatData]: Data of the widget that is specific to the chat.
+/// * [caption]: Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+/// * [showCaptionAboveMedia]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
+final class InputMessageSharedWidget extends InputMessageContent {
+  /// **InputMessageSharedWidget** *(inputMessageSharedWidget)* - child of InputMessageContent
+  ///
+  /// A message with an existing shared widget; for bots only.
+  ///
+  /// * [widgetId]: Identifier of the shared widget.
+  /// * [chatData]: Data of the widget that is specific to the chat.
+  /// * [caption]: Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+  /// * [showCaptionAboveMedia]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
+  const InputMessageSharedWidget({
+    required this.widgetId,
+    required this.chatData,
+    this.caption,
+    required this.showCaptionAboveMedia,
+  });
+
+  /// Identifier of the shared widget
+  final int widgetId;
+
+  /// Data of the widget that is specific to the chat
+  final String chatData;
+
+  /// Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
+  final FormattedText? caption;
+
+  /// True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
+  final bool showCaptionAboveMedia;
+
+  /// Parse from a json
+  factory InputMessageSharedWidget.fromJson(Map<String, dynamic> json) =>
+      InputMessageSharedWidget(
+        widgetId: json['widget_id'] is int
+            ? json['widget_id']
+            : int.parse(json['widget_id']),
+        chatData: json['chat_data'],
+        caption: json['caption'] == null
+            ? null
+            : FormattedText.fromJson(json['caption']),
+        showCaptionAboveMedia: json['show_caption_above_media'],
+      );
+
+  /// Convert model to TDLib JSON format
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      "@type": defaultObjectId,
+      "widget_id": widgetId,
+      "chat_data": chatData,
+      "caption": caption?.toJson(),
+      "show_caption_above_media": showCaptionAboveMedia,
+    };
+  }
+
+  /// Copy model with modified properties.
+  ///
+  /// Properties:
+  /// * [widget_id]: Identifier of the shared widget
+  /// * [chat_data]: Data of the widget that is specific to the chat
+  /// * [caption]: Widget caption; pass null to use an empty caption; 0-getOption("message_caption_length_max") characters
+  /// * [show_caption_above_media]: True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget
+  @override
+  InputMessageSharedWidget copyWith({
+    int? widgetId,
+    String? chatData,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+  }) =>
+      InputMessageSharedWidget(
+        widgetId: widgetId ?? this.widgetId,
+        chatData: chatData ?? this.chatData,
+        caption: caption ?? this.caption,
+        showCaptionAboveMedia:
+            showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+      );
+
+  /// TDLib object type
+  static const String defaultObjectId = 'inputMessageSharedWidget';
+
+  /// Convert model to TDLib JSON format, encoded into String.
+  @override
+  String toString() => jsonEncode(toJson());
+
+  /// TDLib object type for current class instance
+  @override
+  String get currentObjectId => defaultObjectId;
+}
+
 /// **InputMessageForwarded** *(inputMessageForwarded)* - child of InputMessageContent
 ///
 /// A forwarded message.
@@ -2017,9 +2266,9 @@ final class InputMessageChecklist extends InputMessageContent {
 /// * [fromChatId]: Identifier for the chat this forwarded message came from.
 /// * [messageId]: Identifier of the message to forward. A message can be forwarded only if messageProperties.can_be_forwarded.
 /// * [inGameShare]: Pass true if a game message is being shared from a launched game; applies only to game messages.
-/// * [replaceVideoStartTimestamp]: Pass true to replace video start timestamp in the forwarded message.
+/// * [replaceVideoStartTimestamp]: Pass true to replace the video start timestamp in the forwarded message.
 /// * [newVideoStartTimestamp]: The new video start timestamp; ignored if replace_video_start_timestamp == false.
-/// * [copyOptions]: Options to be used to copy content of the message without reference to the original sender; pass null to forward the message as usual *(optional)*.
+/// * [copyOptions]: Options to be used to copy the content of the message without reference to the original sender; pass null to forward the message as usual *(optional)*.
 final class InputMessageForwarded extends InputMessageContent {
   /// **InputMessageForwarded** *(inputMessageForwarded)* - child of InputMessageContent
   ///
@@ -2028,9 +2277,9 @@ final class InputMessageForwarded extends InputMessageContent {
   /// * [fromChatId]: Identifier for the chat this forwarded message came from.
   /// * [messageId]: Identifier of the message to forward. A message can be forwarded only if messageProperties.can_be_forwarded.
   /// * [inGameShare]: Pass true if a game message is being shared from a launched game; applies only to game messages.
-  /// * [replaceVideoStartTimestamp]: Pass true to replace video start timestamp in the forwarded message.
+  /// * [replaceVideoStartTimestamp]: Pass true to replace the video start timestamp in the forwarded message.
   /// * [newVideoStartTimestamp]: The new video start timestamp; ignored if replace_video_start_timestamp == false.
-  /// * [copyOptions]: Options to be used to copy content of the message without reference to the original sender; pass null to forward the message as usual *(optional)*.
+  /// * [copyOptions]: Options to be used to copy the content of the message without reference to the original sender; pass null to forward the message as usual *(optional)*.
   const InputMessageForwarded({
     required this.fromChatId,
     required this.messageId,
@@ -2049,13 +2298,13 @@ final class InputMessageForwarded extends InputMessageContent {
   /// Pass true if a game message is being shared from a launched game; applies only to game messages
   final bool inGameShare;
 
-  /// Pass true to replace video start timestamp in the forwarded message
+  /// Pass true to replace the video start timestamp in the forwarded message
   final bool replaceVideoStartTimestamp;
 
   /// The new video start timestamp; ignored if replace_video_start_timestamp == false
   final int newVideoStartTimestamp;
 
-  /// Options to be used to copy content of the message without reference to the original sender; pass null to forward the message as usual
+  /// Options to be used to copy the content of the message without reference to the original sender; pass null to forward the message as usual
   final MessageCopyOptions? copyOptions;
 
   /// Parse from a json
@@ -2091,9 +2340,9 @@ final class InputMessageForwarded extends InputMessageContent {
   /// * [from_chat_id]: Identifier for the chat this forwarded message came from
   /// * [message_id]: Identifier of the message to forward. A message can be forwarded only if messageProperties.can_be_forwarded
   /// * [in_game_share]: Pass true if a game message is being shared from a launched game; applies only to game messages
-  /// * [replace_video_start_timestamp]: Pass true to replace video start timestamp in the forwarded message
+  /// * [replace_video_start_timestamp]: Pass true to replace the video start timestamp in the forwarded message
   /// * [new_video_start_timestamp]: The new video start timestamp; ignored if replace_video_start_timestamp == false
-  /// * [copy_options]: Options to be used to copy content of the message without reference to the original sender; pass null to forward the message as usual
+  /// * [copy_options]: Options to be used to copy the content of the message without reference to the original sender; pass null to forward the message as usual
   @override
   InputMessageForwarded copyWith({
     int? fromChatId,

@@ -2,25 +2,25 @@ part of '../tdapi.dart';
 
 /// **PremiumGiveawayPaymentOption** *(premiumGiveawayPaymentOption)* - basic class
 ///
-/// Describes an option for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members. Use telegramPaymentPurposePremiumGiftCodes or telegramPaymentPurposePremiumGiveaway for out-of-store payments.
+/// Describes an option for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.. Use telegramPaymentPurposePremiumGiftCodes or telegramPaymentPurposePremiumGiveaway for out-of-store payments.
 ///
 /// * [currency]: ISO 4217 currency code for Telegram Premium gift code payment.
 /// * [amount]: The amount to pay, in the smallest units of the currency.
 /// * [winnerCount]: Number of users who will be able to activate the gift codes.
 /// * [monthCount]: Number of months the Telegram Premium subscription will be active.
 /// * [storeProductId]: Identifier of the store product associated with the option; may be empty if none.
-/// * [storeProductQuantity]: Number of times the store product must be paid.
+/// * [storeProductQuantity]: Number of times the store product must be paid for.
 final class PremiumGiveawayPaymentOption extends TdObject {
   /// **PremiumGiveawayPaymentOption** *(premiumGiveawayPaymentOption)* - basic class
   ///
-  /// Describes an option for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members. Use telegramPaymentPurposePremiumGiftCodes or telegramPaymentPurposePremiumGiveaway for out-of-store payments.
+  /// Describes an option for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.. Use telegramPaymentPurposePremiumGiftCodes or telegramPaymentPurposePremiumGiveaway for out-of-store payments.
   ///
   /// * [currency]: ISO 4217 currency code for Telegram Premium gift code payment.
   /// * [amount]: The amount to pay, in the smallest units of the currency.
   /// * [winnerCount]: Number of users who will be able to activate the gift codes.
   /// * [monthCount]: Number of months the Telegram Premium subscription will be active.
   /// * [storeProductId]: Identifier of the store product associated with the option; may be empty if none.
-  /// * [storeProductQuantity]: Number of times the store product must be paid.
+  /// * [storeProductQuantity]: Number of times the store product must be paid for.
   const PremiumGiveawayPaymentOption({
     required this.currency,
     required this.amount,
@@ -45,7 +45,7 @@ final class PremiumGiveawayPaymentOption extends TdObject {
   /// Identifier of the store product associated with the option; may be empty if none
   final String storeProductId;
 
-  /// Number of times the store product must be paid
+  /// Number of times the store product must be paid for
   final int storeProductQuantity;
 
   /// Parse from a json
@@ -81,7 +81,7 @@ final class PremiumGiveawayPaymentOption extends TdObject {
   /// * [winner_count]: Number of users who will be able to activate the gift codes
   /// * [month_count]: Number of months the Telegram Premium subscription will be active
   /// * [store_product_id]: Identifier of the store product associated with the option; may be empty if none
-  /// * [store_product_quantity]: Number of times the store product must be paid
+  /// * [store_product_quantity]: Number of times the store product must be paid for
   PremiumGiveawayPaymentOption copyWith({
     String? currency,
     int? amount,

@@ -2,25 +2,25 @@ part of '../tdapi.dart';
 
 /// **SendResoldGift** *(sendResoldGift)* - TDLib function
 ///
-/// Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user. must be transferred using transferGift and can't be passed to the method.
+/// Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user. must be transferred using transferGift and can't be passed to the method. Gifts for which upgradedGift.uses_on_chain_resale is true must be bought using getGiftOnChainPurchaseTransaction.
 ///
 /// * [giftName]: Name of the upgraded gift to send.
 /// * [ownerId]: Identifier of the user or the channel chat that will receive the gift.
 /// * [price]: The price that the user agreed to pay for the gift.
 /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user.
-/// * [isPrivate]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+/// * [isPrivate]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
 ///
 /// [GiftResaleResult] is returned on completion.
 final class SendResoldGift extends TdFunction {
   /// **SendResoldGift** *(sendResoldGift)* - TDLib function
   ///
-  /// Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user. must be transferred using transferGift and can't be passed to the method.
+  /// Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user. must be transferred using transferGift and can't be passed to the method. Gifts for which upgradedGift.uses_on_chain_resale is true must be bought using getGiftOnChainPurchaseTransaction.
   ///
   /// * [giftName]: Name of the upgraded gift to send.
   /// * [ownerId]: Identifier of the user or the channel chat that will receive the gift.
   /// * [price]: The price that the user agreed to pay for the gift.
   /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user.
-  /// * [isPrivate]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+  /// * [isPrivate]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
   ///
   /// [GiftResaleResult] is returned on completion.
   const SendResoldGift({
@@ -43,7 +43,7 @@ final class SendResoldGift extends TdFunction {
   /// Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user
   final FormattedText text;
 
-  /// Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+  /// Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
   final bool isPrivate;
 
   /// Convert model to TDLib JSON format
@@ -67,7 +67,7 @@ final class SendResoldGift extends TdFunction {
   /// * [owner_id]: Identifier of the user or the channel chat that will receive the gift
   /// * [price]: The price that the user agreed to pay for the gift
   /// * [text]: Text to show along with the gift; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user
-  /// * [is_private]: Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
+  /// * [is_private]: Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them
   SendResoldGift copyWith({
     String? giftName,
     MessageSender? ownerId,

@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [chatId]: Chat identifier.
 /// * [messageId]: Identifier of the message.
-/// * [pollOptionId]: Unique identifier of the answer option, which properties will be returned.
+/// * [pollOptionId]: Unique identifier of the answer option whose properties will be returned.
 ///
 /// [PollOptionProperties] is returned on completion.
 final class GetPollOptionProperties extends TdFunction {
@@ -16,7 +16,7 @@ final class GetPollOptionProperties extends TdFunction {
   ///
   /// * [chatId]: Chat identifier.
   /// * [messageId]: Identifier of the message.
-  /// * [pollOptionId]: Unique identifier of the answer option, which properties will be returned.
+  /// * [pollOptionId]: Unique identifier of the answer option whose properties will be returned.
   ///
   /// [PollOptionProperties] is returned on completion.
   const GetPollOptionProperties({
@@ -31,7 +31,7 @@ final class GetPollOptionProperties extends TdFunction {
   /// Identifier of the message
   final int messageId;
 
-  /// Unique identifier of the answer option, which properties will be returned
+  /// Unique identifier of the answer option whose properties will be returned
   final String pollOptionId;
 
   /// Convert model to TDLib JSON format
@@ -51,7 +51,7 @@ final class GetPollOptionProperties extends TdFunction {
   /// Properties:
   /// * [chat_id]: Chat identifier
   /// * [message_id]: Identifier of the message
-  /// * [poll_option_id]: Unique identifier of the answer option, which properties will be returned
+  /// * [poll_option_id]: Unique identifier of the answer option whose properties will be returned
   GetPollOptionProperties copyWith({
     int? chatId,
     int? messageId,

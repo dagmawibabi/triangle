@@ -2,23 +2,23 @@ part of '../tdapi.dart';
 
 /// **GiftPremiumWithStars** *(giftPremiumWithStars)* - TDLib function
 ///
-/// Allows to buy a Telegram Premium subscription for another user with payment in Telegram Stars; for bots only.
+/// Allows buying a Telegram Premium subscription for another user with payment in Telegram Stars; for bots only.
 ///
 /// * [userId]: Identifier of the user who will receive Telegram Premium.
-/// * [starCount]: The number of Telegram Stars to pay for subscription.
+/// * [starCount]: The number of Telegram Stars to pay for a subscription.
 /// * [monthCount]: Number of months the Telegram Premium subscription will be active for the user.
-/// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
+/// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
 ///
 /// [Ok] is returned on completion.
 final class GiftPremiumWithStars extends TdFunction {
   /// **GiftPremiumWithStars** *(giftPremiumWithStars)* - TDLib function
   ///
-  /// Allows to buy a Telegram Premium subscription for another user with payment in Telegram Stars; for bots only.
+  /// Allows buying a Telegram Premium subscription for another user with payment in Telegram Stars; for bots only.
   ///
   /// * [userId]: Identifier of the user who will receive Telegram Premium.
-  /// * [starCount]: The number of Telegram Stars to pay for subscription.
+  /// * [starCount]: The number of Telegram Stars to pay for a subscription.
   /// * [monthCount]: Number of months the Telegram Premium subscription will be active for the user.
-  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
+  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
   ///
   /// [Ok] is returned on completion.
   const GiftPremiumWithStars({
@@ -31,13 +31,13 @@ final class GiftPremiumWithStars extends TdFunction {
   /// Identifier of the user who will receive Telegram Premium
   final int userId;
 
-  /// The number of Telegram Stars to pay for subscription
+  /// The number of Telegram Stars to pay for a subscription
   final int starCount;
 
   /// Number of months the Telegram Premium subscription will be active for the user
   final int monthCount;
 
-  /// Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
+  /// Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
   final FormattedText text;
 
   /// Convert model to TDLib JSON format
@@ -57,9 +57,9 @@ final class GiftPremiumWithStars extends TdFunction {
   ///
   /// Properties:
   /// * [user_id]: Identifier of the user who will receive Telegram Premium
-  /// * [star_count]: The number of Telegram Stars to pay for subscription
+  /// * [star_count]: The number of Telegram Stars to pay for a subscription
   /// * [month_count]: Number of months the Telegram Premium subscription will be active for the user
-  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
+  /// * [text]: Text to show to the user receiving Telegram Premium; 0-getOption("gift_text_length_max") characters.. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed
   GiftPremiumWithStars copyWith({
     int? userId,
     int? starCount,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetStickers** *(getStickers)* - TDLib function
 ///
-/// Returns stickers from the installed sticker sets that correspond to any of the given emoji or can be found by sticker-specific keywords. If the query is non-empty, then favorite, recently used or trending stickers may also be returned.
+/// Returns stickers from the installed sticker sets that correspond to any of the given emoji or can be found by sticker-specific keywords.. If the query is non-empty, then favorite, recently used, or trending stickers may also be returned.
 ///
 /// * [stickerType]: Type of the stickers to return.
 /// * [query]: Search query; a space-separated list of emojis or a keyword prefix. If empty, returns all known installed stickers.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class GetStickers extends TdFunction {
   /// **GetStickers** *(getStickers)* - TDLib function
   ///
-  /// Returns stickers from the installed sticker sets that correspond to any of the given emoji or can be found by sticker-specific keywords. If the query is non-empty, then favorite, recently used or trending stickers may also be returned.
+  /// Returns stickers from the installed sticker sets that correspond to any of the given emoji or can be found by sticker-specific keywords.. If the query is non-empty, then favorite, recently used, or trending stickers may also be returned.
   ///
   /// * [stickerType]: Type of the stickers to return.
   /// * [query]: Search query; a space-separated list of emojis or a keyword prefix. If empty, returns all known installed stickers.

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns a URL for Telegram Star withdrawal.
 ///
-/// * [ownerId]: Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or an owned supergroup or channel chat.
+/// * [ownerId]: Identifier of the owner of the Telegram Stars; can be an identifier of the current user, an owned bot, or an owned supergroup or channel chat.
 /// * [starCount]: The number of Telegram Stars to withdraw; must be between getOption("star_withdrawal_count_min") and getOption("star_withdrawal_count_max").
 /// * [password]: The 2-step verification password of the current user.
 ///
@@ -14,7 +14,7 @@ final class GetStarWithdrawalUrl extends TdFunction {
   ///
   /// Returns a URL for Telegram Star withdrawal.
   ///
-  /// * [ownerId]: Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or an owned supergroup or channel chat.
+  /// * [ownerId]: Identifier of the owner of the Telegram Stars; can be an identifier of the current user, an owned bot, or an owned supergroup or channel chat.
   /// * [starCount]: The number of Telegram Stars to withdraw; must be between getOption("star_withdrawal_count_min") and getOption("star_withdrawal_count_max").
   /// * [password]: The 2-step verification password of the current user.
   ///
@@ -25,7 +25,7 @@ final class GetStarWithdrawalUrl extends TdFunction {
     required this.password,
   });
 
-  /// Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or an owned supergroup or channel chat
+  /// Identifier of the owner of the Telegram Stars; can be an identifier of the current user, an owned bot, or an owned supergroup or channel chat
   final MessageSender ownerId;
 
   /// The number of Telegram Stars to withdraw; must be between getOption("star_withdrawal_count_min") and getOption("star_withdrawal_count_max")
@@ -49,7 +49,7 @@ final class GetStarWithdrawalUrl extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [owner_id]: Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or an owned supergroup or channel chat
+  /// * [owner_id]: Identifier of the owner of the Telegram Stars; can be an identifier of the current user, an owned bot, or an owned supergroup or channel chat
   /// * [star_count]: The number of Telegram Stars to withdraw; must be between getOption("star_withdrawal_count_min") and getOption("star_withdrawal_count_max")
   /// * [password]: The 2-step verification password of the current user
   GetStarWithdrawalUrl copyWith({

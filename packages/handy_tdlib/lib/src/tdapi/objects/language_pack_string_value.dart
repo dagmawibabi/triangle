@@ -123,7 +123,7 @@ final class LanguagePackStringValueOrdinary extends LanguagePackStringValue {
 
 /// **LanguagePackStringValuePluralized** *(languagePackStringValuePluralized)* - child of LanguagePackStringValue
 ///
-/// A language pack string which has different forms based on the number of some object it mentions. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information.
+/// A language pack string that has different forms based on the number of some object it mentions.. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information.
 ///
 /// * [zeroValue]: Value for zero objects.
 /// * [oneValue]: Value for one object.
@@ -134,7 +134,7 @@ final class LanguagePackStringValueOrdinary extends LanguagePackStringValue {
 final class LanguagePackStringValuePluralized extends LanguagePackStringValue {
   /// **LanguagePackStringValuePluralized** *(languagePackStringValuePluralized)* - child of LanguagePackStringValue
   ///
-  /// A language pack string which has different forms based on the number of some object it mentions. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information.
+  /// A language pack string that has different forms based on the number of some object it mentions.. See https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html for more information.
   ///
   /// * [zeroValue]: Value for zero objects.
   /// * [oneValue]: Value for one object.
@@ -252,11 +252,11 @@ final class LanguagePackStringValuePluralized extends LanguagePackStringValue {
 
 /// **LanguagePackStringValueDeleted** *(languagePackStringValueDeleted)* - child of LanguagePackStringValue
 ///
-/// A deleted language pack string, the value must be taken from the built-in English language pack.
+/// A deleted language pack string; the value must be taken from the built-in English language pack.
 final class LanguagePackStringValueDeleted extends LanguagePackStringValue {
   /// **LanguagePackStringValueDeleted** *(languagePackStringValueDeleted)* - child of LanguagePackStringValue
   ///
-  /// A deleted language pack string, the value must be taken from the built-in English language pack.
+  /// A deleted language pack string; the value must be taken from the built-in English language pack.
   const LanguagePackStringValueDeleted({
     this.extra,
     this.clientId,

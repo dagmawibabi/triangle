@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **RemoveTextCompositionStyle** *(removeTextCompositionStyle)* - TDLib function
 ///
-/// Removes a custom text composition style from the list of used by the user styles. If the style was created by the current user, then it can only be deleted.
+/// Removes a custom text composition style from the list of styles used by the user. If the style was created by the current user, then it can only be deleted.
 ///
 /// * [name]: Name of the style.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class RemoveTextCompositionStyle extends TdFunction {
   /// **RemoveTextCompositionStyle** *(removeTextCompositionStyle)* - TDLib function
   ///
-  /// Removes a custom text composition style from the list of used by the user styles. If the style was created by the current user, then it can only be deleted.
+  /// Removes a custom text composition style from the list of styles used by the user. If the style was created by the current user, then it can only be deleted.
   ///
   /// * [name]: Name of the style.
   ///

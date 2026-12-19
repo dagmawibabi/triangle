@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Returns information about a TON wallet with the given address; can be used only if getOption("can_use_ton_wallet").
 ///
-/// * [address]: Address in the TON blockchain.
+/// * [address]: Address on the TON blockchain.
 ///
 /// [UserTonWalletAddress] is returned on completion.
 final class GetAddressTonWallet extends TdFunction {
@@ -12,14 +12,14 @@ final class GetAddressTonWallet extends TdFunction {
   ///
   /// Returns information about a TON wallet with the given address; can be used only if getOption("can_use_ton_wallet").
   ///
-  /// * [address]: Address in the TON blockchain.
+  /// * [address]: Address on the TON blockchain.
   ///
   /// [UserTonWalletAddress] is returned on completion.
   const GetAddressTonWallet({
     required this.address,
   });
 
-  /// Address in the TON blockchain
+  /// Address on the TON blockchain
   final String address;
 
   /// Convert model to TDLib JSON format
@@ -35,7 +35,7 @@ final class GetAddressTonWallet extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [address]: Address in the TON blockchain
+  /// * [address]: Address on the TON blockchain
   GetAddressTonWallet copyWith({
     String? address,
   }) =>

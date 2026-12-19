@@ -49,21 +49,21 @@ sealed class StoryOrigin extends TdObject {
 ///
 /// The original story was a public story that was posted by a known chat.
 ///
-/// * [chatId]: Identifier of the chat that posted original story.
+/// * [chatId]: Identifier of the chat that posted the original story.
 /// * [storyId]: Story identifier of the original story.
 final class StoryOriginPublicStory extends StoryOrigin {
   /// **StoryOriginPublicStory** *(storyOriginPublicStory)* - child of StoryOrigin
   ///
   /// The original story was a public story that was posted by a known chat.
   ///
-  /// * [chatId]: Identifier of the chat that posted original story.
+  /// * [chatId]: Identifier of the chat that posted the original story.
   /// * [storyId]: Story identifier of the original story.
   const StoryOriginPublicStory({
     required this.chatId,
     required this.storyId,
   });
 
-  /// Identifier of the chat that posted original story
+  /// Identifier of the chat that posted the original story
   final int chatId;
 
   /// Story identifier of the original story
@@ -89,7 +89,7 @@ final class StoryOriginPublicStory extends StoryOrigin {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [chat_id]: Identifier of the chat that posted original story
+  /// * [chat_id]: Identifier of the chat that posted the original story
   /// * [story_id]: Story identifier of the original story
   @override
   StoryOriginPublicStory copyWith({

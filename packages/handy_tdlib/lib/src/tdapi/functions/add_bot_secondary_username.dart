@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **AddBotSecondaryUsername** *(addBotSecondaryUsername)* - TDLib function
 ///
-/// Adds a secondary username to a bot. Can be called only if userTypeBot.can_be_edited, the bot has no secondary username and the current user has Telegram Premium subscription.. May return an error with a message "OWNER_USERNAMES_LIMIT_EXCEEDED" if the current user already owns at least getOption("secondary_bot_username_count_max") bots with a secondary username.
+/// Adds a secondary username to a bot. Can be called only if userTypeBot.can_be_edited, the bot has no secondary username, and the current user has a Telegram Premium subscription.. May return an error with a message "OWNER_USERNAMES_LIMIT_EXCEEDED" if the current user already owns at least getOption("secondary_bot_username_count_max") bots with a secondary username.
 ///
 /// * [botUserId]: Identifier of the target bot.
-/// * [username]: The new secondary username; must be non-empty. Use checkBotUsername to check username validness.
+/// * [username]: The new secondary username; must be non-empty. Use checkBotUsername to check username validity.
 ///
 /// [Ok] is returned on completion.
 final class AddBotSecondaryUsername extends TdFunction {
   /// **AddBotSecondaryUsername** *(addBotSecondaryUsername)* - TDLib function
   ///
-  /// Adds a secondary username to a bot. Can be called only if userTypeBot.can_be_edited, the bot has no secondary username and the current user has Telegram Premium subscription.. May return an error with a message "OWNER_USERNAMES_LIMIT_EXCEEDED" if the current user already owns at least getOption("secondary_bot_username_count_max") bots with a secondary username.
+  /// Adds a secondary username to a bot. Can be called only if userTypeBot.can_be_edited, the bot has no secondary username, and the current user has a Telegram Premium subscription.. May return an error with a message "OWNER_USERNAMES_LIMIT_EXCEEDED" if the current user already owns at least getOption("secondary_bot_username_count_max") bots with a secondary username.
   ///
   /// * [botUserId]: Identifier of the target bot.
-  /// * [username]: The new secondary username; must be non-empty. Use checkBotUsername to check username validness.
+  /// * [username]: The new secondary username; must be non-empty. Use checkBotUsername to check username validity.
   ///
   /// [Ok] is returned on completion.
   const AddBotSecondaryUsername({
@@ -25,7 +25,7 @@ final class AddBotSecondaryUsername extends TdFunction {
   /// Identifier of the target bot
   final int botUserId;
 
-  /// The new secondary username; must be non-empty. Use checkBotUsername to check username validness
+  /// The new secondary username; must be non-empty. Use checkBotUsername to check username validity
   final String username;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class AddBotSecondaryUsername extends TdFunction {
   ///
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot
-  /// * [username]: The new secondary username; must be non-empty. Use checkBotUsername to check username validness
+  /// * [username]: The new secondary username; must be non-empty. Use checkBotUsername to check username validity
   AddBotSecondaryUsername copyWith({
     int? botUserId,
     String? username,

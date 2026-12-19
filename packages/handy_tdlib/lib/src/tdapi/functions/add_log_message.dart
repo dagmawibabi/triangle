@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AddLogMessage** *(addLogMessage)* - TDLib function
 ///
-/// Adds a message to TDLib internal log. Can be called synchronously.
+/// Adds a message to the TDLib internal log. Can be called synchronously.
 ///
 /// * [verbosityLevel]: The minimum verbosity level needed for the message to be logged; 0-1023.
 /// * [text]: Text of a message to log.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class AddLogMessage extends TdFunction {
   /// **AddLogMessage** *(addLogMessage)* - TDLib function
   ///
-  /// Adds a message to TDLib internal log. Can be called synchronously.
+  /// Adds a message to the TDLib internal log. Can be called synchronously.
   ///
   /// * [verbosityLevel]: The minimum verbosity level needed for the message to be logged; 0-1023.
   /// * [text]: Text of a message to log.

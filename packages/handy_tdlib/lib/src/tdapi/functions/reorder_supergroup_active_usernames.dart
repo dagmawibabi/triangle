@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReorderSupergroupActiveUsernames** *(reorderSupergroupActiveUsernames)* - TDLib function
 ///
-/// Changes order of active usernames of a supergroup or channel, requires owner privileges in the supergroup or channel.
+/// Changes the order of active usernames of a supergroup or channel; requires owner privileges in the supergroup or channel.
 ///
 /// * [supergroupId]: Identifier of the supergroup or channel.
 /// * [usernames]: The new order of active usernames. All currently active usernames must be specified.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ReorderSupergroupActiveUsernames extends TdFunction {
   /// **ReorderSupergroupActiveUsernames** *(reorderSupergroupActiveUsernames)* - TDLib function
   ///
-  /// Changes order of active usernames of a supergroup or channel, requires owner privileges in the supergroup or channel.
+  /// Changes the order of active usernames of a supergroup or channel; requires owner privileges in the supergroup or channel.
   ///
   /// * [supergroupId]: Identifier of the supergroup or channel.
   /// * [usernames]: The new order of active usernames. All currently active usernames must be specified.

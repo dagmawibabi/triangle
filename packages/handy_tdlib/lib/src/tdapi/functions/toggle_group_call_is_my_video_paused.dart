@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleGroupCallIsMyVideoPaused** *(toggleGroupCallIsMyVideoPaused)* - TDLib function
 ///
-/// Toggles whether current user's video is paused.
+/// Toggles whether the current user's video is paused.
 ///
 /// * [groupCallId]: Group call identifier.
 /// * [isMyVideoPaused]: Pass true if the current user's video is paused.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ToggleGroupCallIsMyVideoPaused extends TdFunction {
   /// **ToggleGroupCallIsMyVideoPaused** *(toggleGroupCallIsMyVideoPaused)* - TDLib function
   ///
-  /// Toggles whether current user's video is paused.
+  /// Toggles whether the current user's video is paused.
   ///
   /// * [groupCallId]: Group call identifier.
   /// * [isMyVideoPaused]: Pass true if the current user's video is paused.

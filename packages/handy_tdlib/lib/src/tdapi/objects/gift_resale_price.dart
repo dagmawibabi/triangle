@@ -49,18 +49,18 @@ sealed class GiftResalePrice extends TdObject {
 ///
 /// Describes price of a resold gift in Telegram Stars.
 ///
-/// * [starCount]: The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put for resale.
+/// * [starCount]: The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put up for resale.
 final class GiftResalePriceStar extends GiftResalePrice {
   /// **GiftResalePriceStar** *(giftResalePriceStar)* - child of GiftResalePrice
   ///
   /// Describes price of a resold gift in Telegram Stars.
   ///
-  /// * [starCount]: The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put for resale.
+  /// * [starCount]: The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put up for resale.
   const GiftResalePriceStar({
     required this.starCount,
   });
 
-  /// The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put for resale
+  /// The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put up for resale
   final int starCount;
 
   /// Parse from a json
@@ -81,7 +81,7 @@ final class GiftResalePriceStar extends GiftResalePrice {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [star_count]: The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put for resale
+  /// * [star_count]: The Telegram Star amount expected to be paid for the gift. Must be in the range. getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max") for gifts put up for resale
   @override
   GiftResalePriceStar copyWith({
     int? starCount,
@@ -106,18 +106,18 @@ final class GiftResalePriceStar extends GiftResalePrice {
 ///
 /// Describes price of a resold gift in TON Grams.
 ///
-/// * [gramCentCount]: The amount of 1/100 of Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max").
+/// * [gramCentCount]: The amount of 1/100 of a Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max").
 final class GiftResalePriceGram extends GiftResalePrice {
   /// **GiftResalePriceGram** *(giftResalePriceGram)* - child of GiftResalePrice
   ///
   /// Describes price of a resold gift in TON Grams.
   ///
-  /// * [gramCentCount]: The amount of 1/100 of Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max").
+  /// * [gramCentCount]: The amount of 1/100 of a Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max").
   const GiftResalePriceGram({
     required this.gramCentCount,
   });
 
-  /// The amount of 1/100 of Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max")
+  /// The amount of 1/100 of a Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max")
   final int gramCentCount;
 
   /// Parse from a json
@@ -138,7 +138,7 @@ final class GiftResalePriceGram extends GiftResalePrice {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gram_cent_count]: The amount of 1/100 of Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max")
+  /// * [gram_cent_count]: The amount of 1/100 of a Gram expected to be paid for the gift. Must be in the range. getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max")
   @override
   GiftResalePriceGram copyWith({
     int? gramCentCount,

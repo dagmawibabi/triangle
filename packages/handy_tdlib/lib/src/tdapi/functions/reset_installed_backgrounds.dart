@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ResetInstalledBackgrounds** *(resetInstalledBackgrounds)* - TDLib function
 ///
-/// Resets list of installed backgrounds to its default value.
+/// Resets the list of installed backgrounds to its default value.
 ///
 /// [Ok] is returned on completion.
 final class ResetInstalledBackgrounds extends TdFunction {
   /// **ResetInstalledBackgrounds** *(resetInstalledBackgrounds)* - TDLib function
   ///
-  /// Resets list of installed backgrounds to its default value.
+  /// Resets the list of installed backgrounds to its default value.
   ///
   /// [Ok] is returned on completion.
   const ResetInstalledBackgrounds();

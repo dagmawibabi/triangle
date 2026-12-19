@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **CreateTemporaryPassword** *(createTemporaryPassword)* - TDLib function
 ///
-/// Creates a new temporary password for processing payments and withdrawal of upgraded gifts.
+/// Creates a new temporary password.
 ///
 /// * [password]: The 2-step verification password of the current user.
 /// * [validFor]: Time during which the temporary password will be valid, in seconds; must be between 60 and 86400.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class CreateTemporaryPassword extends TdFunction {
   /// **CreateTemporaryPassword** *(createTemporaryPassword)* - TDLib function
   ///
-  /// Creates a new temporary password for processing payments and withdrawal of upgraded gifts.
+  /// Creates a new temporary password.
   ///
   /// * [password]: The 2-step verification password of the current user.
   /// * [validFor]: Time during which the temporary password will be valid, in seconds; must be between 60 and 86400.

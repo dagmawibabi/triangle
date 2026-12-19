@@ -5,14 +5,14 @@ part of '../tdapi.dart';
 /// Describes a message from a business account as received by a bot.
 ///
 /// * [message]: The message.
-/// * [replyToMessage]: Message that is replied by the message in the same chat; may be null if none *(optional)*.
+/// * [replyToMessage]: Message that is replied to by the message in the same chat; may be null if none *(optional)*.
 final class BusinessMessage extends TdObject {
   /// **BusinessMessage** *(businessMessage)* - basic class
   ///
   /// Describes a message from a business account as received by a bot.
   ///
   /// * [message]: The message.
-  /// * [replyToMessage]: Message that is replied by the message in the same chat; may be null if none *(optional)*.
+  /// * [replyToMessage]: Message that is replied to by the message in the same chat; may be null if none *(optional)*.
   const BusinessMessage({
     required this.message,
     this.replyToMessage,
@@ -23,7 +23,7 @@ final class BusinessMessage extends TdObject {
   /// The message
   final Message message;
 
-  /// Message that is replied by the message in the same chat; may be null if none
+  /// Message that is replied to by the message in the same chat; may be null if none
   final Message? replyToMessage;
 
   /// [extra] callback sign
@@ -59,7 +59,7 @@ final class BusinessMessage extends TdObject {
   ///
   /// Properties:
   /// * [message]: The message
-  /// * [reply_to_message]: Message that is replied by the message in the same chat; may be null if none
+  /// * [reply_to_message]: Message that is replied to by the message in the same chat; may be null if none
   BusinessMessage copyWith({
     Message? message,
     Message? replyToMessage,

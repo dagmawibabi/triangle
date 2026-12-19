@@ -2,14 +2,14 @@ part of '../tdapi.dart';
 
 /// **TonCenterStreamingApiUrl** *(tonCenterStreamingApiUrl)* - basic class
 ///
-/// Contains an HTTP URL for TON Center Streaming API.
+/// Contains an HTTP URL for the TON Center Streaming API.
 ///
 /// * [url]: The URL.
 /// * [expiresIn]: Time after which the URL expires.
 final class TonCenterStreamingApiUrl extends TdObject {
   /// **TonCenterStreamingApiUrl** *(tonCenterStreamingApiUrl)* - basic class
   ///
-  /// Contains an HTTP URL for TON Center Streaming API.
+  /// Contains an HTTP URL for the TON Center Streaming API.
   ///
   /// * [url]: The URL.
   /// * [expiresIn]: Time after which the URL expires.

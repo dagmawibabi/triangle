@@ -50,17 +50,17 @@ sealed class AuctionState extends TdObject {
 /// Contains information about an ongoing or scheduled auction.
 ///
 /// * [startDate]: Point in time (Unix timestamp) when the auction started or will start.
-/// * [endDate]: Point in time (Unix timestamp) when the auction will be ended.
+/// * [endDate]: Point in time (Unix timestamp) when the auction will end.
 /// * [minBid]: The minimum possible bid in the auction in Telegram Stars.
 /// * [bidLevels]: A sparse list of bids that were made in the auction.
-/// * [topBidderUserIds]: User identifiers of at most 3 users with the biggest bids.
+/// * [topBidderUserIds]: User identifiers of at most 3 users with the largest bids.
 /// * [rounds]: Rounds of the auction in which their duration or extension rules are changed.
 /// * [currentRoundEndDate]: Point in time (Unix timestamp) when the current round will end.
 /// * [currentRoundNumber]: 1-based number of the current round.
 /// * [totalRoundCount]: The total number of rounds.
-/// * [distributedItemCount]: The number of items that were purchased on the auction by all users.
-/// * [leftItemCount]: The number of items that have to be distributed on the auction.
-/// * [acquiredItemCount]: The number of items that were purchased by the current user on the auction.
+/// * [distributedItemCount]: The number of items that were purchased at the auction by all users.
+/// * [leftItemCount]: The number of items that have to be distributed at the auction.
+/// * [acquiredItemCount]: The number of items that were purchased by the current user at the auction.
 /// * [userBid]: Bid of the current user in the auction; may be null if none *(optional)*.
 final class AuctionStateActive extends AuctionState {
   /// **AuctionStateActive** *(auctionStateActive)* - child of AuctionState
@@ -68,17 +68,17 @@ final class AuctionStateActive extends AuctionState {
   /// Contains information about an ongoing or scheduled auction.
   ///
   /// * [startDate]: Point in time (Unix timestamp) when the auction started or will start.
-  /// * [endDate]: Point in time (Unix timestamp) when the auction will be ended.
+  /// * [endDate]: Point in time (Unix timestamp) when the auction will end.
   /// * [minBid]: The minimum possible bid in the auction in Telegram Stars.
   /// * [bidLevels]: A sparse list of bids that were made in the auction.
-  /// * [topBidderUserIds]: User identifiers of at most 3 users with the biggest bids.
+  /// * [topBidderUserIds]: User identifiers of at most 3 users with the largest bids.
   /// * [rounds]: Rounds of the auction in which their duration or extension rules are changed.
   /// * [currentRoundEndDate]: Point in time (Unix timestamp) when the current round will end.
   /// * [currentRoundNumber]: 1-based number of the current round.
   /// * [totalRoundCount]: The total number of rounds.
-  /// * [distributedItemCount]: The number of items that were purchased on the auction by all users.
-  /// * [leftItemCount]: The number of items that have to be distributed on the auction.
-  /// * [acquiredItemCount]: The number of items that were purchased by the current user on the auction.
+  /// * [distributedItemCount]: The number of items that were purchased at the auction by all users.
+  /// * [leftItemCount]: The number of items that have to be distributed at the auction.
+  /// * [acquiredItemCount]: The number of items that were purchased by the current user at the auction.
   /// * [userBid]: Bid of the current user in the auction; may be null if none *(optional)*.
   const AuctionStateActive({
     required this.startDate,
@@ -99,7 +99,7 @@ final class AuctionStateActive extends AuctionState {
   /// Point in time (Unix timestamp) when the auction started or will start
   final int startDate;
 
-  /// Point in time (Unix timestamp) when the auction will be ended
+  /// Point in time (Unix timestamp) when the auction will end
   final int endDate;
 
   /// The minimum possible bid in the auction in Telegram Stars
@@ -108,7 +108,7 @@ final class AuctionStateActive extends AuctionState {
   /// A sparse list of bids that were made in the auction
   final List<AuctionBid> bidLevels;
 
-  /// User identifiers of at most 3 users with the biggest bids
+  /// User identifiers of at most 3 users with the largest bids
   final List<int> topBidderUserIds;
 
   /// Rounds of the auction in which their duration or extension rules are changed
@@ -123,13 +123,13 @@ final class AuctionStateActive extends AuctionState {
   /// The total number of rounds
   final int totalRoundCount;
 
-  /// The number of items that were purchased on the auction by all users
+  /// The number of items that were purchased at the auction by all users
   final int distributedItemCount;
 
-  /// The number of items that have to be distributed on the auction
+  /// The number of items that have to be distributed at the auction
   final int leftItemCount;
 
-  /// The number of items that were purchased by the current user on the auction
+  /// The number of items that were purchased by the current user at the auction
   final int acquiredItemCount;
 
   /// Bid of the current user in the auction; may be null if none
@@ -185,17 +185,17 @@ final class AuctionStateActive extends AuctionState {
   ///
   /// Properties:
   /// * [start_date]: Point in time (Unix timestamp) when the auction started or will start
-  /// * [end_date]: Point in time (Unix timestamp) when the auction will be ended
+  /// * [end_date]: Point in time (Unix timestamp) when the auction will end
   /// * [min_bid]: The minimum possible bid in the auction in Telegram Stars
   /// * [bid_levels]: A sparse list of bids that were made in the auction
-  /// * [top_bidder_user_ids]: User identifiers of at most 3 users with the biggest bids
+  /// * [top_bidder_user_ids]: User identifiers of at most 3 users with the largest bids
   /// * [rounds]: Rounds of the auction in which their duration or extension rules are changed
   /// * [current_round_end_date]: Point in time (Unix timestamp) when the current round will end
   /// * [current_round_number]: 1-based number of the current round
   /// * [total_round_count]: The total number of rounds
-  /// * [distributed_item_count]: The number of items that were purchased on the auction by all users
-  /// * [left_item_count]: The number of items that have to be distributed on the auction
-  /// * [acquired_item_count]: The number of items that were purchased by the current user on the auction
+  /// * [distributed_item_count]: The number of items that were purchased at the auction by all users
+  /// * [left_item_count]: The number of items that have to be distributed at the auction
+  /// * [acquired_item_count]: The number of items that were purchased by the current user at the auction
   /// * [user_bid]: Bid of the current user in the auction; may be null if none
   @override
   AuctionStateActive copyWith({
@@ -246,24 +246,24 @@ final class AuctionStateActive extends AuctionState {
 /// Contains information about a finished auction.
 ///
 /// * [startDate]: Point in time (Unix timestamp) when the auction started.
-/// * [endDate]: Point in time (Unix timestamp) when the auction will be ended.
+/// * [endDate]: Point in time (Unix timestamp) when the auction will end.
 /// * [averagePrice]: Average price of bought items in Telegram Stars.
-/// * [acquiredItemCount]: The number of items that were purchased by the current user on the auction.
+/// * [acquiredItemCount]: The number of items that were purchased by the current user at the auction.
 /// * [telegramListedItemCount]: Number of items from the auction being resold on Telegram.
 /// * [fragmentListedItemCount]: Number of items from the auction being resold on Fragment.
-/// * [fragmentUrl]: The HTTPS link to the Fragment for the resold items; may be empty if there are no such items being sold on Fragment.
+/// * [fragmentUrl]: The HTTPS link to Fragment for the resold items; may be empty if there are no such items being sold on Fragment.
 final class AuctionStateFinished extends AuctionState {
   /// **AuctionStateFinished** *(auctionStateFinished)* - child of AuctionState
   ///
   /// Contains information about a finished auction.
   ///
   /// * [startDate]: Point in time (Unix timestamp) when the auction started.
-  /// * [endDate]: Point in time (Unix timestamp) when the auction will be ended.
+  /// * [endDate]: Point in time (Unix timestamp) when the auction will end.
   /// * [averagePrice]: Average price of bought items in Telegram Stars.
-  /// * [acquiredItemCount]: The number of items that were purchased by the current user on the auction.
+  /// * [acquiredItemCount]: The number of items that were purchased by the current user at the auction.
   /// * [telegramListedItemCount]: Number of items from the auction being resold on Telegram.
   /// * [fragmentListedItemCount]: Number of items from the auction being resold on Fragment.
-  /// * [fragmentUrl]: The HTTPS link to the Fragment for the resold items; may be empty if there are no such items being sold on Fragment.
+  /// * [fragmentUrl]: The HTTPS link to Fragment for the resold items; may be empty if there are no such items being sold on Fragment.
   const AuctionStateFinished({
     required this.startDate,
     required this.endDate,
@@ -277,13 +277,13 @@ final class AuctionStateFinished extends AuctionState {
   /// Point in time (Unix timestamp) when the auction started
   final int startDate;
 
-  /// Point in time (Unix timestamp) when the auction will be ended
+  /// Point in time (Unix timestamp) when the auction will end
   final int endDate;
 
   /// Average price of bought items in Telegram Stars
   final int averagePrice;
 
-  /// The number of items that were purchased by the current user on the auction
+  /// The number of items that were purchased by the current user at the auction
   final int acquiredItemCount;
 
   /// Number of items from the auction being resold on Telegram
@@ -292,7 +292,7 @@ final class AuctionStateFinished extends AuctionState {
   /// Number of items from the auction being resold on Fragment
   final int fragmentListedItemCount;
 
-  /// The HTTPS link to the Fragment for the resold items; may be empty if there are no such items being sold on Fragment
+  /// The HTTPS link to Fragment for the resold items; may be empty if there are no such items being sold on Fragment
   final String fragmentUrl;
 
   /// Parse from a json
@@ -326,12 +326,12 @@ final class AuctionStateFinished extends AuctionState {
   ///
   /// Properties:
   /// * [start_date]: Point in time (Unix timestamp) when the auction started
-  /// * [end_date]: Point in time (Unix timestamp) when the auction will be ended
+  /// * [end_date]: Point in time (Unix timestamp) when the auction will end
   /// * [average_price]: Average price of bought items in Telegram Stars
-  /// * [acquired_item_count]: The number of items that were purchased by the current user on the auction
+  /// * [acquired_item_count]: The number of items that were purchased by the current user at the auction
   /// * [telegram_listed_item_count]: Number of items from the auction being resold on Telegram
   /// * [fragment_listed_item_count]: Number of items from the auction being resold on Fragment
-  /// * [fragment_url]: The HTTPS link to the Fragment for the resold items; may be empty if there are no such items being sold on Fragment
+  /// * [fragment_url]: The HTTPS link to Fragment for the resold items; may be empty if there are no such items being sold on Fragment
   @override
   AuctionStateFinished copyWith({
     int? startDate,

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **AnswerWebAppQuery** *(answerWebAppQuery)* - TDLib function
 ///
-/// Sets the result of interaction with a Web App and sends corresponding message on behalf of the user to the chat from which the query originated; for bots only.
+/// Sets the result of interaction with a Web App and sends the corresponding message on behalf of the user to the chat from which the query originated; for bots only.
 ///
 /// * [webAppQueryId]: Identifier of the Web App query.
 /// * [result]: The result of the query.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class AnswerWebAppQuery extends TdFunction {
   /// **AnswerWebAppQuery** *(answerWebAppQuery)* - TDLib function
   ///
-  /// Sets the result of interaction with a Web App and sends corresponding message on behalf of the user to the chat from which the query originated; for bots only.
+  /// Sets the result of interaction with a Web App and sends the corresponding message on behalf of the user to the chat from which the query originated; for bots only.
   ///
   /// * [webAppQueryId]: Identifier of the Web App query.
   /// * [result]: The result of the query.

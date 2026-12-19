@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ClickAnimatedEmojiMessage** *(clickAnimatedEmojiMessage)* - TDLib function
 ///
-/// Informs TDLib that a message with an animated emoji was clicked by the user. Returns a big animated sticker to be played or a 404 error if usual animation needs to be played.
+/// Informs TDLib that a message with an animated emoji was clicked by the user. Returns a big animated sticker to be played or a 404 error if the usual animation needs to be played.
 ///
 /// * [chatId]: Chat identifier of the message.
 /// * [messageId]: Identifier of the clicked message.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ClickAnimatedEmojiMessage extends TdFunction {
   /// **ClickAnimatedEmojiMessage** *(clickAnimatedEmojiMessage)* - TDLib function
   ///
-  /// Informs TDLib that a message with an animated emoji was clicked by the user. Returns a big animated sticker to be played or a 404 error if usual animation needs to be played.
+  /// Informs TDLib that a message with an animated emoji was clicked by the user. Returns a big animated sticker to be played or a 404 error if the usual animation needs to be played.
   ///
   /// * [chatId]: Chat identifier of the message.
   /// * [messageId]: Identifier of the clicked message.

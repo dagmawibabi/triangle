@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **BotAccessSettings** *(botAccessSettings)* - basic class
 ///
-/// Describes users that have access to a bot.
+/// Describes users who have access to a bot.
 ///
 /// * [isRestricted]: True, if access to the bot is restricted to its owner and selected users.
-/// * [addedUserIds]: Identifiers of the users who can use the bot additionally to the owner of the bot.
+/// * [addedUserIds]: Identifiers of the users who can use the bot in addition to the owner of the bot.
 final class BotAccessSettings extends TdObject {
   /// **BotAccessSettings** *(botAccessSettings)* - basic class
   ///
-  /// Describes users that have access to a bot.
+  /// Describes users who have access to a bot.
   ///
   /// * [isRestricted]: True, if access to the bot is restricted to its owner and selected users.
-  /// * [addedUserIds]: Identifiers of the users who can use the bot additionally to the owner of the bot.
+  /// * [addedUserIds]: Identifiers of the users who can use the bot in addition to the owner of the bot.
   const BotAccessSettings({
     required this.isRestricted,
     required this.addedUserIds,
@@ -23,7 +23,7 @@ final class BotAccessSettings extends TdObject {
   /// True, if access to the bot is restricted to its owner and selected users
   final bool isRestricted;
 
-  /// Identifiers of the users who can use the bot additionally to the owner of the bot
+  /// Identifiers of the users who can use the bot in addition to the owner of the bot
   final List<int> addedUserIds;
 
   /// [extra] callback sign
@@ -58,7 +58,7 @@ final class BotAccessSettings extends TdObject {
   ///
   /// Properties:
   /// * [is_restricted]: True, if access to the bot is restricted to its owner and selected users
-  /// * [added_user_ids]: Identifiers of the users who can use the bot additionally to the owner of the bot
+  /// * [added_user_ids]: Identifiers of the users who can use the bot in addition to the owner of the bot
   BotAccessSettings copyWith({
     bool? isRestricted,
     List<int>? addedUserIds,

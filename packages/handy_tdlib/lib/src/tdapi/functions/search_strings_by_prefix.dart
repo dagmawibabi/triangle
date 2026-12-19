@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SearchStringsByPrefix** *(searchStringsByPrefix)* - TDLib function
 ///
-/// Searches specified query by word prefixes in the provided strings. Returns 0-based positions of strings that matched. Can be called synchronously.
+/// Searches for the specified query by word prefixes in the provided strings. Returns 0-based positions of strings that matched. Can be called synchronously.
 ///
 /// * [strings]: The strings to search in for the query.
 /// * [query]: Query to search for.
@@ -13,7 +13,7 @@ part of '../tdapi.dart';
 final class SearchStringsByPrefix extends TdFunction {
   /// **SearchStringsByPrefix** *(searchStringsByPrefix)* - TDLib function
   ///
-  /// Searches specified query by word prefixes in the provided strings. Returns 0-based positions of strings that matched. Can be called synchronously.
+  /// Searches for the specified query by word prefixes in the provided strings. Returns 0-based positions of strings that matched. Can be called synchronously.
   ///
   /// * [strings]: The strings to search in for the query.
   /// * [query]: Query to search for.

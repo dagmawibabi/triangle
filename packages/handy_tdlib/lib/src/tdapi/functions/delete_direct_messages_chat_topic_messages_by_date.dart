@@ -2,10 +2,10 @@ part of '../tdapi.dart';
 
 /// **DeleteDirectMessagesChatTopicMessagesByDate** *(deleteDirectMessagesChatTopicMessagesByDate)* - TDLib function
 ///
-/// Deletes all messages between the specified dates in the topic in a channel direct messages chat administered by the current user. Messages sent in the last 30 seconds will not be deleted.
+/// Deletes all messages between the specified dates in the topic in a channel direct messages chat administered by the current user.. Messages sent in the last 30 seconds will not be deleted.
 ///
 /// * [chatId]: Chat identifier of the channel direct messages chat.
-/// * [topicId]: Identifier of the topic which messages will be deleted.
+/// * [topicId]: Identifier of the topic whose messages will be deleted.
 /// * [minDate]: The minimum date of the messages to delete.
 /// * [maxDate]: The maximum date of the messages to delete.
 ///
@@ -13,10 +13,10 @@ part of '../tdapi.dart';
 final class DeleteDirectMessagesChatTopicMessagesByDate extends TdFunction {
   /// **DeleteDirectMessagesChatTopicMessagesByDate** *(deleteDirectMessagesChatTopicMessagesByDate)* - TDLib function
   ///
-  /// Deletes all messages between the specified dates in the topic in a channel direct messages chat administered by the current user. Messages sent in the last 30 seconds will not be deleted.
+  /// Deletes all messages between the specified dates in the topic in a channel direct messages chat administered by the current user.. Messages sent in the last 30 seconds will not be deleted.
   ///
   /// * [chatId]: Chat identifier of the channel direct messages chat.
-  /// * [topicId]: Identifier of the topic which messages will be deleted.
+  /// * [topicId]: Identifier of the topic whose messages will be deleted.
   /// * [minDate]: The minimum date of the messages to delete.
   /// * [maxDate]: The maximum date of the messages to delete.
   ///
@@ -31,7 +31,7 @@ final class DeleteDirectMessagesChatTopicMessagesByDate extends TdFunction {
   /// Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// Identifier of the topic which messages will be deleted
+  /// Identifier of the topic whose messages will be deleted
   final int topicId;
 
   /// The minimum date of the messages to delete
@@ -57,7 +57,7 @@ final class DeleteDirectMessagesChatTopicMessagesByDate extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier of the channel direct messages chat
-  /// * [topic_id]: Identifier of the topic which messages will be deleted
+  /// * [topic_id]: Identifier of the topic whose messages will be deleted
   /// * [min_date]: The minimum date of the messages to delete
   /// * [max_date]: The maximum date of the messages to delete
   DeleteDirectMessagesChatTopicMessagesByDate copyWith({

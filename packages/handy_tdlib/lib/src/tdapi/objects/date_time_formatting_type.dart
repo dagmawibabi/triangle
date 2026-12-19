@@ -89,7 +89,7 @@ final class DateTimeFormattingTypeRelative extends DateTimeFormattingType {
 ///
 /// * [timePrecision]: The precision with which hours, minutes and seconds are shown.
 /// * [datePrecision]: The precision with which the date is shown.
-/// * [showDayOfWeek]: True, if the day of week must be shown.
+/// * [showDayOfWeek]: True, if the day of the week must be shown.
 final class DateTimeFormattingTypeAbsolute extends DateTimeFormattingType {
   /// **DateTimeFormattingTypeAbsolute** *(dateTimeFormattingTypeAbsolute)* - child of DateTimeFormattingType
   ///
@@ -97,7 +97,7 @@ final class DateTimeFormattingTypeAbsolute extends DateTimeFormattingType {
   ///
   /// * [timePrecision]: The precision with which hours, minutes and seconds are shown.
   /// * [datePrecision]: The precision with which the date is shown.
-  /// * [showDayOfWeek]: True, if the day of week must be shown.
+  /// * [showDayOfWeek]: True, if the day of the week must be shown.
   const DateTimeFormattingTypeAbsolute({
     required this.timePrecision,
     required this.datePrecision,
@@ -110,7 +110,7 @@ final class DateTimeFormattingTypeAbsolute extends DateTimeFormattingType {
   /// The precision with which the date is shown
   final DateTimePartPrecision datePrecision;
 
-  /// True, if the day of week must be shown
+  /// True, if the day of the week must be shown
   final bool showDayOfWeek;
 
   /// Parse from a json
@@ -137,7 +137,7 @@ final class DateTimeFormattingTypeAbsolute extends DateTimeFormattingType {
   /// Properties:
   /// * [time_precision]: The precision with which hours, minutes and seconds are shown
   /// * [date_precision]: The precision with which the date is shown
-  /// * [show_day_of_week]: True, if the day of week must be shown
+  /// * [show_day_of_week]: True, if the day of the week must be shown
   @override
   DateTimeFormattingTypeAbsolute copyWith({
     DateTimePartPrecision? timePrecision,

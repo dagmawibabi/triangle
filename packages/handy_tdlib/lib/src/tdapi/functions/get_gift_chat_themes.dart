@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **GetGiftChatThemes** *(getGiftChatThemes)* - TDLib function
 ///
-/// Returns available to the current user gift chat themes.
+/// Returns gift chat themes available to the current user.
 ///
-/// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
 /// * [limit]: The maximum number of chat themes to return.
 ///
 /// [GiftChatThemes] is returned on completion.
 final class GetGiftChatThemes extends TdFunction {
   /// **GetGiftChatThemes** *(getGiftChatThemes)* - TDLib function
   ///
-  /// Returns available to the current user gift chat themes.
+  /// Returns gift chat themes available to the current user.
   ///
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
   /// * [limit]: The maximum number of chat themes to return.
   ///
   /// [GiftChatThemes] is returned on completion.
@@ -22,7 +22,7 @@ final class GetGiftChatThemes extends TdFunction {
     required this.limit,
   });
 
-  /// Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// The maximum number of chat themes to return
@@ -42,7 +42,7 @@ final class GetGiftChatThemes extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [offset]: Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
   /// * [limit]: The maximum number of chat themes to return
   GetGiftChatThemes copyWith({
     String? offset,

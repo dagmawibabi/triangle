@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ProcessChatHasProtectedContentDisableRequest** *(processChatHasProtectedContentDisableRequest)* - TDLib function
 ///
-/// Processes request to disable has_protected_content in a chat.
+/// Processes a request to disable has_protected_content in a chat.
 ///
 /// * [chatId]: Chat identifier.
 /// * [requestMessageId]: Identifier of the message with the request. The message must be incoming and have content of the type messageChatHasProtectedContentDisableRequested.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class ProcessChatHasProtectedContentDisableRequest extends TdFunction {
   /// **ProcessChatHasProtectedContentDisableRequest** *(processChatHasProtectedContentDisableRequest)* - TDLib function
   ///
-  /// Processes request to disable has_protected_content in a chat.
+  /// Processes a request to disable has_protected_content in a chat.
   ///
   /// * [chatId]: Chat identifier.
   /// * [requestMessageId]: Identifier of the message with the request. The message must be incoming and have content of the type messageChatHasProtectedContentDisableRequested.

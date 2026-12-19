@@ -6,9 +6,9 @@ part of '../tdapi.dart';
 ///
 /// * [botUserId]: Identifier of the target bot.
 /// * [chatId]: Identifier of the chat where the query was sent.
-/// * [userLocation]: Location of the user; pass null if unknown or the bot doesn't need user's location *(optional)*.
+/// * [userLocation]: Location of the user; pass null if unknown or the bot doesn't need the user's location *(optional)*.
 /// * [query]: Text of the query.
-/// * [offset]: Offset of the first entry to return; use empty string to get the first chunk of results.
+/// * [offset]: Offset of the first entry to return; use an empty string to get the first chunk of results.
 ///
 /// [InlineQueryResults] is returned on completion.
 final class GetInlineQueryResults extends TdFunction {
@@ -18,9 +18,9 @@ final class GetInlineQueryResults extends TdFunction {
   ///
   /// * [botUserId]: Identifier of the target bot.
   /// * [chatId]: Identifier of the chat where the query was sent.
-  /// * [userLocation]: Location of the user; pass null if unknown or the bot doesn't need user's location *(optional)*.
+  /// * [userLocation]: Location of the user; pass null if unknown or the bot doesn't need the user's location *(optional)*.
   /// * [query]: Text of the query.
-  /// * [offset]: Offset of the first entry to return; use empty string to get the first chunk of results.
+  /// * [offset]: Offset of the first entry to return; use an empty string to get the first chunk of results.
   ///
   /// [InlineQueryResults] is returned on completion.
   const GetInlineQueryResults({
@@ -37,13 +37,13 @@ final class GetInlineQueryResults extends TdFunction {
   /// Identifier of the chat where the query was sent
   final int chatId;
 
-  /// Location of the user; pass null if unknown or the bot doesn't need user's location
+  /// Location of the user; pass null if unknown or the bot doesn't need the user's location
   final Location? userLocation;
 
   /// Text of the query
   final String query;
 
-  /// Offset of the first entry to return; use empty string to get the first chunk of results
+  /// Offset of the first entry to return; use an empty string to get the first chunk of results
   final String offset;
 
   /// Convert model to TDLib JSON format
@@ -65,9 +65,9 @@ final class GetInlineQueryResults extends TdFunction {
   /// Properties:
   /// * [bot_user_id]: Identifier of the target bot
   /// * [chat_id]: Identifier of the chat where the query was sent
-  /// * [user_location]: Location of the user; pass null if unknown or the bot doesn't need user's location
+  /// * [user_location]: Location of the user; pass null if unknown or the bot doesn't need the user's location
   /// * [query]: Text of the query
-  /// * [offset]: Offset of the first entry to return; use empty string to get the first chunk of results
+  /// * [offset]: Offset of the first entry to return; use an empty string to get the first chunk of results
   GetInlineQueryResults copyWith({
     int? botUserId,
     int? chatId,

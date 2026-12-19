@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetPreparedKeyboardButton** *(getPreparedKeyboardButton)* - TDLib function
 ///
-/// Returns a keyboard button prepared by the bot for the user. The button will be of the type keyboardButtonTypeRequestUsers, keyboardButtonTypeRequestChat, or keyboardButtonTypeRequestManagedBot.
+/// Returns a keyboard button prepared by the bot for the user.. The button will be of the type keyboardButtonTypeRequestUsers, keyboardButtonTypeRequestChat, or keyboardButtonTypeRequestManagedBot.
 ///
 /// * [botUserId]: Identifier of the bot that created the button.
 /// * [preparedButtonId]: Identifier of the prepared button.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetPreparedKeyboardButton extends TdFunction {
   /// **GetPreparedKeyboardButton** *(getPreparedKeyboardButton)* - TDLib function
   ///
-  /// Returns a keyboard button prepared by the bot for the user. The button will be of the type keyboardButtonTypeRequestUsers, keyboardButtonTypeRequestChat, or keyboardButtonTypeRequestManagedBot.
+  /// Returns a keyboard button prepared by the bot for the user.. The button will be of the type keyboardButtonTypeRequestUsers, keyboardButtonTypeRequestChat, or keyboardButtonTypeRequestManagedBot.
   ///
   /// * [botUserId]: Identifier of the bot that created the button.
   /// * [preparedButtonId]: Identifier of the prepared button.

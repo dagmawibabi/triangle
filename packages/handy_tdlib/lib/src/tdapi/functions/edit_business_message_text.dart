@@ -4,11 +4,11 @@ part of '../tdapi.dart';
 ///
 /// Edits the text of a text or game message sent on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-/// * [inputMessageContent]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage.
+/// * [inputMessageContent]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage.
 ///
 /// [BusinessMessage] is returned on completion.
 final class EditBusinessMessageText extends TdFunction {
@@ -16,11 +16,11 @@ final class EditBusinessMessageText extends TdFunction {
   ///
   /// Edits the text of a text or game message sent on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-  /// * [inputMessageContent]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage.
+  /// * [inputMessageContent]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage.
   ///
   /// [BusinessMessage] is returned on completion.
   const EditBusinessMessageText({
@@ -31,7 +31,7 @@ final class EditBusinessMessageText extends TdFunction {
     required this.inputMessageContent,
   });
 
-  /// Unique identifier of business connection on behalf of which the message was sent
+  /// Unique identifier of the business connection on behalf of which the message was sent
   final String businessConnectionId;
 
   /// The chat the message belongs to
@@ -43,7 +43,7 @@ final class EditBusinessMessageText extends TdFunction {
   /// The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// New text content of the message. Must be of type inputMessageText or inputMessageRichMessage
+  /// New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage
   final InputMessageContent inputMessageContent;
 
   /// Convert model to TDLib JSON format
@@ -63,11 +63,11 @@ final class EditBusinessMessageText extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which the message was sent
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which the message was sent
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message
   /// * [reply_markup]: The new message reply markup; pass null if none
-  /// * [input_message_content]: New text content of the message. Must be of type inputMessageText or inputMessageRichMessage
+  /// * [input_message_content]: New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage
   EditBusinessMessageText copyWith({
     String? businessConnectionId,
     int? chatId,

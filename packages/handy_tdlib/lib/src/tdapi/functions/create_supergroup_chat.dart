@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns an existing chat corresponding to a known supergroup or channel.
 ///
 /// * [supergroupId]: Supergroup or channel identifier.
-/// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+/// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
 ///
 /// [Chat] is returned on completion.
 final class CreateSupergroupChat extends TdFunction {
@@ -14,7 +14,7 @@ final class CreateSupergroupChat extends TdFunction {
   /// Returns an existing chat corresponding to a known supergroup or channel.
   ///
   /// * [supergroupId]: Supergroup or channel identifier.
-  /// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+  /// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
   ///
   /// [Chat] is returned on completion.
   const CreateSupergroupChat({
@@ -25,7 +25,7 @@ final class CreateSupergroupChat extends TdFunction {
   /// Supergroup or channel identifier
   final int supergroupId;
 
-  /// Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+  /// Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
   final bool force;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class CreateSupergroupChat extends TdFunction {
   ///
   /// Properties:
   /// * [supergroup_id]: Supergroup or channel identifier
-  /// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+  /// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
   CreateSupergroupChat copyWith({
     int? supergroupId,
     bool? force,

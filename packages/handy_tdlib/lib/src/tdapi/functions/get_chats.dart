@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GetChats** *(getChats)* - TDLib function
 ///
-/// Returns an ordered list of chats from the beginning of a chat list. For informational purposes only. Use loadChats and updates processing instead to maintain chat lists in a consistent state.
+/// Returns an ordered list of chats from the beginning of a chat list. For informational purposes only.. Use loadChats and updates processing instead to maintain chat lists in a consistent state.
 ///
 /// * [chatList]: The chat list in which to return chats; pass null to get chats from the main chat list *(optional)*.
 /// * [limit]: The maximum number of chats to be returned.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class GetChats extends TdFunction {
   /// **GetChats** *(getChats)* - TDLib function
   ///
-  /// Returns an ordered list of chats from the beginning of a chat list. For informational purposes only. Use loadChats and updates processing instead to maintain chat lists in a consistent state.
+  /// Returns an ordered list of chats from the beginning of a chat list. For informational purposes only.. Use loadChats and updates processing instead to maintain chat lists in a consistent state.
   ///
   /// * [chatList]: The chat list in which to return chats; pass null to get chats from the main chat list *(optional)*.
   /// * [limit]: The maximum number of chats to be returned.

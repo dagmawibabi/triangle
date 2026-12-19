@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SetBusinessAwayMessageSettings** *(setBusinessAwayMessageSettings)* - TDLib function
 ///
-/// Changes the business away message settings of the current user. Requires Telegram Business subscription.
+/// Changes the business away message settings of the current user. Requires a Telegram Business subscription.
 ///
 /// * [awayMessageSettings]: The new settings for the away message of the business; pass null to disable the away message *(optional)*.
 ///
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class SetBusinessAwayMessageSettings extends TdFunction {
   /// **SetBusinessAwayMessageSettings** *(setBusinessAwayMessageSettings)* - TDLib function
   ///
-  /// Changes the business away message settings of the current user. Requires Telegram Business subscription.
+  /// Changes the business away message settings of the current user. Requires a Telegram Business subscription.
   ///
   /// * [awayMessageSettings]: The new settings for the away message of the business; pass null to disable the away message *(optional)*.
   ///

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Changes a profile photo of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection.
+/// * [businessConnectionId]: Unique identifier of the business connection.
 /// * [photo]: Profile photo to set; pass null to remove the photo *(optional)*.
 /// * [isPublic]: Pass true to set the public photo, which will be visible even if the main photo is hidden by privacy settings.
 ///
@@ -14,7 +14,7 @@ final class SetBusinessAccountProfilePhoto extends TdFunction {
   ///
   /// Changes a profile photo of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection.
+  /// * [businessConnectionId]: Unique identifier of the business connection.
   /// * [photo]: Profile photo to set; pass null to remove the photo *(optional)*.
   /// * [isPublic]: Pass true to set the public photo, which will be visible even if the main photo is hidden by privacy settings.
   ///
@@ -25,7 +25,7 @@ final class SetBusinessAccountProfilePhoto extends TdFunction {
     required this.isPublic,
   });
 
-  /// Unique identifier of business connection
+  /// Unique identifier of the business connection
   final String businessConnectionId;
 
   /// Profile photo to set; pass null to remove the photo
@@ -49,7 +49,7 @@ final class SetBusinessAccountProfilePhoto extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection
+  /// * [business_connection_id]: Unique identifier of the business connection
   /// * [photo]: Profile photo to set; pass null to remove the photo
   /// * [is_public]: Pass true to set the public photo, which will be visible even if the main photo is hidden by privacy settings
   SetBusinessAccountProfilePhoto copyWith({

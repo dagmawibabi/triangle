@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditMessageSchedulingState** *(editMessageSchedulingState)* - TDLib function
 ///
-/// Edits the time when a scheduled message will be sent. Scheduling state of all messages in the same album or forwarded together with the message will be also changed.
+/// Edits the time when a scheduled message will be sent. The scheduling state of all messages in the same album or forwarded together with the message will also be changed.
 ///
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message. Use messageProperties.can_edit_scheduling_state to check whether the message is suitable.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class EditMessageSchedulingState extends TdFunction {
   /// **EditMessageSchedulingState** *(editMessageSchedulingState)* - TDLib function
   ///
-  /// Edits the time when a scheduled message will be sent. Scheduling state of all messages in the same album or forwarded together with the message will be also changed.
+  /// Edits the time when a scheduled message will be sent. The scheduling state of all messages in the same album or forwarded together with the message will also be changed.
   ///
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message. Use messageProperties.can_edit_scheduling_state to check whether the message is suitable.

@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **SellGift** *(sellGift)* - TDLib function
 ///
-/// Sells a gift for Telegram Stars; requires owner privileges for gifts owned by a chat.
+/// Sells a gift for Telegram Stars. Use receivedGift.sell_star_count or messageGift.sell_star_count to check whether the gift is sellable.. A gift can be sold if it is sellable and not more than getOption("gift_sell_period") seconds have passed since the gift was sent.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request; for bots only.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request; for bots only.
 /// * [receivedGiftId]: Identifier of the gift.
 ///
 /// [Ok] is returned on completion.
 final class SellGift extends TdFunction {
   /// **SellGift** *(sellGift)* - TDLib function
   ///
-  /// Sells a gift for Telegram Stars; requires owner privileges for gifts owned by a chat.
+  /// Sells a gift for Telegram Stars. Use receivedGift.sell_star_count or messageGift.sell_star_count to check whether the gift is sellable.. A gift can be sold if it is sellable and not more than getOption("gift_sell_period") seconds have passed since the gift was sent.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which to send the request; for bots only.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which to send the request; for bots only.
   /// * [receivedGiftId]: Identifier of the gift.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class SellGift extends TdFunction {
     required this.receivedGiftId,
   });
 
-  /// Unique identifier of business connection on behalf of which to send the request; for bots only
+  /// Unique identifier of the business connection on behalf of which to send the request; for bots only
   final String businessConnectionId;
 
   /// Identifier of the gift
@@ -42,7 +42,7 @@ final class SellGift extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which to send the request; for bots only
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which to send the request; for bots only
   /// * [received_gift_id]: Identifier of the gift
   SellGift copyWith({
     String? businessConnectionId,

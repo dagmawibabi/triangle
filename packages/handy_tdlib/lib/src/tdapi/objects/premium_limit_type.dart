@@ -2,11 +2,11 @@ part of '../tdapi.dart';
 
 /// **PremiumLimitType** *(premiumLimitType)* - parent
 ///
-/// Describes type of limit, increased for Premium users.
+/// Describes type of limit increased for Premium users.
 sealed class PremiumLimitType extends TdObject {
   /// **PremiumLimitType** *(premiumLimitType)* - parent
   ///
-  /// Describes type of limit, increased for Premium users.
+  /// Describes type of limit increased for Premium users.
   const PremiumLimitType();
 
   /// a PremiumLimitType return type can be :
@@ -339,11 +339,11 @@ final class PremiumLimitTypeChatFolderCount extends PremiumLimitType {
 
 /// **PremiumLimitTypeChatFolderChosenChatCount** *(premiumLimitTypeChatFolderChosenChatCount)* - child of PremiumLimitType
 ///
-/// The maximum number of pinned and always included, or always excluded chats in a chat folder.
+/// The maximum number of pinned and always included or always excluded chats in a chat folder.
 final class PremiumLimitTypeChatFolderChosenChatCount extends PremiumLimitType {
   /// **PremiumLimitTypeChatFolderChosenChatCount** *(premiumLimitTypeChatFolderChosenChatCount)* - child of PremiumLimitType
   ///
-  /// The maximum number of pinned and always included, or always excluded chats in a chat folder.
+  /// The maximum number of pinned and always included or always excluded chats in a chat folder.
   const PremiumLimitTypeChatFolderChosenChatCount();
 
   /// Parse from a json
@@ -499,11 +499,11 @@ final class PremiumLimitTypeMessageTextLength extends PremiumLimitType {
 
 /// **PremiumLimitTypeCaptionLength** *(premiumLimitTypeCaptionLength)* - child of PremiumLimitType
 ///
-/// The maximum length of sent media caption.
+/// The maximum length of sent media captions.
 final class PremiumLimitTypeCaptionLength extends PremiumLimitType {
   /// **PremiumLimitTypeCaptionLength** *(premiumLimitTypeCaptionLength)* - child of PremiumLimitType
   ///
-  /// The maximum length of sent media caption.
+  /// The maximum length of sent media captions.
   const PremiumLimitTypeCaptionLength();
 
   /// Parse from a json

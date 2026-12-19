@@ -119,7 +119,7 @@ final class StarSubscriptionTypeChannel extends StarSubscriptionType {
 ///
 /// * [isCanceledByBot]: True, if the subscription was canceled by the bot and can't be extended.
 /// * [title]: Subscription invoice title.
-/// * [photo]: Subscription invoice photo.
+/// * [photo]: Subscription invoice photo; may be null *(optional)*.
 /// * [invoiceLink]: The link to the subscription invoice.
 final class StarSubscriptionTypeBot extends StarSubscriptionType {
   /// **StarSubscriptionTypeBot** *(starSubscriptionTypeBot)* - child of StarSubscriptionType
@@ -128,12 +128,12 @@ final class StarSubscriptionTypeBot extends StarSubscriptionType {
   ///
   /// * [isCanceledByBot]: True, if the subscription was canceled by the bot and can't be extended.
   /// * [title]: Subscription invoice title.
-  /// * [photo]: Subscription invoice photo.
+  /// * [photo]: Subscription invoice photo; may be null *(optional)*.
   /// * [invoiceLink]: The link to the subscription invoice.
   const StarSubscriptionTypeBot({
     required this.isCanceledByBot,
     required this.title,
-    required this.photo,
+    this.photo,
     required this.invoiceLink,
   });
 
@@ -143,8 +143,8 @@ final class StarSubscriptionTypeBot extends StarSubscriptionType {
   /// Subscription invoice title
   final String title;
 
-  /// Subscription invoice photo
-  final Photo photo;
+  /// Subscription invoice photo; may be null
+  final Photo? photo;
 
   /// The link to the subscription invoice
   final String invoiceLink;
@@ -154,7 +154,7 @@ final class StarSubscriptionTypeBot extends StarSubscriptionType {
       StarSubscriptionTypeBot(
         isCanceledByBot: json['is_canceled_by_bot'],
         title: json['title'],
-        photo: Photo.fromJson(json['photo']),
+        photo: json['photo'] == null ? null : Photo.fromJson(json['photo']),
         invoiceLink: json['invoice_link'],
       );
 
@@ -165,7 +165,7 @@ final class StarSubscriptionTypeBot extends StarSubscriptionType {
       "@type": defaultObjectId,
       "is_canceled_by_bot": isCanceledByBot,
       "title": title,
-      "photo": photo.toJson(),
+      "photo": photo?.toJson(),
       "invoice_link": invoiceLink,
     };
   }
@@ -175,7 +175,7 @@ final class StarSubscriptionTypeBot extends StarSubscriptionType {
   /// Properties:
   /// * [is_canceled_by_bot]: True, if the subscription was canceled by the bot and can't be extended
   /// * [title]: Subscription invoice title
-  /// * [photo]: Subscription invoice photo
+  /// * [photo]: Subscription invoice photo; may be null
   /// * [invoice_link]: The link to the subscription invoice
   @override
   StarSubscriptionTypeBot copyWith({

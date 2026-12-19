@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Closes a TON Connect session.
 ///
 /// * [sessionId]: Unique identifier of the TON Connect session to close.
-/// * [body]: Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get event identifier for the event.
+/// * [body]: Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get the event identifier for the event.
 ///
 /// [Ok] is returned on completion.
 final class DisconnectTonConnectSession extends TdFunction {
@@ -14,7 +14,7 @@ final class DisconnectTonConnectSession extends TdFunction {
   /// Closes a TON Connect session.
   ///
   /// * [sessionId]: Unique identifier of the TON Connect session to close.
-  /// * [body]: Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get event identifier for the event.
+  /// * [body]: Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get the event identifier for the event.
   ///
   /// [Ok] is returned on completion.
   const DisconnectTonConnectSession({
@@ -25,7 +25,7 @@ final class DisconnectTonConnectSession extends TdFunction {
   /// Unique identifier of the TON Connect session to close
   final int sessionId;
 
-  /// Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get event identifier for the event
+  /// Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get the event identifier for the event
   final String body;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class DisconnectTonConnectSession extends TdFunction {
   ///
   /// Properties:
   /// * [session_id]: Unique identifier of the TON Connect session to close
-  /// * [body]: Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get event identifier for the event
+  /// * [body]: Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get the event identifier for the event
   DisconnectTonConnectSession copyWith({
     int? sessionId,
     String? body,

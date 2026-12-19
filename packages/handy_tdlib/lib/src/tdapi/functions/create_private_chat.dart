@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns an existing chat corresponding to a given user.
 ///
 /// * [userId]: User identifier.
-/// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+/// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
 ///
 /// [Chat] is returned on completion.
 final class CreatePrivateChat extends TdFunction {
@@ -14,7 +14,7 @@ final class CreatePrivateChat extends TdFunction {
   /// Returns an existing chat corresponding to a given user.
   ///
   /// * [userId]: User identifier.
-  /// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+  /// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
   ///
   /// [Chat] is returned on completion.
   const CreatePrivateChat({
@@ -25,7 +25,7 @@ final class CreatePrivateChat extends TdFunction {
   /// User identifier
   final int userId;
 
-  /// Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+  /// Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
   final bool force;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class CreatePrivateChat extends TdFunction {
   ///
   /// Properties:
   /// * [user_id]: User identifier
-  /// * [force]: Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect
+  /// * [force]: Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect
   CreatePrivateChat copyWith({
     int? userId,
     bool? force,

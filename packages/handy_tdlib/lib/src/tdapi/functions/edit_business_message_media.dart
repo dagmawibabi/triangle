@@ -2,9 +2,9 @@ part of '../tdapi.dart';
 
 /// **EditBusinessMessageMedia** *(editBusinessMessageMedia)* - TDLib function
 ///
-/// Edits the media content of a message with a text, an animation, an audio, a document, a photo or a video in a message sent on behalf of a business account; for bots only.
+/// Edits the media content of a message with a text, an animation, an audio, a document, a photo, or a video in a message sent on behalf of a business account; for bots only.
 ///
-/// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+/// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
 /// * [chatId]: The chat the message belongs to.
 /// * [messageId]: Identifier of the message.
 /// * [replyMarkup]: The new message reply markup; pass null if none; for bots only *(optional)*.
@@ -14,9 +14,9 @@ part of '../tdapi.dart';
 final class EditBusinessMessageMedia extends TdFunction {
   /// **EditBusinessMessageMedia** *(editBusinessMessageMedia)* - TDLib function
   ///
-  /// Edits the media content of a message with a text, an animation, an audio, a document, a photo or a video in a message sent on behalf of a business account; for bots only.
+  /// Edits the media content of a message with a text, an animation, an audio, a document, a photo, or a video in a message sent on behalf of a business account; for bots only.
   ///
-  /// * [businessConnectionId]: Unique identifier of business connection on behalf of which the message was sent.
+  /// * [businessConnectionId]: Unique identifier of the business connection on behalf of which the message was sent.
   /// * [chatId]: The chat the message belongs to.
   /// * [messageId]: Identifier of the message.
   /// * [replyMarkup]: The new message reply markup; pass null if none; for bots only *(optional)*.
@@ -31,7 +31,7 @@ final class EditBusinessMessageMedia extends TdFunction {
     required this.inputMessageContent,
   });
 
-  /// Unique identifier of business connection on behalf of which the message was sent
+  /// Unique identifier of the business connection on behalf of which the message was sent
   final String businessConnectionId;
 
   /// The chat the message belongs to
@@ -63,7 +63,7 @@ final class EditBusinessMessageMedia extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [business_connection_id]: Unique identifier of business connection on behalf of which the message was sent
+  /// * [business_connection_id]: Unique identifier of the business connection on behalf of which the message was sent
   /// * [chat_id]: The chat the message belongs to
   /// * [message_id]: Identifier of the message
   /// * [reply_markup]: The new message reply markup; pass null if none; for bots only

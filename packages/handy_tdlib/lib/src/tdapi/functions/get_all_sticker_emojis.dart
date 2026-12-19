@@ -2,23 +2,23 @@ part of '../tdapi.dart';
 
 /// **GetAllStickerEmojis** *(getAllStickerEmojis)* - TDLib function
 ///
-/// Returns unique emoji that correspond to stickers to be found by the getStickers(sticker_type, query, 1000000, chat_id).
+/// Returns unique emoji that correspond to stickers to be found by getStickers(sticker_type, query, 1000000, chat_id).
 ///
 /// * [stickerType]: Type of the stickers to search for.
 /// * [query]: Search query.
 /// * [chatId]: Chat identifier for which to find stickers.
-/// * [returnOnlyMainEmoji]: Pass true if only main emoji for each found sticker must be included in the result.
+/// * [returnOnlyMainEmoji]: Pass true if only the main emoji for each found sticker must be included in the result.
 ///
 /// [Emojis] is returned on completion.
 final class GetAllStickerEmojis extends TdFunction {
   /// **GetAllStickerEmojis** *(getAllStickerEmojis)* - TDLib function
   ///
-  /// Returns unique emoji that correspond to stickers to be found by the getStickers(sticker_type, query, 1000000, chat_id).
+  /// Returns unique emoji that correspond to stickers to be found by getStickers(sticker_type, query, 1000000, chat_id).
   ///
   /// * [stickerType]: Type of the stickers to search for.
   /// * [query]: Search query.
   /// * [chatId]: Chat identifier for which to find stickers.
-  /// * [returnOnlyMainEmoji]: Pass true if only main emoji for each found sticker must be included in the result.
+  /// * [returnOnlyMainEmoji]: Pass true if only the main emoji for each found sticker must be included in the result.
   ///
   /// [Emojis] is returned on completion.
   const GetAllStickerEmojis({
@@ -37,7 +37,7 @@ final class GetAllStickerEmojis extends TdFunction {
   /// Chat identifier for which to find stickers
   final int chatId;
 
-  /// Pass true if only main emoji for each found sticker must be included in the result
+  /// Pass true if only the main emoji for each found sticker must be included in the result
   final bool returnOnlyMainEmoji;
 
   /// Convert model to TDLib JSON format
@@ -59,7 +59,7 @@ final class GetAllStickerEmojis extends TdFunction {
   /// * [sticker_type]: Type of the stickers to search for
   /// * [query]: Search query
   /// * [chat_id]: Chat identifier for which to find stickers
-  /// * [return_only_main_emoji]: Pass true if only main emoji for each found sticker must be included in the result
+  /// * [return_only_main_emoji]: Pass true if only the main emoji for each found sticker must be included in the result
   GetAllStickerEmojis copyWith({
     StickerType? stickerType,
     String? query,

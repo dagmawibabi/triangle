@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Contains information about a message draft.
 ///
-/// * [replyTo]: Information about the message to be replied; inputMessageReplyToStory is unsupported; may be null if none *(optional)*.
+/// * [replyTo]: Information about the message to be replied to; inputMessageReplyToStory is unsupported; may be null if none *(optional)*.
 /// * [date]: Point in time (Unix timestamp) when the draft was created.
 /// * [content]: Content of the message draft.
 /// * [effectId]: Identifier of the effect to apply to the message when it is sent; 0 if none.
@@ -14,7 +14,7 @@ final class DraftMessage extends TdObject {
   ///
   /// Contains information about a message draft.
   ///
-  /// * [replyTo]: Information about the message to be replied; inputMessageReplyToStory is unsupported; may be null if none *(optional)*.
+  /// * [replyTo]: Information about the message to be replied to; inputMessageReplyToStory is unsupported; may be null if none *(optional)*.
   /// * [date]: Point in time (Unix timestamp) when the draft was created.
   /// * [content]: Content of the message draft.
   /// * [effectId]: Identifier of the effect to apply to the message when it is sent; 0 if none.
@@ -27,7 +27,7 @@ final class DraftMessage extends TdObject {
     this.suggestedPostInfo,
   });
 
-  /// Information about the message to be replied; inputMessageReplyToStory is unsupported; may be null if none
+  /// Information about the message to be replied to; inputMessageReplyToStory is unsupported; may be null if none
   final InputMessageReplyTo? replyTo;
 
   /// Point in time (Unix timestamp) when the draft was created
@@ -73,7 +73,7 @@ final class DraftMessage extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [reply_to]: Information about the message to be replied; inputMessageReplyToStory is unsupported; may be null if none
+  /// * [reply_to]: Information about the message to be replied to; inputMessageReplyToStory is unsupported; may be null if none
   /// * [date]: Point in time (Unix timestamp) when the draft was created
   /// * [content]: Content of the message draft
   /// * [effect_id]: Identifier of the effect to apply to the message when it is sent; 0 if none

@@ -9,13 +9,13 @@ part of '../tdapi.dart';
 /// * [customEmojiReactionCount]: Number of custom emoji reactions that can be added to the list of available reactions.
 /// * [titleColorCount]: Number of custom colors for chat title.
 /// * [profileAccentColorCount]: Number of custom colors for profile photo background.
-/// * [canSetProfileBackgroundCustomEmoji]: True, if custom emoji for profile background can be set.
-/// * [accentColorCount]: Number of custom colors for background of empty chat photo, replies to messages and link previews.
-/// * [canSetBackgroundCustomEmoji]: True, if custom emoji for reply header and link preview background can be set.
-/// * [canSetEmojiStatus]: True, if emoji status can be set.
+/// * [canSetProfileBackgroundCustomEmoji]: True, if a custom emoji for the profile background can be set.
+/// * [accentColorCount]: Number of custom colors for background of empty chat photo, replies to messages, and link previews.
+/// * [canSetBackgroundCustomEmoji]: True, if a custom emoji for the reply header and link preview background can be set.
+/// * [canSetEmojiStatus]: True, if an emoji status can be set.
 /// * [chatThemeBackgroundCount]: Number of chat theme backgrounds that can be set as chat background.
-/// * [canSetCustomBackground]: True, if custom background can be set in the chat for all users.
-/// * [canSetCustomEmojiStickerSet]: True, if custom emoji sticker set can be set for the chat.
+/// * [canSetCustomBackground]: True, if a custom background can be set in the chat for all users.
+/// * [canSetCustomEmojiStickerSet]: True, if a custom emoji sticker set can be set for the chat.
 /// * [canEnableAutomaticTranslation]: True, if automatic translation of messages can be enabled in the chat.
 /// * [canRecognizeSpeech]: True, if speech recognition can be used for video note and voice note messages by all users.
 /// * [canDisableSponsoredMessages]: True, if sponsored messages can be disabled in the chat.
@@ -29,13 +29,13 @@ final class ChatBoostLevelFeatures extends TdObject {
   /// * [customEmojiReactionCount]: Number of custom emoji reactions that can be added to the list of available reactions.
   /// * [titleColorCount]: Number of custom colors for chat title.
   /// * [profileAccentColorCount]: Number of custom colors for profile photo background.
-  /// * [canSetProfileBackgroundCustomEmoji]: True, if custom emoji for profile background can be set.
-  /// * [accentColorCount]: Number of custom colors for background of empty chat photo, replies to messages and link previews.
-  /// * [canSetBackgroundCustomEmoji]: True, if custom emoji for reply header and link preview background can be set.
-  /// * [canSetEmojiStatus]: True, if emoji status can be set.
+  /// * [canSetProfileBackgroundCustomEmoji]: True, if a custom emoji for the profile background can be set.
+  /// * [accentColorCount]: Number of custom colors for background of empty chat photo, replies to messages, and link previews.
+  /// * [canSetBackgroundCustomEmoji]: True, if a custom emoji for the reply header and link preview background can be set.
+  /// * [canSetEmojiStatus]: True, if an emoji status can be set.
   /// * [chatThemeBackgroundCount]: Number of chat theme backgrounds that can be set as chat background.
-  /// * [canSetCustomBackground]: True, if custom background can be set in the chat for all users.
-  /// * [canSetCustomEmojiStickerSet]: True, if custom emoji sticker set can be set for the chat.
+  /// * [canSetCustomBackground]: True, if a custom background can be set in the chat for all users.
+  /// * [canSetCustomEmojiStickerSet]: True, if a custom emoji sticker set can be set for the chat.
   /// * [canEnableAutomaticTranslation]: True, if automatic translation of messages can be enabled in the chat.
   /// * [canRecognizeSpeech]: True, if speech recognition can be used for video note and voice note messages by all users.
   /// * [canDisableSponsoredMessages]: True, if sponsored messages can be disabled in the chat.
@@ -74,25 +74,25 @@ final class ChatBoostLevelFeatures extends TdObject {
   /// Number of custom colors for profile photo background
   final int profileAccentColorCount;
 
-  /// True, if custom emoji for profile background can be set
+  /// True, if a custom emoji for the profile background can be set
   final bool canSetProfileBackgroundCustomEmoji;
 
-  /// Number of custom colors for background of empty chat photo, replies to messages and link previews
+  /// Number of custom colors for background of empty chat photo, replies to messages, and link previews
   final int accentColorCount;
 
-  /// True, if custom emoji for reply header and link preview background can be set
+  /// True, if a custom emoji for the reply header and link preview background can be set
   final bool canSetBackgroundCustomEmoji;
 
-  /// True, if emoji status can be set
+  /// True, if an emoji status can be set
   final bool canSetEmojiStatus;
 
   /// Number of chat theme backgrounds that can be set as chat background
   final int chatThemeBackgroundCount;
 
-  /// True, if custom background can be set in the chat for all users
+  /// True, if a custom background can be set in the chat for all users
   final bool canSetCustomBackground;
 
-  /// True, if custom emoji sticker set can be set for the chat
+  /// True, if a custom emoji sticker set can be set for the chat
   final bool canSetCustomEmojiStickerSet;
 
   /// True, if automatic translation of messages can be enabled in the chat
@@ -167,13 +167,13 @@ final class ChatBoostLevelFeatures extends TdObject {
   /// * [custom_emoji_reaction_count]: Number of custom emoji reactions that can be added to the list of available reactions
   /// * [title_color_count]: Number of custom colors for chat title
   /// * [profile_accent_color_count]: Number of custom colors for profile photo background
-  /// * [can_set_profile_background_custom_emoji]: True, if custom emoji for profile background can be set
-  /// * [accent_color_count]: Number of custom colors for background of empty chat photo, replies to messages and link previews
-  /// * [can_set_background_custom_emoji]: True, if custom emoji for reply header and link preview background can be set
-  /// * [can_set_emoji_status]: True, if emoji status can be set
+  /// * [can_set_profile_background_custom_emoji]: True, if a custom emoji for the profile background can be set
+  /// * [accent_color_count]: Number of custom colors for background of empty chat photo, replies to messages, and link previews
+  /// * [can_set_background_custom_emoji]: True, if a custom emoji for the reply header and link preview background can be set
+  /// * [can_set_emoji_status]: True, if an emoji status can be set
   /// * [chat_theme_background_count]: Number of chat theme backgrounds that can be set as chat background
-  /// * [can_set_custom_background]: True, if custom background can be set in the chat for all users
-  /// * [can_set_custom_emoji_sticker_set]: True, if custom emoji sticker set can be set for the chat
+  /// * [can_set_custom_background]: True, if a custom background can be set in the chat for all users
+  /// * [can_set_custom_emoji_sticker_set]: True, if a custom emoji sticker set can be set for the chat
   /// * [can_enable_automatic_translation]: True, if automatic translation of messages can be enabled in the chat
   /// * [can_recognize_speech]: True, if speech recognition can be used for video note and voice note messages by all users
   /// * [can_disable_sponsored_messages]: True, if sponsored messages can be disabled in the chat

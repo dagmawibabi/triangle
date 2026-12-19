@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Contains information about an affiliate that received commission from a Telegram Star transaction.
 ///
 /// * [commissionPerMille]: The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner.
-/// * [affiliateChatId]: Identifier of the chat which received the commission.
+/// * [affiliateChatId]: Identifier of the chat that received the commission.
 /// * [starAmount]: The Telegram Star amount that was received by the affiliate; can be negative for refunds.
 final class AffiliateInfo extends TdObject {
   /// **AffiliateInfo** *(affiliateInfo)* - basic class
@@ -13,7 +13,7 @@ final class AffiliateInfo extends TdObject {
   /// Contains information about an affiliate that received commission from a Telegram Star transaction.
   ///
   /// * [commissionPerMille]: The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner.
-  /// * [affiliateChatId]: Identifier of the chat which received the commission.
+  /// * [affiliateChatId]: Identifier of the chat that received the commission.
   /// * [starAmount]: The Telegram Star amount that was received by the affiliate; can be negative for refunds.
   const AffiliateInfo({
     required this.commissionPerMille,
@@ -24,7 +24,7 @@ final class AffiliateInfo extends TdObject {
   /// The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner
   final int commissionPerMille;
 
-  /// Identifier of the chat which received the commission
+  /// Identifier of the chat that received the commission
   final int affiliateChatId;
 
   /// The Telegram Star amount that was received by the affiliate; can be negative for refunds
@@ -52,7 +52,7 @@ final class AffiliateInfo extends TdObject {
   ///
   /// Properties:
   /// * [commission_per_mille]: The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner
-  /// * [affiliate_chat_id]: Identifier of the chat which received the commission
+  /// * [affiliate_chat_id]: Identifier of the chat that received the commission
   /// * [star_amount]: The Telegram Star amount that was received by the affiliate; can be negative for refunds
   AffiliateInfo copyWith({
     int? commissionPerMille,

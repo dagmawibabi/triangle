@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **GiftAuctionAcquiredGift** *(giftAuctionAcquiredGift)* - basic class
 ///
-/// Represents a gift that was acquired by the current user on an auction.
+/// Represents a gift that was acquired by the current user at an auction.
 ///
 /// * [receiverId]: Receiver of the gift.
 /// * [date]: Point in time (Unix timestamp) when the gift was acquired.
@@ -15,7 +15,7 @@ part of '../tdapi.dart';
 final class GiftAuctionAcquiredGift extends TdObject {
   /// **GiftAuctionAcquiredGift** *(giftAuctionAcquiredGift)* - basic class
   ///
-  /// Represents a gift that was acquired by the current user on an auction.
+  /// Represents a gift that was acquired by the current user at an auction.
   ///
   /// * [receiverId]: Receiver of the gift.
   /// * [date]: Point in time (Unix timestamp) when the gift was acquired.

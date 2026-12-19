@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **SendPhoneNumberCode** *(sendPhoneNumberCode)* - TDLib function
 ///
-/// Sends a code to the specified phone number. Aborts previous phone number verification if there was one. On success, returns information about the sent code.
+/// Sends a code to the specified phone number. Aborts the previous phone number verification if there was one. On success, returns information about the sent code.
 ///
 /// * [phoneNumber]: The phone number, in international format.
 /// * [settings]: Settings for the authentication of the user's phone number; pass null to use default settings *(optional)*.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class SendPhoneNumberCode extends TdFunction {
   /// **SendPhoneNumberCode** *(sendPhoneNumberCode)* - TDLib function
   ///
-  /// Sends a code to the specified phone number. Aborts previous phone number verification if there was one. On success, returns information about the sent code.
+  /// Sends a code to the specified phone number. Aborts the previous phone number verification if there was one. On success, returns information about the sent code.
   ///
   /// * [phoneNumber]: The phone number, in international format.
   /// * [settings]: Settings for the authentication of the user's phone number; pass null to use default settings *(optional)*.

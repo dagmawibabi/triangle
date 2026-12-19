@@ -129,11 +129,11 @@ final class MessageReadDateRead extends MessageReadDate {
 
 /// **MessageReadDateUnread** *(messageReadDateUnread)* - child of MessageReadDate
 ///
-/// The message is unread yet.
+/// The message is still unread.
 final class MessageReadDateUnread extends MessageReadDate {
   /// **MessageReadDateUnread** *(messageReadDateUnread)* - child of MessageReadDate
   ///
-  /// The message is unread yet.
+  /// The message is still unread.
   const MessageReadDateUnread({
     this.extra,
     this.clientId,
@@ -187,11 +187,11 @@ final class MessageReadDateUnread extends MessageReadDate {
 
 /// **MessageReadDateTooOld** *(messageReadDateTooOld)* - child of MessageReadDate
 ///
-/// The message is too old to get read date.
+/// The message is too old to get the read date.
 final class MessageReadDateTooOld extends MessageReadDate {
   /// **MessageReadDateTooOld** *(messageReadDateTooOld)* - child of MessageReadDate
   ///
-  /// The message is too old to get read date.
+  /// The message is too old to get the read date.
   const MessageReadDateTooOld({
     this.extra,
     this.clientId,
@@ -245,11 +245,11 @@ final class MessageReadDateTooOld extends MessageReadDate {
 
 /// **MessageReadDateUserPrivacyRestricted** *(messageReadDateUserPrivacyRestricted)* - child of MessageReadDate
 ///
-/// The read date is unknown due to privacy settings of the other user.
+/// The read date is unknown due to the privacy settings of the other user.
 final class MessageReadDateUserPrivacyRestricted extends MessageReadDate {
   /// **MessageReadDateUserPrivacyRestricted** *(messageReadDateUserPrivacyRestricted)* - child of MessageReadDate
   ///
-  /// The read date is unknown due to privacy settings of the other user.
+  /// The read date is unknown due to the privacy settings of the other user.
   const MessageReadDateUserPrivacyRestricted({
     this.extra,
     this.clientId,
@@ -304,11 +304,11 @@ final class MessageReadDateUserPrivacyRestricted extends MessageReadDate {
 
 /// **MessageReadDateMyPrivacyRestricted** *(messageReadDateMyPrivacyRestricted)* - child of MessageReadDate
 ///
-/// The read date is unknown due to privacy settings of the current user, but will be known if the user subscribes to Telegram Premium.
+/// The read date is unknown due to the privacy settings of the current user, but will be known if the user subscribes to Telegram Premium.
 final class MessageReadDateMyPrivacyRestricted extends MessageReadDate {
   /// **MessageReadDateMyPrivacyRestricted** *(messageReadDateMyPrivacyRestricted)* - child of MessageReadDate
   ///
-  /// The read date is unknown due to privacy settings of the current user, but will be known if the user subscribes to Telegram Premium.
+  /// The read date is unknown due to the privacy settings of the current user, but will be known if the user subscribes to Telegram Premium.
   const MessageReadDateMyPrivacyRestricted({
     this.extra,
     this.clientId,

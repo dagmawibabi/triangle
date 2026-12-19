@@ -2,18 +2,18 @@ part of '../tdapi.dart';
 
 /// **RefundStarPayment** *(refundStarPayment)* - TDLib function
 ///
-/// Refunds a previously done payment in Telegram Stars; for bots only.
+/// Refunds a previously made payment in Telegram Stars; for bots only.
 ///
-/// * [userId]: Identifier of the user who did the payment.
+/// * [userId]: Identifier of the user who made the payment.
 /// * [telegramPaymentChargeId]: Telegram payment identifier.
 ///
 /// [Ok] is returned on completion.
 final class RefundStarPayment extends TdFunction {
   /// **RefundStarPayment** *(refundStarPayment)* - TDLib function
   ///
-  /// Refunds a previously done payment in Telegram Stars; for bots only.
+  /// Refunds a previously made payment in Telegram Stars; for bots only.
   ///
-  /// * [userId]: Identifier of the user who did the payment.
+  /// * [userId]: Identifier of the user who made the payment.
   /// * [telegramPaymentChargeId]: Telegram payment identifier.
   ///
   /// [Ok] is returned on completion.
@@ -22,7 +22,7 @@ final class RefundStarPayment extends TdFunction {
     required this.telegramPaymentChargeId,
   });
 
-  /// Identifier of the user who did the payment
+  /// Identifier of the user who made the payment
   final int userId;
 
   /// Telegram payment identifier
@@ -42,7 +42,7 @@ final class RefundStarPayment extends TdFunction {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [user_id]: Identifier of the user who did the payment
+  /// * [user_id]: Identifier of the user who made the payment
   /// * [telegram_payment_charge_id]: Telegram payment identifier
   RefundStarPayment copyWith({
     int? userId,

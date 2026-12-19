@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Returns the last message sent in the topic in a channel direct messages chat administered by the current user no later than the specified date.
 ///
 /// * [chatId]: Chat identifier of the channel direct messages chat.
-/// * [topicId]: Identifier of the topic which messages will be fetched.
+/// * [topicId]: Identifier of the topic whose messages will be fetched.
 /// * [date]: Point in time (Unix timestamp) relative to which to search for messages.
 ///
 /// [Message] is returned on completion.
@@ -15,7 +15,7 @@ final class GetDirectMessagesChatTopicMessageByDate extends TdFunction {
   /// Returns the last message sent in the topic in a channel direct messages chat administered by the current user no later than the specified date.
   ///
   /// * [chatId]: Chat identifier of the channel direct messages chat.
-  /// * [topicId]: Identifier of the topic which messages will be fetched.
+  /// * [topicId]: Identifier of the topic whose messages will be fetched.
   /// * [date]: Point in time (Unix timestamp) relative to which to search for messages.
   ///
   /// [Message] is returned on completion.
@@ -28,7 +28,7 @@ final class GetDirectMessagesChatTopicMessageByDate extends TdFunction {
   /// Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// Identifier of the topic which messages will be fetched
+  /// Identifier of the topic whose messages will be fetched
   final int topicId;
 
   /// Point in time (Unix timestamp) relative to which to search for messages
@@ -50,7 +50,7 @@ final class GetDirectMessagesChatTopicMessageByDate extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier of the channel direct messages chat
-  /// * [topic_id]: Identifier of the topic which messages will be fetched
+  /// * [topic_id]: Identifier of the topic whose messages will be fetched
   /// * [date]: Point in time (Unix timestamp) relative to which to search for messages
   GetDirectMessagesChatTopicMessageByDate copyWith({
     int? chatId,

@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Contains the description of an error in a Telegram Passport element.
 ///
-/// * [type]: Type of the Telegram Passport element which has the error.
+/// * [type]: Type of the Telegram Passport element that has the error.
 /// * [message]: Error message.
 /// * [source]: Error source.
 final class PassportElementError extends TdObject {
@@ -12,7 +12,7 @@ final class PassportElementError extends TdObject {
   ///
   /// Contains the description of an error in a Telegram Passport element.
   ///
-  /// * [type]: Type of the Telegram Passport element which has the error.
+  /// * [type]: Type of the Telegram Passport element that has the error.
   /// * [message]: Error message.
   /// * [source]: Error source.
   const PassportElementError({
@@ -21,7 +21,7 @@ final class PassportElementError extends TdObject {
     required this.source,
   });
 
-  /// Type of the Telegram Passport element which has the error
+  /// Type of the Telegram Passport element that has the error
   final PassportElementType type;
 
   /// Error message
@@ -52,7 +52,7 @@ final class PassportElementError extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [type]: Type of the Telegram Passport element which has the error
+  /// * [type]: Type of the Telegram Passport element that has the error
   /// * [message]: Error message
   /// * [source]: Error source
   PassportElementError copyWith({

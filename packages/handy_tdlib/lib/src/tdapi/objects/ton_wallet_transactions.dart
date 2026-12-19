@@ -4,7 +4,7 @@ part of '../tdapi.dart';
 ///
 /// Represents a list of TON Gram transactions.
 ///
-/// * [gramAmount]: The total amount of owned TON Grams, in the smallest units of the cryptocurrency.
+/// * [gramAmount]: The total owned amount, in the smallest units of TON Grams.
 /// * [transactions]: List of transactions.
 /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
 final class TonWalletTransactions extends TdObject {
@@ -12,7 +12,7 @@ final class TonWalletTransactions extends TdObject {
   ///
   /// Represents a list of TON Gram transactions.
   ///
-  /// * [gramAmount]: The total amount of owned TON Grams, in the smallest units of the cryptocurrency.
+  /// * [gramAmount]: The total owned amount, in the smallest units of TON Grams.
   /// * [transactions]: List of transactions.
   /// * [nextOffset]: The offset for the next request. If empty, then there are no more results.
   const TonWalletTransactions({
@@ -23,7 +23,7 @@ final class TonWalletTransactions extends TdObject {
     this.clientId,
   });
 
-  /// The total amount of owned TON Grams, in the smallest units of the cryptocurrency
+  /// The total owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// List of transactions
@@ -43,7 +43,9 @@ final class TonWalletTransactions extends TdObject {
   /// Parse from a json
   factory TonWalletTransactions.fromJson(Map<String, dynamic> json) =>
       TonWalletTransactions(
-        gramAmount: json['gram_amount'],
+        gramAmount: json['gram_amount'] is int
+            ? json['gram_amount']
+            : int.parse(json['gram_amount']),
         transactions: List<TonWalletTransaction>.from(
             (json['transactions'] ?? [])
                 .map((item) => TonWalletTransaction.fromJson(item))
@@ -67,7 +69,7 @@ final class TonWalletTransactions extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [gram_amount]: The total amount of owned TON Grams, in the smallest units of the cryptocurrency
+  /// * [gram_amount]: The total owned amount, in the smallest units of TON Grams
   /// * [transactions]: List of transactions
   /// * [next_offset]: The offset for the next request. If empty, then there are no more results
   TonWalletTransactions copyWith({

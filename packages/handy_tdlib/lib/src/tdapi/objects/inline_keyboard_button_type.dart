@@ -131,7 +131,7 @@ final class InlineKeyboardButtonTypeUrl extends InlineKeyboardButtonType {
 
 /// **InlineKeyboardButtonTypeLoginUrl** *(inlineKeyboardButtonTypeLoginUrl)* - child of InlineKeyboardButtonType
 ///
-/// A button that opens a specified URL and automatically authorize the current user by calling getLoginUrlInfo; not supported in ephemeral messages.
+/// A button that opens a specified URL and automatically authorizes the current user by calling getLoginUrlInfo; not supported in ephemeral messages.
 ///
 /// * [url]: An HTTP URL to pass to getLoginUrlInfo.
 /// * [id]: Unique button identifier.
@@ -139,7 +139,7 @@ final class InlineKeyboardButtonTypeUrl extends InlineKeyboardButtonType {
 final class InlineKeyboardButtonTypeLoginUrl extends InlineKeyboardButtonType {
   /// **InlineKeyboardButtonTypeLoginUrl** *(inlineKeyboardButtonTypeLoginUrl)* - child of InlineKeyboardButtonType
   ///
-  /// A button that opens a specified URL and automatically authorize the current user by calling getLoginUrlInfo; not supported in ephemeral messages.
+  /// A button that opens a specified URL and automatically authorizes the current user by calling getLoginUrlInfo; not supported in ephemeral messages.
   ///
   /// * [url]: An HTTP URL to pass to getLoginUrlInfo.
   /// * [id]: Unique button identifier.
@@ -386,12 +386,12 @@ final class InlineKeyboardButtonTypeCallbackWithPassword
 
 /// **InlineKeyboardButtonTypeCallbackGame** *(inlineKeyboardButtonTypeCallbackGame)* - child of InlineKeyboardButtonType
 ///
-/// A button with a game that sends a callback query to a bot. This button must be in the first column and row of the keyboard and can be attached only to a message with content of the type messageGame.
+/// A button with a game that sends a callback query to a bot.. This button must be in the first column and row of the keyboard and can be attached only to a message with content of the type messageGame.
 final class InlineKeyboardButtonTypeCallbackGame
     extends InlineKeyboardButtonType {
   /// **InlineKeyboardButtonTypeCallbackGame** *(inlineKeyboardButtonTypeCallbackGame)* - child of InlineKeyboardButtonType
   ///
-  /// A button with a game that sends a callback query to a bot. This button must be in the first column and row of the keyboard and can be attached only to a message with content of the type messageGame.
+  /// A button with a game that sends a callback query to a bot.. This button must be in the first column and row of the keyboard and can be attached only to a message with content of the type messageGame.
   const InlineKeyboardButtonTypeCallbackGame();
 
   /// Parse from a json
@@ -590,20 +590,20 @@ final class InlineKeyboardButtonTypeUser extends InlineKeyboardButtonType {
 
 /// **InlineKeyboardButtonTypeCopyText** *(inlineKeyboardButtonTypeCopyText)* - child of InlineKeyboardButtonType
 ///
-/// A button that copies specified text to clipboard.
+/// A button that copies the specified text to the clipboard.
 ///
-/// * [text]: The text to copy to clipboard.
+/// * [text]: The text to copy to the clipboard.
 final class InlineKeyboardButtonTypeCopyText extends InlineKeyboardButtonType {
   /// **InlineKeyboardButtonTypeCopyText** *(inlineKeyboardButtonTypeCopyText)* - child of InlineKeyboardButtonType
   ///
-  /// A button that copies specified text to clipboard.
+  /// A button that copies the specified text to the clipboard.
   ///
-  /// * [text]: The text to copy to clipboard.
+  /// * [text]: The text to copy to the clipboard.
   const InlineKeyboardButtonTypeCopyText({
     required this.text,
   });
 
-  /// The text to copy to clipboard
+  /// The text to copy to the clipboard
   final String text;
 
   /// Parse from a json
@@ -625,7 +625,7 @@ final class InlineKeyboardButtonTypeCopyText extends InlineKeyboardButtonType {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [text]: The text to copy to clipboard
+  /// * [text]: The text to copy to the clipboard
   @override
   InlineKeyboardButtonTypeCopyText copyWith({
     String? text,

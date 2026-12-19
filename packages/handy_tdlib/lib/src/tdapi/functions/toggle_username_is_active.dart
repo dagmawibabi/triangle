@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ToggleUsernameIsActive** *(toggleUsernameIsActive)* - TDLib function
 ///
-/// Changes active state for a username of the current user. The editable username can't be disabled. May return an error with a message "USERNAMES_ACTIVE_TOO_MUCH" if the maximum number of active usernames has been reached.
+/// Changes the active state for a username of the current user. The editable username can't be disabled.. May return an error with a message "USERNAMES_ACTIVE_TOO_MUCH" if the maximum number of active usernames has been reached.
 ///
 /// * [username]: The username to change.
 /// * [isActive]: Pass true to activate the username; pass false to disable it.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ToggleUsernameIsActive extends TdFunction {
   /// **ToggleUsernameIsActive** *(toggleUsernameIsActive)* - TDLib function
   ///
-  /// Changes active state for a username of the current user. The editable username can't be disabled. May return an error with a message "USERNAMES_ACTIVE_TOO_MUCH" if the maximum number of active usernames has been reached.
+  /// Changes the active state for a username of the current user. The editable username can't be disabled.. May return an error with a message "USERNAMES_ACTIVE_TOO_MUCH" if the maximum number of active usernames has been reached.
   ///
   /// * [username]: The username to change.
   /// * [isActive]: Pass true to activate the username; pass false to disable it.

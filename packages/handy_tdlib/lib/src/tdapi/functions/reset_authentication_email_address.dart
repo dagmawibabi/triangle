@@ -2,13 +2,13 @@ part of '../tdapi.dart';
 
 /// **ResetAuthenticationEmailAddress** *(resetAuthenticationEmailAddress)* - TDLib function
 ///
-/// Resets the login email address. May return an error with a message "TASK_ALREADY_EXISTS" if reset is still pending.. Works only when the current authorization state is authorizationStateWaitEmailCode and authorization_state.email_address_reset_state != null.
+/// Resets the login email address. May return an error with a message "TASK_ALREADY_EXISTS" if the reset is still pending.. Works only when the current authorization state is authorizationStateWaitEmailCode and authorization_state.email_address_reset_state != null.
 ///
 /// [Ok] is returned on completion.
 final class ResetAuthenticationEmailAddress extends TdFunction {
   /// **ResetAuthenticationEmailAddress** *(resetAuthenticationEmailAddress)* - TDLib function
   ///
-  /// Resets the login email address. May return an error with a message "TASK_ALREADY_EXISTS" if reset is still pending.. Works only when the current authorization state is authorizationStateWaitEmailCode and authorization_state.email_address_reset_state != null.
+  /// Resets the login email address. May return an error with a message "TASK_ALREADY_EXISTS" if the reset is still pending.. Works only when the current authorization state is authorizationStateWaitEmailCode and authorization_state.email_address_reset_state != null.
   ///
   /// [Ok] is returned on completion.
   const ResetAuthenticationEmailAddress();

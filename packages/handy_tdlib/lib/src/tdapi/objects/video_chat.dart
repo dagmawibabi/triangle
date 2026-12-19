@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **VideoChat** *(videoChat)* - basic class
 ///
-/// Describes a video chat, i.e. a group call bound to a chat.
+/// Describes a video chat, i.e., a group call bound to a chat.
 ///
 /// * [groupCallId]: Group call identifier of an active video chat; 0 if none. Full information about the video chat can be received through the method getGroupCall.
 /// * [hasParticipants]: True, if the video chat has participants.
@@ -10,7 +10,7 @@ part of '../tdapi.dart';
 final class VideoChat extends TdObject {
   /// **VideoChat** *(videoChat)* - basic class
   ///
-  /// Describes a video chat, i.e. a group call bound to a chat.
+  /// Describes a video chat, i.e., a group call bound to a chat.
   ///
   /// * [groupCallId]: Group call identifier of an active video chat; 0 if none. Full information about the video chat can be received through the method getGroupCall.
   /// * [hasParticipants]: True, if the video chat has participants.

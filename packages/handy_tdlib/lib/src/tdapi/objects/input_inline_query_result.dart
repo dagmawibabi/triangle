@@ -82,14 +82,14 @@ sealed class InputInlineQueryResult extends TdObject {
 /// * [id]: Unique identifier of the query result.
 /// * [title]: Title of the query result.
 /// * [thumbnailUrl]: URL of the result thumbnail (JPEG, GIF, or MPEG4), if it exists.
-/// * [thumbnailMimeType]: MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif" and "video/mp4".
-/// * [videoUrl]: The URL of the video file (file size must not exceed 1MB).
+/// * [thumbnailMimeType]: MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif", and "video/mp4".
+/// * [videoUrl]: The URL of the video file (file size must not exceed 1 MB).
 /// * [videoMimeType]: MIME type of the video file. Must be one of "image/gif" and "video/mp4".
 /// * [videoDuration]: Duration of the video, in seconds.
 /// * [videoWidth]: Width of the video.
 /// * [videoHeight]: Height of the video.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   /// **InputInlineQueryResultAnimation** *(inputInlineQueryResultAnimation)* - child of InputInlineQueryResult
   ///
@@ -98,14 +98,14 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   /// * [id]: Unique identifier of the query result.
   /// * [title]: Title of the query result.
   /// * [thumbnailUrl]: URL of the result thumbnail (JPEG, GIF, or MPEG4), if it exists.
-  /// * [thumbnailMimeType]: MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif" and "video/mp4".
-  /// * [videoUrl]: The URL of the video file (file size must not exceed 1MB).
+  /// * [thumbnailMimeType]: MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif", and "video/mp4".
+  /// * [videoUrl]: The URL of the video file (file size must not exceed 1 MB).
   /// * [videoMimeType]: MIME type of the video file. Must be one of "image/gif" and "video/mp4".
   /// * [videoDuration]: Duration of the video, in seconds.
   /// * [videoWidth]: Width of the video.
   /// * [videoHeight]: Height of the video.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultAnimation({
     required this.id,
     required this.title,
@@ -129,10 +129,10 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   /// URL of the result thumbnail (JPEG, GIF, or MPEG4), if it exists
   final String thumbnailUrl;
 
-  /// MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif" and "video/mp4"
+  /// MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif", and "video/mp4"
   final String thumbnailMimeType;
 
-  /// The URL of the video file (file size must not exceed 1MB)
+  /// The URL of the video file (file size must not exceed 1 MB)
   final String videoUrl;
 
   /// MIME type of the video file. Must be one of "image/gif" and "video/mp4"
@@ -147,10 +147,10 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   /// Height of the video
   final int videoHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -197,14 +197,14 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   /// * [id]: Unique identifier of the query result
   /// * [title]: Title of the query result
   /// * [thumbnail_url]: URL of the result thumbnail (JPEG, GIF, or MPEG4), if it exists
-  /// * [thumbnail_mime_type]: MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif" and "video/mp4"
-  /// * [video_url]: The URL of the video file (file size must not exceed 1MB)
+  /// * [thumbnail_mime_type]: MIME type of the video thumbnail. If non-empty, must be one of "image/jpeg", "image/gif", and "video/mp4"
+  /// * [video_url]: The URL of the video file (file size must not exceed 1 MB)
   /// * [video_mime_type]: MIME type of the video file. Must be one of "image/gif" and "video/mp4"
   /// * [video_duration]: Duration of the video, in seconds
   /// * [video_width]: Width of the video
   /// * [video_height]: Height of the video
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultAnimation copyWith({
     String? id,
@@ -256,8 +256,8 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
 /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
 /// * [thumbnailWidth]: Thumbnail width, if known.
 /// * [thumbnailHeight]: Thumbnail height, if known.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultArticle extends InputInlineQueryResult {
   /// **InputInlineQueryResultArticle** *(inputInlineQueryResultArticle)* - child of InputInlineQueryResult
   ///
@@ -270,8 +270,8 @@ final class InputInlineQueryResultArticle extends InputInlineQueryResult {
   /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
   /// * [thumbnailWidth]: Thumbnail width, if known.
   /// * [thumbnailHeight]: Thumbnail height, if known.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultArticle({
     required this.id,
     required this.url,
@@ -305,10 +305,10 @@ final class InputInlineQueryResultArticle extends InputInlineQueryResult {
   /// Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -355,8 +355,8 @@ final class InputInlineQueryResultArticle extends InputInlineQueryResult {
   /// * [thumbnail_url]: URL of the result thumbnail, if it exists
   /// * [thumbnail_width]: Thumbnail width, if known
   /// * [thumbnail_height]: Thumbnail height, if known
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultArticle copyWith({
     String? id,
@@ -402,8 +402,8 @@ final class InputInlineQueryResultArticle extends InputInlineQueryResult {
 /// * [performer]: Performer of the audio file.
 /// * [audioUrl]: The URL of the audio file.
 /// * [audioDuration]: Audio file duration, in seconds.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultAudio extends InputInlineQueryResult {
   /// **InputInlineQueryResultAudio** *(inputInlineQueryResultAudio)* - child of InputInlineQueryResult
   ///
@@ -414,8 +414,8 @@ final class InputInlineQueryResultAudio extends InputInlineQueryResult {
   /// * [performer]: Performer of the audio file.
   /// * [audioUrl]: The URL of the audio file.
   /// * [audioDuration]: Audio file duration, in seconds.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultAudio({
     required this.id,
     required this.title,
@@ -441,10 +441,10 @@ final class InputInlineQueryResultAudio extends InputInlineQueryResult {
   /// Audio file duration, in seconds
   final int audioDuration;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -485,8 +485,8 @@ final class InputInlineQueryResultAudio extends InputInlineQueryResult {
   /// * [performer]: Performer of the audio file
   /// * [audio_url]: The URL of the audio file
   /// * [audio_duration]: Audio file duration, in seconds
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultAudio copyWith({
     String? id,
@@ -528,8 +528,8 @@ final class InputInlineQueryResultAudio extends InputInlineQueryResult {
 /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
 /// * [thumbnailWidth]: Thumbnail width, if known.
 /// * [thumbnailHeight]: Thumbnail height, if known.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultContact extends InputInlineQueryResult {
   /// **InputInlineQueryResultContact** *(inputInlineQueryResultContact)* - child of InputInlineQueryResult
   ///
@@ -540,8 +540,8 @@ final class InputInlineQueryResultContact extends InputInlineQueryResult {
   /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
   /// * [thumbnailWidth]: Thumbnail width, if known.
   /// * [thumbnailHeight]: Thumbnail height, if known.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultContact({
     required this.id,
     required this.contact,
@@ -567,10 +567,10 @@ final class InputInlineQueryResultContact extends InputInlineQueryResult {
   /// Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -611,8 +611,8 @@ final class InputInlineQueryResultContact extends InputInlineQueryResult {
   /// * [thumbnail_url]: URL of the result thumbnail, if it exists
   /// * [thumbnail_width]: Thumbnail width, if known
   /// * [thumbnail_height]: Thumbnail height, if known
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultContact copyWith({
     String? id,
@@ -657,8 +657,8 @@ final class InputInlineQueryResultContact extends InputInlineQueryResult {
 /// * [thumbnailUrl]: The URL of the file thumbnail, if it exists.
 /// * [thumbnailWidth]: Width of the thumbnail.
 /// * [thumbnailHeight]: Height of the thumbnail.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultDocument extends InputInlineQueryResult {
   /// **InputInlineQueryResultDocument** *(inputInlineQueryResultDocument)* - child of InputInlineQueryResult
   ///
@@ -672,8 +672,8 @@ final class InputInlineQueryResultDocument extends InputInlineQueryResult {
   /// * [thumbnailUrl]: The URL of the file thumbnail, if it exists.
   /// * [thumbnailWidth]: Width of the thumbnail.
   /// * [thumbnailHeight]: Height of the thumbnail.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultDocument({
     required this.id,
     required this.title,
@@ -711,10 +711,10 @@ final class InputInlineQueryResultDocument extends InputInlineQueryResult {
   /// Height of the thumbnail
   final int thumbnailHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -764,8 +764,8 @@ final class InputInlineQueryResultDocument extends InputInlineQueryResult {
   /// * [thumbnail_url]: The URL of the file thumbnail, if it exists
   /// * [thumbnail_width]: Width of the thumbnail
   /// * [thumbnail_height]: Height of the thumbnail
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultDocument copyWith({
     String? id,
@@ -810,7 +810,7 @@ final class InputInlineQueryResultDocument extends InputInlineQueryResult {
 ///
 /// * [id]: Unique identifier of the query result.
 /// * [gameShortName]: Short name of the game.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
 final class InputInlineQueryResultGame extends InputInlineQueryResult {
   /// **InputInlineQueryResultGame** *(inputInlineQueryResultGame)* - child of InputInlineQueryResult
   ///
@@ -818,7 +818,7 @@ final class InputInlineQueryResultGame extends InputInlineQueryResult {
   ///
   /// * [id]: Unique identifier of the query result.
   /// * [gameShortName]: Short name of the game.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
   const InputInlineQueryResultGame({
     required this.id,
     required this.gameShortName,
@@ -831,7 +831,7 @@ final class InputInlineQueryResultGame extends InputInlineQueryResult {
   /// Short name of the game
   final String gameShortName;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// Parse from a json
@@ -860,7 +860,7 @@ final class InputInlineQueryResultGame extends InputInlineQueryResult {
   /// Properties:
   /// * [id]: Unique identifier of the query result
   /// * [game_short_name]: Short name of the game
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   @override
   InputInlineQueryResultGame copyWith({
     String? id,
@@ -896,8 +896,8 @@ final class InputInlineQueryResultGame extends InputInlineQueryResult {
 /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
 /// * [thumbnailWidth]: Thumbnail width, if known.
 /// * [thumbnailHeight]: Thumbnail height, if known.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultLocation extends InputInlineQueryResult {
   /// **InputInlineQueryResultLocation** *(inputInlineQueryResultLocation)* - child of InputInlineQueryResult
   ///
@@ -910,8 +910,8 @@ final class InputInlineQueryResultLocation extends InputInlineQueryResult {
   /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
   /// * [thumbnailWidth]: Thumbnail width, if known.
   /// * [thumbnailHeight]: Thumbnail height, if known.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultLocation({
     required this.id,
     required this.location,
@@ -945,10 +945,10 @@ final class InputInlineQueryResultLocation extends InputInlineQueryResult {
   /// Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -995,8 +995,8 @@ final class InputInlineQueryResultLocation extends InputInlineQueryResult {
   /// * [thumbnail_url]: URL of the result thumbnail, if it exists
   /// * [thumbnail_width]: Thumbnail width, if known
   /// * [thumbnail_height]: Thumbnail height, if known
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultLocation copyWith({
     String? id,
@@ -1035,31 +1035,31 @@ final class InputInlineQueryResultLocation extends InputInlineQueryResult {
 
 /// **InputInlineQueryResultPhoto** *(inputInlineQueryResultPhoto)* - child of InputInlineQueryResult
 ///
-/// Represents link to a JPEG image.
+/// Represents a link to a JPEG image.
 ///
 /// * [id]: Unique identifier of the query result.
 /// * [title]: Title of the result, if known.
 /// * [description]: A short description of the result, if known.
 /// * [thumbnailUrl]: URL of the photo thumbnail, if it exists.
-/// * [photoUrl]: The URL of the JPEG photo (photo size must not exceed 5MB).
+/// * [photoUrl]: The URL of the JPEG photo (photo size must not exceed 5 MB).
 /// * [photoWidth]: Width of the photo.
 /// * [photoHeight]: Height of the photo.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   /// **InputInlineQueryResultPhoto** *(inputInlineQueryResultPhoto)* - child of InputInlineQueryResult
   ///
-  /// Represents link to a JPEG image.
+  /// Represents a link to a JPEG image.
   ///
   /// * [id]: Unique identifier of the query result.
   /// * [title]: Title of the result, if known.
   /// * [description]: A short description of the result, if known.
   /// * [thumbnailUrl]: URL of the photo thumbnail, if it exists.
-  /// * [photoUrl]: The URL of the JPEG photo (photo size must not exceed 5MB).
+  /// * [photoUrl]: The URL of the JPEG photo (photo size must not exceed 5 MB).
   /// * [photoWidth]: Width of the photo.
   /// * [photoHeight]: Height of the photo.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultPhoto({
     required this.id,
     required this.title,
@@ -1084,7 +1084,7 @@ final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   /// URL of the photo thumbnail, if it exists
   final String thumbnailUrl;
 
-  /// The URL of the JPEG photo (photo size must not exceed 5MB)
+  /// The URL of the JPEG photo (photo size must not exceed 5 MB)
   final String photoUrl;
 
   /// Width of the photo
@@ -1093,10 +1093,10 @@ final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   /// Height of the photo
   final int photoHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -1140,11 +1140,11 @@ final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   /// * [title]: Title of the result, if known
   /// * [description]: A short description of the result, if known
   /// * [thumbnail_url]: URL of the photo thumbnail, if it exists
-  /// * [photo_url]: The URL of the JPEG photo (photo size must not exceed 5MB)
+  /// * [photo_url]: The URL of the JPEG photo (photo size must not exceed 5 MB)
   /// * [photo_width]: Width of the photo
   /// * [photo_height]: Height of the photo
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultPhoto copyWith({
     String? id,
@@ -1187,11 +1187,11 @@ final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
 ///
 /// * [id]: Unique identifier of the query result.
 /// * [thumbnailUrl]: URL of the sticker thumbnail, if it exists.
-/// * [stickerUrl]: The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5MB).
+/// * [stickerUrl]: The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5 MB).
 /// * [stickerWidth]: Width of the sticker.
 /// * [stickerHeight]: Height of the sticker.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   /// **InputInlineQueryResultSticker** *(inputInlineQueryResultSticker)* - child of InputInlineQueryResult
   ///
@@ -1199,11 +1199,11 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   ///
   /// * [id]: Unique identifier of the query result.
   /// * [thumbnailUrl]: URL of the sticker thumbnail, if it exists.
-  /// * [stickerUrl]: The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5MB).
+  /// * [stickerUrl]: The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5 MB).
   /// * [stickerWidth]: Width of the sticker.
   /// * [stickerHeight]: Height of the sticker.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultSticker({
     required this.id,
     required this.thumbnailUrl,
@@ -1220,7 +1220,7 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   /// URL of the sticker thumbnail, if it exists
   final String thumbnailUrl;
 
-  /// The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5MB)
+  /// The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5 MB)
   final String stickerUrl;
 
   /// Width of the sticker
@@ -1229,10 +1229,10 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   /// Height of the sticker
   final int stickerHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -1270,11 +1270,11 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   /// Properties:
   /// * [id]: Unique identifier of the query result
   /// * [thumbnail_url]: URL of the sticker thumbnail, if it exists
-  /// * [sticker_url]: The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5MB)
+  /// * [sticker_url]: The URL of the WEBP, TGS, or WEBM sticker (sticker file size must not exceed 5 MB)
   /// * [sticker_width]: Width of the sticker
   /// * [sticker_height]: Height of the sticker
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultSticker copyWith({
     String? id,
@@ -1316,8 +1316,8 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
 /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
 /// * [thumbnailWidth]: Thumbnail width, if known.
 /// * [thumbnailHeight]: Thumbnail height, if known.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultVenue extends InputInlineQueryResult {
   /// **InputInlineQueryResultVenue** *(inputInlineQueryResultVenue)* - child of InputInlineQueryResult
   ///
@@ -1328,8 +1328,8 @@ final class InputInlineQueryResultVenue extends InputInlineQueryResult {
   /// * [thumbnailUrl]: URL of the result thumbnail, if it exists.
   /// * [thumbnailWidth]: Thumbnail width, if known.
   /// * [thumbnailHeight]: Thumbnail height, if known.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultVenue({
     required this.id,
     required this.venue,
@@ -1355,10 +1355,10 @@ final class InputInlineQueryResultVenue extends InputInlineQueryResult {
   /// Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -1399,8 +1399,8 @@ final class InputInlineQueryResultVenue extends InputInlineQueryResult {
   /// * [thumbnail_url]: URL of the result thumbnail, if it exists
   /// * [thumbnail_width]: Thumbnail width, if known
   /// * [thumbnail_height]: Thumbnail height, if known
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultVenue copyWith({
     String? id,
@@ -1442,12 +1442,12 @@ final class InputInlineQueryResultVenue extends InputInlineQueryResult {
 /// * [description]: A short description of the result, if known.
 /// * [thumbnailUrl]: The URL of the video thumbnail (JPEG), if it exists.
 /// * [videoUrl]: URL of the embedded video player or video file.
-/// * [mimeType]: MIME type of the content of the video URL, only "text/html" or "video/mp4" are currently supported.
+/// * [mimeType]: MIME type of the content of the video URL; only "text/html" or "video/mp4" are currently supported.
 /// * [videoWidth]: Width of the video.
 /// * [videoHeight]: Height of the video.
 /// * [videoDuration]: Video duration, in seconds.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// **InputInlineQueryResultVideo** *(inputInlineQueryResultVideo)* - child of InputInlineQueryResult
   ///
@@ -1458,12 +1458,12 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// * [description]: A short description of the result, if known.
   /// * [thumbnailUrl]: The URL of the video thumbnail (JPEG), if it exists.
   /// * [videoUrl]: URL of the embedded video player or video file.
-  /// * [mimeType]: MIME type of the content of the video URL, only "text/html" or "video/mp4" are currently supported.
+  /// * [mimeType]: MIME type of the content of the video URL; only "text/html" or "video/mp4" are currently supported.
   /// * [videoWidth]: Width of the video.
   /// * [videoHeight]: Height of the video.
   /// * [videoDuration]: Video duration, in seconds.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultVideo({
     required this.id,
     required this.title,
@@ -1493,7 +1493,7 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// URL of the embedded video player or video file
   final String videoUrl;
 
-  /// MIME type of the content of the video URL, only "text/html" or "video/mp4" are currently supported
+  /// MIME type of the content of the video URL; only "text/html" or "video/mp4" are currently supported
   final String mimeType;
 
   /// Width of the video
@@ -1505,10 +1505,10 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// Video duration, in seconds
   final int videoDuration;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -1557,12 +1557,12 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// * [description]: A short description of the result, if known
   /// * [thumbnail_url]: The URL of the video thumbnail (JPEG), if it exists
   /// * [video_url]: URL of the embedded video player or video file
-  /// * [mime_type]: MIME type of the content of the video URL, only "text/html" or "video/mp4" are currently supported
+  /// * [mime_type]: MIME type of the content of the video URL; only "text/html" or "video/mp4" are currently supported
   /// * [video_width]: Width of the video
   /// * [video_height]: Height of the video
   /// * [video_duration]: Video duration, in seconds
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultVideo copyWith({
     String? id,
@@ -1605,25 +1605,25 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
 
 /// **InputInlineQueryResultVoiceNote** *(inputInlineQueryResultVoiceNote)* - child of InputInlineQueryResult
 ///
-/// Represents a link to an opus-encoded audio file within an OGG container, single channel audio.
+/// Represents a link to an Opus-encoded audio file within an OGG container, single-channel audio.
 ///
 /// * [id]: Unique identifier of the query result.
 /// * [title]: Title of the voice note.
 /// * [voiceNoteUrl]: The URL of the voice note file.
 /// * [voiceNoteDuration]: Duration of the voice note, in seconds.
-/// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+/// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+/// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
 final class InputInlineQueryResultVoiceNote extends InputInlineQueryResult {
   /// **InputInlineQueryResultVoiceNote** *(inputInlineQueryResultVoiceNote)* - child of InputInlineQueryResult
   ///
-  /// Represents a link to an opus-encoded audio file within an OGG container, single channel audio.
+  /// Represents a link to an Opus-encoded audio file within an OGG container, single-channel audio.
   ///
   /// * [id]: Unique identifier of the query result.
   /// * [title]: Title of the voice note.
   /// * [voiceNoteUrl]: The URL of the voice note file.
   /// * [voiceNoteDuration]: Duration of the voice note, in seconds.
-  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null *(optional)*.
-  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact.
+  /// * [replyMarkup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null *(optional)*.
+  /// * [inputMessageContent]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
   const InputInlineQueryResultVoiceNote({
     required this.id,
     required this.title,
@@ -1645,10 +1645,10 @@ final class InputInlineQueryResultVoiceNote extends InputInlineQueryResult {
   /// Duration of the voice note, in seconds
   final int voiceNoteDuration;
 
-  /// The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
+  /// The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
-  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent inputMessageContent;
 
   /// Parse from a json
@@ -1686,8 +1686,8 @@ final class InputInlineQueryResultVoiceNote extends InputInlineQueryResult {
   /// * [title]: Title of the voice note
   /// * [voice_note_url]: The URL of the voice note file
   /// * [voice_note_duration]: Duration of the voice note, in seconds
-  /// * [reply_markup]: The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null
-  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, or inputMessageContact
+  /// * [reply_markup]: The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null
+  /// * [input_message_content]: The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage,. inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact
   @override
   InputInlineQueryResultVoiceNote copyWith({
     String? id,

@@ -2,19 +2,19 @@ part of '../tdapi.dart';
 
 /// **GetVideoChatInviteLink** *(getVideoChatInviteLink)* - TDLib function
 ///
-/// Returns invite link to a video chat in a public chat.
+/// Returns an invite link to a video chat in a public chat.
 ///
 /// * [groupCallId]: Group call identifier.
-/// * [canSelfUnmute]: Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves. Requires groupCall.can_be_managed right.
+/// * [canSelfUnmute]: Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves.. Requires groupCall.can_be_managed right.
 ///
 /// [HttpUrl] is returned on completion.
 final class GetVideoChatInviteLink extends TdFunction {
   /// **GetVideoChatInviteLink** *(getVideoChatInviteLink)* - TDLib function
   ///
-  /// Returns invite link to a video chat in a public chat.
+  /// Returns an invite link to a video chat in a public chat.
   ///
   /// * [groupCallId]: Group call identifier.
-  /// * [canSelfUnmute]: Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves. Requires groupCall.can_be_managed right.
+  /// * [canSelfUnmute]: Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves.. Requires groupCall.can_be_managed right.
   ///
   /// [HttpUrl] is returned on completion.
   const GetVideoChatInviteLink({
@@ -25,7 +25,7 @@ final class GetVideoChatInviteLink extends TdFunction {
   /// Group call identifier
   final int groupCallId;
 
-  /// Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves. Requires groupCall.can_be_managed right
+  /// Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves.. Requires groupCall.can_be_managed right
   final bool canSelfUnmute;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class GetVideoChatInviteLink extends TdFunction {
   ///
   /// Properties:
   /// * [group_call_id]: Group call identifier
-  /// * [can_self_unmute]: Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves. Requires groupCall.can_be_managed right
+  /// * [can_self_unmute]: Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves.. Requires groupCall.can_be_managed right
   GetVideoChatInviteLink copyWith({
     int? groupCallId,
     bool? canSelfUnmute,

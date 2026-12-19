@@ -7,8 +7,8 @@ part of '../tdapi.dart';
 /// * [small]: A small (160x160) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed.
 /// * [big]: A big (640x640) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed.
 /// * [minithumbnail]: Chat photo minithumbnail; may be null *(optional)*.
-/// * [hasAnimation]: True, if the photo has animated variant.
-/// * [isPersonal]: True, if the photo is visible only for the current user.
+/// * [hasAnimation]: True, if the photo has an animated variant.
+/// * [isPersonal]: True, if the photo is visible only to the current user.
 final class ChatPhotoInfo extends TdObject {
   /// **ChatPhotoInfo** *(chatPhotoInfo)* - basic class
   ///
@@ -17,8 +17,8 @@ final class ChatPhotoInfo extends TdObject {
   /// * [small]: A small (160x160) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed.
   /// * [big]: A big (640x640) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed.
   /// * [minithumbnail]: Chat photo minithumbnail; may be null *(optional)*.
-  /// * [hasAnimation]: True, if the photo has animated variant.
-  /// * [isPersonal]: True, if the photo is visible only for the current user.
+  /// * [hasAnimation]: True, if the photo has an animated variant.
+  /// * [isPersonal]: True, if the photo is visible only to the current user.
   const ChatPhotoInfo({
     required this.small,
     required this.big,
@@ -36,10 +36,10 @@ final class ChatPhotoInfo extends TdObject {
   /// Chat photo minithumbnail; may be null
   final Minithumbnail? minithumbnail;
 
-  /// True, if the photo has animated variant
+  /// True, if the photo has an animated variant
   final bool hasAnimation;
 
-  /// True, if the photo is visible only for the current user
+  /// True, if the photo is visible only to the current user
   final bool isPersonal;
 
   /// Parse from a json
@@ -72,8 +72,8 @@ final class ChatPhotoInfo extends TdObject {
   /// * [small]: A small (160x160) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed
   /// * [big]: A big (640x640) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed
   /// * [minithumbnail]: Chat photo minithumbnail; may be null
-  /// * [has_animation]: True, if the photo has animated variant
-  /// * [is_personal]: True, if the photo is visible only for the current user
+  /// * [has_animation]: True, if the photo has an animated variant
+  /// * [is_personal]: True, if the photo is visible only to the current user
   ChatPhotoInfo copyWith({
     File? small,
     File? big,

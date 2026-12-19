@@ -2,17 +2,17 @@ part of '../tdapi.dart';
 
 /// **ChatInviteLinkMembers** *(chatInviteLinkMembers)* - basic class
 ///
-/// Contains a list of chat members joined a chat via an invite link.
+/// Contains a list of chat members who joined a chat via an invite link.
 ///
 /// * [totalCount]: Approximate total number of chat members found.
-/// * [members]: List of chat members, joined a chat via an invite link.
+/// * [members]: List of chat members who joined a chat via an invite link.
 final class ChatInviteLinkMembers extends TdObject {
   /// **ChatInviteLinkMembers** *(chatInviteLinkMembers)* - basic class
   ///
-  /// Contains a list of chat members joined a chat via an invite link.
+  /// Contains a list of chat members who joined a chat via an invite link.
   ///
   /// * [totalCount]: Approximate total number of chat members found.
-  /// * [members]: List of chat members, joined a chat via an invite link.
+  /// * [members]: List of chat members who joined a chat via an invite link.
   const ChatInviteLinkMembers({
     required this.totalCount,
     required this.members,
@@ -23,7 +23,7 @@ final class ChatInviteLinkMembers extends TdObject {
   /// Approximate total number of chat members found
   final int totalCount;
 
-  /// List of chat members, joined a chat via an invite link
+  /// List of chat members who joined a chat via an invite link
   final List<ChatInviteLinkMember> members;
 
   /// [extra] callback sign
@@ -59,7 +59,7 @@ final class ChatInviteLinkMembers extends TdObject {
   ///
   /// Properties:
   /// * [total_count]: Approximate total number of chat members found
-  /// * [members]: List of chat members, joined a chat via an invite link
+  /// * [members]: List of chat members who joined a chat via an invite link
   ChatInviteLinkMembers copyWith({
     int? totalCount,
     List<ChatInviteLinkMember>? members,

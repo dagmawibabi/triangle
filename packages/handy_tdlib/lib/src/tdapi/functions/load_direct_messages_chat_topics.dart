@@ -5,7 +5,7 @@ part of '../tdapi.dart';
 /// Loads more topics in a channel direct messages chat administered by the current user. The loaded topics will be sent through updateDirectMessagesChatTopic.. Topics are sorted by their topic.order in descending order. Returns a 404 error if all topics have been loaded.
 ///
 /// * [chatId]: Chat identifier of the channel direct messages chat.
-/// * [limit]: The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
+/// * [limit]: The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
 ///
 /// [Ok] is returned on completion.
 final class LoadDirectMessagesChatTopics extends TdFunction {
@@ -14,7 +14,7 @@ final class LoadDirectMessagesChatTopics extends TdFunction {
   /// Loads more topics in a channel direct messages chat administered by the current user. The loaded topics will be sent through updateDirectMessagesChatTopic.. Topics are sorted by their topic.order in descending order. Returns a 404 error if all topics have been loaded.
   ///
   /// * [chatId]: Chat identifier of the channel direct messages chat.
-  /// * [limit]: The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
+  /// * [limit]: The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached.
   ///
   /// [Ok] is returned on completion.
   const LoadDirectMessagesChatTopics({
@@ -25,7 +25,7 @@ final class LoadDirectMessagesChatTopics extends TdFunction {
   /// Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
+  /// The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
   final int limit;
 
   /// Convert model to TDLib JSON format
@@ -43,7 +43,7 @@ final class LoadDirectMessagesChatTopics extends TdFunction {
   ///
   /// Properties:
   /// * [chat_id]: Chat identifier of the channel direct messages chat
-  /// * [limit]: The maximum number of topics to be loaded. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
+  /// * [limit]: The maximum number of topics to be loaded.. For optimal performance, the number of loaded topics is chosen by TDLib and can be smaller than the specified limit, even if the end of the list is not reached
   LoadDirectMessagesChatTopics copyWith({
     int? chatId,
     int? limit,

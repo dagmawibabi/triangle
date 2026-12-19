@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **ReorderBotActiveUsernames** *(reorderBotActiveUsernames)* - TDLib function
 ///
-/// Changes order of active usernames of a bot. Can be called only if userTypeBot.can_be_edited == true.
+/// Changes the order of active usernames of a bot. Can be called only if userTypeBot.can_be_edited == true.
 ///
 /// * [botUserId]: Identifier of the target bot.
 /// * [usernames]: The new order of active usernames. All currently active usernames must be specified.
@@ -11,7 +11,7 @@ part of '../tdapi.dart';
 final class ReorderBotActiveUsernames extends TdFunction {
   /// **ReorderBotActiveUsernames** *(reorderBotActiveUsernames)* - TDLib function
   ///
-  /// Changes order of active usernames of a bot. Can be called only if userTypeBot.can_be_edited == true.
+  /// Changes the order of active usernames of a bot. Can be called only if userTypeBot.can_be_edited == true.
   ///
   /// * [botUserId]: Identifier of the target bot.
   /// * [usernames]: The new order of active usernames. All currently active usernames must be specified.

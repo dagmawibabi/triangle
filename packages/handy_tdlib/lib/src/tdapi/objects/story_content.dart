@@ -248,11 +248,11 @@ final class StoryContentLive extends StoryContent {
 
 /// **StoryContentUnsupported** *(storyContentUnsupported)* - child of StoryContent
 ///
-/// A story content that is not supported in the current TDLib version.
+/// Story content that is not supported in the current TDLib version.
 final class StoryContentUnsupported extends StoryContent {
   /// **StoryContentUnsupported** *(storyContentUnsupported)* - child of StoryContent
   ///
-  /// A story content that is not supported in the current TDLib version.
+  /// Story content that is not supported in the current TDLib version.
   const StoryContentUnsupported();
 
   /// Parse from a json

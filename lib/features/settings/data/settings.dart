@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -160,6 +162,9 @@ class AppSettings {
     this.disabledTools = const {},
     this.enabledDangerTools = const {},
     this.readOnlyMode = false,
+    this.freshBrowserPerChat = true,
+    this.providerEndpoints = const {},
+    this.providerKeys = const {},
     this.accountFallback = false,
     this.autoPhotos = true,
     this.autoVoice = true,
@@ -598,6 +603,15 @@ class AppSettings {
   /// deletes, whatever the per-tool switches say.
   final bool readOnlyMode;
 
+  /// Whether the assistant's browser starts clean (no pages, cookies or sign-ins from another chat) when a chat uses it for the first time.
+  final bool freshBrowserPerChat;
+
+  /// The Azure resource endpoint, Bedrock region, Vertex project or Ollama address, by omni_ai provider id.
+  final Map<String, String> providerEndpoints;
+
+  /// Keys for the providers added with omni_ai 0.10–0.12 (OpenAI, Anthropic, Groq, xAI, DeepSeek…), by omni_ai provider id. Kept in secure storage.
+  final Map<String, String> providerKeys;
+
   /// With several Telegram accounts: whether the assistant may do something
   /// in another account when the tool it needs is off (or the account is
   /// read-only) in the one it was working in. Off: a switch turned off in
@@ -657,7 +671,8 @@ class AppSettings {
   bool get hasVercelToken => vercelToken.trim().isNotEmpty;
   bool get hasResendKey => resendKey.trim().isNotEmpty;
   bool get hasMongoUri => mongoUri.trim().isNotEmpty;
-  bool get hasAnyKey => hasVercelKey || hasOpenRouterKey || hasOpenCodeKey || hasGeminiKey || hasLmStudio;
+  bool get hasAnyKey =>
+      hasVercelKey || hasOpenRouterKey || hasOpenCodeKey || hasGeminiKey || hasLmStudio || providerKeys.isNotEmpty || providerEndpoints.containsKey('ollama');
 
   AppSettings copyWith({
     String? vercelKey,
@@ -684,6 +699,9 @@ class AppSettings {
     Set<String>? disabledTools,
     Set<String>? enabledDangerTools,
     bool? readOnlyMode,
+    bool? freshBrowserPerChat,
+    Map<String, String>? providerEndpoints,
+    Map<String, String>? providerKeys,
     bool? accountFallback,
     bool? autoPhotos,
     bool? autoVoice,
@@ -810,6 +828,9 @@ class AppSettings {
     disabledTools: disabledTools ?? this.disabledTools,
     enabledDangerTools: enabledDangerTools ?? this.enabledDangerTools,
     readOnlyMode: readOnlyMode ?? this.readOnlyMode,
+    freshBrowserPerChat: freshBrowserPerChat ?? this.freshBrowserPerChat,
+    providerEndpoints: providerEndpoints ?? this.providerEndpoints,
+    providerKeys: providerKeys ?? this.providerKeys,
     accountFallback: accountFallback ?? this.accountFallback,
     autoPhotos: autoPhotos ?? this.autoPhotos,
     autoVoice: autoVoice ?? this.autoVoice,
@@ -965,8 +986,10 @@ class SettingsController extends Notifier<AppSettings> {
     final openRouter = await _secret(_openRouterKey);
     final gemini = await _secret(_geminiKey);
     final openCode = await _secret(_openCodeKey);
-    if (vercel.isEmpty && openRouter.isEmpty && gemini.isEmpty && openCode.isEmpty) return state.hasAnyKey;
+    final more = _stringMap(await _secret('ai_provider_keys'));
+    if (vercel.isEmpty && openRouter.isEmpty && gemini.isEmpty && openCode.isEmpty && more.isEmpty) return state.hasAnyKey;
     state = state.copyWith(
+      providerKeys: more,
       vercelKey: vercel,
       openRouterKey: openRouter,
       openCodeKey: openCode,
@@ -1039,6 +1062,9 @@ class SettingsController extends Notifier<AppSettings> {
       disabledTools: (p.getStringList('disabled_tools') ?? const []).toSet(),
       enabledDangerTools: (p.getStringList('danger_tools') ?? const []).toSet(),
       readOnlyMode: p.getBool('read_only_mode') ?? d.readOnlyMode,
+      freshBrowserPerChat: p.getBool('fresh_browser_per_chat') ?? d.freshBrowserPerChat,
+      providerEndpoints: _stringMap(p.getString('ai_provider_endpoints')),
+      providerKeys: _stringMap(await _secret('ai_provider_keys')),
       accountFallback: p.getBool('account_fallback') ?? d.accountFallback,
       autoPhotos: p.getBool('auto_photos') ?? d.autoPhotos,
       autoVoice: p.getBool('auto_voice') ?? d.autoVoice,
@@ -1438,6 +1464,28 @@ class SettingsController extends Notifier<AppSettings> {
 
   /// Saves a key or token, and logs that it was set or removed (never its
   /// value).
+  Future<void> setProviderKey(String id, String value) async {
+    final next = {...state.providerKeys}..remove(id);
+    final key = value.trim();
+    if (key.isNotEmpty) next[id] = key;
+    state = state.copyWith(providerKeys: next);
+    await _secure.write(key: 'ai_provider_keys', value: jsonEncode(next));
+    _audit(key.isEmpty ? 'Removed the $id key' : 'Saved a $id key', 'The value itself is never logged.');
+  }
+
+  Future<void> setProviderEndpoint(String id, String endpoint) async {
+    final next = {...state.providerEndpoints}..remove(id);
+    final value = endpoint.trim();
+    if (value.isNotEmpty) next[id] = value;
+    state = state.copyWith(providerEndpoints: next);
+    await _write('ai_provider_endpoints', jsonEncode(next));
+  }
+
+  Future<void> setFreshBrowserPerChat(bool v) async {
+    state = state.copyWith(freshBrowserPerChat: v);
+    await _write('fresh_browser_per_chat', v);
+  }
+
   Future<void> _writeSecret(String name, String value) async {
     await _secure.write(key: name, value: value);
     final what = name.replaceAll(RegExp(r'^_+'), '').replaceAll('_', ' ');
@@ -1545,6 +1593,7 @@ class SettingsController extends Notifier<AppSettings> {
     // standing instructions are kept too.
     const keep = {
       'chat_model',
+      'ai_provider_endpoints',
       'image_model',
       'custom_instructions',
       'system_prompt',
@@ -1556,6 +1605,8 @@ class SettingsController extends Notifier<AppSettings> {
       if (!keep.contains(k)) await p.remove(k);
     }
     state = const AppSettings().copyWith(
+      providerKeys: state.providerKeys,
+      providerEndpoints: state.providerEndpoints,
       vercelKey: state.vercelKey,
       openRouterKey: state.openRouterKey,
       openCodeKey: state.openCodeKey,
@@ -1778,4 +1829,16 @@ abstract final class DrawerItems {
     ('tools.browser', 'Browser'),
     ('tools.pc', 'PC screen'),
   ];
+}
+
+/// A `{String: String}` map saved as JSON; empty when missing or unreadable.
+Map<String, String> _stringMap(String? json) {
+  if (json == null || json.isEmpty) return const {};
+  try {
+    final m = jsonDecode(json);
+    if (m is! Map) return const {};
+    return {for (final e in m.entries) if (e.value is String && '${e.value}'.isNotEmpty) '${e.key}': e.value as String};
+  } catch (_) {
+    return const {};
+  }
 }

@@ -2,7 +2,7 @@ part of '../tdapi.dart';
 
 /// **EditQuickReplyMessage** *(editQuickReplyMessage)* - TDLib function
 ///
-/// Asynchronously edits the text, media, or caption of a quick reply message. Use quickReplyMessage.can_be_edited to check whether a message can be edited.. Media message can be edited only to a media message. Checklist messages can be edited only to a checklist message.. The type of message content in an album can't be changed with exception of replacing a photo with a video or vice versa.
+/// Asynchronously edits the text, media, or caption of a quick reply message. Use quickReplyMessage.can_be_edited to check whether a message can be edited.. A media message can be edited only to a media message. Checklist messages can be edited only to a checklist message.. The type of message content in an album can't be changed with the exception of replacing a photo with a video or vice versa.
 ///
 /// * [shortcutId]: Unique identifier of the quick reply shortcut with the message.
 /// * [messageId]: Identifier of the message.
@@ -12,7 +12,7 @@ part of '../tdapi.dart';
 final class EditQuickReplyMessage extends TdFunction {
   /// **EditQuickReplyMessage** *(editQuickReplyMessage)* - TDLib function
   ///
-  /// Asynchronously edits the text, media, or caption of a quick reply message. Use quickReplyMessage.can_be_edited to check whether a message can be edited.. Media message can be edited only to a media message. Checklist messages can be edited only to a checklist message.. The type of message content in an album can't be changed with exception of replacing a photo with a video or vice versa.
+  /// Asynchronously edits the text, media, or caption of a quick reply message. Use quickReplyMessage.can_be_edited to check whether a message can be edited.. A media message can be edited only to a media message. Checklist messages can be edited only to a checklist message.. The type of message content in an album can't be changed with the exception of replacing a photo with a video or vice versa.
   ///
   /// * [shortcutId]: Unique identifier of the quick reply shortcut with the message.
   /// * [messageId]: Identifier of the message.

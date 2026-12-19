@@ -8,7 +8,7 @@ part of '../tdapi.dart';
 /// * [receiverUserId]: Identifier of the user who received the message.
 /// * [ephemeralMessageId]: Identifier of the ephemeral message.
 /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-/// * [caption]: New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+/// * [caption]: New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters *(optional)*.
 /// * [showCaptionAboveMedia]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
 ///
 /// [Ok] is returned on completion.
@@ -21,7 +21,7 @@ final class EditEphemeralMessageCaption extends TdFunction {
   /// * [receiverUserId]: Identifier of the user who received the message.
   /// * [ephemeralMessageId]: Identifier of the ephemeral message.
   /// * [replyMarkup]: The new message reply markup; pass null if none *(optional)*.
-  /// * [caption]: New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters *(optional)*.
+  /// * [caption]: New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters *(optional)*.
   /// * [showCaptionAboveMedia]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
   ///
   /// [Ok] is returned on completion.
@@ -46,7 +46,7 @@ final class EditEphemeralMessageCaption extends TdFunction {
   /// The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters
+  /// New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters
   final FormattedText? caption;
 
   /// Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
@@ -74,7 +74,7 @@ final class EditEphemeralMessageCaption extends TdFunction {
   /// * [receiver_user_id]: Identifier of the user who received the message
   /// * [ephemeral_message_id]: Identifier of the ephemeral message
   /// * [reply_markup]: The new message reply markup; pass null if none
-  /// * [caption]: New message content caption; pass null to remove caption; 0-getOption("message_caption_length_max") characters
+  /// * [caption]: New message content caption; pass null to remove the caption; 0-getOption("message_caption_length_max") characters
   /// * [show_caption_above_media]: Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages
   EditEphemeralMessageCaption copyWith({
     int? chatId,

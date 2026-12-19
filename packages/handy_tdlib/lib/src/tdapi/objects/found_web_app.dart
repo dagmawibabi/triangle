@@ -5,16 +5,16 @@ part of '../tdapi.dart';
 /// Contains information about a Web App found by its short name.
 ///
 /// * [webApp]: The Web App.
-/// * [requestWriteAccess]: True, if the user must be asked for the permission to the bot to send them messages.
-/// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation before opening the Web App. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden.
+/// * [requestWriteAccess]: True, if the user must be asked for the permission for the bot to send them messages.
+/// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation before opening the Web App.. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden.
 final class FoundWebApp extends TdObject {
   /// **FoundWebApp** *(foundWebApp)* - basic class
   ///
   /// Contains information about a Web App found by its short name.
   ///
   /// * [webApp]: The Web App.
-  /// * [requestWriteAccess]: True, if the user must be asked for the permission to the bot to send them messages.
-  /// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation before opening the Web App. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden.
+  /// * [requestWriteAccess]: True, if the user must be asked for the permission for the bot to send them messages.
+  /// * [skipConfirmation]: True, if there is no need to show an ordinary open URL confirmation before opening the Web App.. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden.
   const FoundWebApp({
     required this.webApp,
     required this.requestWriteAccess,
@@ -26,10 +26,10 @@ final class FoundWebApp extends TdObject {
   /// The Web App
   final WebApp webApp;
 
-  /// True, if the user must be asked for the permission to the bot to send them messages
+  /// True, if the user must be asked for the permission for the bot to send them messages
   final bool requestWriteAccess;
 
-  /// True, if there is no need to show an ordinary open URL confirmation before opening the Web App. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden
+  /// True, if there is no need to show an ordinary open URL confirmation before opening the Web App.. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden
   final bool skipConfirmation;
 
   /// [extra] callback sign
@@ -64,8 +64,8 @@ final class FoundWebApp extends TdObject {
   ///
   /// Properties:
   /// * [web_app]: The Web App
-  /// * [request_write_access]: True, if the user must be asked for the permission to the bot to send them messages
-  /// * [skip_confirmation]: True, if there is no need to show an ordinary open URL confirmation before opening the Web App. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden
+  /// * [request_write_access]: True, if the user must be asked for the permission for the bot to send them messages
+  /// * [skip_confirmation]: True, if there is no need to show an ordinary open URL confirmation before opening the Web App.. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden
   FoundWebApp copyWith({
     WebApp? webApp,
     bool? requestWriteAccess,

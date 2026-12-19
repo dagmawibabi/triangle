@@ -5,6 +5,8 @@ import 'package:omni_ai/omni_ai.dart' show BrowserView;
 import '../../app/theme.dart';
 import '../ai/data/ai.dart';
 import 'browser_mode.dart';
+import '../settings/data/settings.dart';
+import '../telegram/data/telegram_tools.dart' show toolRunnerProvider;
 
 /// The assistant's browser, live (omni_ai's [BrowserView]): watch what it
 /// does, or take over (log in, solve a check it can't) and hand back. It is
@@ -65,6 +67,31 @@ class _BrowserScreenState extends ConsumerState<BrowserScreen> {
             showCheckmark: false,
             onSelected: _setDesktop,
           ),
+        ),
+        PopupMenuButton<String>(
+          tooltip: 'Browser options',
+          onSelected: (v) async {
+            switch (v) {
+              case 'fresh':
+                final s = ref.read(settingsProvider);
+                await ref.read(settingsProvider.notifier).setFreshBrowserPerChat(!s.freshBrowserPerChat);
+              case 'reset':
+                await ref.read(toolRunnerProvider).resetBrowser();
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Browser reset: no pages, cookies or sign-ins kept')),
+                  );
+                }
+            }
+          },
+          itemBuilder: (_) => [
+            CheckedPopupMenuItem(
+              value: 'fresh',
+              checked: ref.read(settingsProvider).freshBrowserPerChat,
+              child: const Text('Fresh browser for each chat'),
+            ),
+            const PopupMenuItem(value: 'reset', child: Text('Reset now')),
+          ],
         ),
       ],
     ),

@@ -4,21 +4,21 @@ part of '../tdapi.dart';
 ///
 /// A sticker to be added to a sticker set.
 ///
-/// * [sticker]: File with the sticker; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
+/// * [sticker]: File with the sticker; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
 /// * [format]: Format of the sticker.
 /// * [emojis]: String with 1-20 emoji corresponding to the sticker.
 /// * [maskPosition]: Position where the mask is placed; pass null if not specified *(optional)*.
-/// * [keywords]: List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker.
+/// * [keywords]: List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker.
 final class NewSticker extends TdObject {
   /// **NewSticker** *(newSticker)* - basic class
   ///
   /// A sticker to be added to a sticker set.
   ///
-  /// * [sticker]: File with the sticker; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
+  /// * [sticker]: File with the sticker; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements.
   /// * [format]: Format of the sticker.
   /// * [emojis]: String with 1-20 emoji corresponding to the sticker.
   /// * [maskPosition]: Position where the mask is placed; pass null if not specified *(optional)*.
-  /// * [keywords]: List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker.
+  /// * [keywords]: List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker.
   const NewSticker({
     required this.sticker,
     required this.format,
@@ -27,7 +27,7 @@ final class NewSticker extends TdObject {
     required this.keywords,
   });
 
-  /// File with the sticker; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
+  /// File with the sticker; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
   final InputFile sticker;
 
   /// Format of the sticker
@@ -39,7 +39,7 @@ final class NewSticker extends TdObject {
   /// Position where the mask is placed; pass null if not specified
   final MaskPosition? maskPosition;
 
-  /// List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker
+  /// List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker
   final List<String> keywords;
 
   /// Parse from a json
@@ -70,11 +70,11 @@ final class NewSticker extends TdObject {
   /// Copy model with modified properties.
   ///
   /// Properties:
-  /// * [sticker]: File with the sticker; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
+  /// * [sticker]: File with the sticker; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side.. See https://core.telegram.org/animated_stickers#technical-requirements for technical requirements
   /// * [format]: Format of the sticker
   /// * [emojis]: String with 1-20 emoji corresponding to the sticker
   /// * [mask_position]: Position where the mask is placed; pass null if not specified
-  /// * [keywords]: List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker
+  /// * [keywords]: List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker
   NewSticker copyWith({
     InputFile? sticker,
     StickerFormat? format,

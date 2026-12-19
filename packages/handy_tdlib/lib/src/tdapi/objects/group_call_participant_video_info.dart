@@ -6,7 +6,7 @@ part of '../tdapi.dart';
 ///
 /// * [sourceGroups]: List of synchronization source groups of the video.
 /// * [endpointId]: Video channel endpoint identifier.
-/// * [isPaused]: True, if the video is paused. This flag needs to be ignored, if new video frames are received.
+/// * [isPaused]: True, if the video is paused. This flag needs to be ignored if new video frames are received.
 final class GroupCallParticipantVideoInfo extends TdObject {
   /// **GroupCallParticipantVideoInfo** *(groupCallParticipantVideoInfo)* - basic class
   ///
@@ -14,7 +14,7 @@ final class GroupCallParticipantVideoInfo extends TdObject {
   ///
   /// * [sourceGroups]: List of synchronization source groups of the video.
   /// * [endpointId]: Video channel endpoint identifier.
-  /// * [isPaused]: True, if the video is paused. This flag needs to be ignored, if new video frames are received.
+  /// * [isPaused]: True, if the video is paused. This flag needs to be ignored if new video frames are received.
   const GroupCallParticipantVideoInfo({
     required this.sourceGroups,
     required this.endpointId,
@@ -27,7 +27,7 @@ final class GroupCallParticipantVideoInfo extends TdObject {
   /// Video channel endpoint identifier
   final String endpointId;
 
-  /// True, if the video is paused. This flag needs to be ignored, if new video frames are received
+  /// True, if the video is paused. This flag needs to be ignored if new video frames are received
   final bool isPaused;
 
   /// Parse from a json
@@ -57,7 +57,7 @@ final class GroupCallParticipantVideoInfo extends TdObject {
   /// Properties:
   /// * [source_groups]: List of synchronization source groups of the video
   /// * [endpoint_id]: Video channel endpoint identifier
-  /// * [is_paused]: True, if the video is paused. This flag needs to be ignored, if new video frames are received
+  /// * [is_paused]: True, if the video is paused. This flag needs to be ignored if new video frames are received
   GroupCallParticipantVideoInfo copyWith({
     List<GroupCallVideoSourceGroup>? sourceGroups,
     String? endpointId,
