@@ -6,6 +6,7 @@
 	const links = [
 		{ href: '/#features', label: 'What it does' },
 		{ href: '/tools', label: 'All tools' },
+		{ href: '/mcp', label: 'MCP' },
 		{ href: '/#companion', label: 'PC companion' },
 		{ href: '/#control', label: 'Control' }
 	];
